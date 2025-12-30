@@ -1,0 +1,91 @@
+{% if block.type == 'security-mobility-score' %}
+    <div class="pdp-score__card-wrapper">
+      <h5>{{ block.settings.performance_title }}</h5>
+  
+      {% if block.settings.product_security != blank %}
+        <div class="pdp-score__bar-wrapper">
+          <div class="pdp-score__label">{{ block.settings.product_security }}</div>
+          <div class="pdp-score__bar">
+            <div class="pdp-score__bar-fill" style="width: {{ block.settings.security_score | times: 20 }}%;"></div>
+          </div>
+          <div class="pdp-score__bar-scale">
+            <span>LOW</span>
+            <span>MEDIUM</span>
+            <span>HIGH</span>
+          </div>
+        </div>
+      {% endif %}
+  
+      {% if block.settings.product_mobility != blank %}
+        <div class="pdp-score__bar-wrapper">
+          <div class="pdp-score__label">{{ block.settings.product_mobility }}</div>
+          <div class="pdp-score__bar">
+            <div class="pdp-score__bar-fill" style="width: {{ block.settings.mobility_score | times: 20 }}%;"></div>
+          </div>
+          <div class="pdp-score__bar-scale">
+            <span>LOW</span>
+            <span>MEDIUM</span>
+            <span>HIGH</span>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".pdp-score__bar-fill").forEach(function (bar) {
+      const width = bar.style.width;
+      bar.style.width = "0%";
+      setTimeout(() => {
+        bar.style.width = width;
+      }, 100);
+    });
+  });
+</script>
+  
+{% style %}
+  .pdp-score__card-wrapper {
+    background: #fff;
+    margin: 24px 0;
+  }
+  .pdp-score__card-wrapper h5 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 1.6rem;
+  }
+  .pdp-score__bar-wrapper {
+    margin-bottom: 20px;
+  }
+  .pdp-score__label {
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .pdp-score__bar {
+    background: #f4f4f4;
+    height: 10px;
+    border-radius: 5px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pdp-score__bar-fill {
+    background: linear-gradient(to right, #A7A9AA, #23272A);
+    height: 100%;
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+  .pdp-score__bar-scale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    letter-spacing: 1.2px;
+    color: #23272A;
+    margin-top: 4px;
+  }
+  
+  @media (max-width: 768px) {
+    .pdp-score__card-wrapper {
+      margin: 16px 0;
+    }
+  }
+{% endstyle %}

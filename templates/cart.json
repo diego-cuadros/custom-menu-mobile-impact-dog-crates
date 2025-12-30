@@ -1,0 +1,122 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "cart": {
+      "type": "cart",
+      "blocks": {
+        "items": {
+          "type": "items",
+          "settings": {}
+        },
+        "2bcfb89d-d6dd-4c35-b1f8-7120c5e7d5d5": {
+          "type": "in_cart_related",
+          "disabled": true,
+          "settings": {
+            "hide_for_empty_cart": true,
+            "color_scheme": "secondary",
+            "enable_color_background": false,
+            "img_ratio": "inherited",
+            "heading": "You may also like",
+            "heading_size": "h5",
+            "heading_alignment": "left",
+            "recommendations_type": "manually",
+            "featured_collection": "",
+            "featured_products": [
+              "impact-orthopedic-crate-pad",
+              "the-liner",
+              "impact-crate-training-course",
+              "puppy-divider",
+              "impact-orthopedic-dog-bed",
+              "impact-dog-collar-2",
+              "impact-dog-leash-1"
+            ],
+            "cards_to_show": 10
+          }
+        },
+        "order_notes": {
+          "type": "order_notes",
+          "disabled": true,
+          "settings": {}
+        },
+        "subtotal": {
+          "type": "subtotal",
+          "settings": {
+            "show_taxes_and_shipping_costs": true,
+            "show_currency_code": false
+          }
+        },
+        "buttons": {
+          "type": "buttons",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "items",
+        "2bcfb89d-d6dd-4c35-b1f8-7120c5e7d5d5",
+        "order_notes",
+        "subtotal",
+        "buttons"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "img_ratio": "default",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "featured_collection_f8H4EJ": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "title": "FREQUENTLY BOUGHT TOGETHER",
+        "heading_size": "h5",
+        "alignment": "center",
+        "collection": "",
+        "featured_products": [
+          "impact-orthopedic-crate-pad",
+          "the-liner",
+          "impact-crate-training-course",
+          "impact-dog-collar-2",
+          "puppy-divider",
+          "impact-orthopedic-dog-bed"
+        ],
+        "img_ratio": "default",
+        "product_card_align": "left",
+        "cards_to_show": 16,
+        "desktop_columns": 5,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "show_navigation_on_hover": true,
+        "collection_card_position": "after-all-items",
+        "collection_card_content_position": "on-image-bottom",
+        "collection_card_content_align": "left",
+        "collection_card_heading_size": "h6",
+        "collection_card_show_product_count": true,
+        "collection_card_overlay_opacity": 15,
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "cart",
+    "featured_collection_f8H4EJ"
+  ]
+}

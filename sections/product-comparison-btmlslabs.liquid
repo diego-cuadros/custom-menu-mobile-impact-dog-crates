@@ -1,0 +1,875 @@
+{%- assign product_blocks = section.blocks | where: "type", "product" -%}
+{%- assign traits_block = section.blocks | where: "type", "traits" | first -%}
+
+<div id="shopify-section-{{ section.id }}" class="prod-compare-btmls">
+    <div class="prod-compare-btmls__wrapper">
+        
+        {%- comment -%} Product Columns Container {%- endcomment -%}
+        <div class="prod-compare-btmls__products">
+            {% for block in product_blocks %}
+                {%- assign product = all_products[block.settings.main_product] -%}
+                {%- assign product_url = block.settings.product_link | default: product.url -%}
+                
+                <div class="prod-compare-btmls__product-column" {{ block.shopify_attributes }}>
+                    <a href="{{ product_url }}" class="prod-compare-btmls__product-link">
+                        
+                        {%- comment -%} Product Image with Sale Tag {%- endcomment -%}
+                        <div class="prod-compare-btmls__image-wrapper">
+                            {%- if block.settings.sale_text != blank -%}
+                                <div class="prod-compare-btmls__sale-tag" 
+                                     style="background-color: {{ section.settings.sale_tag_color }}; color: {{ section.settings.sale_tag_text_color }};">
+                                    {{ block.settings.sale_text }}
+                                </div>
+                            {%- endif -%}
+                            
+                            <div class="prod-compare-btmls__image" 
+                                 style="background-color: {{ section.settings.image_background_color }};">
+                                {% if block.settings.main_image %}
+                                    <img 
+                                        src="{{ block.settings.main_image | image_url: width: 600 }}"
+                                        srcset="
+                                            {{ block.settings.main_image | image_url: width: 400 }} 400w,
+                                            {{ block.settings.main_image | image_url: width: 600 }} 600w,
+                                            {{ block.settings.main_image | image_url: width: 800 }} 800w
+                                        "
+                                        sizes="(min-width: 992px) 30vw, 90vw"
+                                        alt="{% if block.settings.main_image.alt != blank %}{{ block.settings.main_image.alt }}{% else %}{{ product.title }}{% endif %}"
+                                        loading="lazy"
+                                        class="prod-compare-btmls__product-image"
+                                    />
+                                {% elsif product.featured_image %}
+                                    <img 
+                                        src="{{ product.featured_image | image_url: width: 600 }}"
+                                        alt="{{ product.featured_image.alt | default: product.title }}"
+                                        loading="lazy"
+                                        class="prod-compare-btmls__product-image"
+                                    />
+                                {% endif %}
+                            </div>
+                        </div>
+                    </a>
+                    
+                    {%- comment -%} Product Info {%- endcomment -%}
+                    <div class="prod-compare-btmls__product-info">
+                        <div class="prod-compare-btmls__product-info-text">
+                            {%- comment -%} Reviews {%- endcomment -%}
+                            {% if section.settings.enable_reviews %}
+                                <div class="prod-compare-btmls__reviews">
+                                    {% render 'okendo-reviews-product-rating-summary', product: block.settings.main_product %}
+                                </div>
+                            {% endif %}
+                            
+                            {%- comment -%} Product Title {%- endcomment -%}
+                            <div class="prod-compare-btmls__title">
+                                <h3>
+                                    {% if block.settings.product_title != blank %}
+                                        {{ block.settings.product_title }}
+                                    {% else %}
+                                        {{ product.title }}
+                                    {% endif %}
+                                </h3>
+                            </div>
+                            
+                            {%- comment -%} Product Price {%- endcomment -%}
+                            <div class="prod-compare-btmls__price">
+                                {% render 'product-price-block-custom', product: product, section: section, block: block, sectionId: sectionId %}
+                            </div>
+                        </div>
+                        
+                        {%- comment -%} Color Swatches - MOVED HERE {%- endcomment -%}
+                        {% if product.variants.size > 1 %}
+                            <div class="prod-compare-btmls__color-swatches">
+                                {%- assign shown_colors = "" -%}
+                                {%- assign swatch_count = 0 -%}
+                                {% for variant in product.variants %}
+                                    {%- assign color = variant.option2 -%}
+                                    {%- assign color_key = color | handleize -%}
+                                    {%- assign search_string = "," | append: color_key | append: "," -%}
+                                    
+                                    {% unless shown_colors contains search_string %}
+                                        {% if variant.featured_image %}
+                                            {%- assign shown_colors = shown_colors | append: "," | append: color_key | append: "," -%}
+                                            <button 
+                                                class="prod-compare-btmls__color-swatch{% if swatch_count == 0 %} active{% endif %}"
+                                                data-variant-image="{{ variant.featured_image | image_url: width: 600 }}"
+                                                data-variant-id="{{ variant.id }}"
+                                                data-color="{{ color_key }}"
+                                                aria-label="Select {{ color }}"
+                                                type="button">
+                                                <span class="visually-hidden">{{ color }}</span>
+                                            </button>
+                                            {%- assign swatch_count = swatch_count | plus: 1 -%}
+                                        {% endif %}
+                                    {% endunless %}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        
+        {%- comment -%} Comparison Grid - TWO COLUMN SIDE BY SIDE {%- endcomment -%}
+        {% if traits_block %}
+            <div class="prod-compare-btmls__comparison-grid" {{ traits_block.shopify_attributes }}>
+                
+                {%- comment -%} Header Row with Product Titles {%- endcomment -%}
+                <div class="prod-compare-btmls__grid-header">
+                    {% for block in product_blocks %}
+                        {%- assign product = all_products[block.settings.main_product] -%}
+                        <div class="prod-compare-btmls__grid-header-item">
+                            <div class="prod-compare-btmls__grid-title">
+                                {% if block.settings.product_title != blank %}
+                                    {{ block.settings.product_title }}
+                                {% else %}
+                                    {{ product.title }}
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+                
+                {%- comment -%} Trait Rows - Side by Side Comparison {%- endcomment -%}
+                <div class="prod-compare-btmls__grid-body">
+                    {% for i in (1..6) %}
+                        {%- assign trait_label = "column_1_trait_" | append: i -%}
+                        {%- assign col1_answer = "column_1_trait_" | append: i | append: "_answer" -%}
+                        {%- assign col1_greyed = "column_1_trait_" | append: i | append: "_greyed_out" -%}
+                        {%- assign col2_answer = "column_2_trait_" | append: i | append: "_answer" -%}
+                        {%- assign col2_greyed = "column_2_trait_" | append: i | append: "_greyed_out" -%}
+                        
+                        {% if traits_block.settings[trait_label] != blank or traits_block.settings[col1_answer] != blank or traits_block.settings[col2_answer] != blank %}
+                            <div class="prod-compare-btmls__grid-row">
+                                {%- comment -%} Left Column {%- endcomment -%}
+                                <div class="prod-compare-btmls__grid-column">
+                                    <div class="prod-compare-btmls__trait-label">
+                                        {{ traits_block.settings[trait_label] }}
+                                    </div>
+                                    <div class="prod-compare-btmls__trait-answer{% if traits_block.settings[col1_greyed] %} greyed-out{% endif %}">
+                                        {{ traits_block.settings[col1_answer] }}
+                                    </div>
+                                </div>
+                                
+                                {%- comment -%} Right Column {%- endcomment -%}
+                                <div class="prod-compare-btmls__grid-column">
+                                    <div class="prod-compare-btmls__trait-label">
+                                        {{ traits_block.settings[trait_label] }}
+                                    </div>
+                                    <div class="prod-compare-btmls__trait-answer{% if traits_block.settings[col2_greyed] %} greyed-out{% endif %}">
+                                        {{ traits_block.settings[col2_answer] }}
+                                    </div>
+                                </div>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+        
+    </div>
+</div>
+
+<style>
+.prod-compare-btmls {
+    padding: 40px 15px;
+    background-color: {{ section.settings.background_color | default: '#ffffff' }};
+    color: {{ section.settings.text_color | default: '#000000' }};
+}
+
+.prod-compare-btmls__wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+/* Product Columns */
+.prod-compare-btmls__products {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.prod-compare-btmls__product-column {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    background-color: #F5F5F5;
+    border-radius: 4px;
+}
+
+.prod-compare-btmls__product-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+/* Product Image */
+.prod-compare-btmls__image-wrapper {
+    position: relative;
+    background: #f5f5f5;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.prod-compare-btmls__image {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.prod-compare-btmls__product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.prod-compare-btmls__sale-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 6px 16px;
+    border-radius: 2px;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 2;
+}
+
+/* Color Swatches */
+.prod-compare-btmls__color-swatches {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0;
+    background: transparent;
+    flex-wrap: wrap;
+    max-width: 100%;
+}
+
+.prod-compare-btmls__color-swatch {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+}
+
+.prod-compare-btmls__color-swatch:hover,
+.prod-compare-btmls__color-swatch.active {
+    border-color: #000;
+    transform: scale(1.1);
+}
+
+/* Color mappings */
+.prod-compare-btmls__color-swatch[data-color="gray"] { background-color: #808080; }
+.prod-compare-btmls__color-swatch[data-color="black"] { background-color: #23272A; }
+.prod-compare-btmls__color-swatch[data-color="white"] { background-color: #FCFCFF; border-color: #ccc; }
+.prod-compare-btmls__color-swatch[data-color="desert-tan"] { background-color: #D2B48C; }
+.prod-compare-btmls__color-swatch[data-color="od-green"] { background-color: #809e44; }
+.prod-compare-btmls__color-swatch[data-color="teal"] { background-color: #80c4cf; }
+.prod-compare-btmls__color-swatch[data-color="blue"] { background-color: #5989F5; }
+.prod-compare-btmls__color-swatch[data-color="yellow"] { background-color: #FFCA22; }
+.prod-compare-btmls__color-swatch[data-color="red"] { background-color: #E86060; }
+
+/* Product Info */
+.prod-compare-btmls__product-info {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 0 20px 20px;
+    min-height: 120px;
+}
+
+.prod-compare-btmls__reviews {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+}
+
+.prod-compare-btmls__product-info-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+    align-items: flex-start;
+}
+
+.prod-compare-btmls__title h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.prod-compare-btmls__price .product-price__cost {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+}
+.prod-compare-btmls__price .product-price__old-price .original-price {
+    font-weight: 500;
+}
+.prod-compare-btmls__price .discounted-price {
+    font-size: 1.6rem;
+}
+.prod-compare-btmls__price .sale-tag {
+    display: none;
+}
+
+/* Comparison Grid */
+.prod-compare-btmls__comparison-grid {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Grid Header */
+.prod-compare-btmls__grid-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: #e5e5e5;
+    border-bottom: 2px solid #e5e5e5;
+}
+
+.prod-compare-btmls__grid-header-item {
+    background: #f5f5f5;
+    padding: 20px 15px;
+    text-align: center;
+}
+
+.prod-compare-btmls__grid-title {
+    font-weight: 700;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Grid Body - Two Column Side by Side */
+.prod-compare-btmls__grid-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.prod-compare-btmls__grid-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: #e5e5e5;
+    border-bottom: 1px dotted #ccc;
+}
+
+.prod-compare-btmls__grid-row:last-child {
+    border-bottom: none;
+}
+
+.prod-compare-btmls__grid-column {
+    background: #fff;
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.prod-compare-btmls__trait-label {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.prod-compare-btmls__trait-answer {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.prod-compare-btmls__trait-answer.greyed-out {
+    color: #ccc;
+}
+
+/* Utility */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* ============================================
+   MEDIA QUERIES - DESKTOP (min-width: 992px)
+   ============================================ */
+@media (min-width: 992px) {
+    .prod-compare-btmls__wrapper {
+        grid-template-columns: 2fr 1fr;
+        align-items: start;
+    }
+}
+
+/* ============================================
+   MEDIA QUERIES - TABLET/MOBILE (max-width: 991px)
+   ============================================ */
+@media (max-width: 991px) {
+    .prod-compare-btmls__wrapper {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    .prod-compare-btmls__product-column {
+        border: 2px solid #F5F5F5;
+    }
+    .prod-compare-btmls__image {
+        padding: 0;
+    }
+    
+    .prod-compare-btmls__products {
+        grid-column: 1 / -1;
+        gap: 10px;
+    }
+    
+    .prod-compare-btmls__comparison-grid {
+        grid-column: 1 / -1;
+    }
+    
+    .prod-compare-btmls__grid-header {
+        border-bottom: none;
+    }
+    
+    .prod-compare-btmls__grid-header-item {
+        display: none !important;
+        padding: 15px 10px;
+    }
+    
+    .prod-compare-btmls__product-info {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 12px 12px;
+    }
+    
+    .prod-compare-btmls__product-info-text {
+        align-items: center;
+        text-align: center;
+        gap: 4px;
+    }
+    
+    .prod-compare-btmls__color-swatches {
+        justify-content: center;
+    }
+    
+    .prod-compare-btmls__title h3 {
+        font-size: 16px;
+    }
+    
+    .prod-compare-btmls__price {
+        flex-direction: column;
+    }
+    .prod-compare-btmls__price .product-price__old-price .original-price {
+        font-weight: 500;
+        font-size: 1.4rem;
+    }
+    .prod-compare-btmls__price .discounted-price {
+        font-size: 1.4rem;
+    }
+    
+    .prod-compare-btmls__grid-title {
+        font-size: 12px;
+    }
+    
+    .prod-compare-btmls__grid-column {
+        padding: 15px 10px;
+    }
+    
+    .prod-compare-btmls__trait-label {
+        font-size: 8px;
+    }
+    
+    .prod-compare-btmls__trait-answer {
+        font-size: 14px;
+    }
+}
+</style>
+
+<script>
+// Color swatch functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const swatches = document.querySelectorAll('.prod-compare-btmls__color-swatch');
+    
+    swatches.forEach(swatch => {
+        swatch.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Remove active class from siblings
+            const parent = this.parentElement;
+            parent.querySelectorAll('.prod-compare-btmls__color-swatch').forEach(s => {
+                s.classList.remove('active');
+            });
+            
+            // Add active class to clicked swatch
+            this.classList.add('active');
+            
+            // Update product image if variant image is available
+            const variantImage = this.dataset.variantImage;
+            if (variantImage) {
+                const productColumn = this.closest('.prod-compare-btmls__product-column');
+                const productImage = productColumn.querySelector('.prod-compare-btmls__product-image');
+                if (productImage) {
+                    productImage.src = variantImage;
+                }
+            }
+        });
+    });
+});
+</script>
+
+{% schema %}
+    {
+        "name": "Product Compare - BTMLS",
+        "settings": [
+        {
+            "type": "color",
+            "id": "background_color",
+            "label": "Background Color"
+        },
+        {
+            "type": "color",
+            "id": "text_color",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "image_background_color",
+            "label": "Image Background Color"
+        },
+        {
+            "type": "color",
+            "id": "sale_tag_color",
+            "label": "Sale Tag Color",
+            "default": "#FF0831"
+        },
+        {
+            "type": "color",
+            "id": "sale_tag_text_color",
+            "label": "Sale Tag Text Color",
+            "default": "#FFFFFF"
+        },
+        {
+            "type": "checkbox",
+            "id": "enable_reviews",
+            "label": "Enable Reviews",
+            "default": false
+        }
+    ],
+        "blocks": [
+            {
+                "type": "product",
+                "name": "Crate Comparison",
+                "settings": [
+                {
+                    "type": "product",
+                    "id": "main_product",
+                    "label": "Product"
+                },
+                {
+                    "type": "image_picker",
+                    "id": "main_image",
+                    "label": "Pick a Custom Image (Main Image)"
+                },
+                {
+                    "type": "text",
+                    "id": "sale_text",
+                    "label": "Sale Tag Text",
+                    "default": "On Sale",
+                    "info": "If Collection features any sale, type in the text you would like to appear over collection image"
+                },
+                {
+                    "type": "url",
+                    "id": "product_link",
+                    "label": "Product Link",
+                    "info": "This link is for clicking anywhere on the product comparison"
+                },
+                {
+                    "type": "text",
+                    "id": "product_title",
+                    "label": "Title",
+                    "info": "Add a custom title"
+                }
+            ]
+        },
+        {
+                "type": "traits",
+                "name": "Crate Comparison Traits",
+                "settings": [
+                {
+                    "type": "paragraph",
+                    "content": "=== COLUMN 1 (Left Product) ==="
+                },
+                {
+                    "type": "checkbox",
+                    "id": "column_1_trait_1_greyed_out",
+                    "label": "Column 1 - Trait 1 Greyed Out",
+                    "info": "Check this box if the trait should be greyed out or the answer is 'no'",
+                    "default": false
+                },
+                {
+                    "type": "text",
+                    "id": "column_1_trait_1",
+                    "label": "Column 1 - Trait 1 Label",
+                    "default": "Best For"
+                },
+                {
+                    "type": "text",
+                    "id": "column_1_trait_1_answer",
+                    "label": "Column 1 - Trait 1 Answer",
+                    "default": "MOBILITY"
+                },
+                {
+                    "type": "checkbox",
+                    "id": "column_1_trait_2_greyed_out",
+                    "label": "Column 1 - Trait 2 Greyed Out",
+                    "info": "Check this box if the trait should be greyed out or the answer is 'no'",
+                    "default": false
+                },
+                {
+                    "type": "text",
+                    "id": "column_1_trait_2",
+                    "label": "Column 1 - Trait 2 Label",
+                    "default": "Crate Weight"
+                },
+                {
+                    "type": "text",
+                    "id": "column_1_trait_2_answer",
+                    "label": "Column 1 - Trait 2 Answer",
+                    "default": "28-70LBS"
+                },
+                {
+                    "type": "checkbox",
+                    "id": "column_1_trait_3_greyed_out",
+                    "label": "Column 1 - Trait 3 Greyed Out",
+                    "info": "Check this box if the trait should be greyed out or the answer is 'no'",
+                    "default": false
+                },
+                {
+                    "type": "text",
+                    "id": "column_1_trait_3",
+                    "label": "Column 1 - Trait 3 Label",
+                    "default": "Ventilation"
+                },
+                {
+                    "type": "text",
+                    "id": "column_1_trait_3_answer",
+                    "label": "Column 1 - Trait 3 Answer",
+                    "default": "0.817\" Holes"
+                },
+                {
+                    "type": "checkbox",
+                    "id": "column_1_trait_4_greyed_out",
+                    "label": "Column 1 - Trait 4 Greyed Out",
+                    "info": "Check this box if the trait should be greyed out or the answer is 'no'",
+                    "default": false
+                },
+                {
+                    "type": "text",
+                    "id": "column_1_trait_4",
+                    "label": "Column 1 - Trait 4 Label",
+                    "default": "Portability"
+                },
+                {
+                    "type": "text",
+                    "id": "column_1_trait_4_answer",
+                    "label": "Column 1 - Trait 4 Answer",
+                    "default": "Collapses Flat - Easy to Store"
+                },
+                {
+                    "type": "checkbox",
+                    "id": "column_1_trait_5_greyed_out",
+                    "label": "Column 1 - Trait 5 Greyed Out",
+                    "info": "Check this box if the trait should be greyed out or the answer is 'no'",
+                    "default": false
+                },
+                {
+                    "type": "text",
+                    "id": "column_1_trait_5",
+                    "label": "Column 1 - Trait 5 Label"
+                },
+                {
+                    "type": "text",
+                    "id": "column_1_trait_5_answer",
+                    "label": "Column 1 - Trait 5 Answer",
+                    "default": "Dog Damage Guarantee"
+                },
+                {
+                    "type": "checkbox",
+                    "id": "column_1_trait_6_greyed_out",
+                    "label": "Column 1 - Trait 6 Greyed Out",
+                    "info": "Check this box if the trait should be greyed out or the answer is 'no'",
+                    "default": true
+                },
+                {
+                    "type": "text",
+                    "id": "column_1_trait_6",
+                    "label": "Column 1 - Trait 6 Label"
+                },
+                {
+                    "type": "text",
+                    "id": "column_1_trait_6_answer",
+                    "label": "Column 1 - Trait 6 Answer",
+                    "default": "60 Second Setup"
+                },
+                {
+                    "type": "paragraph",
+                    "content": "=== COLUMN 2 (Right Product) ==="
+                },
+                {
+                    "type": "checkbox",
+                    "id": "column_2_trait_1_greyed_out",
+                    "label": "Column 2 - Trait 1 Greyed Out",
+                    "info": "Check this box if the trait should be greyed out or the answer is 'no'",
+                    "default": false
+                },
+                {
+                    "type": "text",
+                    "id": "column_2_trait_1",
+                    "label": "Column 2 - Trait 1 Label",
+                    "default": "Best For"
+                },
+                {
+                    "type": "text",
+                    "id": "column_2_trait_1_answer",
+                    "label": "Column 2 - Trait 1 Answer",
+                    "default": "SECURITY"
+                },
+                {
+                    "type": "checkbox",
+                    "id": "column_2_trait_2_greyed_out",
+                    "label": "Column 2 - Trait 2 Greyed Out",
+                    "info": "Check this box if the trait should be greyed out or the answer is 'no'",
+                    "default": false
+                },
+                {
+                    "type": "text",
+                    "id": "column_2_trait_2",
+                    "label": "Column 2 - Trait 2 Label",
+                    "default": "Crate Weight"
+                },
+                {
+                    "type": "text",
+                    "id": "column_2_trait_2_answer",
+                    "label": "Column 2 - Trait 2 Answer",
+                    "default": "45-79LBS"
+                },
+                {
+                    "type": "checkbox",
+                    "id": "column_2_trait_3_greyed_out",
+                    "label": "Column 2 - Trait 3 Greyed Out",
+                    "info": "Check this box if the trait should be greyed out or the answer is 'no'",
+                    "default": false
+                },
+                {
+                    "type": "text",
+                    "id": "column_2_trait_3",
+                    "label": "Column 2 - Trait 3 Label",
+                    "default": "Ventilation"
+                },
+                {
+                    "type": "text",
+                    "id": "column_2_trait_3_answer",
+                    "label": "Column 2 - Trait 3 Answer",
+                    "default": "0.5\" Circle Holes"
+                },
+                {
+                    "type": "checkbox",
+                    "id": "column_2_trait_4_greyed_out",
+                    "label": "Column 2 - Trait 4 Greyed Out",
+                    "info": "Check this box if the trait should be greyed out or the answer is 'no'",
+                    "default": false
+                },
+                {
+                    "type": "text",
+                    "id": "column_2_trait_4",
+                    "label": "Column 2 - Trait 4 Label",
+                    "default": "Portability"
+                },
+                {
+                    "type": "text",
+                    "id": "column_2_trait_4_answer",
+                    "label": "Column 2 - Trait 4 Answer",
+                    "default": "Stackable But Not Collapsible"
+                },
+                {
+                    "type": "checkbox",
+                    "id": "column_2_trait_5_greyed_out",
+                    "label": "Column 2 - Trait 5 Greyed Out",
+                    "info": "Check this box if the trait should be greyed out or the answer is 'no'",
+                    "default": false
+                },
+                {
+                    "type": "text",
+                    "id": "column_2_trait_5",
+                    "label": "Column 2 - Trait 5 Label"
+                },
+                {
+                    "type": "text",
+                    "id": "column_2_trait_5_answer",
+                    "label": "Column 2 - Trait 5 Answer",
+                    "default": "Dog Damage Guarantee"
+                },
+                {
+                    "type": "checkbox",
+                    "id": "column_2_trait_6_greyed_out",
+                    "label": "Column 2 - Trait 6 Greyed Out",
+                    "info": "Check this box if the trait should be greyed out or the answer is 'no'",
+                    "default": true
+                },
+                {
+                    "type": "text",
+                    "id": "column_2_trait_6",
+                    "label": "Column 2 - Trait 6 Label"
+                },
+                {
+                    "type": "text",
+                    "id": "column_2_trait_6_answer",
+                    "label": "Column 2 - Trait 6 Answer",
+                    "default": "60 Second Setup"
+                }
+            ]
+        }
+    ],
+        "presets": [
+        {
+            "name": "Product Compare - BTMLS",
+            "blocks": [
+                {
+                    "type": "product"
+                },
+                {
+                    "type": "product"
+                },
+                {
+                    "type": "traits"
+                }
+            ]
+        }
+    ]
+}
+{% endschema %}

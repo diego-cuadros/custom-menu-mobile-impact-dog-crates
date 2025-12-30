@@ -1,0 +1,945 @@
+{%- liquid
+  assign options = block.settings
+  assign option_type = options.option_type
+
+  assign primary_option_names = settings.primary_option_name | downcase | split: ','
+  assign primary_option_name_downcase = blank
+
+  for name in primary_option_names
+    assign name_striped = name | strip
+    if product.options_by_name[name_striped] != blank
+      assign primary_option_name_downcase = name_striped
+      break
+    endif
+  endfor
+
+  assign secondary_option_names = settings.secondary_option_names | newline_to_br | split: '<br />'
+
+  assign block_option_name_downcase = block.settings.option_name | downcase
+  assign information_drawer_button_pre_label = block.settings.information_drawer_button_pre_label
+  assign information_drawer_button_label = block.settings.information_drawer_button_label
+  assign enable_sizing_genius_button = block.settings.enable_sizing_genius_button
+  assign disable_sidebar_button = block.settings.disable_sidebar_button
+  assign custom_icon_image = block.settings.custom_icon_image
+  assign custom_icon_html = block.settings.custom_icon_html
+  assign sizing_genius_btn_url = block.settings.sizing_genius_btn_url
+  assign sizing_genius_btn_onClick = block.settings.sizing_genius_btn_onClick
+
+  assign hide_single_value_options = block.settings.hide_single_value_options
+  assign show_variant_picker = true
+
+  if hide_single_value_options
+    assign show_variant_picker = false
+
+    for option in product.options_with_values
+      for value in option.values
+        if option.values.size > 1
+          assign show_variant_picker = true
+          break
+        endif
+      endfor
+    endfor
+  endif
+-%}
+{% if block.settings.enable_fragile_subscribe %}
+  {% if product.handle == 'collapsible-dog-crate' or product.handle == 'seconds-collapsible-dog-crate' %}
+    {% render 'fragile-subscription-options' %}
+  {% endif %}
+{% endif %}
+
+{% if show_variant_picker %}
+  {%- if product != blank and product.has_only_default_variant == false -%}
+    <variant-picker
+      class='product-variant-picker block-{{ block.id }} {% if block.settings.option_type contains 'dropdown' %}product-variant-picker--with-dropdown-options{% endif %}'
+      data-section='{{ sectionId }}'
+      data-section-id-without-prefix='{{ section.id }}'
+      data-product-id='{{ product.id }}'
+      data-url='{{ product.url }}'
+      id='product-variant-picker-{{ sectionId }}'
+      data-update-url='{% if sectionId contains 'MainSection' %}true{% else %}false{% endif %}'
+      data-first-option-name='{{ product.options[0].name }}'
+      {% if section.settings.show_only_selected_variants == true %}
+        data-product-media-filtering-option
+      {% endif %}
+      {% if product.selected_variant != blank %}
+        data-initial-selected-variant='{{ product.selected_variant.id }}'
+      {% endif %}
+      {{ block.shopify_attributes }}
+    >
+      <div class='product-variant-picker__form'>
+        {%- for option in product.options_with_values -%}
+          <div data-variant-picker-option-inputs>
+            {{ option.name }}
+
+            {%- for value in option.values -%}
+              {%- assign metafield_value = '' -%} {# Reset metafield value for each option value #}
+              {% comment %}Iterate over variants to capture the metafield value for the current option value{% endcomment %}
+              {%- for variant in product.variants -%}
+                {%- if variant.options contains value -%}
+                  {%- capture metafield_value -%}
+                    {{ variant.metafields.custom.sizing_dimensions | escape }};{{ variant.metafields.custom.recommended_breeds }}
+                  {%- endcapture -%}
+                  {%- break -%}
+                {% endif %}
+              {%- endfor -%}
+              <div>
+                <input
+                  type='radio'
+                  id='{{ sectionId }}-{{ product.id }}-{{ option.position }}-{{ forloop.index0 }}'
+                  name='{{ option.name }}-{{ option.position }}'
+                  value='{{ value | escape }}'
+                  data-metafield-value='{{ metafield_value }}'
+                  form='product-form-{{ product.id }}-{{ sectionId }}'
+                  data-value-id="{{ value.id }}"
+                  data-product-url="{{ value.product_url }}"
+                  {% if option.selected_value == value %}
+                    checked
+                  {% endif %}
+                >
+                {{ value }} 
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endfor -%}
+      </div>
+      <div class='product-variant-picker__list'>
+        {%- for option in product.options_with_values -%}
+          {% liquid
+            assign option_name_downcase = option.name | downcase
+            assign color_option_picker_type = ''
+
+            assign is_swatch = false
+            assign is_primary_swatch = false
+
+            if option_name_downcase == primary_option_name_downcase
+              assign is_primary_swatch = true
+              assign is_swatch = true
+            else
+              for secondary_option_name in secondary_option_names
+                assign secondary_option_name_downcase = secondary_option_name | downcase | strip
+
+                if secondary_option_name_downcase == option_name_downcase
+                  assign is_swatch = true
+
+                  break
+                endif
+              endfor
+            endif
+
+            if is_swatch
+              if is_primary_swatch
+                assign color_option_picker_type = block.settings.primary_swatch_option_type
+              else
+                assign color_option_picker_type = block.settings.secondary_swatch_option_type
+              endif
+            endif
+          %}
+
+          <div
+            class='{% if hide_single_value_options == true and option.values.size < 2 %}visually-hidden{% endif %}'
+            data-variant-picker-option-labels
+            option-picker-name='{{ option.name }}'
+          >
+            {%- if is_swatch -%}
+              {%-
+                render 'product-color-swatches',
+                product: product,
+                option: option,
+                color_option_picker_type: color_option_picker_type,
+                is_primary_swatch: is_primary_swatch,
+                block: block,
+                sectionId: sectionId,
+              -%}
+
+              {%- comment -%} Product Siblings - Render immediately after color swatches {%- endcomment -%}
+              {%- if is_primary_swatch and block.settings.enable_siblings == true and block.settings.siblings_product_list != blank -%}
+                
+                {%- liquid
+                  assign siblings_options = block.settings
+                  assign siblings_label = siblings_options.siblings_label
+                  assign siblings_product_list = siblings_options.siblings_product_list
+                  assign siblings_swatch_type = siblings_options.siblings_swatch_type
+                  assign siblings_swatch_size = siblings_options.siblings_swatch_size
+                  assign siblings_swatch_shape = siblings_options.siblings_swatch_shape
+                  assign siblings_swatch_patterns = siblings_options.siblings_swatch_patterns | newline_to_br | split: '<br />'
+                  assign siblings_metafield_value = siblings_options.siblings_metafield_value
+                -%}
+                
+                {%-
+                  render 'product-siblings-block',
+                  options: siblings_options,
+                  product: product,
+                  sectionId: sectionId,
+                  option_label: siblings_label,
+                  product_list: siblings_product_list,
+                  swatch_type: siblings_swatch_type,
+                  swatch_size: siblings_swatch_size,
+                  swatch_shape: siblings_swatch_shape,
+                  swatch_patterns: siblings_swatch_patterns,
+                  metafield_sibling_value: siblings_metafield_value,
+                  current_product_handle: product.handle,
+                  from_variant_picker: true
+                -%}
+              {%- endif -%}
+            {%- elsif block.settings.option_type contains 'button' -%}
+              {%- assign option_name_downcase = option.name | downcase -%}
+              <div class='product-variant-picker__option-label'>
+                <span class="heading-font-family">
+                  Choose {{ option.name }}
+                  {%- if block_option_name_downcase == option_name_downcase -%}
+                    <span id="variant-dimensions-label-{{ section.id }}" class="variant-dimensions"></span>
+                  {%- endif -%}
+                </span>
+                <a class="more-info" href="#sizing-section" title="Additional Sizing Info">
+                  <i class="fa-kit fa-info-bubbler-icon"></i>
+                </a>
+              </div>
+
+              {% if block.settings.enable_dog_sizing_input %}
+                <div class="breed-search-wrapper" style="margin-bottom: 1.6rem;">
+                  <label class="breed-input" for="breed-input" style="text-transform: uppercase; font-weight: 700; font-size: 1.4rem;">
+                    {{ block.settings.default_input_text }}
+                  </label>
+                  <div style="display: flex; gap: 8px; margin-top: 5px;">
+                    <input
+                      type="text"
+                      id="breed-input"
+                      placeholder="Type in your dogs breed..."
+                      style="flex: 1; padding: 8px;"
+                    />
+                    <a id="breed-search-btn" class="btn btn--solid" href="#" role="button" style="background-color: #636363;">Search</a>
+                  </div>
+                  <p id="breed-size-result" style="margin-top: 10px; font-style: italic; color: #23272a; font-size: 1.4rem;"></p>
+                </div>
+              {% endif %}
+
+              {%- if block_option_name_downcase == option_name_downcase -%}
+                {%- if block.settings.disable_sidebar_button -%}
+                  <a
+                    class='btn btn--primary product-variant-picker__popup-toggle'
+                    {% if sizing_genius_btn_url != blank %}href='{{ sizing_genius_btn_url }}'{% endif %}
+                    {% if sizing_genius_btn_onClick != blank %}onclick="{{ sizing_genius_btn_onClick | strip_newlines | escape }}"{% endif %}
+                  >
+                    {% if enable_sizing_genius_button %}
+                      {% if information_drawer_button_pre_label != blank %}
+                        <span class="information-drawer__pre-label-sizing-genius">{{ information_drawer_button_pre_label }}</span>
+                      {% endif %}
+                      <span class="information-drawer__sizing-genius">
+                        {{ information_drawer_button_label }}
+                        {% if custom_icon_image != blank %}
+                          {{ custom_icon_image }}
+                        {% else %}
+                          {{ custom_icon_html }}
+                        {% endif %}
+                      </span>
+                    {% else %}
+                      <span>{{ information_drawer_button_label }}</span>
+                    {% endif %}
+                  </a>
+                {%- else -%}
+                  <sidebar-button class="sizing-genius-button">
+                    <button
+                      data-sidebar-button
+                      data-sidebar-id='product-variant-picker-popup-{{ product.id }}-{{ sectionId }}'
+                      class='unstyled-button product-variant-picker__popup-toggle'
+                      type='button'
+                    >
+                      {% if enable_sizing_genius_button %}
+                        {% if information_drawer_button_pre_label != blank %}
+                          <span class="information-drawer__pre-label-sizing-genius">{{ information_drawer_button_pre_label }}</span>
+                        {% endif %}
+                        <span class="information-drawer__sizing-genius">
+                          {{ information_drawer_button_label }}
+                          {% if custom_icon_image != blank %}
+                            {{ custom_icon_image }}
+                          {% else %}
+                            {{ custom_icon_html }}
+                          {% endif %}
+                        </span>
+                      {% else %}
+                        <span>{{ information_drawer_button_label }}</span>
+                      {% endif %}
+                    </button>
+                  </sidebar-button>
+                {%- endif -%}
+              {%- endif -%}
+
+              <div class='product-variant-picker__pill-list'>
+                {%- for value in option.values -%}
+                  <label
+                    for='{{ sectionId }}-{{ product.id }}-{{ option.position }}-{{ forloop.index0 }}'
+                    class='pill pill--large {% if option.selected_value == value %} selected {% endif %} {% if option_type == 'button-outline' %} pill--outline {% elsif option_type == 'button-solid' %} pill--solid {% elsif option_type == 'button-underline' %} pill--underline {% endif %}'
+                    {% if option.selected_value == value %}
+                      tabindex='0'
+                    {% endif %}
+                  >
+                    <span class='pill__label'>{{ value }}</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+
+                <!-- Metafield Display Area -->
+              {% if product.metafields.custom.enable_dimension_metafield %}
+                <div class="metafield-display-area">
+                  <div class="metafield-wrapper">
+                    <div class="metafield-value size-dimensions" id="metafield-value"><h6><i class="fa-kit fa-dimensions-icons"></i> Size Dimensions:</h6></div>
+                    <div class="recommended-breeds" id="recommended-breeds">
+                      <h6><i class="fa-kit fa-smallbigdog"></i> Recommended Breeds:</h6>
+                    </div>
+                    <a class="more-info sizing-section-more-info" href="#sizing-section" title="Additional Sizing Info">Additional Sizing Info</a>
+                  </div>
+                </div>
+              {% endif %}
+
+            {%- else -%}
+            {%- assign option_name_downcase = option.name | downcase -%}
+              <div class='product-variant-picker__option-label'>
+                <span class="heading-font-family">
+                  Choose {{ option.name }}
+                  {%- if block_option_name_downcase == option_name_downcase -%}
+                    <span id="variant-dimensions-label-{{ section.id }}" class="variant-dimensions"></span>
+                  {%- endif -%}
+                </span>
+                <a class="more-info" href="#sizing-section" title="Additional Sizing Info">
+                  <i class="fa-kit fa-info-bubbler-icon"></i>
+                </a>
+              </div>
+
+
+            {%- if product.metafields.custom.dropdown_sizing_enabled -%}
+              {%- assign selected_breed_photo = '' -%}
+                {%- assign selected_sizing_shortened = '' -%}
+                {%- assign selected_recommended_breeds_shortened = '' -%}
+                {%- assign selected_discount_percent = 0 -%}
+                {%- assign selected_custom_variant_tag = '' -%}
+
+                {%- for v in product.variants -%}
+                  {%- if v.options contains option.selected_value -%}
+                    {%- assign selected_breed_photo = v.metafields.custom.breed_photo -%}
+                    {%- assign selected_sizing_shortened = v.metafields.custom.sizing_shortened | escape -%}
+                    {%- assign selected_recommended_breeds_shortened = v.metafields.custom.recommended_breeds_shortened | escape -%}
+                    {%- assign selected_discount_percent = v.metafields.custom.discount_percent_off | default: product.metafields.custom.discount_percent_off | default: 0 | plus: 0 -%}
+                    {%- assign selected_custom_variant_tag = v.metafields.custom.custom_variant_tag | escape -%}
+                    {%- break -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              <dropdown-opener class='variant-picker-dropdown__toggle {% if option_type == 'dropdown-underline' %}
+                variant-picker-dropdown__toggle--underline {% elsif option_type=='dropdown-outline' %}
+                variant-picker-dropdown__toggle--outline {% elsif option_type=='dropdown-solid' %}
+                variant-picker-dropdown__toggle--solid {% endif %}' data-aria-expanded='false'
+                data-float-element-id='variant-picker-dropdown-{{ sectionId }}-{{ product.id }}-{{ option.position }}-{{ forloop.index0 }}'
+                data-metafield-value='{{ selected_variant_metafield_value }}' data-trigger='click' tabindex='0'>
+                <div class="variant-picker-dropdown__toggle-label new-variant-picker-dropdown__toggle-label" data-dropdown-variant-picker-label>
+                  <img src="{{ selected_breed_photo | img_url: '60x60' }}" alt="{{ option.selected_value }} breed photo" class="breed-photo" />
+                  
+                  <div class="top-row">
+                    <span>{{ option.selected_value }}</span>
+                    <span class="sizing-metafield-dropdown-selected">{{ selected_sizing_shortened }}</span>
+                    {%- if selected_custom_variant_tag != blank -%}
+                      <span class="custom-variant-tag">{{ selected_custom_variant_tag }}</span>
+                    {%- endif -%}
+                    {%- if product.metafields.custom.dropdown_sale_tag_enabled and selected_discount_percent > 0 -%}
+                      <span class="dropdown-sale-tag" aria-label="{{ selected_discount_percent | round: 0 }}% off">
+                        {{ selected_discount_percent | round: 0 }}% OFF
+                      </span>
+                    {%- endif -%}
+                  </div>
+                  
+                  <span class="breeds-line">{{ selected_recommended_breeds_shortened }}</span>
+                </div>
+                {%- render 'icon', icon_name: 'chevron', class: 'variant-picker-dropdown__chevron' -%}
+              </dropdown-opener>
+              <float-element class='variant-picker-dropdown {% if option_type == 'dropdown-underline' %}
+                variant-picker-dropdown--underline {% endif %}' aria-hidden='true'
+                id='variant-picker-dropdown-{{ sectionId }}-{{ product.id }}-{{ option.position }}-{{ forloop.index0 }}'
+                data-placement='bottom-start' data-main-axis-offset='{% if settings.round_level != "0" %} 8{% else %} 0{% endif %}'>
+                <template
+                  data-float-element-template='variant-picker-dropdown-{{ sectionId }}-{{ product.id }}-{{ option.position }}-{{ forloop.index0 }}'>
+                  <div class='variant-picker-dropdown__body'>
+                    {%- for value in option.values -%}
+                        {%- assign breed_photo = '' -%}
+                        {%- assign sizing_shortened = '' -%}
+                        {%- assign recommended_breeds_shortened = '' -%}
+                        {%- assign discount_percent = 0 -%}
+                        {%- assign custom_variant_tag = '' -%}
+
+                        {%- for v in product.variants -%}
+                          {%- if v.options contains value -%}
+                            {%- assign breed_photo = v.metafields.custom.breed_photo -%}
+                            {%- assign sizing_shortened = v.metafields.custom.sizing_shortened | escape -%}
+                            {%- assign recommended_breeds_shortened = v.metafields.custom.recommended_breeds_shortened | escape -%}
+                            {%- assign discount_percent = v.metafields.custom.discount_percent_off | default: product.metafields.custom.discount_percent_off | default: 0 | plus: 0 -%}
+                            {%- assign custom_variant_tag = v.metafields.custom.custom_variant_tag | escape -%}
+                            {%- break -%}
+                          {%- endif -%}
+                        {%- endfor -%}
+                      <label class='variant-picker-dropdown__item new-variant-picker-dropdown__item {% if option.selected_value == value %} selected {% endif %}'
+                        for='{{ sectionId }}-{{ product.id }}-{{ option.position }}-{{ forloop.index0 }}' tabindex='0'
+                        data-focus-trap-target>
+                        <img src="{{ breed_photo | img_url: '60x60' }}" alt="{{ value }} breed photo" class="breed-photo" />
+                  
+                        <div class="top-row">
+                          <div class="label-wrap">
+                            <span>{{ value }}</span>
+                            <span class="sizing-metafield-dropdown-selected">{{ sizing_shortened }}</span>
+                          </div>
+                          {%- if custom_variant_tag != blank -%}
+                            <span class="custom-variant-tag">{{ custom_variant_tag }}</span>
+                          {%- endif -%}
+                          {%- if product.metafields.custom.dropdown_sale_tag_enabled and discount_percent > 0 -%}
+                            <span class="dropdown-sale-tag" aria-label="{{ discount_percent | round: 0 }}% off">
+                              {{ discount_percent | round: 0 }}% OFF
+                            </span>
+                          {%- endif -%}
+                        </div>
+                        
+                        <span class="breeds-line">{{ recommended_breeds_shortened }}</span>
+                      </label>
+                    {%- endfor -%}
+                  </div>
+                </template>
+              </float-element>
+            {%- else -%}
+              {%- assign selected_variant_metafield_value = '' -%}
+                {%- for variant in product.variants -%}
+                  {%- if variant.options contains option.selected_value -%}
+                    {%- capture selected_variant_metafield_value -%}
+                      {{ variant.metafields.custom.sizing_dimensions | escape }}
+                    {%- endcapture -%}
+                    {%- break -%}
+                  {%- endif -%}
+                {%- endfor -%}
+                
+              <dropdown-opener class='variant-picker-dropdown__toggle {% if option_type == "dropdown-underline" %}variant-picker-dropdown__toggle--underline {% elsif option_type=="dropdown-outline" %}variant-picker-dropdown__toggle--outline {% elsif option_type=="dropdown-solid" %}variant-picker-dropdown__toggle--solid {% endif %}' 
+                data-aria-expanded='false'
+                data-float-element-id='variant-picker-dropdown-{{ sectionId }}-{{ product.id }}-{{ option.position }}-{{ forloop.index0 }}'
+                data-metafield-value='{{ selected_variant_metafield_value }}' 
+                data-trigger='click' 
+                tabindex='0'>
+                <div class='variant-picker-dropdown__toggle-label' data-dropdown-variant-picker-label>
+                  <span>{{ option.selected_value }}</span>
+                  <span class="sizing-metafield-dropdown-selected">{{ selected_variant_metafield_value }}</span>
+                </div>
+                {%- render 'icon', icon_name: 'chevron', class: 'variant-picker-dropdown__chevron' -%}
+              </dropdown-opener>
+              
+              <float-element class='variant-picker-dropdown {% if option_type == "dropdown-underline" %}variant-picker-dropdown--underline {% endif %}' 
+                aria-hidden='true'
+                id='variant-picker-dropdown-{{ sectionId }}-{{ product.id }}-{{ option.position }}-{{ forloop.index0 }}'
+                data-placement='bottom-start' 
+                data-main-axis-offset='{% if settings.round_level != "0" %} 8{% else %} 0{% endif %}'>
+                <template data-float-element-template='variant-picker-dropdown-{{ sectionId }}-{{ product.id }}-{{ option.position }}-{{ forloop.index0 }}'>
+                  <div class='variant-picker-dropdown__body'>
+                    {%- for value in option.values -%}
+                      {%- assign sizing_metafield_value = '' -%}
+                      {%- assign metafield_value = '' -%}
+                      {%- for variant in product.variants -%}
+                        {%- if variant.options contains value -%}
+                          {%- capture sizing_metafield_value -%}
+                            {{ variant.metafields.custom.sizing_dimensions | escape }}
+                          {%- endcapture -%}
+                          {%- capture metafield_value -%}
+                            {{ variant.metafields.custom.sizing_dimensions | escape }};{{ variant.metafields.custom.recommended_breeds }}
+                          {%- endcapture -%}
+                          {%- break -%}
+                        {%- endif -%}
+                      {%- endfor -%}
+                      <label class='variant-picker-dropdown__item {% if option.selected_value == value %} selected {% endif %}'
+                        for='{{ sectionId }}-{{ product.id }}-{{ option.position }}-{{ forloop.index0 }}' 
+                        tabindex='0'
+                        data-focus-trap-target>
+                        <span>{{ value }}</span>
+                        <span class="sizing-metafield-dropdown">{{ sizing_metafield_value }}</span>
+                      </label>
+                    {%- endfor -%}
+                  </div>
+                </template>
+              </float-element>
+            {%- endif -%}
+
+            {% if block.settings.enable_dog_sizing_input %}
+              <div class="breed-search-wrapper" style="margin-top: 1.6rem;">
+                <label class="breed-input" for="breed-input" style="text-transform: uppercase; font-weight: 700; font-size: 1.4rem;">
+                  {{ block.settings.default_input_text }}
+                </label>
+                <div style="display: flex; gap: 8px; margin-top: 5px;">
+                  <input
+                    type="text"
+                    id="breed-input"
+                    placeholder="Type in your dogs breed..."
+                    style="flex: 1; padding: 8px;"
+                  />
+                  <a id="breed-search-btn" class="btn btn--solid" href="#" role="button" style="background-color: #636363;">Search</a>
+                </div>
+                <p id="breed-size-result" style="margin-top: 10px; font-style: italic; color: #23272a; font-size: 1.4rem;"></p>
+              </div>
+            {% endif %}
+
+              {% comment %} {% if product.metafields.custom.enable_dimension_metafield %}
+              <div class="additional-sizing-info link-parent-for-hover">
+                <a class="more-info link__text" href="#sizing-section" title="Additional Sizing Info">Additional Sizing Info</a>
+              </div>
+              {% endif %} {% endcomment %}
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+      <script data-variant-picker-variants type='application/json'>
+        {{ product.variants | json }}
+      </script>
+    </variant-picker>
+  {%- endif -%}
+{% endif %}
+
+<script type="application/json" id="variant-sizes-map-{{ section.id }}">
+                {
+                  {%- for v in product.variants -%}
+                    "{{ v.id }}": {
+                      "dims": {{ v.metafields.custom.sizing_dimensions | json }},
+                      "breeds": {{ v.metafields.custom.recommended_breeds | json }}
+                    }{% unless forloop.last %},{% endunless %}
+                  {%- endfor -%}
+                }
+              </script>
+
+{% comment %} <script>
+  function updateMetafieldValue() {
+    const metafieldValueDiv = document.querySelector('.metafield-value');
+    const recommendedBreedsDiv = document.querySelector('.recommended-breeds');
+    const metafieldWrapper = document.querySelector('.metafield-wrapper');
+
+    // Ensure required elements exist
+    if (!metafieldValueDiv || !recommendedBreedsDiv || !metafieldWrapper) {
+        // console.warn('Metafield elements are missing. Skipping update.');
+        return;
+    }
+
+    const selectedVariantInput = document.querySelector('input[type="radio"]:checked');
+
+    if (selectedVariantInput) {
+        const metafieldValue = selectedVariantInput.getAttribute('data-metafield-value');
+        if (metafieldValue) {
+            const [sizingDimensions, recommendedBreeds] = metafieldValue.split(';').map(item => item.trim());
+
+            // Update sizing dimensions
+            let dimensionsSpanContainer = metafieldValueDiv.querySelector('span');
+            if (!dimensionsSpanContainer) {
+                dimensionsSpanContainer = document.createElement('span');
+                metafieldValueDiv.appendChild(dimensionsSpanContainer);
+            }
+            dimensionsSpanContainer.textContent = sizingDimensions || '';
+
+            // Update recommended breeds
+            let breedsSpanContainer = recommendedBreedsDiv.querySelector('span');
+            if (!breedsSpanContainer) {
+                breedsSpanContainer = document.createElement('span');
+                recommendedBreedsDiv.appendChild(breedsSpanContainer);
+            }
+            breedsSpanContainer.textContent = recommendedBreeds || '';
+
+            metafieldWrapper.style.display = 'block';
+        } else {
+            // Clear content if no metafield value exists
+            metafieldValueDiv.innerHTML = '';
+            recommendedBreedsDiv.innerHTML = '';
+            metafieldWrapper.style.display = 'none';
+        }
+    } else {
+        // Clear content when no variant is selected
+        metafieldValueDiv.innerHTML = '';
+        recommendedBreedsDiv.innerHTML = '';
+        metafieldWrapper.style.display = 'none';
+    }
+}
+
+function updateVariantDimensions() {
+    const dimensionsLabel = document.getElementById('variant-dimensions-label');
+    const selectedVariantInput = document.querySelector('input[type="radio"]:checked');
+
+    if (!dimensionsLabel) {
+        // console.warn('Variant dimensions label is missing.');
+        return;
+    }
+
+    if (selectedVariantInput) {
+        const metafieldValue = selectedVariantInput.getAttribute('data-metafield-value');
+        if (metafieldValue) {
+            const [sizingDimensions] = metafieldValue.split(';').map(item => item.trim());
+            dimensionsLabel.textContent = ` ${sizingDimensions || ''}`;
+        } else {
+            dimensionsLabel.textContent = ''; // Clear if no metafield data
+        }
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    const variantRadioButtons = document.querySelectorAll('input[type="radio"]');
+    variantRadioButtons.forEach((radioButton) => {
+        radioButton.addEventListener('change', updateMetafieldValue);
+        radioButton.addEventListener('change', updateVariantDimensions);
+    });
+
+    // Initial update for pre-selected or default variant
+    updateMetafieldValue();
+    updateVariantDimensions();
+});
+</script> {% endcomment %}
+<script>
+(function () {
+  var section = document.getElementById('shopify-section-{{ section.id }}');
+  if (!section) return;
+
+  var dimsLabel = section.querySelector('#variant-dimensions-label-{{ section.id }}');
+  var wrapper = section.querySelector('.metafield-wrapper');              // optional block you already render
+  var dimsBlock = section.querySelector('.metafield-value');              // optional
+  var breedsBlock = section.querySelector('.recommended-breeds');         // optional
+  var picker = section.querySelector('variant-picker');
+  var productId = (picker && picker.dataset.productId) || '{{ product.id }}';
+
+  var mapEl = section.querySelector('#variant-sizes-map-{{ section.id }}');
+  var map = {};
+  try { map = JSON.parse(mapEl && mapEl.textContent || '{}'); } catch (e) {}
+
+  function applyFromVariantId(variantId) {
+    if (!variantId) return;
+    var entry = map[String(variantId)] || {};
+    // Top inline label (right of “Choose Size”)
+    if (dimsLabel) dimsLabel.textContent = entry.dims ? (' ' + entry.dims) : '';
+
+    // Optional detail box
+    if (wrapper && dimsBlock && breedsBlock) {
+      var dSpan = dimsBlock.querySelector('span') || dimsBlock.appendChild(document.createElement('span'));
+      var bSpan = breedsBlock.querySelector('span') || breedsBlock.appendChild(document.createElement('span'));
+      dSpan.textContent = entry.dims || '';
+      bSpan.textContent = entry.breeds || '';
+      wrapper.style.display = (entry.dims || entry.breeds) ? 'block' : 'none';
+    }
+  }
+
+  // Initial paint
+  var initialId = (picker && picker.dataset.initialSelectedVariant)
+               || (section.querySelector('form[action^="/cart/add"] [name="id"]') || {}).value;
+  applyFromVariantId(initialId);
+
+  // Update on theme’s variant event (works for buttons, swatches, dropdowns)
+  document.addEventListener('variant:change', function (e) {
+    var vari = e && e.detail && (e.detail.variant || e.detail.selectedVariant);
+    if (!vari || !vari.id) return;
+
+    // If event doesn’t include product_id, we still apply (single product context).
+    if (String(vari.product_id || vari.productId || '{{ product.id }}') !== String(productId)) return;
+
+    applyFromVariantId(vari.id);
+  }, { passive: true });
+
+  // Fallback: watch the actual variant id input in this section
+  var idInput = section.querySelector('form[action^="/cart/add"] [name="id"]');
+  if (idInput) {
+    idInput.addEventListener('change', function () {
+      applyFromVariantId(this.value);
+    });
+  }
+})();
+</script>
+
+{% style %}
+  {% if enable_sizing_genius_button %}
+  sidebar-button {
+    margin-left: auto;
+  }
+  {% endif %}
+  sidebar-button.sizing-genius-button {
+    justify-content: center;
+  }
+
+  .new-variant-picker-dropdown__toggle-label {
+    display: grid;
+    grid-template-columns: 35px auto;
+    grid-template-rows: auto auto;
+    column-gap: 8px !important;
+    row-gap: .4rem !important;
+    align-items: center;
+  }
+  .new-variant-picker-dropdown__toggle-label .breed-photo {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+    width: 35px;
+    height: 35px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+  .new-variant-picker-dropdown__toggle-label .top-row {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    /* align-items: baseline; */
+    align-items: center;
+    gap: 6px;
+  }
+  .new-variant-picker-dropdown__toggle-label .top-row span {
+    font-weight: 600;
+    line-height: 1;
+  }
+  .new-variant-picker-dropdown__toggle-label .sizing-metafield-dropdown-selected {
+    font-weight: 400;
+    opacity: 0.8;
+  }
+  .new-variant-picker-dropdown__toggle-label .breeds-line {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 1.2rem;
+    line-height: 1;
+    color: #636363;
+  }
+  .new-variant-picker-dropdown__item {
+    display: grid;
+    grid-template-columns: 35px auto;
+    grid-template-rows: auto auto;
+    column-gap: 8px;
+    row-gap: .4rem;
+    align-items: center;
+    padding: 8px 12px;
+  }
+  .new-variant-picker-dropdown__item .breed-photo {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+    width: 35px;
+    height: 35px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+  .new-variant-picker-dropdown__item .top-row {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .new-variant-picker-dropdown__item .top-row .dropdown-sale-tag,
+  .new-variant-picker-dropdown__item .top-row .custom-variant-tag {
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .new-variant-picker-dropdown__item .top-row span {
+    font-weight: 600;
+    line-height: 1;
+  }
+  .new-variant-picker-dropdown__item .top-row .label-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+  .top-row .label-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+  span.custom-variant-tag {
+    display: inline-block;
+    background-color: #D8E7FF;
+    color: #1B73FF;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 4px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  span.dropdown-sale-tag {
+    display: inline-block;
+    background-color: #FFE6EA;
+    color: #FF0831;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 4px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .new-variant-picker-dropdown__toggle-label .top-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .new-variant-picker-dropdown__toggle-label .top-row .label-wrap {
+    flex: 0 0 auto;
+  }
+  .new-variant-picker-dropdown__toggle-label .top-row .dropdown-sale-tag,
+  .new-variant-picker-dropdown__toggle-label .top-row .custom-variant-tag {
+    margin-left: 0;
+    flex-shrink: 0;
+  }
+  /* (Optional) Prevent long titles from shoving badges down a line */
+  .new-variant-picker-dropdown__item .top-row .label-wrap,
+  .new-variant-picker-dropdown__toggle-label .top-row .label-wrap {
+    min-width: 0;
+  }
+  .new-variant-picker-dropdown__item .top-row .label-wrap span:first-child,
+  .new-variant-picker-dropdown__toggle-label .top-row .label-wrap span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .new-variant-picker-dropdown__item .sizing-metafield-dropdown-selected {
+    font-weight: 400;
+    opacity: 0.8;
+  }
+  .new-variant-picker-dropdown__item .breeds-line {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 1.2rem;
+    line-height: 1;
+    color: #636363;
+  }
+
+  .variant-dimensions {
+    font-weight: var(--gsc-font-weight-normal);
+    margin-left: .7rem;
+    border-left: 1px solid #23272A;
+    padding-left: 7px;
+    color: #636363;
+    font-size: 12px;
+  }
+  .information-drawer__pre-label-sizing-genius {
+    font-size: 12px;
+  }
+  .information-drawer__sizing-genius {
+    padding: 12px 24px;
+    background-color: #4B7EC5;
+    min-width: 400px;
+    width: 100%;
+    height: 36px;
+    color: #FFFFFF;
+    border-radius: var(--gsc-base-radii);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
+    font-size: 12px;
+    margin-bottom: 16px;
+  }
+  .breed-search-wrapper {
+    overflow-anchor: none;
+  }
+  .information-drawer__sizing-genius:hover {
+    background-color: #2E5790;
+    color: #FFFFFF;
+  }
+  .information-drawer__sizing-genius i {
+    font-weight: 500;
+    padding-left: .4rem;
+  }
+  .additional-sizing-info {
+    font-weight: 600;
+    font-size: 1.4rem;
+    padding-top: 1rem;
+  }
+  .additional-sizing-info i {
+    font-weight: 500;
+  }
+  .sizing-metafield-dropdown, .sizing-metafield-dropdown-selected {
+    color: #636363;
+    /* margin-right: 30px; */
+  }
+
+  .metafield-wrapper {
+    border: 1px solid #EAE7E4;
+    margin: 1.4rem 0;
+    text-align: left;
+    border-radius: var(--gsc-base-radii, 0);
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .metafield-value h6 i {
+    font-size: 1.6rem;
+    margin-right: .4rem;
+  }
+  .metafield-value h6, .recommended-breeds h6 {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    font-size: 1.4rem;
+    width: 100%;
+  }
+  .metafield-value span, .recommended-breeds span {
+    margin: 0;
+    letter-spacing: 1px;
+    font-size: 1.4rem;
+  }
+  .metafield-wrapper a {
+    text-decoration: underline;
+    font-weight: 500;
+    letter-spacing: 0;
+    font-size: 1.4rem;
+  }
+  .size-dimensions {
+    display: none;
+  }
+  .recommended-breeds {
+    /* margin: .8rem 0; */
+    margin: 0;
+    display: block;
+  }
+  .recommended-breeds i {
+    padding: .4rem;
+  }
+  .sizing-section-more-info {
+    display: none;
+  }
+
+  @keyframes glistenOutline {
+    0%   { outline-color: #3a86ff; }
+    25%  { outline-color: #75aaff; }
+    50%  { outline-color: #b0cfff; }
+    75%  { outline-color: #75aaff; }
+    100% { outline-color: #3a86ff; }
+  }
+  .flash-outline {
+    outline: 3px solid #3a86ff;
+    outline-offset: 2px;
+    animation: glistenOutline 1.5s ease-in-out infinite;
+  }
+  #breed-size-result a {
+    color: #3a86ff;
+    text-decoration: underline;
+    font-weight: 500;
+  }
+
+  .sibling-title {
+    margin-top: 1.6rem;
+  }
+
+  @media(max-width: 589px) {
+    .metafield-value h6, .recommended-breeds h6 {
+      font-size: 1.4rem;
+    }
+    .metafield-value span, .recommended-breeds span {
+      font-size: 1.2rem;
+    }
+    .metafield-wrapper a {
+      font-size: 1.2rem;
+    }
+    .additional-sizing-info {
+      text-decoration: underline;
+    }
+  }
+  @media (max-width: 400px) {
+    .information-drawer__sizing-genius {
+      min-width: 345px;
+      font-size: 1rem;
+    }
+  }
+{% endstyle %}

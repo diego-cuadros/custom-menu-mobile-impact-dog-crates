@@ -1,0 +1,635 @@
+{% comment %}
+  Section: Product Showcase Toggle
+  Description: Interactive section that toggles between two product features with videos and value props
+{% endcomment %}
+
+<section class="product-showcase">
+  <div class="product-showcase__header">
+    <h2 class="product-showcase__title">{{ section.settings.title }}</h2>
+    <p class="product-showcase__subtitle">{{ section.settings.subtitle }}</p>
+  </div>
+
+  <div class="product-showcase__toggle">
+    <button class="toggle-btn active" data-toggle="high-anxiety">
+      {{ section.settings.button_1_text }}
+    </button>
+    <button class="toggle-btn" data-toggle="collapsible">
+      {{ section.settings.button_2_text }}
+    </button>
+  </div>
+
+  <!-- High Anxiety Content -->
+  <div class="product-showcase__content active" data-content="high-anxiety">
+    <div class="product-showcase__video">
+      {% if section.settings.high_anxiety_video %}
+        <div class="video-cover" data-video-cover>
+          {% if section.settings.ha_cover_image != blank %}
+            <img
+              src="{{ section.settings.ha_cover_image | image_url: width: 1200 }}"
+              srcset="{{ section.settings.ha_cover_image | image_url: width: 600 }} 600w,
+                      {{ section.settings.ha_cover_image | image_url: width: 1200 }} 1200w,
+                      {{ section.settings.ha_cover_image | image_url: width: 1800 }} 1800w"
+              sizes="(min-width: 1200px) 1200px, 100vw"
+              alt="{{ section.settings.ha_cover_image.alt | escape }}"
+              class="video-cover-image"
+              loading="eager"
+            >
+          {% endif %}
+          <button class="video-play-button" aria-label="Play video">
+            {% render 'icon', icon_name: 'play-without-round', class: 'product-showcase__play-button-icon' %}
+          </button>
+        </div>
+        <div class="video-element">
+          {% render 'video-with-alt',
+            video: section.settings.high_anxiety_video,
+            class: 'product-showcase__video-content',
+            autoplay: false,
+            loop: false,
+            muted: false,
+            controls: true,
+            loading: 'lazy'
+          %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="product-showcase__props">
+      {% for i in (1..4) %}
+        {% assign title_key = 'ha_prop_' | append: i | append: '_title' %}
+        {% assign text_key = 'ha_prop_' | append: i | append: '_text' %}
+        {% assign icon_key = 'ha_custom_icon_' | append: i %}
+        <div class="value-prop">
+          <div class="value-prop__header">
+            <div class="value-prop__icon">
+              {{ section.settings[icon_key] }}
+            </div>
+            <h3 class="value-prop__title">{{ section.settings[title_key] }}</h3>
+          </div>
+          <p class="value-prop__text">{{ section.settings[text_key] }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Collapsible Content -->
+  <div class="product-showcase__content" data-content="collapsible">
+    <div class="product-showcase__video">
+      {% if section.settings.collapsible_video %}
+        <div class="video-cover" data-video-cover>
+          {% if section.settings.col_cover_image != blank %}
+            <img
+              src="{{ section.settings.col_cover_image | image_url: width: 1200 }}"
+              srcset="{{ section.settings.col_cover_image | image_url: width: 600 }} 600w,
+                      {{ section.settings.col_cover_image | image_url: width: 1200 }} 1200w,
+                      {{ section.settings.col_cover_image | image_url: width: 1800 }} 1800w"
+              sizes="(min-width: 1200px) 1200px, 100vw"
+              alt="{{ section.settings.col_cover_image.alt | escape }}"
+              class="video-cover-image"
+              loading="eager"
+            >
+          {% endif %}
+          <button class="video-play-button" aria-label="Play video">
+            {% render 'icon', icon_name: 'play-without-round', class: 'product-showcase__play-button-icon' %}
+          </button>
+        </div>
+        <div class="video-element">
+          {% render 'video-with-alt',
+            video: section.settings.collapsible_video,
+            class: 'product-showcase__video-content',
+            autoplay: false,
+            loop: false,
+            muted: false,
+            controls: true,
+            loading: 'lazy'
+          %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="product-showcase__props">
+      {% for i in (1..4) %}
+        {% assign title_key = 'col_prop_' | append: i | append: '_title' %}
+        {% assign text_key = 'col_prop_' | append: i | append: '_text' %}
+        {% assign icon_key = 'col_custom_icon_' | append: i %}
+        <div class="value-prop">
+          <div class="value-prop__header">
+            <div class="value-prop__icon">
+              {{ section.settings[icon_key] }}
+            </div>
+            <h3 class="value-prop__title">{{ section.settings[title_key] }}</h3>
+          </div>
+          <p class="value-prop__text">{{ section.settings[text_key] }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const toggleBtns = document.querySelectorAll('.toggle-btn');
+    const contents = document.querySelectorAll('.product-showcase__content');
+    let currentVideo = null;
+
+    // Handle play button clicks
+    document.querySelectorAll('.video-play-button').forEach(function(button) {
+      button.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const videoContainer = button.closest('.product-showcase__video');
+        const cover = videoContainer.querySelector('.video-cover');
+        const videoElement = videoContainer.querySelector('.video-element video');
+
+        if (videoElement) {
+          cover.classList.add('hidden');
+          videoElement.muted = false;
+          videoElement.play();
+          currentVideo = videoElement;
+        }
+      });
+    });
+
+    // Handle toggle button clicks
+    toggleBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        const target = this.getAttribute('data-toggle');
+
+        // Pause current video if playing
+        if (currentVideo) {
+          currentVideo.pause();
+          currentVideo.currentTime = 0;
+          currentVideo = null;
+        }
+
+        // Reset all video covers
+        document.querySelectorAll('.video-cover').forEach(cover => {
+          cover.classList.remove('hidden');
+        });
+
+        // Remove active class from all buttons and contents
+        toggleBtns.forEach(b => b.classList.remove('active'));
+        contents.forEach(c => c.classList.remove('active'));
+
+        // Add active class to clicked button and corresponding content
+        this.classList.add('active');
+        document.querySelector(`[data-content="${target}"]`).classList.add('active');
+      });
+    });
+  });
+</script>
+
+<style>
+  .product-showcase {
+    padding: 48px 15px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .product-showcase__header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .product-showcase__title {
+    font-size: 3.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .product-showcase__subtitle {
+    font-size: 4rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #757575;
+  }
+
+  .product-showcase__toggle {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 40px;
+    flex-wrap: nowrap;
+  }
+
+  .toggle-btn {
+    padding: 16px 35px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    border: 2px solid #000;
+    background: #fff;
+    color: #23272A;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+  }
+
+  .toggle-btn.active {
+    background: #000;
+    color: #fff;
+  }
+
+  .toggle-btn:hover {
+    opacity: 0.8;
+  }
+
+  .product-showcase__content {
+    display: none;
+  }
+
+  .product-showcase__content.active {
+    display: block;
+  }
+
+  .product-showcase__video {
+    margin-bottom: 32px;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+
+  .product-showcase__video .video-cover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    transition: opacity 0.3s ease;
+  }
+
+  .product-showcase__video .video-cover.hidden {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .video-cover-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+  }
+
+  .video-play-button {
+    background: rgba(0, 0, 0, 0.6);
+    border: none;
+    border-radius: 50%;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .video-play-button:hover {
+    background: rgba(0, 0, 0, 0.8);
+    transform: scale(1.1);
+  }
+
+  .video-play-button svg {
+    width: 48px;
+    height: 48px;
+    color: #FFF;
+  }
+
+  .product-showcase__play-button-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .product-showcase__video .video-element {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .product-showcase__video iframe,
+  .product-showcase__video video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-showcase__props {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  @media (min-width: 768px) {
+    .product-showcase__props {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .product-showcase__props {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .value-prop {
+    text-align: left;
+  }
+
+  .value-prop__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #DADADA;
+  }
+
+  .value-prop__icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+  }
+
+  .value-prop__icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .value-prop__title {
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  .value-prop__text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333;
+    margin-top: 15px;
+  }
+  @media (max-width: 767px) {
+    .product-showcase__title {
+        font-size: 2.4rem;
+    }
+    .product-showcase__subtitle {
+        font-size: 2.4rem;
+    }
+    .product-showcase__header {
+        margin-bottom: 24px;
+    }
+    .product-showcase__toggle {
+        margin-bottom: 20px;
+        gap: 8px;
+    }
+    .toggle-btn {
+        padding: 16px 25px;
+        width: 50%;
+    }
+    .product-showcase__video {
+        margin-bottom: 24px;
+    }
+    .value-prop__icon {
+        font-size: 16px;
+    }
+    .value-prop__title {
+        font-size: 16px;
+    }
+    .value-prop__text {
+        font-size: 12px;
+    }
+    .product-showcase__props {
+        gap: 24px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Product Showcase Toggle",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Why Impact?"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Engineered for safety. Trusted for life."
+    },
+    {
+      "type": "header",
+      "content": "Toggle Buttons"
+    },
+    {
+      "type": "text",
+      "id": "button_1_text",
+      "label": "Button 1 Text",
+      "default": "High Anxiety"
+    },
+    {
+      "type": "text",
+      "id": "button_2_text",
+      "label": "Button 2 Text",
+      "default": "Collapsible"
+    },
+    {
+      "type": "header",
+      "content": "High Anxiety - Video"
+    },
+    {
+      "type": "video",
+      "id": "high_anxiety_video",
+      "label": "Video"
+    },
+    {
+      "type": "image_picker",
+      "id": "ha_cover_image",
+      "label": "Cover Image"
+    },
+    {
+      "type": "header",
+      "content": "High Anxiety - Value Props"
+    },
+    {
+        "type": "html",
+        "id": "ha_custom_icon_1",
+        "label": "Feature 1 Icon (HTML)"
+    },
+    {
+      "type": "text",
+      "id": "ha_prop_1_title",
+      "label": "Prop 1 Title",
+      "default": "Unmatched Durability"
+    },
+    {
+      "type": "textarea",
+      "id": "ha_prop_1_text",
+      "label": "Prop 1 Text",
+      "default": "Built from high-grade aluminum, the High Anxiety Crate outperforms plastic and wire alternatives, ensuring superior strength and longevity."
+    },
+    {
+        "type": "html",
+        "id": "ha_custom_icon_2",
+        "label": "Feature 2 Icon (HTML)"
+    },
+    {
+      "type": "text",
+      "id": "ha_prop_2_title",
+      "label": "Prop 2 Title",
+      "default": "Trusted by Pros"
+    },
+    {
+      "type": "textarea",
+      "id": "ha_prop_2_text",
+      "label": "Prop 2 Text",
+      "default": "Relied upon by trainers, law enforcement, search and rescue teams, and pet owners worldwide for its security and reliability."
+    },
+    {
+        "type": "html",
+        "id": "ha_custom_icon_3",
+        "label": "Feature 3 Icon (HTML)"
+    },
+    {
+      "type": "text",
+      "id": "ha_prop_3_title",
+      "label": "Prop 3 Title",
+      "default": "Escape Proof Design"
+    },
+    {
+      "type": "textarea",
+      "id": "ha_prop_3_text",
+      "label": "Prop 3 Text",
+      "default": "The High Anxiety Crate is perfect for anxious dogs, ensuring safety with a Lifetime Dog Damage Guarantee."
+    },
+    {
+        "type": "html",
+        "id": "ha_custom_icon_4",
+        "label": "Feature 4 Icon (HTML)"
+    },
+    {
+      "type": "text",
+      "id": "ha_prop_4_title",
+      "label": "Prop 4 Title",
+      "default": "Lifetime Investment"
+    },
+    {
+      "type": "textarea",
+      "id": "ha_prop_4_text",
+      "label": "Prop 4 Text",
+      "default": "Engineered to last a lifetime with a dog damage guarantee, making it a premium yet worthwhile choice for pet owners."
+    },
+    {
+      "type": "header",
+      "content": "Collapsible - Video"
+    },
+    {
+      "type": "video",
+      "id": "collapsible_video",
+      "label": "Video"
+    },
+    {
+      "type": "image_picker",
+      "id": "col_cover_image",
+      "label": "Cover Image"
+    },
+    {
+      "type": "header",
+      "content": "Collapsible - Value Props"
+    },
+    {
+        "type": "html",
+        "id": "col_custom_icon_1",
+        "label": "Feature 1 Icon (HTML)"
+    },
+    {
+      "type": "text",
+      "id": "col_prop_1_title",
+      "label": "Prop 1 Title",
+      "default": "Stress-Free Assembly"
+    },
+    {
+      "type": "textarea",
+      "id": "col_prop_1_text",
+      "label": "Prop 1 Text",
+      "default": "Effortlessly assemble or collapse our crate in under a minute, no tools needed—making setup and storage simpler than ever."
+    },
+    {
+        "type": "html",
+        "id": "col_custom_icon_2",
+        "label": "Feature 2 Icon (HTML)"
+    },
+    {
+      "type": "text",
+      "id": "col_prop_2_title",
+      "label": "Prop 2 Title",
+      "default": "Effortless Portability"
+    },
+    {
+      "type": "textarea",
+      "id": "col_prop_2_text",
+      "label": "Prop 2 Text",
+      "default": "With its strategically placed, military-grade handles, our crate ensures secure, effortless transport for every pet adventure. Designed for seamless travel, it embodies peak reliability and convenience."
+    },
+    {
+        "type": "html",
+        "id": "col_custom_icon_3",
+        "label": "Feature 3 Icon (HTML)"
+    },
+    {
+      "type": "text",
+      "id": "col_prop_3_title",
+      "label": "Prop 3 Title",
+      "default": "Cool Breeze Design"
+    },
+    {
+      "type": "textarea",
+      "id": "col_prop_3_text",
+      "label": "Prop 3 Text",
+      "default": "With its rounded diamond shaped air holes, it provides plenty of ventilation for your pup, making it comfortable and safe to use."
+    },
+    {
+        "type": "html",
+        "id": "col_custom_icon_4",
+        "label": "Feature 4 Icon (HTML)"
+    },
+    {
+      "type": "text",
+      "id": "col_prop_4_title",
+      "label": "Prop 4 Title",
+      "default": "Space-Saving Magic"
+    },
+    {
+      "type": "textarea",
+      "id": "col_prop_4_text",
+      "label": "Prop 4 Text",
+      "default": "Our crate folds down swiftly for discreet storage and is ingeniously stackable, allowing you to optimize any space."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Showcase Toggle"
+    }
+  ]
+}
+{% endschema %}

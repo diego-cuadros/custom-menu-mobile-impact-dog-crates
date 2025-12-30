@@ -1,0 +1,125 @@
+{% liquid
+  assign prepared_section_background_color = section_background_color | strip
+%}
+
+{% case name %}
+  {% when 'sold_out' %}
+    {% if product.available == false %}
+      <div class='{{ class }} product-badge product-badge--sold-out {% if prepared_section_background_color == settings.product_card_sold_out_badge_bg %} product-badge--with-inner-border {% endif %}'>
+        {{- 'product.store_front.sold_out' | t -}}
+      </div>
+    {% endif %}
+    
+  {% when 'sale' %}
+  {% assign discount_percent = product.metafields.custom.discount_percent_off | default: 0 %}
+    {% if discount_percent == 0 %}
+      {% assign first_variant = product.selected_or_first_available_variant %}
+      {% assign discount_percent = first_variant.metafields.custom.discount_percent_off | default: 0 %}
+    {% endif %}
+  {% assign price = product.price | default: 0 %}
+  {% assign compare_price = product.compare_at_price | default: 0 %}
+  {% assign has_metafield_discount = false %}
+  {% if discount_percent > 0 and compare_price == 0 %}
+    {% assign has_metafield_discount = true %}
+  {% endif %}
+  {% assign badge_variant = settings.product_sale_badge_variant %}
+
+  {% if compare_price > price or has_metafield_discount %}
+    <div class='{{ class }} product-badge product-badge--sale {% if prepared_section_background_color == settings.product_sale_badge_bg %} product-badge--with-inner-border {% endif %}'>
+      
+      {% if badge_variant == 'variant_1' %}
+        {{ 'general.badges.store_front.product_sale_badge.variant_1_html' | t }}
+
+      {% elsif has_metafield_discount %}
+        {% case badge_variant %}
+          {% when 'variant_2' %}
+            -{{ discount_percent | round }}%
+          {% when 'variant_3' %}
+            Save {{ discount_percent | round }}%
+          {% when 'variant_4' %}
+            {% assign inferred_original_price = price | times: 100 | divided_by: 100 | plus: 0 %}
+            {% assign sale_amount = inferred_original_price | times: discount_percent | divided_by: 100.0 %}
+            {% assign sale_amount_money = sale_amount | money %}
+            -{{ sale_amount_money }}
+          {% when 'variant_5' %}
+            {% assign inferred_original_price = price | times: 100 | divided_by: 100 | plus: 0 %}
+            {% assign sale_amount = inferred_original_price | times: discount_percent | divided_by: 100.0 %}
+            {% assign sale_amount_money = sale_amount | money %}
+            Save {{ sale_amount_money }}
+          {% when 'variant_6' %}
+            {{ discount_percent | round }}% off
+          {% else %}
+            Save {{ discount_percent | round }}%
+        {% endcase %}
+
+      {% else %}
+        {% render 'sale-badge-text', price: price, old_price: compare_price %}
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% when 'custom_1' %}
+    <div class='{{ class }} product-badge product-badge--custom-1 {% if prepared_section_background_color == settings.product_card_custom_badge_1_bg %} product-badge--with-inner-border {% endif %}'>
+      {{ settings.product_card_custom_badge_1_text }}
+    </div>
+
+  {% when 'custom_2' %}
+    <div class='{{ class }} product-badge product-badge--custom-2 {% if prepared_section_background_color == settings.product_card_custom_badge_2_bg %} product-badge--with-inner-border {% endif %}'>
+      {{ settings.product_card_custom_badge_2_text }}
+    </div>
+
+  {% when 'custom_3' %}
+    <div class='{{ class }} product-badge product-badge--custom-3 {% if prepared_section_background_color == settings.product_card_custom_badge_3_bg %} product-badge--with-inner-border {% endif %}'>
+      {{ settings.product_card_custom_badge_3_text }}
+    </div>
+
+  {% when 'sale_amount' %}
+  {% assign discount_percent = product.metafields.custom.discount_percent_off | default: 0 %}
+    {% if discount_percent == 0 %}
+      {% assign first_variant = product.selected_or_first_available_variant %}
+      {% assign discount_percent = first_variant.metafields.custom.discount_percent_off | default: 0 %}
+    {% endif %}
+  {% assign price = product.price | default: 0 %}
+  {% assign compare_price = product.compare_at_price | default: 0 %}
+  {% assign has_metafield_discount = false %}
+
+  {% if discount_percent > 0 and compare_price == 0 %}
+    {% assign has_metafield_discount = true %}
+  {% endif %}
+
+  {% assign badge_variant = settings.product_sale_amount_badge_variant %}
+
+  {% if compare_price > price or has_metafield_discount %}
+    <div class='{{ class }} product-sale-amount-badge {% if prepared_section_background_color == settings.product_sale_amount_badge_bg %} product-sale-amount-badge--with-inner-border {% endif %}'>
+
+      {% if badge_variant == 'variant_1' %}
+        {{ 'general.badges.store_front.product_sale_amount_badge.variant_1_html' | t }}
+
+      {% elsif has_metafield_discount %}
+        {% case badge_variant %}
+          {% when 'variant_2' %}
+            -{{ discount_percent | round }}%
+          {% when 'variant_3' %}
+            Save {{ discount_percent | round }}%
+          {% when 'variant_4' %}
+            {% assign inferred_original_price = price | times: 100 | divided_by: 100 | plus: 0 %}
+            {% assign sale_amount = inferred_original_price | times: discount_percent | divided_by: 100.0 %}
+            {% assign sale_amount_money = sale_amount | money %}
+            -{{ sale_amount_money }}
+          {% when 'variant_5' %}
+            {% assign inferred_original_price = price | times: 100 | divided_by: 100 | plus: 0 %}
+            {% assign sale_amount = inferred_original_price | times: discount_percent | divided_by: 100.0 %}
+            {% assign sale_amount_money = sale_amount | money %}
+            Save {{ sale_amount_money }}
+          {% when 'variant_6' %}
+            {{ discount_percent | round }}% off
+          {% else %}
+            Save {{ discount_percent | round }}%
+        {% endcase %}
+
+      {% else %}
+        {% render 'sale-amount-badge-text', price: price, old_price: compare_price %}
+      {% endif %}
+    </div>
+  {% endif %}
+{% endcase %}

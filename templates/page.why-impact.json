@@ -1,0 +1,566 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "image_banner_EJBF6T": {
+      "type": "image-banner",
+      "settings": {
+        "color_scheme": "custom-1",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_ratio": 0.3,
+        "mobile_ratio": 1.3,
+        "desktop_img": "shopify://shop_images/gray-high-anxiety-collapsible-studio.jpg",
+        "mobile_img": "shopify://shop_images/gray-collapsible-high-anxiety-mobile-dark-gradient.png",
+        "desktop_overlay_opacity": 25,
+        "mobile_overlay_opacity": 25,
+        "enable_gradient_overlay": false,
+        "mobile_gradient_enable": false,
+        "mobile_gradient_top_opacity": 90,
+        "mobile_gradient_mid_opacity": 70,
+        "mobile_gradient_bottom_opacity": 100,
+        "mobile_gradient_angle": "180deg",
+        "caption": "",
+        "pre_header_text_size": 24,
+        "mobile_pre_header_text_size": 16,
+        "letter_spacing": 0,
+        "sale_tag": "",
+        "sale_tag_align": "center",
+        "mobile_sale_tag_align": "mobile-center",
+        "sale_tag_solid": false,
+        "sale_tag_bg_color": "#000000",
+        "sale_tag_text_color": "#ffffff",
+        "title": "<p>Built for dogs.<br/>By people who love dogs.</p>",
+        "title_html": "",
+        "heading_size": "h1",
+        "enable_manual_mobile_header_size": true,
+        "mobile_heading_size": 26,
+        "text": "<p>See the reason why thousands love Impact Dog Crates</p>",
+        "mobile_text": "",
+        "letter_spacing_body": 0,
+        "body_size": "body1",
+        "stars_html_above_title": "<i class=\"fa-sharp fa-solid fa-star\"><i class=\"fa-sharp fa-solid fa-star\"><i class=\"fa-sharp fa-solid fa-star\"><i class=\"fa-sharp fa-solid fa-star\"><i class=\"fa-sharp fa-solid fa-star\"></i></i></i></i></i>",
+        "stars_html": "",
+        "quote": "",
+        "mobile_quote": "",
+        "desktop_content_position": "align-items:center;justify-content:flex-start;",
+        "desktop_content_align": "left",
+        "content_max_width": 1304,
+        "content_spacing": 116,
+        "mobile_content_position": "align-items:flex-start;justify-content:center;",
+        "enable_mobile_header_separate": false,
+        "enable_mobile_heading_text_separate": false,
+        "mobile_content_align": "center",
+        "desktop_content_background": "shadow",
+        "mobile_content_background": "shadow",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_onClick": "",
+        "extra_btn_style": "solid",
+        "show_button_reviews": false,
+        "button_reviews_html": "<i class=\"fa-sharp fa-solid fa-star\"></i><i class=\"fa-sharp fa-solid fa-star\"></i><i class=\"fa-sharp fa-solid fa-star\"></i><i class=\"fa-sharp fa-solid fa-star\"></i><i class=\"fa-sharp fa-solid fa-star\"></i>",
+        "button_reviews_text": "2,300+ Happy Customers",
+        "one_long_btn_text": "",
+        "one_long_btn_url": "",
+        "add_side_paddings": false,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "enable_icon_section": false,
+        "background_color": "#23272a",
+        "text_color": "#ffffff",
+        "icon_color": "#ffffff",
+        "custom_icon_1": "<i class=\"fa-kit fa-lifetime-guarantee-fill1-wght400-grad200-opsz24 fa-fw\"></i>",
+        "title_1": "Lifetime Warranty",
+        "custom_icon_2": "<i class=\"fa-kit fa-star-fill1-wght400-grad200-opsz24\"></i>",
+        "title_2": "7K+ 5-star Reviews",
+        "custom_icon_3": "<i class=\"fa-kit fa-escape-proof-fill1-wght400-grad200-opsz24\"></i>",
+        "title_3": "Escape Proof",
+        "custom_icon_4": "<i class=\"fa-kit fa-calendar-today\"></i>",
+        "title_4": "30 Day Risk-Free Trial",
+        "enable_promo_banner": false,
+        "promo_banner_position": "-121px",
+        "promo_background_color": "#23272a",
+        "promo_sale_text_color": "#23272a",
+        "promo_text_color": "#23272a",
+        "promo_img": "shopify://shop_images/Fall_Gray_Collapsible_Crate_Autumn.jpg",
+        "promo_background_img": "https://cdn.shopify.com/s/files/1/1164/4236/files/halloween-promo-banner.png?v=1761000769",
+        "promo_img_position": "center",
+        "enable_promo_ribbon": true,
+        "promo_ribbon_color": "#ff0831",
+        "promo_ribbon_text_color": "#ffffff",
+        "promo_ribbon_icon": "",
+        "promo_ribbon_title": "SUMMER SALE",
+        "enable_promo_ribbon_2": true,
+        "promo_ribbon_color_2": "#23272a",
+        "promo_ribbon_text_color_2": "#ffffff",
+        "promo_ribbon_title_2": "Halloween Sale",
+        "promo_sale_prefix": "",
+        "promo_sale_offer": "15% OFF",
+        "promo_sale_subject": "SITEWIDE",
+        "promo_sale_prefix_position_left": "100px",
+        "promo_sale_prefix_position_left_mobile": "75px",
+        "promo_sale_prefix_position_top": "-20px",
+        "promo_sale_prefix_position_top_mobile": "-10px",
+        "promo_text_align": "center",
+        "promo_sale_prefix_text_size": "27px",
+        "promo_sale_prefix_text_size_mobile": "14px",
+        "promo_sale_offer_text_size": "40px",
+        "promo_sale_offer_text_size_mobile": "28px",
+        "promo_sale_subject_text_size": "33px",
+        "promo_sale_subject_text_size_mobile": "21px",
+        "enable_button_snow_effect": false,
+        "promo_btn_text": "Shop Now",
+        "promo_btn_url": "shopify://pages/sale",
+        "promo_button_color": "#23272a",
+        "promo_button_text_color": "#ffffff",
+        "promo_button_border_color": "rgba(0,0,0,0)",
+        "promo_button_hover_color": "#23272a",
+        "promo_button_hover_text_color": "#ffffff",
+        "promo_button_hover_border_color": "rgba(0,0,0,0)",
+        "countdown_text_color": "#ffffff",
+        "countdown_numbers_color": "#ffffff",
+        "countdown_timer_enabled": false,
+        "countdown_text": "<p><strong>20% OFF SITEWIDE </strong></p>",
+        "countdown_alignment": "center",
+        "countdown_title_text_size": 35,
+        "mobile_countdown_title_text_size": 26,
+        "countdown_title_font_weight": "700",
+        "countdown_text_size": 36,
+        "mobile_countdown_text_size": 32,
+        "year": "2025",
+        "month": "10",
+        "day": "12",
+        "hour": "23",
+        "minute": "59",
+        "hide_timer": true,
+        "hide_timer_message": "Sale has ended, thank you!",
+        "enable_promo_banner_new": false,
+        "promo_img_new": "shopify://shop_images/golden-stacked.jpg",
+        "promo_title": "<h4>25% OFF<br/>EVERYTHING</h4>",
+        "promo_banner_new_text_align": "center",
+        "promo_btn_text_new": "Shop Now",
+        "promo_btn_url_new": "shopify://pages/sale"
+      }
+    },
+    "split_image_stats_Mnj8pL": {
+      "type": "split-image-stats",
+      "name": "Split Image Stats",
+      "settings": {
+        "image_position": "left",
+        "content_alignment": "center",
+        "text_alignment": "left",
+        "image": "shopify://shop_images/dachsund-collapsible-crate.jpg",
+        "image_ratio": 1,
+        "heading": "Furever Guarantee",
+        "description": "Your dog trusts you with their whole world — we build crates that earn that trust back. Impact Dog Crates have already kept 10,000+ dogs safe, and counting.",
+        "heading_size": 32,
+        "description_size": 24,
+        "large_stat_size": 80,
+        "stat_description_size": 24,
+        "large_stat": "5,810",
+        "stat_description": "Dogs are injured each year due to unsafe crates.",
+        "show_progress_bar": true,
+        "progress_percentage": 100,
+        "show_cards": true,
+        "card_feature_size": 64,
+        "card_1_stat": "10,000+",
+        "card_1_label": "Dogs Saved",
+        "card_2_icon": "infinity",
+        "card_2_label": "Protection for Life",
+        "background_color": "#f4f6f7",
+        "text_color": "#23272a",
+        "progress_bar_color": "#23272a",
+        "progress_bar_bg": "#ccd2d6",
+        "card_background": "#23272a",
+        "card_text_color": "#ffffff",
+        "section_padding_top": 48,
+        "section_padding_bottom": 48,
+        "mobile_padding_top": 24,
+        "mobile_padding_bottom": 24
+      }
+    },
+    "before_after_images_v2_fwT7e4": {
+      "type": "before-after-images-v2",
+      "name": "Before/After Images V2",
+      "settings": {
+        "show_review_stars": true,
+        "star_rating": 5,
+        "review_count": "2500+ Reviews",
+        "heading": "What Dog Lovers Are Saying",
+        "before_img": "shopify://shop_images/before-white-collapsible-pitbull-living-room.jpg",
+        "before_img_label": "BEFORE",
+        "after_img": "shopify://shop_images/after-white-collapsible-pitbull-living-room.jpg",
+        "after_img_label": "AFTER",
+        "drag": 50,
+        "image_position": "center",
+        "enable_auto_slide": false,
+        "auto_slide_duration": 3000,
+        "show_testimonial": true,
+        "testimonial_avatar": "shopify://shop_images/jacquelin-o.webp",
+        "testimonial_star_rating": 5,
+        "testimonial_name": "Jacquelyn O.",
+        "testimonial_verified": true,
+        "testimonial_quote": "This is a much better design than the wire crates. Those are bulky and dangerous. My pup was getting his legs caught up in the spacing of those. Introduce the impact crate. Easy to use. Secure and no way my pup could harm himself. He goes into the impact crate more willingly too. It feels more den like.",
+        "section_padding_top": 64,
+        "section_padding_bottom": 64,
+        "mobile_padding_top": 32,
+        "mobile_padding_bottom": 32
+      }
+    },
+    "image_text_badges_wpzgeQ": {
+      "type": "image-text-badges",
+      "blocks": {
+        "badge_npzyAi": {
+          "type": "badge",
+          "settings": {
+            "icon": "durability",
+            "label": "Unmatched Durability"
+          }
+        },
+        "badge_6HyHtb": {
+          "type": "badge",
+          "settings": {
+            "icon": "military",
+            "label": "Military Grade Strength"
+          }
+        },
+        "badge_peJXBD": {
+          "type": "badge",
+          "settings": {
+            "icon": "safety",
+            "label": "Safety in Every Detail"
+          }
+        }
+      },
+      "block_order": [
+        "badge_npzyAi",
+        "badge_6HyHtb",
+        "badge_peJXBD"
+      ],
+      "name": "Image Text Badges",
+      "settings": {
+        "image_position": "right",
+        "content_alignment": "center",
+        "text_alignment": "left",
+        "image": "shopify://shop_images/bailey-family.jpg",
+        "image_ratio": 1,
+        "heading": "Rooted in Family. Driven by Purpose.",
+        "description": "Impact began with one family's mission to protect every dog — and that mission hasn't changed. Today, we still craft each crate with the same hands-on care and commitment to quality that started it all. Because when your dog's safety is on the line, family comes first.",
+        "heading_size": 32,
+        "description_size": 20,
+        "badge_icon_size": 24,
+        "background_color": "#f4f6f7",
+        "text_color": "#23272a",
+        "badge_background": "#eceff0",
+        "badge_text_color": "#23272a",
+        "section_padding_top": 48,
+        "section_padding_bottom": 48,
+        "mobile_padding_top": 24,
+        "mobile_padding_bottom": 24
+      }
+    },
+    "testimonial_slides_FbtA3A": {
+      "type": "testimonial-slides",
+      "blocks": {
+        "testimonial_8btkzj": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/robin-testimonial.png",
+            "image_position": "center",
+            "star_rating": 5,
+            "review_title": "PERFECT for my GIANT GSD",
+            "review_text": "I bought the 48-in double XL collapsible crate as a travel crate for my 2 year old GSD, Ryker. A while back, Ryker ate my headrest while I shopped at Kroger for 20 minutes.",
+            "author_name": "Robin",
+            "show_verified": true
+          }
+        },
+        "testimonial_YkDqkM": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/richard-s-testimonial.png",
+            "image_position": "center",
+            "star_rating": 5,
+            "review_title": "Perfect for my German Shepherd",
+            "review_text": "I was worried about the size and if my dog would like the crate. He's a rescue so we don't know what kind of history he has had (might hate crates).",
+            "author_name": "Richard S.",
+            "show_verified": true
+          }
+        },
+        "testimonial_LYhDDU": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/kieran-o-testimonial.png",
+            "image_position": "center",
+            "star_rating": 5,
+            "review_title": "Best on the market",
+            "review_text": "Ordered the 40\" collapsible crate. Very easy to assemble. Solid materials, and workmanship. Will never use a wire crate again. Definitely recommend.",
+            "author_name": "Kieran O.",
+            "show_verified": true
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_8btkzj",
+        "testimonial_YkDqkM",
+        "testimonial_LYhDDU"
+      ],
+      "name": "Testimonial Slides",
+      "settings": {
+        "heading": "Loved by Dogs. Trusted by Owners. Built to Last.",
+        "section_padding_top": 64,
+        "section_padding_bottom": 64,
+        "mobile_padding_top": 32,
+        "mobile_padding_bottom": 32
+      }
+    },
+    "image_banner_minimal_naiEcX": {
+      "type": "image-banner-minimal",
+      "name": "Image Banner Minimal",
+      "settings": {
+        "image": "shopify://shop_images/police-k9-black-collapsible.jpg",
+        "image_position": "bottom",
+        "heading": "Trusted By Professionals",
+        "text": "The same crates protecting police K-9s and military working dogs are keeping your escape artist safe at home. Professional-grade doesn't mean complicated—it means engineered to actually work.",
+        "content_position": "center_right",
+        "content_width": 350,
+        "gradient_strength": 90,
+        "center_overlay_opacity": 40,
+        "section_padding_top": 40,
+        "section_padding_bottom": 80,
+        "mobile_padding_top": 24,
+        "mobile_padding_bottom": 32
+      }
+    },
+    "video_columns_gXCrWY": {
+      "type": "video-columns",
+      "blocks": {
+        "video_AQyTrG": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/tolstoy_3cb8732b-25f5-4007-b49c-adee6a768d0d.webm",
+            "button_text": "Shop Now",
+            "button_link": "shopify://products/collapsible-dog-crate"
+          }
+        },
+        "video_DY9PWT": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/tolstoy_299d145d-5870-4206-aa5d-23a2a7e5ecaa.webm",
+            "button_text": "Shop Now",
+            "button_link": "shopify://products/high-anxiety-crate-xl"
+          }
+        },
+        "video_PkPYTA": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/tolstoy_345bbdc2-d4bf-49c1-8227-5c1e3f539f62.webm",
+            "button_text": "Shop Now",
+            "button_link": "shopify://products/high-anxiety-crate-xl"
+          }
+        },
+        "video_wKiKxf": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/tolstoy_96abd73d-a88d-40fb-b83c-82667b51da03.webm",
+            "button_text": "Shop Now",
+            "button_link": "shopify://products/collapsible-dog-crate"
+          }
+        }
+      },
+      "block_order": [
+        "video_AQyTrG",
+        "video_DY9PWT",
+        "video_PkPYTA",
+        "video_wKiKxf"
+      ],
+      "name": "Video Columns",
+      "settings": {
+        "heading": "Relief for Them. Convenience for You.",
+        "subheading": "Watch real pet parents show how both our High-Anxiety and Collapsible Crates help anxious dogs settle — whether at home or on the go.",
+        "section_padding_top": 64,
+        "section_padding_bottom": 64,
+        "mobile_padding_top": 32,
+        "mobile_padding_bottom": 32
+      }
+    },
+    "dual_image_with_text_icons_RiXYW4": {
+      "type": "dual-image-with-text-icons",
+      "blocks": {
+        "icon_ckTiyt": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify://shop_images/calendar-new.svg",
+            "label": "30-Day Trial"
+          }
+        },
+        "icon_3fJijT": {
+          "type": "icon",
+          "settings": {
+            "icon": "shopify://shop_images/lifetime-guarantee-white.svg",
+            "label": "Lifetime Warranty"
+          }
+        }
+      },
+      "block_order": [
+        "icon_ckTiyt",
+        "icon_3fJijT"
+      ],
+      "name": "Dual Image Text Icons",
+      "settings": {
+        "layout": "image_left",
+        "image_1": "shopify://shop_images/white-collapsible-mid-collapse-studio-setting.jpg",
+        "image_1_position": "center",
+        "image_2": "shopify://shop_images/white-high-anxiety-studio-setting_-_Edited.png",
+        "image_2_position": "center",
+        "heading": "Two Crates. One Purpose: A Safer, Calmer Dog.",
+        "text": "Both of our crates are designed to support anxious dogs with a space that feels secure, familiar, and comforting — whether they're at home or on the move. A calmer dog starts with a place that truly feels like theirs",
+        "section_padding_top": 80,
+        "section_padding_bottom": 80,
+        "mobile_padding_top": 32,
+        "mobile_padding_bottom": 32
+      }
+    },
+    "testimonial_wall_ii4hPx": {
+      "type": "testimonial-wall",
+      "blocks": {
+        "video_nJnqqL": {
+          "type": "video",
+          "settings": {
+            "column": 1,
+            "cover_image": "shopify://shop_images/CleanShot_2024-08-13_at_11.13.27.png",
+            "video": "shopify://files/videos/jculll.mp4",
+            "author": "JCULLL",
+            "description": "No more getting out of the crate for my houdini hound!"
+          }
+        },
+        "social_post_CMTJFB": {
+          "type": "social-post",
+          "settings": {
+            "column": 1,
+            "author_image": "shopify://shop_images/jadethesablegsd.jpg",
+            "author": "Jade the Sable GSD",
+            "handle": "@jadethesablegsd",
+            "verification_enabled": true,
+            "text": "<p>🐾❤️ As a GSD mom, I prioritize bloat prevention! I crate my fur babies after meals to reduce the risk of this potentially deadly condition. <a href=\"https://www.instagram.com/impactdogcrates/\">@impactdogcrates </a>top notch crates keep them safe & comfy!</p>"
+          }
+        },
+        "social_post_kgWNVV": {
+          "type": "social-post",
+          "settings": {
+            "column": 2,
+            "author_image": "shopify://shop_images/aquacanine.jpg",
+            "author": "Aqua Canine",
+            "handle": "@aquacanine_",
+            "verification_enabled": true,
+            "text": "<p>At first glance this crate is aesthetically pleasing but it doesn’t stop there, extremely durable and secure but lightweight makes it perfect to easily move around.</p>"
+          }
+        },
+        "video_9DTkhN": {
+          "type": "video",
+          "settings": {
+            "column": 2,
+            "cover_image": "shopify://shop_images/CleanShot_2024-09-17_at_11.29.17.png",
+            "video": "shopify://files/videos/TL video Compressed.mp4",
+            "author": "Travis Lee",
+            "description": "This dog crate gives us freedom and not fear! Thank you Impact!"
+          }
+        },
+        "video_gRnKqz": {
+          "type": "video",
+          "settings": {
+            "column": 3,
+            "cover_image": "shopify://shop_images/SA700945.webp",
+            "video": "shopify://files/videos/Tom Davis.mp4",
+            "author": "Tom Davis",
+            "description": "If sturdy and safe means jail cell, then lock me up fam"
+          }
+        },
+        "social_post_CtRmb4": {
+          "type": "social-post",
+          "settings": {
+            "column": 3,
+            "author_image": "shopify://shop_images/kotaspen.jpg",
+            "author": "Marissa | Kota + Aspen",
+            "handle": "@kotaspen",
+            "verification_enabled": true,
+            "text": "<p>My impact crates are my most used tool by far, especially when managing multiple dogs, client dogs, or my own dogs in the house. Sometimes training certain behaviors isn’t an option at an exact moment, due to time, ability, etc, and crating can be a helpful tool to keep your dog safe while you work through behaviors separately!</p>"
+          }
+        },
+        "social_post_9THxG7": {
+          "type": "social-post",
+          "settings": {
+            "column": 4,
+            "author_image": "shopify://shop_images/willatherton.jpg",
+            "author": "Will Atherton",
+            "handle": "@iamwillatherton",
+            "verification_enabled": true,
+            "text": "<p>Crate training has always been and will always be a fundamental and mandatory part of my training system - like loose lead walking it’s something I do with 100% of the dogs I work with, no exceptions. I think the benefits are that huge. So that means I’ve crate trained countless dogs myself and used every type of crate on the market, and hands down by far the best crate I’ve ever used is <a href=\"https://www.instagram.com/impactdogcrates/\" target=\"_blank\">@impactdogcrates</a> </p>"
+          }
+        },
+        "video_GikAAd": {
+          "type": "video",
+          "settings": {
+            "column": 4,
+            "cover_image": "shopify://shop_images/CleanShot_2024-08-13_at_10.43.32_2x_1076d995-d713-4142-abc5-dbbffaf0f801.png",
+            "video": "shopify://files/videos/Cane Corso.mp4",
+            "author": "Elektra",
+            "description": "We found the PERFECT travel crate!"
+          }
+        }
+      },
+      "block_order": [
+        "video_nJnqqL",
+        "social_post_CMTJFB",
+        "social_post_kgWNVV",
+        "video_9DTkhN",
+        "video_gRnKqz",
+        "social_post_CtRmb4",
+        "social_post_9THxG7",
+        "video_GikAAd"
+      ],
+      "settings": {
+        "header": "Designed for Dogs Who Deserve the Best",
+        "heading_size": "h2",
+        "btn_text": "View More Reviews",
+        "btn_url": "shopify://pages/reviews",
+        "transparency_enabled": true,
+        "reveal_threshold": 0.2,
+        "stagger_delay": 100
+      }
+    }
+  },
+  "order": [
+    "page",
+    "image_banner_EJBF6T",
+    "split_image_stats_Mnj8pL",
+    "before_after_images_v2_fwT7e4",
+    "image_text_badges_wpzgeQ",
+    "testimonial_slides_FbtA3A",
+    "image_banner_minimal_naiEcX",
+    "video_columns_gXCrWY",
+    "dual_image_with_text_icons_RiXYW4",
+    "testimonial_wall_ii4hPx"
+  ]
+}

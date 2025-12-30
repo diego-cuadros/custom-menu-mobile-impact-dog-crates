@@ -1,0 +1,482 @@
+<div id="shopify-section-{{ section.id }}" class="why-impact__container">
+    <div class="why-impact__main-title">
+        <h2 class="{{ section.settings.heading_size }}">{{ section.settings.title }} <span>{{ section.settings.second_title }}</span></h2>
+    </div>
+    {% if section.settings.crate_selector_title_1 != blank %}
+        <div class="toggle-container">
+            <span class="crate-toggle-btn active" data-slide-name="{{ section.settings.crate_selector_title_1 }}">
+                {{ section.settings.crate_selector_title_1 }}
+            </span>
+            <span class="crate-toggle-btn" data-slide-name="{{ section.settings.crate_selector_title_2 }}">
+                {{ section.settings.crate_selector_title_2 }}
+            </span>
+        </div>
+    {% endif %}
+    {% for block in section.blocks %}
+        <div class="why-impact__wrapper{% if forloop.first %} active{% else %} hidden{% endif %}" data-block="{{ forloop.index }}" data-slide-name="{{ block.settings.slide_name }}">
+            <div class="why-impact__content-container">
+                <div class="why-impact__content-copy">
+                    <ul>
+                        <li>
+                            <span class="why-impact__icon">{{ block.settings.custom_icon_1 }}</span>
+                            <h4>{{ block.settings.title_1 }}</h4>
+                            <p>{{ block.settings.text_1 }}</p>
+                        </li>
+                        <li>
+                            <span class="why-impact__icon">{{ block.settings.custom_icon_2 }}</span>
+                            <h4>{{ block.settings.title_2 }}</h4>
+                            <p>{{ block.settings.text_2 }}</p>
+                        </li>
+                    </ul>
+
+                    <ul>
+                        <li>
+                            <span class="why-impact__icon">{{ block.settings.custom_icon_3 }}</span>
+                            <h4>{{ block.settings.title_3 }}</h4>
+                            <p>{{ block.settings.text_3 }}</p>
+                        </li>
+                        <li>
+                            <span class="why-impact__icon">{{ block.settings.custom_icon_4 }}</span>
+                            <h4>{{ block.settings.title_4 }}</h4>
+                            <p>{{ block.settings.text_4 }}</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="why-impact__image-container">
+                {{ block.settings.image | image_url: width: 600 | image_tag:
+                    widths: "240,360,480,600",
+                    sizes: "(max-width: 767px) 100vw, (max-width: 991px) 80vw, 475px",
+                    loading: "lazy",
+                    fetchpriority: "low", 
+                    alt: block.settings.image.alt,
+                    class: "why-impact__image"
+                }}
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const toggleButtons = document.querySelectorAll(".crate-toggle-btn");
+    const blocks = document.querySelectorAll(".why-impact__wrapper");
+
+    toggleButtons.forEach(button => {
+        button.addEventListener("click", function () {
+            const selectedSlideName = this.getAttribute("data-slide-name");
+
+            blocks.forEach(block => {
+                if (block.getAttribute("data-slide-name") === selectedSlideName) {
+                    block.classList.add("active");
+                    block.classList.remove("hidden");
+                } else {
+                    block.classList.remove("active");
+                    block.classList.add("hidden");
+                }
+            });
+
+            toggleButtons.forEach(btn => btn.classList.remove("active"));
+            this.classList.add("active");
+        });
+    });
+});
+</script>
+
+{% style %}
+#shopify-section-{{ section.id }}{
+    color: {{ section.settings.text_color }};
+}
+.why-impact__container {
+    max-width: 1440px;
+    margin: 0 auto;
+    overflow: hidden;
+    padding: 48px 15px;
+}
+.why-impact__main-title {
+    padding-bottom: 24px;
+}
+.why-impact__main-title h2 {
+    font-weight: 800;
+}
+.why-impact__main-title span {
+    font-weight: 800;
+    color: #757575;
+}
+.why-impact__wrapper {
+    background-color: {{ section.settings.background_color }};
+    padding: 48px;
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    border-radius: 4px;
+    height: auto;
+    overflow: hidden;
+}
+.why-impact__wrapper.hidden {
+    display: none;
+}
+.why-impact__wrapper.active {
+    display: flex;
+}
+.why-impact__content-container {
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    padding: 0 48px;
+    order: 2;
+}
+.why-impact__content-copy {
+    display: flex;
+    padding: 0;
+    justify-content: space-between;
+    height: 100%;
+    width: 100%;
+}
+.why-impact__content-copy ul {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    max-width: 25%;
+    padding: 0 24px;
+    align-items: center;
+    align-self: stretch;
+    flex: 1 0 0;
+    text-align: left;
+    list-style: none none;
+}
+.why-impact__content-copy li {}
+.why-impact__content-copy li:first-child {
+    margin-bottom: 40px;
+}
+.why-impact__content-copy li:last-child {
+    margin-top: 40px;
+}
+span.why-impact__icon {
+    font-size: 24px;
+}
+.why-impact__content-copy h4 {
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+.why-impact__content-copy p {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+.why-impact__image-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50%;
+    max-width: 475px;
+    height: auto;
+    order: 1;
+}
+.why-impact__image-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    aspect-ratio: 1 / 1;
+}
+.toggle-container {
+    padding-top: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+}
+span.crate-toggle-btn {
+    font-size: 24px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #757575;
+    cursor: pointer;
+}
+span.crate-toggle-btn.active {
+    color: #23272A;
+    font-weight: 700;
+}
+
+@media (max-width: 991px) {
+    .why-impact__container {
+        padding: 48px 0;
+        width: calc(100% - 30px);
+    }
+    .why-impact__wrapper {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 24px 16px;
+    }
+    .why-impact__image-container {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        width: 100%;
+        max-width: 400px;
+        margin-bottom: 32px;
+        order: 1;
+    }
+    .why-impact__content-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 0;
+        order: 2;
+    }
+    .why-impact__content-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 80%;
+        padding: 0;
+    }
+    .why-impact__content-copy ul {
+        max-width: 100%;
+        text-align: left;
+        align-items: flex-start;
+        padding: 0;
+        margin-top: 32px;
+        margin-bottom: 0;
+    }
+    .why-impact__content-copy li:first-child {
+        margin-bottom: 16px;
+    } 
+    .why-impact__content-copy li:last-child {
+        margin-top: 16px;
+    }
+}
+@media (max-width: 767px) {
+    .why-impact__content-copy {
+        width: 100%;
+    }
+    span.why-impact__icon {
+        font-size: 18px;
+    }
+    .why-impact__content-copy h4 {
+        font-size: 18px;
+    }
+    .why-impact__content-copy p {
+        font-size: 14px;
+    }
+    span.crate-toggle-btn {
+        font-size: 18px;
+    }
+}
+
+{% endstyle %}
+
+{% schema %}
+    {
+        "name": "Why Impact",
+        "settings": [
+            {
+                "type": "color",
+                "id": "background_color",
+                "label": "Background Color",
+                "default": "#F2F2F2"
+            },
+            {
+                "type": "color",
+                "id": "text_color",
+                "label": "Text Color",
+                "default": "#23272A"
+            }, 
+            {
+                "type": "text",
+                "id": "title",
+                "label": "Title",
+                "default": "Why Impact?"
+            },
+            {
+                "type": "text",
+                "id": "second_title",
+                "label": "Second Title",
+                "default": "Engineered for Safety. Trusted for Life."
+            },
+            {
+                "type": "select",
+                "id": "heading_size",
+                "label": "Heading Size",
+                "options": [
+                    {
+                        "value": "display1",
+                        "label": "t:sections.general_section_settings.display_size_1_option"
+                    },
+                    {
+                        "value": "display2",
+                        "label": "t:sections.general_section_settings.display_size_2_option"
+                    },
+                    {
+                        "value": "display3",
+                        "label": "t:sections.general_section_settings.display_size_3_option"
+                    },
+                    {
+                        "value": "h1",
+                        "label": "t:sections.general_section_settings.heading_size_1_option"
+                    },
+                    {
+                        "value": "h2",
+                        "label": "t:sections.general_section_settings.heading_size_2_option"
+                    },
+                    {
+                        "value": "h3",
+                        "label": "t:sections.general_section_settings.heading_size_3_option"
+                    },
+                    {
+                        "value": "h4",
+                        "label": "t:sections.general_section_settings.heading_size_4_option"
+                    },
+                    {
+                        "value": "h5",
+                        "label": "t:sections.general_section_settings.heading_size_5_option"
+                    },
+                    {
+                        "value": "h6",
+                        "label": "t:sections.general_section_settings.heading_size_6_option"
+                    },
+                    {
+                        "value": "caption1",
+                        "label": "t:sections.general_section_settings.caption_size_1_option"
+                    },
+                    {
+                        "value": "caption2",
+                        "label": "t:sections.general_section_settings.caption_size_2_option"
+                    },
+                    {
+                        "value": "caption3",
+                        "label": "t:sections.general_section_settings.caption_size_3_option"
+                    }
+                ],
+                    "default": "h5"
+            },
+            {
+                "type": "text",
+                "id": "crate_selector_title_1",
+                "label": "Crate Selector Title 1",
+                "default": "High Anxiety",
+                "info": "This setting needs to match the Slide Name that it will switch to"
+            },
+            {
+                "type": "text",
+                "id": "crate_selector_title_2",
+                "label": "Crate Selector Title 2",
+                "default": "Collapsible",
+                "info": "This setting needs to match the Slide Name that it will switch to"
+            }
+        ],
+        "blocks": [
+            {
+                "type": "slide",
+                "name": "Featured Crate",
+                "settings": [
+                    {
+                        "type": "text",
+                        "id": "slide_name",
+                        "label": "Slide Name",
+                        "default": "High Anxiety",
+                        "info": "This setting is solely used for the toggle and how to toggle between slides. It needs to match the Crate Selector Title"
+                    },
+                    {
+                        "type": "image_picker",
+                        "id": "image",
+                        "label": "image"
+                    },
+                    {
+                        "type": "html",
+                        "id": "custom_icon_1",
+                        "label": "Custom Icon 1 (HTML)"
+                    },
+                    {
+                        "type": "text",
+                        "id": "title_1",
+                        "label": "Title 1",
+                        "default": "Superior Durability"
+                    },
+                    {
+                        "type": "textarea",
+                        "id": "text_1",
+                        "label": "Text 1",
+                        "default": "Dog Crates constructed from high-grade aluminum making them more durable than plastic & wire alternatives"
+                    },
+                    {
+                        "type": "html",
+                        "id": "custom_icon_2",
+                        "label": "Custom Icon 2 (HTML)"
+                    },
+                    {
+                        "type": "text",
+                        "id": "title_2",
+                        "label": "Title 2",
+                        "default": "Escape Proof Design"
+                    },
+                    {
+                        "type": "textarea",
+                        "id": "text_2",
+                        "label": "Text 2",
+                        "default": "The High Anxiety Crate is perfect for anxious dogs, ensuring safety with a Lifetime Dog Damage Guarantee."
+                    },
+                    {
+                        "type": "html",
+                        "id": "custom_icon_3",
+                        "label": "Custom Icon 3 (HTML)"
+                    },
+                    {
+                        "type": "text",
+                        "id": "title_3",
+                        "label": "Title 3",
+                        "default": "Professional Trust"
+                    },
+                    {
+                        "type": "textarea",
+                        "id": "text_3",
+                        "label": "Text 3",
+                        "default": "Trusted by law enforcement, trainers, search and rescue teams, and shelters worldwide."
+                    },
+                    {
+                        "type": "html",
+                        "id": "custom_icon_4",
+                        "label": "Custom Icon 4 (HTML)"
+                    },
+                    {
+                        "type": "text",
+                        "id": "title_4",
+                        "label": "Title 4",
+                        "default": "Lifetime Investment"
+                    },
+                    {
+                        "type": "textarea",
+                        "id": "text_4",
+                        "label": "Text 4",
+                        "default": "Impact Offers long-lasting solutions with a dog damage guarantee, making it a premium but a worthwhile investment."
+                    }
+                ]
+            }
+        ],
+        "presets": [
+            {
+                "name": "Why Impact",
+                "blocks": [
+                    {
+                        "type": "slide"
+                    },
+                    {
+                        "type": "slide"
+                    }
+                ]
+            }
+        ]
+    }
+    {% endschema %}

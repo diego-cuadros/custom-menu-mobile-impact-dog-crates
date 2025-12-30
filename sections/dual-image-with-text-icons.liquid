@@ -1,0 +1,533 @@
+{%- liquid
+  assign options = section.settings
+  
+  assign image_1 = options.image_1
+  assign image_1_position = options.image_1_position
+  assign image_2 = options.image_2
+  assign image_2_position = options.image_2_position
+  assign heading = options.heading
+  assign text = options.text
+  assign layout = options.layout
+  
+  assign section_padding_top = options.section_padding_top
+  assign section_padding_bottom = options.section_padding_bottom
+  assign mobile_padding_top = options.mobile_padding_top
+  assign mobile_padding_bottom = options.mobile_padding_bottom
+-%}
+
+<section class="dual-image-text-icons-{{ section.id }}">
+  <div class="dual-image-text-icons__container{% if layout == 'image_right' %} dual-image-text-icons__container--reverse{% endif %}">
+    {%- comment -%} Dual Images {%- endcomment -%}
+    <div class="dual-image-text-icons__images">
+      <div class="dual-image-text-icons__image-wrapper{% unless image_1 %} dual-image-text-icons__image--placeholder{% endunless %}">
+        {%- if image_1 -%}
+          <img
+            src="{{ image_1 | image_url: width: 800 }}"
+            srcset="{{ image_1 | image_url: width: 400 }} 400w,
+                    {{ image_1 | image_url: width: 600 }} 600w,
+                    {{ image_1 | image_url: width: 800 }} 800w"
+            sizes="(max-width: 991px) calc(50vw - 19px), 346px"
+            alt="{{ heading | escape }}"
+            loading="lazy"
+            class="dual-image-text-icons__image"
+            style="object-position: center {{ image_1_position }};"
+          >
+        {%- else -%}
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 16L8.586 11.414C9.367 10.633 10.633 10.633 11.414 11.414L16 16M14 14L15.586 12.414C16.367 11.633 17.633 11.633 18.414 12.414L20 14M14 8H14.01M6 20H18C19.105 20 20 19.105 20 18V6C20 4.895 19.105 4 18 4H6C4.895 4 4 4.895 4 6V18C4 19.105 4.895 20 6 20Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        {%- endif -%}
+      </div>
+
+      <div class="dual-image-text-icons__image-wrapper{% unless image_2 %} dual-image-text-icons__image--placeholder{% endunless %}">
+        {%- if image_2 -%}
+          <img
+            src="{{ image_2 | image_url: width: 800 }}"
+            srcset="{{ image_2 | image_url: width: 400 }} 400w,
+                    {{ image_2 | image_url: width: 600 }} 600w,
+                    {{ image_2 | image_url: width: 800 }} 800w"
+            sizes="(max-width: 991px) calc(50vw - 19px), 346px"
+            alt="{{ heading | escape }}"
+            loading="lazy"
+            class="dual-image-text-icons__image"
+            style="object-position: center {{ image_2_position }};"
+          >
+        {%- else -%}
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 16L8.586 11.414C9.367 10.633 10.633 10.633 11.414 11.414L16 16M14 14L15.586 12.414C16.367 11.633 17.633 11.633 18.414 12.414L20 14M14 8H14.01M6 20H18C19.105 20 20 19.105 20 18V6C20 4.895 19.105 4 18 4H6C4.895 4 4 4.895 4 6V18C4 19.105 4.895 20 6 20Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- comment -%} Content {%- endcomment -%}
+    <div class="dual-image-text-icons__content">
+      <div class="dual-image-text-icons__text-block">
+        {%- if heading != blank -%}
+          <h2 class="dual-image-text-icons__heading">{{ heading }}</h2>
+        {%- endif -%}
+
+        {%- if text != blank -%}
+          <p class="dual-image-text-icons__text">{{ text }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="dual-image-text-icons__icons">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign icon = block.settings.icon
+              assign label = block.settings.label
+            -%}
+
+            <div class="dual-image-text-icons__icon-item" {{ block.shopify_attributes }}>
+              <div class="dual-image-text-icons__icon-circle">
+                {%- if icon != blank -%}
+                  <img 
+                    src="{{ icon | image_url: width: 64 }}"
+                    alt="{{ label | escape }}"
+                    loading="lazy"
+                  >
+                {%- else -%}
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                {%- endif -%}
+              </div>
+              {%- if label != blank -%}
+                <span class="dual-image-text-icons__icon-label">{{ label }}</span>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% style %}
+/* ==========================================================================
+   Dual Image with Text Icons
+   ========================================================================== */
+
+.dual-image-text-icons-{{ section.id }} {
+  background-color: #ffffff;
+  padding: {{ section_padding_top }}px 15px {{ section_padding_bottom }}px;
+}
+
+.dual-image-text-icons__container {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  gap: 80px;
+  align-items: center;
+}
+
+.dual-image-text-icons__container--reverse {
+  flex-direction: row-reverse;
+}
+
+/* Images Section */
+.dual-image-text-icons__images {
+  display: flex;
+  gap: 8px;
+  width: 700px;
+  height: 550px;
+  flex-shrink: 0;
+}
+
+.dual-image-text-icons__image-wrapper {
+  flex: 1;
+  height: 100%;
+  background-color: #23272A;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.dual-image-text-icons__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dual-image-text-icons__image--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dual-image-text-icons__image--placeholder svg {
+  width: 48px;
+  height: 48px;
+  color: #ffffff;
+  opacity: 0.3;
+}
+
+/* Content Section */
+.dual-image-text-icons__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.dual-image-text-icons__text-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+}
+
+.dual-image-text-icons__heading {
+  font-size: 32px;
+  font-weight: 800;
+  color: #23272A;
+  text-transform: uppercase;
+  letter-spacing: -0.64px;
+  line-height: 1.2;
+  opacity: 0.96;
+  margin: 0;
+}
+
+.dual-image-text-icons__text {
+  font-size: 16px;
+  font-weight: 400;
+  color: #23272A;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Icons Row */
+.dual-image-text-icons__icons {
+  display: flex;
+  gap: 24px;
+  width: 100%;
+}
+
+.dual-image-text-icons__icon-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+}
+
+.dual-image-text-icons__icon-circle {
+  width: 64px;
+  height: 64px;
+  background-color: #23272A;
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dual-image-text-icons__icon-circle img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.dual-image-text-icons__icon-circle svg {
+  width: 32px;
+  height: 32px;
+  color: #ffffff;
+}
+
+.dual-image-text-icons__icon-label {
+  font-size: 18px;
+  font-weight: 700;
+  color: #23272A;
+  text-transform: uppercase;
+  line-height: 1.34;
+  opacity: 0.96;
+}
+
+/* ==========================================================================
+   Tablet Styles (max-width: 1200px)
+   ========================================================================== */
+
+@media screen and (max-width: 1200px) {
+  .dual-image-text-icons__container {
+    gap: 48px;
+  }
+
+  .dual-image-text-icons__images {
+    width: 50%;
+    height: 450px;
+  }
+
+  .dual-image-text-icons__heading {
+    font-size: 28px;
+  }
+
+  .dual-image-text-icons__icon-label {
+    font-size: 18px;
+  }
+}
+
+/* ==========================================================================
+   Mobile Styles (max-width: 991px)
+   ========================================================================== */
+
+@media screen and (max-width: 991px) {
+  .dual-image-text-icons-{{ section.id }} {
+    padding: {{ mobile_padding_top }}px 15px {{ mobile_padding_bottom }}px;
+  }
+
+  .dual-image-text-icons__container,
+  .dual-image-text-icons__container--reverse {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .dual-image-text-icons__images {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1.2;
+  }
+
+  .dual-image-text-icons__content {
+    gap: 24px;
+  }
+
+  .dual-image-text-icons__heading {
+    font-size: 28px;
+  }
+
+  .dual-image-text-icons__text {
+    font-size: 15px;
+  }
+
+  .dual-image-text-icons__icons {
+    gap: 16px;
+  }
+
+  .dual-image-text-icons__icon-circle {
+    width: 56px;
+    height: 56px;
+  }
+
+  .dual-image-text-icons__icon-circle img,
+  .dual-image-text-icons__icon-circle svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .dual-image-text-icons__icon-label {
+    font-size: 16px;
+  }
+}
+
+/* ==========================================================================
+   Small Mobile Styles (max-width: 575px)
+   ========================================================================== */
+
+@media screen and (max-width: 575px) {
+  .dual-image-text-icons__heading {
+    font-size: 24px;
+  }
+
+  .dual-image-text-icons__icon-circle {
+    width: 48px;
+    height: 48px;
+  }
+
+  .dual-image-text-icons__icon-circle img,
+  .dual-image-text-icons__icon-circle svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .dual-image-text-icons__icon-label {
+    font-size: 14px;
+  }
+}
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Dual Image Text Icons",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "image_left",
+          "label": "Images left, text right"
+        },
+        {
+          "value": "image_right",
+          "label": "Images right, text left"
+        }
+      ],
+      "default": "image_left"
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "First image"
+    },
+    {
+      "type": "select",
+      "id": "image_1_position",
+      "label": "First image vertical position",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Second image"
+    },
+    {
+      "type": "select",
+      "id": "image_2_position",
+      "label": "Second image vertical position",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Two Crates. One Purpose: A Safer, Calmer Dog."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Both of our crates are designed to support anxious dogs with a space that feels secure, familiar, and comforting — whether they're at home or on the move. A calmer dog starts with a place that truly feels like theirs"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 80,
+      "unit": "px",
+      "label": "Desktop padding top"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 80,
+      "unit": "px",
+      "label": "Desktop padding bottom"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "default": 32,
+      "unit": "px",
+      "label": "Mobile padding top"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "default": 32,
+      "unit": "px",
+      "label": "Mobile padding bottom"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "icon",
+      "name": "Icon Badge",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon",
+          "info": "Upload a white icon image (PNG with transparency recommended)"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "30-Day Trial"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dual Image Text Icons",
+      "blocks": [
+        {
+          "type": "icon",
+          "settings": {
+            "label": "30-Day Trial"
+          }
+        },
+        {
+          "type": "icon",
+          "settings": {
+            "label": "Lifetime Warranty"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,677 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "video_banner_NJWK7C": {
+      "type": "video-banner",
+      "settings": {
+        "color_scheme": "custom-1",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_ratio": 0.3,
+        "mobile_ratio": 0.8,
+        "shopify_video": "shopify://files/videos/Stationary Callout FInal - Horizontal - Compressed.mp4",
+        "youtube_or_vimeo_video": "",
+        "video_alt_text": "",
+        "enable_autoplay": true,
+        "enable_controls": true,
+        "enable_looping": true,
+        "mute_video": true,
+        "cover_image": "shopify://shop_images/A7404323-Enhanced-NR.jpg",
+        "desktop_overlay_opacity": 25,
+        "mobile_overlay_opacity": 30,
+        "subheading": "",
+        "heading": "Stationary Crate",
+        "heading_size": "display3",
+        "text": "<p>STURDY. VERSATILE. RELIABLE.</p>",
+        "body_size": "body2",
+        "desktop_content_position": "bottom-center",
+        "desktop_content_align": "center",
+        "content_width": 1000,
+        "content_spacing": 116,
+        "mobile_content_position": "center",
+        "mobile_content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 15,
+        "section_spacing_bottom": 25
+      }
+    },
+    "rich_text_HecT9M": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_UcRNY8": {
+          "type": "heading",
+          "settings": {
+            "title": "Stationary Dog Crate",
+            "heading_size": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "heading_UcRNY8"
+      ],
+      "custom_css": [
+        ".rich-text__outer-container.section-template--16632501993517__rich_text_HecT9M.container--with-aside-paddings .rich-text__container--with-aside-spacing {padding: 0;}"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "page-width",
+        "content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
+      }
+    },
+    "custom_liquid_8zPCDU": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "custom_liquid": "<div class=\"okendo-custom-star\" data-oke-star-rating data-oke-reviews-product-id=\"shopify-4258793488429\"></div>",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 5
+      }
+    },
+    "custom_liquid_K3wkEm": {
+      "type": "custom-liquid",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "custom_liquid": "{% render 'okendo-custom-star-rating' %}",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 5
+      }
+    },
+    "rich_text_nG4i8t": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_zntjrk": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "title": "The Perfect Fit",
+            "heading_size": "h2"
+          }
+        },
+        "text_3gGVH6": {
+          "type": "text",
+          "settings": {
+            "text": "<p>WINTER SALE - 30% OFF!</p>",
+            "text_2": "",
+            "text_3": "",
+            "body_size": "body3"
+          }
+        },
+        "buttons_RK7Uew": {
+          "type": "buttons",
+          "settings": {
+            "btn_text": "Buy Now",
+            "btn_url": "shopify://products/stationary-dog-crate",
+            "custom_cta_url": "",
+            "custom_cta_onClick": "window.dgchat.methods.launchWidget(); return false;",
+            "custom_cta_text": "Take the Quiz",
+            "btn_style": "solid",
+            "extra_btn_text": "",
+            "extra_btn_url": "",
+            "extra_btn_style": "solid"
+          }
+        },
+        "caption_DK4EmB": {
+          "type": "caption",
+          "settings": {
+            "caption": "Ships in 24 hours | Orders Over $1,000 Ship Free"
+          }
+        }
+      },
+      "block_order": [
+        "heading_zntjrk",
+        "text_3gGVH6",
+        "buttons_RK7Uew",
+        "caption_DK4EmB"
+      ],
+      "custom_css": [
+        ".rich-text__caption,.rich-text__heading,.rich-text__text-wrapper {margin: 0;}",
+        ".rich-text__btns,.rich-text__timer-wrapper {margin: 1.2rem 0;}",
+        ".rich-text__container--with-aside-spacing {padding: 0 2rem 2rem;}"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "page-width",
+        "content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
+      }
+    },
+    "icon_section_AEDhzY": {
+      "type": "icon-section",
+      "blocks": {
+        "logo_image_EQJmg6": {
+          "type": "logo_image",
+          "settings": {
+            "custom_icon": "<i class=\"fa-kit fa-lifetime-guarantee-fill1-wght400-grad200-opsz24 fa-fw\"></i>",
+            "title": "Lifetime Warranty"
+          }
+        },
+        "logo_image_Lb4yR3": {
+          "type": "logo_image",
+          "settings": {
+            "custom_icon": "<i class=\"fa-kit fa-star-fill1-wght400-grad200-opsz24\"></i>",
+            "title": "7K+ 5-star Reviews"
+          }
+        },
+        "logo_image_ymV3iz": {
+          "type": "logo_image",
+          "settings": {
+            "custom_icon": "<i class=\"fa-kit fa-24-hour-shipping\"></i>",
+            "title": "Ships in 24 Hours"
+          }
+        },
+        "logo_image_CD8mJp": {
+          "type": "logo_image",
+          "settings": {
+            "custom_icon": "<i class=\"fa-kit fa-flexible-financing-fill1-wght400-grad200-opsz24\"></i>",
+            "title": "As low as $32/mo"
+          }
+        }
+      },
+      "block_order": [
+        "logo_image_EQJmg6",
+        "logo_image_Lb4yR3",
+        "logo_image_ymV3iz",
+        "logo_image_CD8mJp"
+      ],
+      "settings": {
+        "background_color": "",
+        "text_color": "#23272a",
+        "icon_color": "#23272a",
+        "space_around": true,
+        "enable_max_width": false,
+        "title": ""
+      }
+    },
+    "rich_text_JgFCPf": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_rGHAHE": {
+          "type": "heading",
+          "settings": {
+            "title": "The Perfect Fit",
+            "heading_size": "h3"
+          }
+        },
+        "text_yJLyqD": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<p>Strengthen the bond with your dog using the Stationary Dog Crate, a budget-friendly solution that offers durability and versatility for all breeds, ensuring a secure and loving environment.</p>",
+            "text_2": "",
+            "text_3": "",
+            "body_size": "body3"
+          }
+        },
+        "buttons_mEkf7G": {
+          "type": "buttons",
+          "disabled": true,
+          "settings": {
+            "btn_text": "Buy Now",
+            "btn_url": "shopify://products/stationary-dog-crate",
+            "custom_cta_url": "",
+            "custom_cta_onClick": "window.dgchat.methods.launchWidget(); return false;",
+            "custom_cta_text": "Take the Quiz",
+            "btn_style": "solid",
+            "extra_btn_text": "",
+            "extra_btn_url": "",
+            "extra_btn_style": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "heading_rGHAHE",
+        "text_yJLyqD",
+        "buttons_mEkf7G"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "large",
+        "content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
+      }
+    },
+    "multicolumn_Mfakmc": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_with_icon_Ew9xY7": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "discount-outline",
+            "custom_icon_image": "shopify://shop_images/lifetime-guarantee-fill1-wght400-grad200-opsz24.svg",
+            "custom_icon_html": "",
+            "icon_size": 64,
+            "title": "Peace of Mind",
+            "text": "<p>Lifetime Warranty</p>",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": ""
+          }
+        },
+        "column_with_icon_YhPtGW": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "discount-outline",
+            "custom_icon_image": "shopify://shop_images/iata-brackets-fill1-wght400-grad200-opsz24.svg",
+            "custom_icon_html": "",
+            "icon_size": 64,
+            "title": "Airline Approved",
+            "text": "",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": ""
+          }
+        },
+        "column_with_icon_dKqiDd": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "discount-outline",
+            "custom_icon_image": "shopify://shop_images/truck-fast-solid.svg",
+            "custom_icon_html": "",
+            "icon_size": 64,
+            "title": "Ships in 24 Hours",
+            "text": "",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": ""
+          }
+        },
+        "column_with_icon_x4YgqP": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "discount-outline",
+            "custom_icon_image": "shopify://shop_images/trusted-by-professionals-fill1-wght400-grad200-opsz24.svg",
+            "custom_icon_html": "",
+            "icon_size": 64,
+            "title": "Trusted By Professionals",
+            "text": "",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": ""
+          }
+        },
+        "column_with_icon_zHMQij": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "discount-outline",
+            "custom_icon_image": "shopify://shop_images/cloud-sun-rain-solid.svg",
+            "custom_icon_html": "",
+            "icon_size": 64,
+            "title": "Weather Resistant",
+            "text": "",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_with_icon_Ew9xY7",
+        "column_with_icon_YhPtGW",
+        "column_with_icon_dKqiDd",
+        "column_with_icon_x4YgqP",
+        "column_with_icon_zHMQij"
+      ],
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "color_scheme": "primary",
+        "container_size": "large",
+        "desktop_layout": "grid",
+        "mobile_layout": "carousel",
+        "title": "",
+        "heading_size": "h5",
+        "text": "",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "column_heading_size": "h7",
+        "column_body_size": "body4",
+        "column_alignment": "center",
+        "desktop_columns": 5,
+        "desktop_space_between_cards": 24,
+        "desktop_content_spacing": 24,
+        "mobile_space_between_cards": 16,
+        "mobile_content_spacing": 24,
+        "show_column_background": true,
+        "show_navigation_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 4,
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_j7xkjE": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_6eeGYH": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/best_crates_for_french_bulldogs.png"
+          }
+        },
+        "image_ANyJMH": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/woman_desert_dogs_white_stationary_collaspible.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_6eeGYH",
+        "image_ANyJMH"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_3_gray",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Unmatched Durability",
+        "heading_size": "h2",
+        "body": "<p>Our aluminum crates redefine durability, combining unmatched strength with a design that withstands the tests of travel and time, ensuring a safe and secure haven for pets.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "shopify://products/stationary-dog-crate",
+        "first_button_style": "link",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_Vhebgp": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_K7PP7d": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/A7404063.jpg"
+          }
+        },
+        "image_knnbEw": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/A7404285-Enhanced-NR.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_K7PP7d",
+        "image_knnbEw"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_3_gray",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Space Efficient & Versatile",
+        "heading_size": "h2",
+        "body": "<p>Our Stationary Crate ingeniously combines stackable functionality with an optional side door, making the most of your space while providing adaptable comfort and access for your pet.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "shopify://products/stationary-dog-crate",
+        "first_button_style": "link",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_bhfTF9": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_6pbNp7": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/smoke-ventilation.jpg"
+          }
+        },
+        "image_w93wtt": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/DSCF1775_compressed.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_6pbNp7",
+        "image_w93wtt"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_3_gray",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Cool Breeze Design",
+        "heading_size": "h2",
+        "body": "<p>Tailored for the tender-hearted adventurer, the Collapsible Crate merges resilient design with the gentle comfort of home, ensuring your pet's safety and coziness on every journey.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "shopify://products/stationary-dog-crate",
+        "first_button_style": "link",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_jP6piA": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_TMjzzy": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/wolf2.jpg"
+          }
+        },
+        "image_Cgp6GP": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/dachsund-bantam-1_cropped.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_TMjzzy",
+        "image_Cgp6GP"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_3_gray",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Sizes for All Breeds",
+        "heading_size": "h2",
+        "body": "<p>Whether you're the proud parent of a tiny terrier or a gentle giant, the Stationary Crate comes in sizes to comfortably fit every breed, ensuring your furry family member is snug, safe, and secure, no matter their size.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "shopify://products/stationary-dog-crate",
+        "first_button_style": "link",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "split_image_banner_JcHaMR": {
+      "type": "split-image-banner",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_ratio": 0.4,
+        "image_proportion": 50,
+        "content_wrapper_width": 30,
+        "desktop_left_img": "shopify://shop_images/Stationary-306-Enhanced-NR.jpg",
+        "desktop_right_img": "shopify://shop_images/Stationary-224-Enhanced-NR.jpg",
+        "caption": "",
+        "pre_header_text_size": 24,
+        "mobile_pre_header_text_size": 16,
+        "letter_spacing": 0,
+        "title": "Get Your Stationary Crate Today!",
+        "heading_size": "h2",
+        "text": "",
+        "body_size": "body3",
+        "content_max_width": 424,
+        "desktop_content_align": "center",
+        "mobile_content_align": "center",
+        "btn_text": "Buy Now",
+        "btn_url": "shopify://products/stationary-dog-crate",
+        "btn_style": "solid",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "rich_text_XCYFBc": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_nmxCCC": {
+          "type": "heading",
+          "settings": {
+            "title": "Reviews",
+            "heading_size": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "heading_nmxCCC"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "page-width",
+        "content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
+      }
+    },
+    "1712254019cc858b19": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_HeBcEj": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "stationary-dog-crate",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_HeBcEj"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "custom_liquid": "",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "page",
+    "video_banner_NJWK7C",
+    "rich_text_HecT9M",
+    "custom_liquid_8zPCDU",
+    "custom_liquid_K3wkEm",
+    "rich_text_nG4i8t",
+    "icon_section_AEDhzY",
+    "rich_text_JgFCPf",
+    "multicolumn_Mfakmc",
+    "images_with_text_j7xkjE",
+    "images_with_text_Vhebgp",
+    "images_with_text_bhfTF9",
+    "images_with_text_jP6piA",
+    "split_image_banner_JcHaMR",
+    "rich_text_XCYFBc",
+    "1712254019cc858b19"
+  ]
+}

@@ -1,0 +1,154 @@
+{%- liquid
+    assign options = block.settings
+    assign free_gift_promo_tag_text = options.free_gift_promo_tag_text
+    assign free_gift_product_title = options.free_gift_product_title
+    assign free_gift_product_price = options.free_gift_product_price
+    assign free_gift_product_price_new = options.free_gift_product_price_new
+    assign free_gift_info_text = options.free_gift_info_text
+    assign free_gift_image = options.free_gift_image
+    assign free_gift_inventory_text = options.free_gift_inventory_text
+    assign free_gift_savings_icon_enabled = options.free_gift_savings_icon_enabled
+    assign free_gift_savings_text = options.free_gift_savings_text
+    assign free_gift_promo_tag_text_color = options.free_gift_promo_tag_text_color
+    assign free_gift_promo_tag_background_color = options.free_gift_promo_tag_background_color
+    assign free_gift_product_price_new_color = options.free_gift_product_price_new_color
+    assign background_color = options.background_color
+    assign text_color = options.text_color
+    assign border_color = options.border_color
+-%}
+
+<div class="free-gift__container" {{ block.shopify_attributes }}>
+    <div class="free-gift__wrapper">
+        <div class="free-gift__txt-container">
+            <div class="free-gift__txt-wrapper">
+                <div class="free-gift__promo-tag">
+                    {{ free_gift_promo_tag_text }}
+                </div>
+                <div class="free-gift__product-title">
+                    <h5>{{ free_gift_product_title }}</h5>
+                </div>
+                <div class="free-gift__product-price">
+                    <span class="old-price">{{ free_gift_product_price }}</span>
+                    <span class="new-price">{{ free_gift_product_price_new }}</span>
+                </div>
+            </div>
+                <div class="free-gift__info-txt">
+                    {{ free_gift_info_text }}
+                </div>
+        </div>
+        <div class="free-gift__img-container">
+            <div class="free-gift__img-wrapper">
+                <img width="100%" height="100%" src="{{ free_gift_image | image_url: width: '150', height: '150' }}"
+                    alt="{{ free_gift_image.alt }}" />
+            </div>
+            <div class="free-gift__inventory-txt">
+                {{ free_gift_inventory_text }}
+            </div>
+        </div>
+    </div>
+    <div class="free-gift__savings">
+        <h6>{% if free_gift_savings_icon_enabled %}<i class="fa-kit fa-info-bubbler-icon"></i>{% endif %} {{ free_gift_savings_text }}</h6>
+    </div>
+</div>
+
+{%  style  %}
+.free-gift__container {
+    background-color: {{ background_color }};
+    color: {{ text_color }};
+    border: 2px solid {{ border_color }};
+    border-radius: 8px;
+}
+.free-gift__wrapper {
+    display: flex;
+    flex-direction: row;
+    padding: 12px;
+}
+.free-gift__txt-container {
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.free-gift__txt-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+.free-gift__promo-tag {
+    background-color: {{ free_gift_promo_tag_background_color }};
+    color: {{ free_gift_promo_tag_text_color }};
+    width: 170px;
+    text-align: center;
+    border-radius: 4px;
+    padding: 4px 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    /* box-shadow: 0 4px 8px #0b0b0b33; */
+}
+.free-gift__product-title {}
+.free-gift__product-title h5 {
+    padding-top: 4px;
+    line-height: 1.2;
+}
+.free-gift__product-price {}
+.free-gift__product-price .old-price {
+    text-decoration: line-through;
+    font-weight: 600;
+    font-size: 20px;
+}
+.free-gift__product-price .new-price {
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 24px;
+    color: {{ free_gift_product_price_new_color }}
+}
+.free-gift__info-txt {
+    font-size: 14px;
+    color: #757575;
+    font-weight: 600;
+    text-align: left;
+}
+.free-gift__img-container {
+    width: 30%;
+}
+.free-gift__img-wrapper img {
+    border-radius: 4px;
+}
+.free-gift__inventory-txt {
+    font-size: 14px;
+    color: #ED6A5A;
+    font-weight: 600;
+    text-align: center;
+}
+.free-gift__savings {
+    background-color: #23272A;
+    text-align: center;
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+    padding: 12px;
+}
+.free-gift__savings h6 {
+    color: #FCFCFF;
+    letter-spacing: 1px;
+    font-size: 18px;
+}
+
+@media(max-width: 589px) {
+    .free-gift__product-title h5 {
+        font-size: 20px;
+    }
+    .free-gift__product-price .old-price {
+        font-size: 16px;
+    }
+    .free-gift__product-price .new-price {
+        font-size: 18px;
+    }
+    .free-gift__info-txt, .free-gift__inventory-txt {
+        font-size: 12px;
+    }
+    .free-gift__savings h6 {
+        font-size: 16px;
+    }
+}
+
+{% endstyle %}

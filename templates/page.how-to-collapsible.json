@@ -1,0 +1,200 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "rich_text_mwNExC": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_8Vek3q": {
+          "type": "heading",
+          "settings": {
+            "title": "How to Setup Your Impact Dog Crates",
+            "heading_size": "display3"
+          }
+        }
+      },
+      "block_order": [
+        "heading_8Vek3q"
+      ],
+      "settings": {
+        "color_scheme": "custom-1",
+        "enable_background_around_container": false,
+        "container_size": "page-width",
+        "content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 64
+      }
+    },
+    "video_banner_hnDzG4": {
+      "type": "video-banner",
+      "settings": {
+        "color_scheme": "white",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_ratio": 0.5,
+        "mobile_ratio": 0.6,
+        "youtube_or_vimeo_video": "https://www.youtube.com/watch?v=ULjfl1uNSEs",
+        "video_alt_text": "",
+        "enable_autoplay": false,
+        "enable_controls": true,
+        "enable_looping": false,
+        "mute_video": true,
+        "cover_image": "shopify://shop_images/How-To_COLL.png",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "subheading": "",
+        "heading": "",
+        "heading_size": "h2",
+        "text": "",
+        "body_size": "body3",
+        "desktop_content_position": "center",
+        "desktop_content_align": "center",
+        "content_width": 528,
+        "content_spacing": 116,
+        "mobile_content_position": "center",
+        "mobile_content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 48
+      }
+    },
+    "video_banner_BFWC6K": {
+      "type": "video-banner",
+      "settings": {
+        "color_scheme": "white",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_ratio": 0.5,
+        "mobile_ratio": 0.6,
+        "youtube_or_vimeo_video": "https://youtu.be/JfH5m3qIoCM?feature=shared",
+        "video_alt_text": "",
+        "enable_autoplay": false,
+        "enable_controls": true,
+        "enable_looping": false,
+        "mute_video": true,
+        "cover_image": "shopify://shop_images/How-To_HA.png",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "subheading": "",
+        "heading": "",
+        "heading_size": "h2",
+        "text": "",
+        "body_size": "body3",
+        "desktop_content_position": "center",
+        "desktop_content_align": "center",
+        "content_width": 528,
+        "content_spacing": 116,
+        "mobile_content_position": "center",
+        "mobile_content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 48
+      }
+    },
+    "video_banner_mzTB9g": {
+      "type": "video-banner",
+      "settings": {
+        "color_scheme": "white",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_ratio": 0.5,
+        "mobile_ratio": 0.6,
+        "youtube_or_vimeo_video": "https://youtu.be/yulaISPiKqs?feature=shared",
+        "video_alt_text": "",
+        "enable_autoplay": false,
+        "enable_controls": true,
+        "enable_looping": false,
+        "mute_video": true,
+        "cover_image": "shopify://shop_images/How-To_STA.png",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "subheading": "",
+        "heading": "",
+        "heading_size": "h2",
+        "text": "",
+        "body_size": "body3",
+        "desktop_content_position": "center",
+        "desktop_content_align": "center",
+        "content_width": 528,
+        "content_spacing": 116,
+        "mobile_content_position": "center",
+        "mobile_content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
+      }
+    },
+    "featured_collection_UPxyX6": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "title": "Featured collection",
+        "heading_size": "h5",
+        "alignment": "center",
+        "collection": "accessories",
+        "featured_products": [],
+        "img_ratio": "default",
+        "product_card_align": "left",
+        "cards_to_show": 16,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "show_navigation_on_hover": true,
+        "collection_card_position": "after-all-items",
+        "collection_card_content_position": "on-image-bottom",
+        "collection_card_content_align": "left",
+        "collection_card_heading_size": "h6",
+        "collection_card_show_product_count": true,
+        "collection_card_overlay_opacity": 15,
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "spacer_fUziy9": {
+      "type": "spacer",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "full-screen",
+        "desktop_height": 64,
+        "mobile_height": 40,
+        "show_separator": false
+      }
+    }
+  },
+  "order": [
+    "page",
+    "rich_text_mwNExC",
+    "video_banner_hnDzG4",
+    "video_banner_BFWC6K",
+    "video_banner_mzTB9g",
+    "featured_collection_UPxyX6",
+    "spacer_fUziy9"
+  ]
+}

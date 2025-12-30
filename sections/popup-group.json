@@ -1,0 +1,64 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "Popup Group",
+  "sections": {
+    "popups": {
+      "type": "popups",
+      "blocks": {
+        "promo_flyout_Gt6BTj": {
+          "type": "promo_flyout",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "primary",
+            "desktop_position": "bottom_right",
+            "vertical_spacing": 32,
+            "horizontal_spacing": 32,
+            "desktop_width": 560,
+            "page_condition": "target",
+            "pages": "https://www.impactdogcrates.com/pages/collapsible-crate-1\nhttps://www.impactdogcrates.com/pages/high-anxiety-crate\nhttps://www.impactdogcrates.com/pages/stationary-crate-explore-now",
+            "product_tags": "",
+            "when_show": "on_conditions",
+            "time_delay": "15sec",
+            "page_scroll": "25",
+            "exit_intent": false,
+            "frequency": "1d",
+            "subheading": "INTRODUCING",
+            "heading": "The Impact Crate Quiz",
+            "heading_size": "h3",
+            "body": "<p>Find the perfect dog crate for you and your furry friend!</p>",
+            "body_size": "body3",
+            "discount_code": "",
+            "disclaimer": "",
+            "content_alignment": "center",
+            "promo_btn_label": "Crate Quiz",
+            "promo_btn_url": "https://www.impactdogcrates.com/tools/perfect-product-finder/crate-model-quiz#/",
+            "promo_btn_style": "solid",
+            "close_btn_label": "",
+            "close_btn_style": "outline",
+            "show_socials": false,
+            "img_position": "left",
+            "hide_img_mobile": false,
+            "img_overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "promo_flyout_Gt6BTj"
+      ],
+      "disabled": true,
+      "settings": {}
+    }
+  },
+  "order": [
+    "popups"
+  ]
+}

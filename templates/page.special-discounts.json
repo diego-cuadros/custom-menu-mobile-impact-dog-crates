@@ -1,0 +1,237 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "image_banner_P9JY9i": {
+      "type": "image-banner",
+      "settings": {
+        "color_scheme": "custom-1",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_ratio": 0.3,
+        "mobile_ratio": 1,
+        "desktop_img": "shopify://shop_images/American_Flag.jpg",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "caption": "",
+        "pre_header_text_size": 24,
+        "mobile_pre_header_text_size": 16,
+        "letter_spacing": 0,
+        "sale_tag": "",
+        "sale_tag_align": "center",
+        "mobile_sale_tag_align": "mobile-center",
+        "stars_html": "",
+        "title": "<p>Non-Profit, Military, and First Responders Discount</p>",
+        "title_html": "",
+        "heading_size": "display3",
+        "enable_manual_mobile_header_size": false,
+        "mobile_heading_size": 28,
+        "text": "",
+        "letter_spacing_body": 0,
+        "body_size": "body3",
+        "desktop_content_position": "align-items:center;justify-content:center;",
+        "desktop_content_align": "center",
+        "content_max_width": 1304,
+        "content_spacing": 116,
+        "mobile_content_position": "align-items:center;justify-content:center;",
+        "enable_mobile_header_separate": false,
+        "mobile_content_align": "center",
+        "desktop_content_background": "none",
+        "mobile_content_background": "none",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_style": "solid",
+        "add_side_paddings": false,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "enable_icon_section": false,
+        "background_color": "#23272a",
+        "text_color": "#ffffff",
+        "icon_color": "#ffffff",
+        "custom_icon_1": "",
+        "title_1": "",
+        "custom_icon_2": "",
+        "title_2": "",
+        "custom_icon_3": "",
+        "title_3": "",
+        "custom_icon_4": "",
+        "title_4": "",
+        "enable_promo_banner": false,
+        "promo_banner_position": "-121px",
+        "promo_background_color": "#a30e1f",
+        "promo_sale_text_color": "#fcfcff",
+        "promo_text_color": "#e6d394",
+        "promo_background_img": "",
+        "enable_promo_ribbon": true,
+        "promo_ribbon_color": "#0ea392",
+        "promo_ribbon_text_color": "#fcfcff",
+        "promo_ribbon_icon": "",
+        "promo_ribbon_title": "Black Friday Sale",
+        "promo_sale_prefix": "up to",
+        "promo_sale_offer": "30% off",
+        "promo_sale_subject": "All Crates",
+        "promo_sale_prefix_position_left": "168px",
+        "promo_sale_prefix_position_left_mobile": "114px",
+        "promo_sale_prefix_position_top": "-4px",
+        "promo_sale_prefix_position_top_mobile": "-2px",
+        "promo_text_align": "left",
+        "promo_sale_prefix_text_size": "27px",
+        "promo_sale_prefix_text_size_mobile": "18px",
+        "promo_sale_offer_text_size": "80px",
+        "promo_sale_offer_text_size_mobile": "54px",
+        "promo_sale_subject_text_size": "33px",
+        "promo_sale_subject_text_size_mobile": "21px",
+        "promo_btn_text": "Shop Now",
+        "promo_btn_url": "",
+        "promo_button_color": "#fcfcff",
+        "promo_button_text_color": "#a30e1f",
+        "promo_button_border_color": "#ead283",
+        "promo_button_hover_color": "#ead283",
+        "promo_button_hover_text_color": "#23272a",
+        "promo_button_hover_border_color": "#ead283",
+        "countdown_text_color": "#fcfcff",
+        "countdown_numbers_color": "#e6d394",
+        "countdown_timer_enabled": false,
+        "countdown_text": "<p>Free Shipping & Returns!</p>",
+        "countdown_alignment": "center",
+        "countdown_title_text_size": 45,
+        "mobile_countdown_title_text_size": 26,
+        "countdown_title_font_weight": "700",
+        "countdown_text_size": 36,
+        "mobile_countdown_text_size": 32,
+        "year": "2024",
+        "month": "01",
+        "day": "1",
+        "hour": "12",
+        "minute": "00",
+        "hide_timer": false,
+        "hide_timer_message": "Sale has ended, thank you!",
+        "enable_promo_banner_new": false,
+        "promo_title": "<h4>30% OFF</h4>",
+        "promo_banner_new_text_align": "left",
+        "promo_btn_text_new": "Shop Now",
+        "promo_btn_url_new": ""
+      }
+    },
+    "images_with_text_pJqgry": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_anRH9r": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Police-K9.jpg"
+          }
+        },
+        "image_eKmpAb": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/military_snow.jpg"
+          }
+        },
+        "image_cjRYWK": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/policek9-k1k9.png"
+          }
+        }
+      },
+      "block_order": [
+        "image_anRH9r",
+        "image_eKmpAb",
+        "image_cjRYWK"
+      ],
+      "settings": {
+        "color_scheme": "primary",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": false,
+        "blob_enabled": true,
+        "blob_shape": "blob_6_gray",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Apply for a 15% discount!",
+        "heading_size": "h2",
+        "body": "<p>You can apply for a discount if you are:<br/></p><ul><li>Police</li><li>Firefighter</li><li>EMT</li><li>Veteran</li><li>Active military personnel</li><li>Owner or employee of a non-profit organization (501)(c)(3)</li></ul><p>You can qualify to receive a special 15% off our Stationary, Collapsible, and High Anxiety Impact Dog Crates. With an approved email address or form of ID, you will be able to qualify for the special 15% off discount. Please note that any discounts on Canada orders will still NOT be able to be applied on any orders. Discounts cannot be combined.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 900,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "rich_text_tEgjaP": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_3wkhWY": {
+          "type": "heading",
+          "settings": {
+            "title": "We at Impact want to thank you for your service!",
+            "heading_size": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "heading_3wkhWY"
+      ],
+      "settings": {
+        "color_scheme": "custom-2",
+        "enable_background_around_container": true,
+        "container_size": "page-width",
+        "content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "custom_liquid_iKM8hN": {
+      "type": "custom-liquid",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "custom_liquid": "<script id=\"idd_widget\" data-key=\"5f1899d6c\" show-all=\"true\" src=\"https://cdn.id.discount/seller/embed/load.js\"></script>",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "page",
+    "image_banner_P9JY9i",
+    "images_with_text_pJqgry",
+    "rich_text_tEgjaP",
+    "custom_liquid_iKM8hN"
+  ]
+}

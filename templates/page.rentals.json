@@ -1,0 +1,898 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "image_banner_2_GmhFmp": {
+      "type": "image-banner-2",
+      "disabled": true,
+      "name": "Image Banner (h2)",
+      "settings": {
+        "color_scheme": "custom-1",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_ratio": 0.4,
+        "mobile_ratio": 1.6,
+        "desktop_img": "shopify://shop_images/pexels-impact-dog-crates-1789722873-30268654_1.jpg",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "caption": "",
+        "pre_header_text_size": 24,
+        "mobile_pre_header_text_size": 16,
+        "letter_spacing": 0,
+        "sale_tag": "",
+        "sale_tag_align": "center",
+        "mobile_sale_tag_align": "mobile-center",
+        "sale_tag_solid": false,
+        "sale_tag_bg_color": "#000000",
+        "sale_tag_text_color": "#FFFFFF",
+        "stars_html": "",
+        "title": "",
+        "title_html": "THE MOST CONVENIENT WAY TO CRATE",
+        "heading_size": "h2",
+        "enable_manual_mobile_header_size": false,
+        "mobile_heading_size": 28,
+        "text": "<p>Skip the upfront cost. rent the collapsible crate that's built to last, starting at $49/month.</p>",
+        "letter_spacing_body": 0,
+        "body_size": "body3",
+        "desktop_content_position": "align-items:center;justify-content:center;",
+        "desktop_content_align": "center",
+        "content_max_width": 528,
+        "content_spacing": 116,
+        "mobile_content_position": "align-items:flex-end;justify-content:center;",
+        "enable_mobile_header_separate": false,
+        "mobile_content_align": "center",
+        "desktop_content_background": "none",
+        "mobile_content_background": "none",
+        "btn_text": "Start Renting",
+        "btn_url": "shopify://products/collapsible-dog-crate",
+        "btn_style": "solid",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "enable_icon_section": false,
+        "background_color": "#23272A",
+        "text_color": "#FFFFFF",
+        "icon_color": "#FFFFFF",
+        "custom_icon_1": "",
+        "title_1": "",
+        "custom_icon_2": "",
+        "title_2": "",
+        "custom_icon_3": "",
+        "title_3": "",
+        "custom_icon_4": "",
+        "title_4": "",
+        "enable_promo_banner": false,
+        "promo_banner_position": "-121px",
+        "promo_background_color": "#A30E1F",
+        "promo_sale_text_color": "#FCFCFF",
+        "promo_text_color": "#E6D394",
+        "promo_background_img": "",
+        "promo_img_position": "center",
+        "enable_promo_ribbon": true,
+        "promo_ribbon_color": "#0EA392",
+        "promo_ribbon_text_color": "#FCFCFF",
+        "promo_ribbon_icon": "",
+        "promo_ribbon_title": "Black Friday Sale",
+        "enable_promo_ribbon_2": false,
+        "promo_ribbon_color_2": "#0EA392",
+        "promo_ribbon_text_color_2": "#FCFCFF",
+        "promo_ribbon_title_2": "Anniversary Deal",
+        "promo_sale_prefix": "up to",
+        "promo_sale_offer": "30% off",
+        "promo_sale_subject": "All Crates",
+        "promo_sale_prefix_position_left": "168px",
+        "promo_sale_prefix_position_left_mobile": "114px",
+        "promo_sale_prefix_position_top": "-4px",
+        "promo_sale_prefix_position_top_mobile": "-2px",
+        "promo_text_align": "left",
+        "promo_sale_prefix_text_size": "27px",
+        "promo_sale_prefix_text_size_mobile": "18px",
+        "promo_sale_offer_text_size": "80px",
+        "promo_sale_offer_text_size_mobile": "54px",
+        "promo_sale_subject_text_size": "33px",
+        "promo_sale_subject_text_size_mobile": "21px",
+        "promo_btn_text": "Shop Now",
+        "promo_btn_url": "",
+        "promo_button_color": "#FCFCFF",
+        "promo_button_text_color": "#A30E1F",
+        "promo_button_border_color": "#EAD283",
+        "promo_button_hover_color": "#EAD283",
+        "promo_button_hover_text_color": "#23272A",
+        "promo_button_hover_border_color": "#EAD283",
+        "countdown_text_color": "#FCFCFF",
+        "countdown_numbers_color": "#E6D394",
+        "countdown_timer_enabled": false,
+        "countdown_text": "<p>Free Shipping & Returns!</p>",
+        "countdown_alignment": "center",
+        "countdown_title_text_size": 45,
+        "mobile_countdown_title_text_size": 26,
+        "countdown_title_font_weight": "700",
+        "countdown_text_size": 36,
+        "mobile_countdown_text_size": 32,
+        "year": "2024",
+        "month": "01",
+        "day": "1",
+        "hour": "12",
+        "minute": "00",
+        "hide_timer": false,
+        "hide_timer_message": "Sale has ended, thank you!",
+        "enable_promo_banner_new": false,
+        "promo_title": "<h4>30% OFF</h4>",
+        "promo_banner_new_text_align": "left",
+        "promo_btn_text_new": "Shop Now",
+        "promo_btn_url_new": ""
+      }
+    },
+    "image_banner_B37ULp": {
+      "type": "image-banner",
+      "name": "Image Banner (h1)",
+      "settings": {
+        "color_scheme": "custom-1",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_ratio": 0.3,
+        "mobile_ratio": 1.2,
+        "desktop_img": "shopify://shop_images/Modern-House-White-Collapsible-Girls-Golden-Retriever791.jpg",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "enable_gradient_overlay": true,
+        "mobile_gradient_enable": false,
+        "mobile_gradient_top_opacity": 90,
+        "mobile_gradient_mid_opacity": 70,
+        "mobile_gradient_bottom_opacity": 100,
+        "mobile_gradient_angle": "180deg",
+        "caption": "",
+        "pre_header_text_size": 24,
+        "mobile_pre_header_text_size": 16,
+        "letter_spacing": 0,
+        "sale_tag": "",
+        "sale_tag_align": "center",
+        "mobile_sale_tag_align": "mobile-center",
+        "sale_tag_solid": false,
+        "sale_tag_bg_color": "#000000",
+        "sale_tag_text_color": "#ffffff",
+        "title": "<p>THE MOST CONVENIENT WAY TO CRATE</p>",
+        "title_html": "",
+        "heading_size": "h2",
+        "enable_manual_mobile_header_size": false,
+        "mobile_heading_size": 28,
+        "text": "<p>Skip the upfront cost. rent the collapsible crate that's built to last, starting at $49/month.</p>",
+        "mobile_text": "",
+        "letter_spacing_body": 0,
+        "body_size": "body3",
+        "stars_html": "",
+        "quote": "",
+        "mobile_quote": "",
+        "desktop_content_position": "align-items:flex-end;justify-content:flex-start;",
+        "desktop_content_align": "left",
+        "content_max_width": 920,
+        "content_spacing": 116,
+        "mobile_content_position": "align-items:center;justify-content:center;",
+        "enable_mobile_header_separate": false,
+        "enable_mobile_heading_text_separate": false,
+        "mobile_content_align": "center",
+        "desktop_content_background": "none",
+        "mobile_content_background": "none",
+        "btn_text": "Start Renting",
+        "btn_url": "/products/collapsible-dog-crate?subscribe=1",
+        "btn_style": "solid",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_onClick": "window.dgchat.methods.launchWidget(); return false;",
+        "extra_btn_style": "solid",
+        "show_button_reviews": false,
+        "button_reviews_html": "<i class=\"fa-sharp fa-solid fa-star\"></i><i class=\"fa-sharp fa-solid fa-star\"></i><i class=\"fa-sharp fa-solid fa-star\"></i><i class=\"fa-sharp fa-solid fa-star\"></i><i class=\"fa-sharp fa-solid fa-star\"></i>",
+        "button_reviews_text": "2,300+ Happy Customers",
+        "one_long_btn_text": "",
+        "one_long_btn_url": "",
+        "add_side_paddings": false,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "enable_icon_section": true,
+        "background_color": "#23272a",
+        "text_color": "#ffffff",
+        "icon_color": "#ffffff",
+        "custom_icon_1": "<i class=\"fa-kit fa-calendar-today\"></i>",
+        "title_1": "Cancel Anytime",
+        "custom_icon_2": "<i class=\"fa-kit fa-lifetime-guarantee-fill1-wght400-grad200-opsz24\"></i>",
+        "title_2": "Lifetime Warranty",
+        "custom_icon_3": "<i class=\"fa-kit fa-24-hour-shipping\"></i>",
+        "title_3": "Free Shipping",
+        "custom_icon_4": "<i class=\"fa-sharp fa-solid fa-ban\"></i>",
+        "title_4": "No Hidden Fees",
+        "enable_promo_banner": false,
+        "promo_banner_position": "-121px",
+        "promo_background_color": "#a30e1f",
+        "promo_sale_text_color": "#fcfcff",
+        "promo_text_color": "#e6d394",
+        "promo_background_img": "",
+        "promo_img_position": "center",
+        "enable_promo_ribbon": true,
+        "promo_ribbon_color": "#0ea392",
+        "promo_ribbon_text_color": "#fcfcff",
+        "promo_ribbon_icon": "",
+        "promo_ribbon_title": "Black Friday Sale",
+        "enable_promo_ribbon_2": false,
+        "promo_ribbon_color_2": "#0ea392",
+        "promo_ribbon_text_color_2": "#fcfcff",
+        "promo_ribbon_title_2": "Anniversary Deal",
+        "promo_sale_prefix": "up to",
+        "promo_sale_offer": "30% off",
+        "promo_sale_subject": "All Crates",
+        "promo_sale_prefix_position_left": "168px",
+        "promo_sale_prefix_position_left_mobile": "114px",
+        "promo_sale_prefix_position_top": "-4px",
+        "promo_sale_prefix_position_top_mobile": "-2px",
+        "promo_text_align": "left",
+        "promo_sale_prefix_text_size": "27px",
+        "promo_sale_prefix_text_size_mobile": "18px",
+        "promo_sale_offer_text_size": "80px",
+        "promo_sale_offer_text_size_mobile": "54px",
+        "promo_sale_subject_text_size": "33px",
+        "promo_sale_subject_text_size_mobile": "21px",
+        "promo_btn_text": "Shop Now",
+        "promo_btn_url": "",
+        "promo_button_color": "#fcfcff",
+        "promo_button_text_color": "#a30e1f",
+        "promo_button_border_color": "#ead283",
+        "promo_button_hover_color": "#ead283",
+        "promo_button_hover_text_color": "#23272a",
+        "promo_button_hover_border_color": "#ead283",
+        "countdown_text_color": "#fcfcff",
+        "countdown_numbers_color": "#e6d394",
+        "countdown_timer_enabled": false,
+        "countdown_text": "<p>Free Shipping & Returns!</p>",
+        "countdown_alignment": "center",
+        "countdown_title_text_size": 45,
+        "mobile_countdown_title_text_size": 26,
+        "countdown_title_font_weight": "700",
+        "countdown_text_size": 36,
+        "mobile_countdown_text_size": 32,
+        "year": "2024",
+        "month": "01",
+        "day": "1",
+        "hour": "12",
+        "minute": "00",
+        "hide_timer": false,
+        "hide_timer_message": "Sale has ended, thank you!",
+        "enable_promo_banner_new": false,
+        "promo_title": "<h4>30% OFF</h4>",
+        "promo_banner_new_text_align": "left",
+        "promo_btn_text_new": "Shop Now",
+        "promo_btn_url_new": ""
+      }
+    },
+    "images_with_text_GkGTQ4": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_KyW7Xc": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/collapsible-prod-compare.png"
+          }
+        }
+      },
+      "block_order": [
+        "image_KyW7Xc"
+      ],
+      "name": "t:sections.images_with_text.name",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 0.7,
+        "rotate_images": false,
+        "box_shadow_enabled": false,
+        "blob_enabled": false,
+        "blob_shape": "blob_1_blue",
+        "icon": "none",
+        "subheading": "",
+        "heading": "the easiest way to protect your dog.",
+        "heading_size": "h2",
+        "body": "<p>Get military-grade protection with one easy monthly payment. Rent the toughest dog crate on the planet.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 1240,
+        "first_button_text": "Start Renting",
+        "first_button_link": "shopify://products/collapsible-dog-crate",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "multicolumn_new_zXpwLc": {
+      "type": "multicolumn-new",
+      "blocks": {
+        "column_QHJdVx": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/gray-collapsible.jpg",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1,
+            "custom_icon_image": "shopify://shop_images/calendar-today_1f926ebb-7de0-43cf-8b2a-b08d6ddde60b.svg",
+            "icon_size": 30,
+            "title": "1. SIGN UP",
+            "text": "<p>Rent online in minutes</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "column_TBytBt": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/White-Collapsible-GSD381.jpg",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1,
+            "custom_icon_image": "shopify://shop_images/lifetime-guarantee-fill1-wght400-grad200-opsz24_1f377fc9-7006-4419-a635-d399056e4e2d.svg",
+            "icon_size": 30,
+            "title": "2. Get Your Crate",
+            "text": "<p>Receive your Collapsible dog crate, with free shipping.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "column_QgbEf8": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/impact_collapsible_travel_friendly_dog_crate.jpg",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1,
+            "custom_icon_image": "shopify://shop_images/Lifetime_Dog_Damage_Guarantee.svg",
+            "icon_size": 30,
+            "title": "3. Start Protecting",
+            "text": "<p>Set up in 60 seconds with military-grade aluminum protection.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_QHJdVx",
+        "column_TBytBt",
+        "column_QgbEf8"
+      ],
+      "name": "Multicolumn - New",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "desktop_layout": "grid",
+        "mobile_layout": "carousel",
+        "title": "RENT NOW IN 3 EASY STEPS.",
+        "title_2": "",
+        "heading_size": "h2",
+        "text": "",
+        "body_size": "body3",
+        "enable_header_button": true,
+        "content_alignment": "left",
+        "column_heading_size": "h6",
+        "column_body_size": "body4",
+        "column_alignment": "left",
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 24,
+        "desktop_content_spacing": 0,
+        "mobile_space_between_cards": 16,
+        "mobile_content_spacing": 0,
+        "show_column_background": true,
+        "show_navigation_on_hover": true,
+        "btn_text": "Start Renting",
+        "btn_url": "/products/collapsible-dog-crate?subscribe=1",
+        "btn_style": "solid",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "image_banner_2_W3TqQQ": {
+      "type": "image-banner-2",
+      "disabled": true,
+      "name": "main_image",
+      "settings": {
+        "color_scheme": "custom-1",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_ratio": 0.5,
+        "mobile_ratio": 1.4,
+        "desktop_img": "shopify://shop_images/01_Hunter_longshot.jpg",
+        "mobile_img": "shopify://shop_images/01_Hunter_longshot.jpg",
+        "desktop_overlay_opacity": 40,
+        "mobile_overlay_opacity": 20,
+        "caption": "",
+        "pre_header_text_size": 24,
+        "mobile_pre_header_text_size": 16,
+        "letter_spacing": 0,
+        "sale_tag": "",
+        "sale_tag_align": "left",
+        "mobile_sale_tag_align": "mobile-left",
+        "sale_tag_solid": false,
+        "sale_tag_bg_color": "#000000",
+        "sale_tag_text_color": "#ffffff",
+        "stars_html": "",
+        "title": "<p>The most convenient way to crate</p>",
+        "title_html": "",
+        "heading_size": "h2",
+        "enable_manual_mobile_header_size": true,
+        "mobile_heading_size": 26,
+        "text": "<p>Skip the upfront cost. rent the collapsible crate that's built to last, starting at $49/month.</p>",
+        "letter_spacing_body": 0,
+        "body_size": "body3",
+        "desktop_content_position": "align-items:flex-end;justify-content:flex-start;",
+        "desktop_content_align": "left",
+        "content_max_width": 800,
+        "content_spacing": 116,
+        "mobile_content_position": "align-items:center;justify-content:center;",
+        "enable_mobile_header_separate": false,
+        "mobile_content_align": "center",
+        "desktop_content_background": "none",
+        "mobile_content_background": "none",
+        "btn_text": "Rent now",
+        "btn_url": "/products/collapsible-dog-crate?subscribe=1",
+        "btn_style": "solid",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "enable_icon_section": false,
+        "background_color": "#23272a",
+        "text_color": "#ffffff",
+        "icon_color": "#ffffff",
+        "custom_icon_1": "",
+        "title_1": "",
+        "custom_icon_2": "",
+        "title_2": "",
+        "custom_icon_3": "",
+        "title_3": "",
+        "custom_icon_4": "",
+        "title_4": "",
+        "enable_promo_banner": false,
+        "promo_banner_position": "-121px",
+        "promo_background_color": "#a30e1f",
+        "promo_sale_text_color": "#fcfcff",
+        "promo_text_color": "#e6d394",
+        "promo_background_img": "",
+        "promo_img_position": "center",
+        "enable_promo_ribbon": true,
+        "promo_ribbon_color": "#0ea392",
+        "promo_ribbon_text_color": "#fcfcff",
+        "promo_ribbon_icon": "",
+        "promo_ribbon_title": "Black Friday Sale",
+        "enable_promo_ribbon_2": false,
+        "promo_ribbon_color_2": "#0ea392",
+        "promo_ribbon_text_color_2": "#fcfcff",
+        "promo_ribbon_title_2": "Anniversary Deal",
+        "promo_sale_prefix": "up to",
+        "promo_sale_offer": "30% off",
+        "promo_sale_subject": "All Crates",
+        "promo_sale_prefix_position_left": "168px",
+        "promo_sale_prefix_position_left_mobile": "114px",
+        "promo_sale_prefix_position_top": "-4px",
+        "promo_sale_prefix_position_top_mobile": "-2px",
+        "promo_text_align": "left",
+        "promo_sale_prefix_text_size": "27px",
+        "promo_sale_prefix_text_size_mobile": "18px",
+        "promo_sale_offer_text_size": "80px",
+        "promo_sale_offer_text_size_mobile": "54px",
+        "promo_sale_subject_text_size": "33px",
+        "promo_sale_subject_text_size_mobile": "21px",
+        "promo_btn_text": "Shop Now",
+        "promo_btn_url": "",
+        "promo_button_color": "#fcfcff",
+        "promo_button_text_color": "#a30e1f",
+        "promo_button_border_color": "#ead283",
+        "promo_button_hover_color": "#ead283",
+        "promo_button_hover_text_color": "#23272a",
+        "promo_button_hover_border_color": "#ead283",
+        "countdown_text_color": "#fcfcff",
+        "countdown_numbers_color": "#e6d394",
+        "countdown_timer_enabled": false,
+        "countdown_text": "<p>Free Shipping & Returns!</p>",
+        "countdown_alignment": "center",
+        "countdown_title_text_size": 45,
+        "mobile_countdown_title_text_size": 26,
+        "countdown_title_font_weight": "700",
+        "countdown_text_size": 36,
+        "mobile_countdown_text_size": 32,
+        "year": "2024",
+        "month": "01",
+        "day": "1",
+        "hour": "12",
+        "minute": "00",
+        "hide_timer": false,
+        "hide_timer_message": "Sale has ended, thank you!",
+        "enable_promo_banner_new": false,
+        "promo_title": "<h4>30% OFF</h4>",
+        "promo_banner_new_text_align": "left",
+        "promo_btn_text_new": "Shop Now",
+        "promo_btn_url_new": ""
+      }
+    },
+    "icon_section_HVp8hf": {
+      "type": "icon-section-new",
+      "blocks": {
+        "logo_image_FMmENE": {
+          "type": "logo_image",
+          "settings": {
+            "custom_icon": "",
+            "title": "CANCEL ANYTIME"
+          }
+        },
+        "logo_image_KgA7EY": {
+          "type": "logo_image",
+          "settings": {
+            "custom_icon": "",
+            "title": "LIFETIME WARRANTY"
+          }
+        },
+        "logo_image_QV4UCj": {
+          "type": "logo_image",
+          "settings": {
+            "custom_icon": "",
+            "title": "FREE SHIPPING & RETURNS"
+          }
+        },
+        "logo_image_cdwA6h": {
+          "type": "logo_image",
+          "settings": {
+            "custom_icon": "",
+            "title": "NO HIDDEN FEES"
+          }
+        }
+      },
+      "block_order": [
+        "logo_image_FMmENE",
+        "logo_image_KgA7EY",
+        "logo_image_QV4UCj",
+        "logo_image_cdwA6h"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".icon-section-new__container {padding: 24px 0 !important;}",
+        "@media (max-width: 589px) {.icon-section-new__container {padding: 16px 0 0 !important; }}"
+      ],
+      "name": "rental_offerings",
+      "settings": {
+        "background_color": "#23272a",
+        "text_color": "#ffffff",
+        "icon_color": "",
+        "title": ""
+      }
+    },
+    "images_with_text_EFaEQi": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_gEn8ph": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Collapsible627-Enhanced-NR.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_gEn8ph"
+      ],
+      "disabled": true,
+      "custom_css": [],
+      "name": "easiest_way_to_protect",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1.3,
+        "rotate_images": false,
+        "box_shadow_enabled": false,
+        "blob_enabled": false,
+        "blob_shape": "blob_1_blue",
+        "icon": "none",
+        "subheading": "",
+        "heading": "the easiest way to protect your dog.",
+        "heading_size": "h2",
+        "body": "<p>Get military-grade protection with one easy monthly payment. Rent the toughest dog crate on the planet.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 700,
+        "first_button_text": "Rent Now",
+        "first_button_link": "/products/collapsible-dog-crate?subscribe=1",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "three_step_process_rental": {
+      "type": "three-step-process",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/DSCF2625_compressed.jpg",
+            "icon": "calendar",
+            "custom_icon_image": "shopify://shop_images/calendar-today.svg",
+            "title": "SIGN UP",
+            "description": "Rent online in minutes."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/collapsible-prod-compare.png",
+            "icon": "shipping-box",
+            "custom_icon_image": "shopify://shop_images/lifetime-guarantee_FILL1_wght400_GRAD200_24.svg",
+            "title": "GET YOUR CRATE",
+            "description": "Receive your collapsible dog crate, with free shipping."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Collapsible-30-white-home-life4.jpg",
+            "icon": "shield",
+            "custom_icon_image": "shopify://shop_images/Lifetime_Dog_Damage_Guarantee.svg",
+            "title": "START PROTECTING",
+            "description": "Set up in 60 seconds with military-grade aluminum protection."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "disabled": true,
+      "name": "how_it_works",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "heading": "RENT TO PROTECTING IN 1, 2, 3.",
+        "cta_text": "RENT NOW",
+        "cta_url": "/products/collapsible-dog-crate?subscribe=1",
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "rental_features_grid": {
+      "type": "rental-features",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon_image": "shopify://shop_images/calendar-today_1f926ebb-7de0-43cf-8b2a-b08d6ddde60b.svg",
+            "icon": "",
+            "heading": "MONTH TO MONTH",
+            "description": "A simple monthly rental."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon_image": "shopify://shop_images/no_black.svg",
+            "icon": "",
+            "heading": "NO HIDDEN FEES",
+            "description": "What you see is what you pay."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon_image": "shopify://shop_images/24-hour-shipping_5d80b201-8e48-42df-91e7-31468df7fc30.svg",
+            "icon": "",
+            "heading": "FREE SHIPPING",
+            "description": "We provide free shipping both ways."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon_image": "shopify://shop_images/shield-check-sharp-solid-full.svg",
+            "icon": "",
+            "heading": "FULL COVERAGE",
+            "description": "Repairs, replacements, and support included."
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4"
+      ],
+      "custom_css": [
+        ".rental-features-wrapper {max-width: 1440px; margin: 0 auto; padding: 48px 0;}"
+      ],
+      "name": "rental_features",
+      "settings": {
+        "title": "BUILT FOR PROS, PRICED FOR EVERYONE",
+        "heading_size": "h1"
+      }
+    },
+    "dual_image_overlay_section": {
+      "type": "dual-image-overlay",
+      "custom_css": [
+        ".dual-image-overlay-section {max-width: 1440px; margin: 0 auto;}"
+      ],
+      "name": "dual_image_overlay",
+      "settings": {
+        "section_header": "PROTECT MORE. PAY LESS.",
+        "heading_size": "h1",
+        "container_size": "page-width",
+        "overlay_opacity": 40,
+        "left_desktop_img": "shopify://shop_images/412ebcf373b045b8aaccb380d6f2e8aeaa67ae9d.jpg",
+        "left_title": "TOTAL FLEXIBILITY",
+        "left_text": "<p>No financing. No hidden fees. Just one monthly rental that covers it all.</p>",
+        "left_btn_text": "Start Renting",
+        "left_btn_url": "/products/collapsible-dog-crate?subscribe=1",
+        "right_desktop_img": "shopify://shop_images/CyberTruckCollapsible265.jpg",
+        "right_title": "ALL-IN-ONE PROTECTION",
+        "right_text": "<p>Get the latest impact tech with lifetime warranty coverage.</p>",
+        "right_btn_text": "Start Renting",
+        "right_btn_url": "/products/collapsible-dog-crate?subscribe=1",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "1760567376d55e0a2c": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_CEVey3": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_CEVey3"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "custom_liquid": "",
+        "add_side_paddings": true,
+        "section_spacing_top": 32,
+        "section_spacing_bottom": 32
+      }
+    },
+    "rental_faq_section": {
+      "type": "rental-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "HOW DOES RENTING WORK?",
+            "answer": "<p>Rent the Collapsible Dog Crate for a flat monthly fee—no commitments, cancel anytime by returning. If your crate breaks or has issues, we'll fix or replace it.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "WHAT DO I GET WITH MY RENTAL?",
+            "answer": "<p>Your rental includes a brand new or like-new Collapsible Dog Crate and a warranty for as long as you keep your crate for any issues that may arise, with the exception of user error or gross negligence.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "HOW IS RENTING DIFFERENT FROM FINANCING?",
+            "answer": "<p>This is not a rent-to-own or financing program. When you cancel your rental, you are required to return your Collapsible Dog Crate. With financing (ie \"buy-now-pay-later\" by Affirm, Klarna, etc), you're ultimately committed to a purchase spread out over a period of time, and are responsible for payments until fully paid off. With our rental, you truly have the flexibility to cancel at any time.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "CAN I CANCEL ANYTIME? ARE THERE ANY HIDDEN FEES?",
+            "answer": "<p>Yes, you can cancel your rental at any time. We will send you a pre-paid return label and pause any rental plan payments for 7 days to give you enough time to pack and ship your item before your next billing date. We do not offer partial refunds for unused days remaining on your rental plan. If you don't return your item, your monthly rental payments will continue as normal.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "WHAT IF MY CRATE IS DAMAGED OR BREAKS?",
+            "answer": "<p>If your crate breaks or is defective, we will replace it for free and also cover shipping fees in both directions. If the damage is intentional, excessive, or grossly negligent, you will typically still owe some fee. Depending on the degree of user fault, you may be charged for replacement components, parts, or shipping fees.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "WHAT AREAS ARE RENTALS DELIVERED TO?",
+            "answer": "<p>We deliver anywhere within the contiguous 48 United States; we do not offer rental plans in Alaska, Hawaii, U.S. Territories, or locations outside of the U.S.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "title": "Frequently Asked Questions",
+        "heading_size": "h2",
+        "title_alignment": "center",
+        "content_max_width": 900,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "image_text_card_RentalPromo": {
+      "type": "image-text-card",
+      "disabled": true,
+      "custom_css": [
+        ".image-text-card-section {max-width: 1440px; margin: 0 auto;}"
+      ],
+      "name": "rental_promo_card",
+      "settings": {
+        "image": "shopify://shop_images/faed29af8d30b7daff8123feb0e5fc35e2557121.jpg",
+        "image_opacity": 100,
+        "heading": "BUILT STRONGER. PRICED SMARTER. RENT THE IMPACT.",
+        "text": "<p>Get the collapsible crate with no commitment..</p>",
+        "button_text": "Start Renting",
+        "button_url": "/products/collapsible-dog-crate?subscribe=1",
+        "button_style": "primary",
+        "container_size": "page-width",
+        "border_radius": 16,
+        "desktop_side_paddings": 80,
+        "mobile_side_paddings": 8,
+        "section_spacing_top": 32,
+        "section_spacing_bottom": 32
+      }
+    }
+  },
+  "order": [
+    "page",
+    "image_banner_2_GmhFmp",
+    "image_banner_B37ULp",
+    "images_with_text_GkGTQ4",
+    "multicolumn_new_zXpwLc",
+    "image_banner_2_W3TqQQ",
+    "icon_section_HVp8hf",
+    "images_with_text_EFaEQi",
+    "three_step_process_rental",
+    "rental_features_grid",
+    "dual_image_overlay_section",
+    "1760567376d55e0a2c",
+    "rental_faq_section",
+    "image_text_card_RentalPromo"
+  ]
+}

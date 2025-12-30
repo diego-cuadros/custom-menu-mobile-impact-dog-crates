@@ -1,0 +1,1241 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "ff03a7f7-70a4-4aa2-8e65-56be8e7dbefc": {
+      "type": "breadcrumbs",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "show_breadcrumbs_product_title": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 16,
+        "section_spacing_bottom": 0
+      }
+    },
+    "main": {
+      "type": "product",
+      "blocks": {
+        "new_title_ptQ68L": {
+          "type": "new-title",
+          "settings": {
+            "new_heading_size": "h5",
+            "enable_rating": true,
+            "enable_description": true,
+            "enable_bullet_points": false,
+            "brief_description": "",
+            "bullet_point_1": "",
+            "bullet_point_2": "",
+            "bullet_point_3": ""
+          }
+        },
+        "variant_picker_xeJRTy": {
+          "type": "variant_picker",
+          "settings": {
+            "enable_fragile_subscribe": true,
+            "option_type": "dropdown-outline",
+            "primary_swatch_option_type": "swatches",
+            "secondary_swatch_option_type": "dropdown-outline",
+            "hide_single_value_options": false,
+            "enable_dog_sizing_input": true,
+            "default_input_text": "Find Your Dog’s Crate Size",
+            "option_name": "Size",
+            "information_drawer_button_pre_label": "",
+            "information_drawer_button_label": "",
+            "enable_sizing_genius_button": false,
+            "disable_sidebar_button": false,
+            "custom_icon_html": "<i class=\"fa-kit fa-sizing-genius-fill1-wght400-grad200-opsz24\"></i>",
+            "text": "",
+            "page": "",
+            "sizing_genius_btn_url": "#",
+            "sizing_genius_btn_onClick": "window.dgchat.methods.launchWidget(); return false;",
+            "image_width": 60,
+            "enable_siblings": false,
+            "siblings_label": "Available Colors",
+            "siblings_product_list": [],
+            "siblings_metafield_value": "custom.color_name",
+            "siblings_swatch_type": "variant-images",
+            "siblings_swatch_shape": "round",
+            "siblings_swatch_size": 3,
+            "siblings_swatch_patterns": "Yellow::#FFCA22\nDesert Tan::#D2B48C\nTeal::#80C4CF\nOD Green::#809E44"
+          }
+        },
+        "new_upsell_slider_fBAyTM": {
+          "type": "new-upsell-slider",
+          "settings": {
+            "upsell_slider_title": "Pairs Best With:",
+            "upsell_slider_heading_size": "caption2",
+            "more_info_title": "Details",
+            "upsell_slider_alignment": "left",
+            "upsell_slider_featured_products": [
+              "impact-orthopedic-crate-pad"
+            ]
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "enable_pickup_availability": false,
+            "enable_fragile": true,
+            "enable_shipping_info": false,
+            "shipping_info_text": "Fast & Free Delivery,",
+            "shipping_info_prefix": "Ships Out In",
+            "shipping_info_text_2": "2-4 Days",
+            "enable_gift_card": false,
+            "enable_quantity_selector": false,
+            "add_to_cart_btn_style": "solid",
+            "checkout_btn_style": "outline",
+            "enable_shop_pay": false,
+            "enable_affirm_section": false,
+            "enable_new_pricing_section": false,
+            "enable_custom_sale_tag": false,
+            "enable_pdq_promise": false,
+            "custom_sale_tag_background_color": "#f6d6ad",
+            "custom_sale_tag_text_color": "#23272a",
+            "custom_sale_tag_border_color": "#fbac49",
+            "custom_sale_tag_text": "Save $449.50"
+          }
+        },
+        "flexible_payments_D7T77x": {
+          "type": "flexible_payments",
+          "settings": {
+            "title": "Flexible Payment Options",
+            "hsa_fsa_code": "<div id=\"truemed-instructions\" style=\"font-size: 14px;\" icon-height=\"12\" data-public-id=\"tm_qual_xwvrmex8d7\"></div>\n<script src=\"https://static.truemed.com/widgets/product-page-widget.min.js\" defer></script>",
+            "enable_shop_pay": true
+          }
+        },
+        "collapsible_row_KFQWzf": {
+          "type": "collapsible_row",
+          "settings": {
+            "style": "collapsible_row_closed",
+            "title": "Product Description",
+            "heading_size": "caption2",
+            "icon": "none",
+            "custom_icon_image": "shopify://shop_images/file-sharp-solid.svg",
+            "text": "<p>Built to perform, ready in under 60 seconds. The Impact Collapsible Dog Crate is tough, secure, and made for trainers, hunters, and everyday dog owners who demand more from their gear. It now comes with built-in Stationary Brackets and 8 Stationary Screws for added security and protection. This crate folds flat for tight spaces, sets up fast, and stands strong through travel, training, or daily use. Whether you’re flying, driving, or staying home, it’s airline-approved, space-saving, and built to keep your dog safe in any situation.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 60
+          }
+        },
+        "collapsible_row_HqEYW8": {
+          "type": "collapsible_row",
+          "settings": {
+            "style": "collapsible_row_closed",
+            "title": "Fast Shipping",
+            "heading_size": "caption2",
+            "icon": "none",
+            "custom_icon_image": "shopify://shop_images/24-hour-shipping.svg",
+            "text": "<p><strong>Free Shipping:</strong> All crate ship within 2-4 Business Days.</p><p><strong>We're Here to Help:</strong> Your satisfaction is our priority. Stay informed every step of the way with updates from our dedicated team. For immediate availability or any inquiries, don't hesitate to reach out via Chat or give us a call.</p><p><strong>Delivery & Tracking:</strong> As soon as your crate, in any size or color, is ready, it will be shipped via FedEx or UPS. Look out for an email with your tracking information, allowing you to follow its journey straight to your home.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 60
+          }
+        },
+        "collapsible_row_znWwyw": {
+          "type": "collapsible_row",
+          "settings": {
+            "style": "collapsible_row_closed",
+            "title": "What to expect",
+            "heading_size": "caption2",
+            "icon": "none",
+            "custom_icon_image": "shopify://shop_images/triangle-exclamation-sharp-solid-full.svg",
+            "text": "<p>All Impact Secondhand Crates feature minor scratches and blemishes, which is why they are not sold as new. Below, you'll find photos of typical examples. Rest assured, each Impact Secondhand Crate undergoes a professional inspection by Impact Dog Crates to ensure product integrity and includes all original components.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 60
+          }
+        },
+        "collapsible_row_Cj33jq": {
+          "type": "collapsible_row",
+          "settings": {
+            "style": "collapsible_row_closed",
+            "title": "Availability",
+            "heading_size": "caption2",
+            "icon": "none",
+            "custom_icon_image": "shopify://shop_images/square-check-sharp-solid-full.svg",
+            "text": "<p>Availability is determined by current stock and offered on a first-come, first-served basis. Given the unique nature of our Secondhand Crates inventory, we cannot predict when a specific model will be available again. Therefore, we advise against waiting for a particular Secondhand Crate that is out of stock.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 60
+          }
+        },
+        "collapsible_row_cVctxb": {
+          "type": "collapsible_row",
+          "settings": {
+            "style": "collapsible_row_closed",
+            "title": "Returns & Exchanges",
+            "heading_size": "caption2",
+            "icon": "none",
+            "custom_icon_image": "shopify://shop_images/rotate-sharp-solid.svg",
+            "text": "<p>All Secondhand Crates are non-refundable, and all sales are final.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 60
+          }
+        },
+        "collapsible_row_m6bc7w": {
+          "type": "collapsible_row",
+          "disabled": true,
+          "settings": {
+            "style": "static",
+            "title": "",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Don't settle for outdated dog crates that hog space in your home. Upgrade to the Impact Collapsible Dog Crate! Its innovative folding design saves room while ensuring top-notch safety and comfort for your pup. Crafted from lightweight yet durable material, it's easy to transport and a must-have for pet travel.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 60
+          }
+        },
+        "6d6606d5-ae7e-4306-b3d7-67030f2e4136": {
+          "type": "related_products",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "primary",
+            "show_background": true,
+            "show_in_quick_view": true,
+            "block_layout": "grid-with-horizontal-cards",
+            "img_ratio": "square",
+            "title": "Add-ons",
+            "heading_size": "h6",
+            "alignment": "left",
+            "product_recommendations_type": "manually",
+            "featured_collection": "",
+            "featured_products": [
+              "impact-crate-training-course",
+              "impact-collapsible-bracket",
+              "dog-crate-cart-200",
+              "impact-orthopedic-crate-pad",
+              "the-liner",
+              "puppy-divider"
+            ],
+            "products_to_show": 5,
+            "show_navigation_on_hover": true,
+            "autoplay_mode": "one_at_time",
+            "autoplay_interval": 3
+          }
+        },
+        "information_tag_bWK7Nk": {
+          "type": "information_tag",
+          "disabled": true,
+          "settings": {
+            "tag_style": "solid",
+            "enable_inline_header": false,
+            "heading": "<p>Ships in 24 Hours (EX. AK/HI)</p>",
+            "heading_size": "caption3",
+            "body": "",
+            "body_size": "body4",
+            "content_alignment": "center",
+            "icon": "shipping-box",
+            "custom_icon_html": "",
+            "icon_size": 24,
+            "icon_position": "inline",
+            "tag_background_color": "#f1f1f1",
+            "tag_gradient_background_color": "",
+            "tag_text_color": "#141416",
+            "enable_drawer": false,
+            "drawer_text": "",
+            "drawer_page": "",
+            "drawer_body_size": "body3",
+            "drawer_media_size": 60
+          }
+        },
+        "description_icons_MiQcLi": {
+          "type": "description-icons",
+          "disabled": true,
+          "settings": {
+            "description_icon_text": "50% Off",
+            "description_icon": "<i class=\"fa-solid fa-tag\"></i>",
+            "description_icon_text_2": "No Refunds",
+            "description_icon_2": "<i class=\"fa-solid fa-ban\"></i>",
+            "description_icon_text_3": "Airline Approved (With IATA Brackets)",
+            "description_icon_3": "<i class=\"fa-kit fa-iata-brackets-fill1-wght400-grad200-opsz24\"></i>",
+            "description_icon_text_4": "Free Exchanges",
+            "description_icon_4": "<i class=\"fa-kit fa-free-exchanges-fill1-wght400-grad200-opsz24\"></i>",
+            "description_icon_text_5": "Flexible Financing",
+            "description_icon_5": "<i class=\"fa-kit fa-flexible-financing-fill1-wght400-grad200-opsz24\"></i>",
+            "description_icon_text_6": "Built to Last",
+            "description_icon_6": "<i class=\"fa-kit fa-built-to-last-fill1-wght400-grad200-opsz24\"></i>"
+          }
+        }
+      },
+      "block_order": [
+        "new_title_ptQ68L",
+        "variant_picker_xeJRTy",
+        "new_upsell_slider_fBAyTM",
+        "buy_buttons",
+        "flexible_payments_D7T77x",
+        "collapsible_row_KFQWzf",
+        "collapsible_row_HqEYW8",
+        "collapsible_row_znWwyw",
+        "collapsible_row_Cj33jq",
+        "collapsible_row_cVctxb",
+        "collapsible_row_m6bc7w",
+        "6d6606d5-ae7e-4306-b3d7-67030f2e4136",
+        "information_tag_bWK7Nk",
+        "description_icons_MiQcLi"
+      ],
+      "settings": {
+        "color_scheme": "primary",
+        "container_size": "large",
+        "layout": "121-column",
+        "desktop_space_between_media": 20,
+        "thumbnails_size": 86,
+        "mobile_layout": "carousel-1-5",
+        "img_ratio": "square",
+        "show_only_selected_variants": true,
+        "enable_image_zoom": true,
+        "enable_video_looping": false,
+        "enable_video_autoplay": true,
+        "scale_video": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 15,
+        "section_spacing_bottom": 48
+      }
+    },
+    "collage_PnGHba": {
+      "type": "collage",
+      "blocks": {
+        "image_XUtF6C": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "custom-1",
+            "desktop_columns": 2,
+            "desktop_rows": 1,
+            "image": "shopify://shop_images/resized_MMWLF-291.jpg",
+            "overlay_opacity": 20,
+            "caption": "",
+            "title": "Scratches & Blemishes",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "",
+            "link": "",
+            "btn_style": "link",
+            "content_position": "bottom-center",
+            "mobile_position": "center-center",
+            "hover_effect": "zoom"
+          }
+        },
+        "image_LiXYnF": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "custom-1",
+            "desktop_columns": 2,
+            "desktop_rows": 1,
+            "image": "shopify://shop_images/resized_MMWLF-288.jpg",
+            "overlay_opacity": 20,
+            "caption": "",
+            "title": "Exterior Imperfections",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "",
+            "link": "",
+            "btn_style": "link",
+            "content_position": "bottom-center",
+            "mobile_position": "center-center",
+            "hover_effect": "zoom"
+          }
+        },
+        "image_zRMHGH": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "custom-1",
+            "desktop_columns": 2,
+            "desktop_rows": 1,
+            "image": "shopify://shop_images/resized_MMWLF-293.jpg",
+            "overlay_opacity": 20,
+            "caption": "",
+            "title": "Shipping Wear",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "",
+            "link": "",
+            "btn_style": "link",
+            "content_position": "bottom-center",
+            "mobile_position": "center-center",
+            "hover_effect": "zoom"
+          }
+        }
+      },
+      "block_order": [
+        "image_XUtF6C",
+        "image_LiXYnF",
+        "image_zRMHGH"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "full-screen",
+        "title": "",
+        "heading_size": "h5",
+        "alignment": "left",
+        "columns": 6,
+        "desktop_space_between_cards": 16,
+        "mobile_layout": "carousel",
+        "mobile_row_height": 500,
+        "mobile_space_between_cards": 16,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "video_banner_Ea4hPy": {
+      "type": "video-banner",
+      "settings": {
+        "color_scheme": "white",
+        "enable_background_around_container": true,
+        "container_size": "large",
+        "desktop_ratio": 0.6,
+        "mobile_ratio": 1.4,
+        "shopify_video": "shopify://files/videos/CL Aesthetic 16x9 (compressed).mp4",
+        "youtube_or_vimeo_video": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "video_alt_text": "",
+        "enable_autoplay": true,
+        "enable_controls": false,
+        "enable_looping": true,
+        "mute_video": true,
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "subheading": "",
+        "heading": "",
+        "heading_size": "h2",
+        "text": "",
+        "body_size": "body3",
+        "desktop_content_position": "center",
+        "desktop_content_align": "center",
+        "content_width": 528,
+        "content_spacing": 116,
+        "mobile_content_position": "center",
+        "mobile_content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "hotspots_features_zCVQTM": {
+      "type": "hotspots-features",
+      "blocks": {
+        "pin_image_FdhGAR": {
+          "type": "pin_image",
+          "settings": {
+            "desktop_horizontal_position": 22,
+            "desktop_vertical_position": 20,
+            "mobile_horizontal_position": 10,
+            "mobile_vertical_position": 30,
+            "video": "shopify://files/videos/HighAnxiety-corners.mp4",
+            "image_size": 100,
+            "image_ratio": 1,
+            "heading": "Stackable Like Sizes",
+            "heading_size": "h6",
+            "body": "<p>Stack like sizes on top of one another for optimize space.</p>",
+            "body_size": "body4",
+            "content_alignment": "left",
+            "link_text": "",
+            "link": ""
+          }
+        },
+        "pin_image_eJcjix": {
+          "type": "pin_image",
+          "settings": {
+            "desktop_horizontal_position": 70,
+            "desktop_vertical_position": 55,
+            "mobile_horizontal_position": 10,
+            "mobile_vertical_position": 30,
+            "video": "shopify://files/videos/Collapsible Compressed - Door Latch.mp4",
+            "image_size": 100,
+            "image_ratio": 1,
+            "heading": "One Finger Operation",
+            "heading_size": "h6",
+            "body": "<p>Open and close the Impact Collapsible Dog Crate with just one finger.</p>",
+            "body_size": "body4",
+            "content_alignment": "left",
+            "link_text": "",
+            "link": ""
+          }
+        },
+        "pin_image_f6agAM": {
+          "type": "pin_image",
+          "settings": {
+            "desktop_horizontal_position": 34,
+            "desktop_vertical_position": 73,
+            "mobile_horizontal_position": 10,
+            "mobile_vertical_position": 30,
+            "video": "shopify://files/videos/Stationary-holes.mp4",
+            "image_size": 100,
+            "image_ratio": 1,
+            "heading": "Maximum Ventilation",
+            "heading_size": "h6",
+            "body": "<p>The Impact Collapsible Dog Crate assures ventilation with ease.</p>",
+            "body_size": "body4",
+            "content_alignment": "left",
+            "link_text": "",
+            "link": ""
+          }
+        },
+        "pin_image_drBLdr": {
+          "type": "pin_image",
+          "settings": {
+            "desktop_horizontal_position": 50,
+            "desktop_vertical_position": 15,
+            "mobile_horizontal_position": 10,
+            "mobile_vertical_position": 30,
+            "video": "shopify://files/videos/Military Handle Update Compressed.mp4",
+            "image_size": 100,
+            "image_ratio": 1,
+            "heading": "Military-Grade Handles",
+            "heading_size": "h6",
+            "body": "<p>Featuring military-grade handles, our crates are not only easy to carry but also built to withstand the toughest scenarios.</p>",
+            "body_size": "body4",
+            "content_alignment": "left",
+            "link_text": "",
+            "link": ""
+          }
+        },
+        "pin_image_LzGajt": {
+          "type": "pin_image",
+          "settings": {
+            "desktop_horizontal_position": 17,
+            "desktop_vertical_position": 51,
+            "mobile_horizontal_position": 10,
+            "mobile_vertical_position": 30,
+            "video": "shopify://files/videos/Coll St Screws Landscape.mp4",
+            "image_size": 100,
+            "image_ratio": 1,
+            "heading": "Stationary Screws",
+            "heading_size": "h6",
+            "body": "<p>Eight stationary screws reinforce key points across the crate, tightening the frame and locking the walls in place. More strength. Less rattle. Zero compromise.</p>",
+            "body_size": "body4",
+            "content_alignment": "left",
+            "link_text": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "pin_image_FdhGAR",
+        "pin_image_eJcjix",
+        "pin_image_f6agAM",
+        "pin_image_drBLdr",
+        "pin_image_LzGajt"
+      ],
+      "name": "Hotspots / Features ",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "small",
+        "section_layout": "image-bottom",
+        "trigger_for_show_pin": "hover",
+        "subheading": "",
+        "heading": "THE STRONGEST CRATE ON THE PLANET.",
+        "heading_size": "h2",
+        "body_richtext": "",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "desktop_image": "shopify://shop_images/collapsible-front-large.png",
+        "enable_desktop_custom_img_ratio": true,
+        "desktop_custom_image_ratio": 1,
+        "enable_custom_mobile_img_ratio": true,
+        "mobile_custom_image_ratio": 1,
+        "pin_inner_color": "#ffffff",
+        "pin_outer_color": "#000000",
+        "background_color": "#f2f2f2",
+        "custom_icon_1": "<i class=\"fa-kit fa-durable-construction-fill1-wght400-grad200-opsz24\"></i>",
+        "title_1": "Superior Durability",
+        "text_1": "Dog Crates constructed from high-grade aluminum making them more durable than plastic & wire alternatives.",
+        "custom_icon_2": "<i class=\"fa-kit fa-airline-friendly-fill1-wght400-grad200-opsz24\"></i>",
+        "title_2": "Travel Ready",
+        "text_2": "Designed for convenience, this crate collapses in seconds, meets airline requirements, and is easy to transport for stress-free travel.",
+        "custom_icon_3": "<i class=\"fa-kit fa-trusted-by-professionals-fill1-wght400-grad200-opsz24\"></i>",
+        "title_3": "Professional Trust",
+        "text_3": "Relied upon by trainers, law enforcement, search and rescue teams, and pet owners worldwide for its security and reliability.",
+        "custom_icon_4": "<i class=\"fa-kit fa-lifetime-guarantee-fill1-wght400-grad200-opsz24\"></i>",
+        "title_4": "Lifetime Investment",
+        "text_4": "Engineered to last a lifetime with a lifetime warranty, making it a premium yet worthwhile choice for pet owners.",
+        "guarantee_background_color": "#f2f2f2",
+        "guarantee_icon": "<i class=\"fa-kit fa-calendar-today\"></i>",
+        "guarantee_title": "30-DAY MONEY-BACK GUARANTEE",
+        "guarantee_text": "If your purchase doesn't meet your needs or expectations and you meet the above requirements, we'll issue a full refund.",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 0
+      }
+    },
+    "crate_features_carousel_md7Brn": {
+      "type": "crate-features-carousel",
+      "blocks": {
+        "slide_yPtQJM": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/pexels-impact-dog-crates-1789722873-30268654_1.jpg",
+            "title": "Reduce Anxiety",
+            "subtitle": "Provides a secure, enclosed space that helps calm your dog and reduce anxiety."
+          }
+        },
+        "slide_WR6Mt4": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/DSCF1775_compressed.jpg",
+            "title": "Keep Them Safe",
+            "subtitle": "Escape-proof and ultra-strong to keep even the craftiest dogs secure."
+          }
+        },
+        "slide_xLJPbk": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/travel-friendly-collapsible-2.jpg",
+            "title": "Travel Ready",
+            "subtitle": "Airline-approved for stress-free travel anywhere you go."
+          }
+        },
+        "slide_zJtJA7": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Collapsible-30-white-home-life7.jpg",
+            "title": "Easy Setup",
+            "subtitle": "Quick assembly with no tools required - ready in minutes."
+          }
+        }
+      },
+      "block_order": [
+        "slide_yPtQJM",
+        "slide_WR6Mt4",
+        "slide_xLJPbk",
+        "slide_zJtJA7"
+      ],
+      "name": "Crate Features Carousel",
+      "settings": {
+        "background_color": "#f4f6f7",
+        "text_color": "#23272a",
+        "add_spacing": false,
+        "heading": "THE CRATE YOUR DOG DESERVES"
+      }
+    },
+    "sizing_specifications_6YTth6": {
+      "type": "sizing-specifications",
+      "blocks": {
+        "slide_dA4fWn": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/COL_30_IN_c1ecfbea-4e73-4004-9669-e356ef45d470.png",
+            "title": "SIZING INFORMATION",
+            "subtitle": "30\" (Medium)",
+            "weight": "Weight",
+            "weight_text": "28.5 LBS",
+            "dimension": "Dimensions",
+            "dimension_text": "30.5\"L x 20.5\"W x 26\"H\n22.5\"W (With Airline Rails)",
+            "more_dimensions": "Ventilation Holes",
+            "more_dimension_text": "0.817\"",
+            "material": "",
+            "material_text": "",
+            "origin": "",
+            "origin_text": "",
+            "breeds": "Recommended Breeds",
+            "breeds_text": "Mini-Doodles, American Eskimo Dog, Brittany, German Pinscher, Keeshond"
+          }
+        },
+        "slide_cckkRJ": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/COL_34_IN_0bf898c7-f4f9-4a3a-80d5-9ca1b1d8f51c.png",
+            "title": "SIZING INFORMATION",
+            "subtitle": "34\" (Intermediate)",
+            "weight": "Weight",
+            "weight_text": "35 LBS",
+            "dimension": "Dimensions",
+            "dimension_text": "34.5\"L x 23\"W x 29\"H\n25\"W (With Airline Rails)",
+            "more_dimensions": "Ventilation Holes",
+            "more_dimension_text": "0.817\"",
+            "material": "",
+            "material_text": "",
+            "origin": "",
+            "origin_text": "",
+            "breeds": "Recommended Breeds",
+            "breeds_text": "Labrador, Poodle, Pit Bull, Border Collie, Chow Chow, Goldendoodle, Labradoodle, Dalmatian, Golden Retriever"
+          }
+        },
+        "slide_tj8iUn": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/COL_40_IN_07df1c53-a0cc-4ace-b1a5-fc1c1f00e8bf.png",
+            "title": "SIZING INFORMATION",
+            "subtitle": "40\" (Large)",
+            "weight": "Weight",
+            "weight_text": "38 LBS",
+            "dimension": "Dimensions",
+            "dimension_text": "40.5\"L x 23\"W x 29\"H\n25\"W (With Airline Rails)",
+            "more_dimensions": "Ventilation Holes",
+            "more_dimension_text": "0.817\"",
+            "material": "",
+            "material_text": "",
+            "origin": "",
+            "origin_text": "",
+            "breeds": "Recommended Breeds",
+            "breeds_text": "Irish Setter, German Shorthaired Pointer, Weimaraner, Dutch Shepherd, Catahoula Leopard Dog,\nBoxer"
+          }
+        },
+        "slide_WpXa8C": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/COL_40_W_T_IN_f8c089d0-8504-444a-9f8a-c753b4f92f35.png",
+            "title": "SIZING INFORMATION",
+            "subtitle": "40\"+ (Extra Large)",
+            "weight": "Weight",
+            "weight_text": "45 LBS",
+            "dimension": "Dimensions",
+            "dimension_text": "40.5\"L x 27.5”W x 34\"H\n29.5\"W (With Airline Rails)",
+            "more_dimensions": "Ventilation Holes",
+            "more_dimension_text": "0.817\"",
+            "material": "",
+            "material_text": "",
+            "origin": "",
+            "origin_text": "",
+            "breeds": "Recommended Breeds",
+            "breeds_text": "Bernese Mountain Dog, Cane Corso, Doberman Pinscher, German Shepherd, Giant Schnauzer, Rottweiler"
+          }
+        },
+        "slide_Vewp9P": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/COL_48_IN_c8c881e6-b35b-4855-ac69-1edff96344e4.png",
+            "title": "SIZING INFORMATION",
+            "subtitle": "48\" (Double Extra Large)",
+            "weight": "Weight",
+            "weight_text": "48 LBS",
+            "dimension": "Dimensions",
+            "dimension_text": "48\"L x 27\"W x 33\"H\n29\"W (With Airline Rails)",
+            "more_dimensions": "Ventilation Holes",
+            "more_dimension_text": "0.817\"",
+            "material": "",
+            "material_text": "",
+            "origin": "",
+            "origin_text": "",
+            "breeds": "Recommended Breeds",
+            "breeds_text": "Bernese Mountain Dog, Tibetan Mastiff, St. Bernard, Shiloh Shepherd, Scottish Deerhound, Presa Canario, Newfoundland"
+          }
+        },
+        "slide_VxgDef": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/COL_54_IN_3638b0c5-d9af-4be2-9f63-b08edde0af7d.png",
+            "title": "SIZING INFORMATION",
+            "subtitle": "54\" (Triple Extra Large)",
+            "weight": "Weight",
+            "weight_text": "106 LBS",
+            "dimension": "Dimensions",
+            "dimension_text": "54.5\"L x 35.5\"W x 42\"H\n38\"W (With Airline Rails)",
+            "more_dimensions": "Ventilation Holes",
+            "more_dimension_text": "0.817\"",
+            "material": "",
+            "material_text": "",
+            "origin": "",
+            "origin_text": "",
+            "breeds": "Recommended Breeds",
+            "breeds_text": "Great Dane, Irish Wolfhound"
+          }
+        }
+      },
+      "block_order": [
+        "slide_dA4fWn",
+        "slide_cckkRJ",
+        "slide_tj8iUn",
+        "slide_WpXa8C",
+        "slide_Vewp9P",
+        "slide_VxgDef"
+      ],
+      "settings": {
+        "background_color": "#23272a",
+        "text_color": "#ffffff",
+        "add_spacing": true
+      }
+    },
+    "images_with_text_c7ECwn": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_inqUFq": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/collapsible-collapsing.jpg"
+          }
+        },
+        "image_7YFwcA": {
+          "type": "image",
+          "settings": {
+            "video": "shopify://files/videos/Collapsible Compressed - Setup Main.mp4"
+          }
+        }
+      },
+      "block_order": [
+        "image_inqUFq",
+        "image_7YFwcA"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": false,
+        "blob_enabled": false,
+        "blob_shape": "blob_6_gray",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Quick & Easy Setup",
+        "heading_size": "h2",
+        "body": "<p>Set up is nearly instantaneous in less than one minute, no tools required, and when you're done, it collapses for easy stowage! It's truly never been easier.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_ebrp49": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_aypJFi": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/mobility_handle.jpg"
+          }
+        },
+        "image_M3nDJ3": {
+          "type": "image",
+          "settings": {
+            "video": "shopify://files/videos/Collapsible-carry-handle-trimmed__compressed.mp4"
+          }
+        }
+      },
+      "block_order": [
+        "image_aypJFi",
+        "image_M3nDJ3"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": false,
+        "blob_enabled": false,
+        "blob_shape": "blob_3_gray",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Easy Carrying Handle",
+        "heading_size": "h2",
+        "body": "<p>The carrying handle is placed in a strategic position so that it can be comfortably held by the user while traveling, making it ideal for trips, car rides or even anything you can think of.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 360,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_tVgyyx": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_VpjrQR": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/smoke-ventilation.jpg"
+          }
+        },
+        "image_krHY3j": {
+          "type": "image",
+          "settings": {
+            "video": "shopify://files/videos/Ventilation.mp4"
+          }
+        }
+      },
+      "block_order": [
+        "image_VpjrQR",
+        "image_krHY3j"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": false,
+        "blob_enabled": false,
+        "blob_shape": "blob_4_gray",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Optimal Airflow Ventilation",
+        "heading_size": "h2",
+        "body": "<p>With its rounded diamond shaped air holes, it provides plenty of ventilation for your pup, making it comfortable and safe to use.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 360,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_cUmrgD": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_dLmJap": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/A7404323-Enhanced-NR.jpg"
+          }
+        },
+        "image_Mtjwcf": {
+          "type": "image",
+          "settings": {
+            "video": "shopify://files/videos/Latch Updated.mp4"
+          }
+        }
+      },
+      "block_order": [
+        "image_dLmJap",
+        "image_Mtjwcf"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": false,
+        "blob_enabled": false,
+        "blob_shape": "blob_6_gray",
+        "icon": "none",
+        "subheading": "",
+        "heading": "One-Handed Operation",
+        "heading_size": "h2",
+        "body": "<p>Often dog crates can be difficult to open and close. With the Impact Collapsible Dog Crate you are able to use one hand to easily open and close your Impact Dog Crate.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 360,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_tUzkHn": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_aqgtgt": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/A7404063.jpg"
+          }
+        },
+        "image_iinhDA": {
+          "type": "image",
+          "settings": {
+            "video": "shopify://files/videos/HighAnxiety-corners.mp4"
+          }
+        }
+      },
+      "block_order": [
+        "image_aqgtgt",
+        "image_iinhDA"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": false,
+        "blob_enabled": false,
+        "blob_shape": "blob_3_gray",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Stackable Like Sizes",
+        "heading_size": "h2",
+        "body": "<p>Their design allows you to stack similar sizes on top of each other to make the most of whatever space you’re working with.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 360,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_yKUHdX": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_FGzmWY": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/DSCF2626.jpg"
+          }
+        },
+        "image_JJE7ab": {
+          "type": "image",
+          "settings": {
+            "video": "shopify://files/videos/Military Handle Update Compressed.mp4"
+          }
+        }
+      },
+      "block_order": [
+        "image_FGzmWY",
+        "image_JJE7ab"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": false,
+        "blob_enabled": false,
+        "blob_shape": "blob_4_gray",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Military Grade Handles",
+        "heading_size": "h2",
+        "body": "<p>These military grade handles allow for not only easy portability but also for a strength that can take on the toughest of scenarios.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 360,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "faq_HF8yDb": {
+      "type": "faq",
+      "blocks": {
+        "question_PzGpLE": {
+          "type": "question",
+          "settings": {
+            "title": "What are Impact Secondhand Crates",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Impact Secondhand Crates are quality crates that have been returned under our exceptional 1-crate return policy. Each crate undergoes a thorough inspection by our experts to ensure they're structurally sound and fully functional. While they may exhibit slight cosmetic imperfections such as scuffs, dings, and blemishes, these do not compromise the safety or functionality of the crates.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_N8HmCE": {
+          "type": "question",
+          "settings": {
+            "title": "What kind of cosmetic damages can I expect?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>You can expect to see minor cosmetic damages such as scratches, blemishes, and dings on our Impact Secondhand Crates. These imperfections are purely aesthetic and do not impact the safety or structural stability of the crate.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_nyyz9h": {
+          "type": "question",
+          "settings": {
+            "title": "Are Impact Secondhand Crates safe and durable?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Yes, Impact Secondhand Crates are both safe and durable. Each crate is carefully inspected by our crate experts to ensure they meet our high standards for quality and safety.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_WP4eic": {
+          "type": "question",
+          "settings": {
+            "title": "Do Impact Secondhand Crates come with a warranty?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Yes, our Secondhand Crates come with our Lifetime Guarantee. Please note that this warranty does not cover damage caused by dogs.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_rCpTAV": {
+          "type": "question",
+          "settings": {
+            "title": "Can I return an Impact Secondhand Crate?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>No, all sales of Secondhand Crates are final. Please consider your purchase carefully.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_iRgmzV": {
+          "type": "question",
+          "settings": {
+            "title": "The size I am looking for is unavailable, when can I expect it to be back in stock?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Due to the unique and varying nature of our Secondhand Crates inventory, we are unable to predict when a specific size or model will be available again. Given this unpredictability, we advise against waiting for a specific crate size to come back in stock.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "question_PzGpLE",
+        "question_N8HmCE",
+        "question_nyyz9h",
+        "question_WP4eic",
+        "question_rCpTAV",
+        "question_iRgmzV"
+      ],
+      "settings": {
+        "color_scheme": "primary",
+        "enable_background_around_container": false,
+        "color_tabs": "content_tabs_separately",
+        "container_size": "medium",
+        "section_layout": "bottom-tabs",
+        "expand_first_tab": false,
+        "title": "FAQ",
+        "heading_size": "h2",
+        "text": "",
+        "body_size": "body3",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 15,
+        "section_spacing_bottom": 15
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "small",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "title": "You may also like",
+        "heading_size": "h2",
+        "alignment": "center",
+        "product_recommendations_type": "manually",
+        "featured_collection": "accessories",
+        "featured_products": [],
+        "img_ratio": "square",
+        "product_card_align": "center",
+        "cards_to_show": 7,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 12,
+        "mobile_space_between_cards": 16,
+        "show_navigation_on_hover": true,
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "17144116100b2575a5": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_z7FJeD": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_z7FJeD"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "custom_liquid": "",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "ff03a7f7-70a4-4aa2-8e65-56be8e7dbefc",
+    "main",
+    "collage_PnGHba",
+    "video_banner_Ea4hPy",
+    "hotspots_features_zCVQTM",
+    "crate_features_carousel_md7Brn",
+    "sizing_specifications_6YTth6",
+    "images_with_text_c7ECwn",
+    "images_with_text_ebrp49",
+    "images_with_text_tVgyyx",
+    "images_with_text_cUmrgD",
+    "images_with_text_tUzkHn",
+    "images_with_text_yKUHdX",
+    "faq_HF8yDb",
+    "product-recommendations",
+    "17144116100b2575a5"
+  ]
+}

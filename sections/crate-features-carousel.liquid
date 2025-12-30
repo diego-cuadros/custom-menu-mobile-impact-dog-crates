@@ -1,0 +1,384 @@
+<section
+  id="crate-features-{{ section.id }}"
+  class="crate-features"
+  style="--cfc-bg: {{ section.settings.background_color }}; --cfc-text: {{ section.settings.text_color }};"
+>
+  <div class="cfc-outer-container">
+    {%- if section.settings.heading != blank -%}
+      <div class="cfc-heading">
+        <h2>{{ section.settings.heading }}</h2>
+        <div class="cfc-navigation">
+          <button class="swiper-button-prev cfc-nav-btn" aria-label="Previous slide">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button class="swiper-button-next cfc-nav-btn" aria-label="Next slide">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="cfc-swiper-container {% if section.settings.add_spacing %}cfc-spaced{% endif %}">
+      <div class="cfc-swiper swiper" data-section-id="{{ section.id }}">
+        <div class="swiper-wrapper">
+          {%- for block in section.blocks -%}
+            <div class="swiper-slide crate-features__slide" data-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+              <div class="crate-features__image-wrapper">
+                {%- if block.settings.image != blank -%}
+                  <img
+                    class="crate-features__image"
+                    src="{{ block.settings.image | image_url: width: 1200 }}"
+                    srcset="
+                      {{ block.settings.image | image_url: width: 480  }} 480w,
+                      {{ block.settings.image | image_url: width: 720  }} 720w,
+                      {{ block.settings.image | image_url: width: 960  }} 960w,
+                      {{ block.settings.image | image_url: width: 1200 }} 1200w
+                    "
+                    sizes="(max-width: 767px) 88vw, (max-width: 1199px) 44vw, 33vw"
+                    alt="{{ block.settings.image.alt | escape }}"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                {%- else -%}
+                  <div class="crate-features__image placeholder">
+                    {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                  </div>
+                {%- endif -%}
+              </div>
+
+              <div class="crate-features__content">
+                {%- if block.settings.title != blank -%}
+                  <h3 class="crate-features__title">{{ block.settings.title }}</h3>
+                {%- endif -%}
+                {%- if block.settings.subtitle != blank -%}
+                  <p class="crate-features__subtitle">{{ block.settings.subtitle }}</p>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div class="swiper-pagination cfc-pagination" aria-label="Crate features pagination"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #crate-features-{{ section.id }} {
+    background: var(--cfc-bg, #F4F6F7);
+    color: var(--cfc-text, #23272A);
+    padding: 48px 0;
+  }
+  #crate-features-{{ section.id }} .cfc-outer-container {
+    width: 100%;
+    padding: 0 24px;
+  }
+  #crate-features-{{ section.id }} .cfc-heading {
+    line-height: 1;
+    font-weight: 800;
+    text-align: left;
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Swiper Container */
+  #crate-features-{{ section.id }} .cfc-swiper-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+  #crate-features-{{ section.id }} .cfc-swiper {
+    overflow: visible;
+    padding: 0;
+  }
+
+  /* Slides */
+  #crate-features-{{ section.id }} .crate-features__slide {
+    background: #fff;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: auto;
+  }
+  #crate-features-{{ section.id }} .crate-features__slide:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  }
+  #crate-features-{{ section.id }} .crate-features__image-wrapper {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #f8f9fa;
+  }
+  #crate-features-{{ section.id }} .crate-features__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  #crate-features-{{ section.id }} .crate-features__image.placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    background: #e9ecef;
+  }
+  #crate-features-{{ section.id }} .crate-features__content {
+    padding: 20px 24px;
+  }
+  #crate-features-{{ section.id }} .crate-features__title {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #23272A;
+  }
+  #crate-features-{{ section.id }} .crate-features__subtitle {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #6c757d;
+  }
+
+  /* Navigation */
+  #crate-features-{{ section.id }} .cfc-navigation {
+    display: flex;
+    gap: 8px;
+  }
+  #crate-features-{{ section.id }} .cfc-nav-btn {
+    width: 48px;
+    height: 48px;
+    background: #fff;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #23272A;
+    position: static;
+  }
+  #crate-features-{{ section.id }} .cfc-nav-btn:hover {
+    background: #f8f9fa;
+    transform: scale(1.05);
+  }
+  #crate-features-{{ section.id }} .swiper-button-disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  /* Remove default Swiper button content */
+  #crate-features-{{ section.id }} .swiper-button-prev::after,
+  #crate-features-{{ section.id }} .swiper-button-next::after {
+    display: none;
+  }
+
+  /* Pagination */
+  #crate-features-{{ section.id }} .cfc-pagination {
+    margin-top: 16px;
+    position: static;
+    text-align: center;
+  }
+  #crate-features-{{ section.id }} .swiper-pagination-bullet {
+    width: 12px;
+    height: 12px;
+    background: #767676;
+    opacity: 0.5;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  #crate-features-{{ section.id }} .swiper-pagination-bullet-active {
+    width: 48px;
+    border-radius: 18px;
+    background: #4a5568;
+    opacity: 1;
+  }
+  @media (min-width: 768px) {
+    #crate-features-{{ section.id }} .cfc-pagination {
+      display: none;
+    }
+  }
+
+  @media (max-width: 767px) {
+    #crate-features-{{ section.id }} {
+      padding: 32px 0;
+    }
+    #crate-features-{{ section.id }} .cfc-outer-container {
+      padding: 0 16px;
+    }
+    #crate-features-{{ section.id }} .cfc-heading {
+      margin-bottom: 32px;
+    }
+    #crate-features-{{ section.id }} .cfc-swiper {
+      padding: 0;
+    }
+    #crate-features-{{ section.id }} .cfc-nav-btn {
+      width: 40px;
+      height: 40px;
+    }
+    #crate-features-{{ section.id }} .cfc-navigation {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const swiperEl = document.querySelector("#crate-features-{{ section.id }} .swiper");
+    if (!swiperEl) return;
+
+    const swiper = new Swiper(swiperEl, {
+      loop: false,
+      spaceBetween: 16,
+      slidesPerView: 1.15, // Base mobile setting
+      
+      breakpoints: {
+        640: { 
+          slidesPerView: 1.2, 
+          spaceBetween: 20 
+        },
+        768: { 
+          slidesPerView: 2, 
+          spaceBetween: 24 
+        },
+        992: { 
+          slidesPerView: 2.5, 
+          spaceBetween: 24 
+        },
+        1200: { 
+          slidesPerView: 2.5, 
+          spaceBetween: 28 
+        }
+      },
+      
+      navigation: {
+        nextEl: "#crate-features-{{ section.id }} .swiper-button-next",
+        prevEl: "#crate-features-{{ section.id }} .swiper-button-prev",
+      },
+      
+      pagination: {
+        el: "#crate-features-{{ section.id }} .swiper-pagination",
+        clickable: true,
+        dynamicBullets: false,
+      },
+
+      // Enable smooth scrolling
+      freeMode: false,
+      watchSlidesProgress: true,
+      
+      // Add some easing
+      speed: 600,
+      
+      // Update navigation state
+      on: {
+        slideChange: function () {
+          // Custom logic if needed
+        }
+      }
+    });
+  });
+</script>
+
+{% schema %}
+  {
+    "name": "Crate Features Carousel",
+    "settings": [
+      {
+        "type": "color",
+        "id": "background_color",
+        "label": "Background Color",
+        "default": "#F4F6F7"
+      }, 
+      {
+        "type": "color",
+        "id": "text_color",
+        "label": "Text Color",
+        "default": "#23272A"
+      },
+      {
+        "type": "checkbox",
+        "id": "add_spacing",
+        "label": "Add Spacing",
+        "info": "This will add extra horizontal padding to the section",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "THE CRATE YOUR DOG DESERVES"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "slide",
+        "name": "Crate Feature",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title",
+            "default": "Reduce Anxiety"
+          },
+          {
+            "type": "text",
+            "id": "subtitle",
+            "label": "Subtitle",
+            "default": "Provides a secure, enclosed space that helps calm your dog and reduce anxiety."
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Crate Features Carousel",
+        "blocks": [
+          {
+            "type": "slide",
+            "settings": {
+              "title": "Reduce Anxiety",
+              "subtitle": "Provides a secure, enclosed space that helps calm your dog and reduce anxiety."
+            }
+          },
+          {
+            "type": "slide",
+            "settings": {
+              "title": "Keep Them Safe",
+              "subtitle": "Escape-proof and ultra-strong to keep even the craftiest dogs secure."
+            }
+          },
+          {
+            "type": "slide",
+            "settings": {
+              "title": "Travel Ready",
+              "subtitle": "Airline-approved for stress-free travel anywhere you go."
+            }
+          },
+          {
+            "type": "slide",
+            "settings": {
+              "title": "Easy Setup",
+              "subtitle": "Quick assembly with no tools required - ready in minutes."
+            }
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

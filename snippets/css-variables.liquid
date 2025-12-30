@@ -1,0 +1,1661 @@
+{% liquid
+  assign default_pallete_text_color_key = settings.default_color_scheme | replace: '-', '_' | append: '_text_color'
+  assign default_pallete_background_color_key = settings.default_color_scheme | replace: '-', '_' | append: '_background_color'
+  assign default_pallete_foreground_color_key = settings.default_color_scheme | replace: '-', '_' | append: '_foreground_color'
+  assign default_pallete_border_color_key = settings.default_color_scheme | replace: '-', '_' | append: '_border_color'
+  assign default_pallete_button_background_color_key = settings.default_color_scheme | replace: '-', '_' | append: '_button_background_color'
+  assign default_pallete_button_text_color_key = settings.default_color_scheme | replace: '-', '_' | append: '_button_text_color'
+  assign default_pallete_outline_button_background_color_key = settings.default_color_scheme | replace: '-', '_' | append: '_outline_button_background_color'
+  assign default_pallete_outline_button_text_color_key = settings.default_color_scheme | replace: '-', '_' | append: '_outline_button_text_color'
+  assign default_pallete_image_overlay = settings.default_color_scheme | replace: '-', '_' | append: '_image_overlay'
+%}
+
+{% comment %}
+  Remove font-display: swap; if loading fonts becomes a problem.
+{% endcomment %}
+
+{%- capture css -%}
+  {% style %}
+@font-face {
+  font-family: 'TT Norms Pro';
+    font-display:swap;
+  src: url('{{ 'TT_Norms_Pro_Black_Italic.woff2' | file_url }}') format('woff2');
+  font-weight: 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro';
+    font-display:swap;
+  src: url('{{ 'TT_Norms_Pro_Black.woff2' | file_url }}') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro';
+    font-display:swap;
+  src: url('{{ 'TT_Norms_Pro_Bold_Italic.woff2' | file_url }}') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro';
+    font-display:swap;
+  src: url('{{ 'TT_Norms_Pro_Bold.woff2' | file_url }}') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro';
+    font-display:swap;
+  src: url('{{ 'TT_Norms_Pro_DemiBold_Italic.woff2' | file_url }}') format('woff2');
+  font-weight: 600;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro';
+    font-display:swap;
+  src: url('{{ 'TT_Norms_Pro_DemiBold.woff2' | file_url }}') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro';
+    font-display:swap;
+  src: url('{{ 'TT_Norms_Pro_ExtraBlack_Italic.woff2' | file_url }}') format('woff2');
+  font-weight: 800;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro';
+    font-display:swap;
+  src: url('{{ 'TT_Norms_Pro_ExtraBlack.woff2' | file_url }}') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro';
+    font-display:swap;
+  src: url('{{ 'TT_Norms_Pro_ExtraBold_Italic.woff2' | file_url }}') format('woff2');
+  font-weight: 800;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro';
+    font-display:swap;
+  src: url('{{ 'TT_Norms_Pro_ExtraBold.woff2' | file_url }}') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro';
+    font-display:swap;
+  src: url('{{ 'TT_Norms_Pro_ExtraLight_Italic.woff2' | file_url }}') format('woff2');
+  font-weight: 200;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro';
+    font-display:swap;
+  src: url('{{ 'TT_Norms_Pro_ExtraLight.woff2' | file_url }}') format('woff2');
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro';
+    font-display:swap;
+  src: url('{{ 'TT_Norms_Pro_Italic.woff2' | file_url }}') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro';
+    font-display:swap;
+  src: url('{{ 'TT_Norms_Pro_Light_Italic.woff2' | file_url }}') format('woff2');
+  font-weight: 300;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro';
+    font-display:swap;
+  src: url('{{ 'TT_Norms_Pro_Light.woff2' | file_url }}') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro';
+    font-display:swap;
+  src: url('{{ 'TT_Norms_Pro_Medium_Italic.woff2' | file_url }}') format('woff2');
+  font-weight: 500;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro';
+    font-display:swap;
+  src: url('{{ 'TT_Norms_Pro_Medium.woff2' | file_url }}') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro';
+    font-display:swap;
+  src: url('{{ 'TT_Norms_Pro_Normal_Italic.woff2' | file_url }}') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro';
+    font-display:swap;
+  src: url('{{ 'TT_Norms_Pro_Normal.woff2' | file_url }}') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro';
+    font-display:swap;
+  src: url('{{ 'TT_Norms_Pro_Regular.woff2' | file_url }}') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro';
+    font-display:swap;
+  src: url('{{ 'TT_Norms_Pro_Thin_Italic.woff2' | file_url }}') format('woff2');
+  font-weight: 100;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro';
+    font-display:swap;
+  src: url('{{ 'TT_Norms_Pro_Thin.woff2' | file_url }}') format('woff2');
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro Compact';
+  font-display: swap;
+  src: url('{{ 'TT_Norms_Pro_Compact_Black_Italic.woff2' | file_url }}') format('woff2');
+  font-weight: 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro Compact';
+  font-display: swap;
+  src: url('{{ 'TT_Norms_Pro_Compact_Black.woff2' | file_url }}') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro Compact';
+  font-display: swap;
+  src: url('{{ 'TT_Norms_Pro_Compact_Bold_Italic.woff2' | file_url }}') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro Compact';
+  font-display: swap;
+  src: url('{{ 'TT_Norms_Pro_Compact_Bold.woff2' | file_url }}') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro Compact';
+  font-display: swap;
+  src: url('{{ 'TT_Norms_Pro_Compact_DemiBold_Italic.woff2' | file_url }}') format('woff2');
+  font-weight: 600;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro Compact';
+  font-display: swap;
+  src: url('{{ 'TT_Norms_Pro_Compact_DemiBold.woff2' | file_url }}') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro Compact';
+  font-display: swap;
+  src: url('{{ 'TT_Norms_Pro_Compact_ExtraBlack_Italic.woff2' | file_url }}') format('woff2');
+  font-weight: 950;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro Compact';
+  font-display: swap;
+  src: url('{{ 'TT_Norms_Pro_Compact_ExtraBlack.woff2' | file_url }}') format('woff2');
+  font-weight: 950;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro Compact';
+  font-display: swap;
+  src: url('{{ 'TT_Norms_Pro_Compact_ExtraBold_Italic.woff2' | file_url }}') format('woff2');
+  font-weight: 800;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro Compact';
+  font-display: swap;
+  src: url('{{ 'TT_Norms_Pro_Compact_ExtraBold.woff2' | file_url }}') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro Compact';
+  font-display: swap;
+  src: url('{{ 'TT_Norms_Pro_Compact_ExtraLight_Italic.woff2' | file_url }}') format('woff2');
+  font-weight: 200;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro Compact';
+  font-display: swap;
+  src: url('{{ 'TT_Norms_Pro_Compact_ExtraLight.woff2' | file_url }}') format('woff2');
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro Compact';
+  font-display: swap;
+  src: url('{{ 'TT_Norms_Pro_Compact_Italic.woff2' | file_url }}') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro Compact';
+  font-display: swap;
+  src: url('{{ 'TT_Norms_Pro_Compact_Light_Italic.woff2' | file_url }}') format('woff2');
+  font-weight: 300;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro Compact';
+  font-display: swap;
+  src: url('{{ 'TT_Norms_Pro_Compact_Light.woff2' | file_url }}') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro Compact';
+  font-display: swap;
+  src: url('{{ 'TT_Norms_Pro_Compact_Medium_Italic.woff2' | file_url }}') format('woff2');
+  font-weight: 500;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro Compact';
+  font-display: swap;
+  src: url('{{ 'TT_Norms_Pro_Compact_Medium.woff2' | file_url }}') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro Compact';
+  font-display: swap;
+  src: url('{{ 'TT_Norms_Pro_Compact_Normal_Italic.woff2' | file_url }}') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro Compact';
+  font-display: swap;
+  src: url('{{ 'TT_Norms_Pro_Compact_Normal.woff2' | file_url }}') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro Compact';
+  font-display: swap;
+  src: url('{{ 'TT_Norms_Pro_Compact_Regular.woff2' | file_url }}') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro Compact';
+  font-display: swap;
+  src: url('{{ 'TT_Norms_Pro_Compact_Thin_Italic.woff2' | file_url }}') format('woff2');
+  font-weight: 100;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'TT Norms Pro Compact';
+  font-display: swap;
+  src: url('{{ 'TT_Norms_Pro_Compact_Thin.woff2' | file_url }}') format('woff2');
+  font-weight: 100;
+  font-style: normal;
+}
+
+/* Moved this CSS below to from line 359 inside of bundle.css */
+    body,
+    .color-default,
+    .color-primary,
+    .color-secondary,
+    .color-custom-1,
+    .color-custom-2,
+    .color-custom-3,
+    .color-custom-5,
+    .color-white,
+    .color-black {
+    --gsc-white-color: 255, 255, 255;
+    --gsc-black-color: 0, 0, 0;
+    --gsc-green-color: 83, 158, 58;
+    --gsc-yellow-color: 255, 165, 29;
+    --gsc-red-color: 195, 59, 59;
+    --gsc-blue-color: 62, 46, 255;
+    --gsc-text-color-0: rgba(var(--gsc-text-color), 0);
+    --gsc-text-color-5: rgba(var(--gsc-text-color), 0.05);
+    --gsc-text-color-10: rgba(var(--gsc-text-color), 0.1);
+    --gsc-text-color-15: rgba(var(--gsc-text-color), 0.15);
+    --gsc-text-color-20: rgba(var(--gsc-text-color), 0.2);
+    --gsc-text-color-25: rgba(var(--gsc-text-color), 0.25);
+    --gsc-text-color-30: rgba(var(--gsc-text-color), 0.3);
+    --gsc-text-color-35: rgba(var(--gsc-text-color), 0.35);
+    --gsc-text-color-40: rgba(var(--gsc-text-color), 0.4);
+    --gsc-text-color-45: rgba(var(--gsc-text-color), 0.45);
+    --gsc-text-color-50: rgba(var(--gsc-text-color), 0.5);
+    --gsc-text-color-55: rgba(var(--gsc-text-color), 0.55);
+    --gsc-text-color-60: rgba(var(--gsc-text-color), 0.6);
+    --gsc-text-color-65: rgba(var(--gsc-text-color), 0.65);
+    --gsc-text-color-70: rgba(var(--gsc-text-color), 0.7);
+    --gsc-text-color-75: rgba(var(--gsc-text-color), 0.75);
+    --gsc-text-color-80: rgba(var(--gsc-text-color), 0.8);
+    --gsc-text-color-85: rgba(var(--gsc-text-color), 0.85);
+    --gsc-text-color-90: rgba(var(--gsc-text-color), 0.9);
+    --gsc-text-color-95: rgba(var(--gsc-text-color), 0.95);
+    --gsc-text-color-100: rgba(var(--gsc-text-color), 1);
+    --gsc-background-color-0: rgba(var(--gsc-background-color), 0);
+    --gsc-background-color-5: rgba(var(--gsc-background-color), 0.05);
+    --gsc-background-color-10: rgba(var(--gsc-background-color), 0.1);
+    --gsc-background-color-15: rgba(var(--gsc-background-color), 0.15);
+    --gsc-background-color-20: rgba(var(--gsc-background-color), 0.2);
+    --gsc-background-color-25: rgba(var(--gsc-background-color), 0.25);
+    --gsc-background-color-30: rgba(var(--gsc-background-color), 0.3);
+    --gsc-background-color-35: rgba(var(--gsc-background-color), 0.35);
+    --gsc-background-color-40: rgba(var(--gsc-background-color), 0.4);
+    --gsc-background-color-45: rgba(var(--gsc-background-color), 0.45);
+    --gsc-background-color-50: rgba(var(--gsc-background-color), 0.5);
+    --gsc-background-color-55: rgba(var(--gsc-background-color), 0.55);
+    --gsc-background-color-60: rgba(var(--gsc-background-color), 0.6);
+    --gsc-background-color-65: rgba(var(--gsc-background-color), 0.65);
+    --gsc-background-color-70: rgba(var(--gsc-background-color), 0.7);
+    --gsc-background-color-75: rgba(var(--gsc-background-color), 0.75);
+    --gsc-background-color-80: rgba(var(--gsc-background-color), 0.8);
+    --gsc-background-color-85: rgba(var(--gsc-background-color), 0.85);
+    --gsc-background-color-90: rgba(var(--gsc-background-color), 0.9);
+    --gsc-background-color-95: rgba(var(--gsc-background-color), 0.95);
+    --gsc-background-color-100: rgba(var(--gsc-background-color), 1);
+    --gsc-foreground-color-0: rgba(var(--gsc-foreground-color), 0);
+    --gsc-foreground-color-5: rgba(var(--gsc-foreground-color), 0.05);
+    --gsc-foreground-color-10: rgba(var(--gsc-foreground-color), 0.1);
+    --gsc-foreground-color-15: rgba(var(--gsc-foreground-color), 0.15);
+    --gsc-foreground-color-20: rgba(var(--gsc-foreground-color), 0.2);
+    --gsc-foreground-color-25: rgba(var(--gsc-foreground-color), 0.25);
+    --gsc-foreground-color-30: rgba(var(--gsc-foreground-color), 0.3);
+    --gsc-foreground-color-35: rgba(var(--gsc-foreground-color), 0.35);
+    --gsc-foreground-color-40: rgba(var(--gsc-foreground-color), 0.4);
+    --gsc-foreground-color-45: rgba(var(--gsc-foreground-color), 0.45);
+    --gsc-foreground-color-50: rgba(var(--gsc-foreground-color), 0.5);
+    --gsc-foreground-color-55: rgba(var(--gsc-foreground-color), 0.55);
+    --gsc-foreground-color-60: rgba(var(--gsc-foreground-color), 0.6);
+    --gsc-foreground-color-65: rgba(var(--gsc-foreground-color), 0.65);
+    --gsc-foreground-color-70: rgba(var(--gsc-foreground-color), 0.7);
+    --gsc-foreground-color-75: rgba(var(--gsc-foreground-color), 0.75);
+    --gsc-foreground-color-80: rgba(var(--gsc-foreground-color), 0.8);
+    --gsc-foreground-color-85: rgba(var(--gsc-foreground-color), 0.85);
+    --gsc-foreground-color-90: rgba(var(--gsc-foreground-color), 0.9);
+    --gsc-foreground-color-95: rgba(var(--gsc-foreground-color), 0.95);
+    --gsc-foreground-color-100: rgba(var(--gsc-foreground-color), 1);
+    --gsc-button-background-color-90: rgba(
+    var(--gsc-button-background-color),
+    0.9
+    );
+    --gsc-button-background-color-100: rgba(
+    var(--gsc-button-background-color),
+    1
+    );
+    --gsc-button-text-color-100: rgba(var(--gsc-button-text-color), 1);
+    --gsc-outline-button-background-color-90: rgba(
+    var(--gsc-outline-button-background-color),
+    0.9
+    );
+    --gsc-outline-button-background-color-100: rgba(
+    var(--gsc-outline-button-background-color),
+    1
+    );
+    --gsc-outline-button-text-color-100: rgba(
+    var(--gsc-outline-button-text-color),
+    1
+    );
+    --gsc-border-color-100: rgba(var(--gsc-border-color), 1);
+    --gsc-white-color-0: rgba(var(--gsc-white-color), 0);
+    --gsc-white-color-5: rgba(var(--gsc-white-color), 0.05);
+    --gsc-white-color-10: rgba(var(--gsc-white-color), 0.1);
+    --gsc-white-color-15: rgba(var(--gsc-white-color), 0.15);
+    --gsc-white-color-20: rgba(var(--gsc-white-color), 0.2);
+    --gsc-white-color-25: rgba(var(--gsc-white-color), 0.25);
+    --gsc-white-color-30: rgba(var(--gsc-white-color), 0.3);
+    --gsc-white-color-35: rgba(var(--gsc-white-color), 0.35);
+    --gsc-white-color-40: rgba(var(--gsc-white-color), 0.4);
+    --gsc-white-color-45: rgba(var(--gsc-white-color), 0.45);
+    --gsc-white-color-50: rgba(var(--gsc-white-color), 0.5);
+    --gsc-white-color-55: rgba(var(--gsc-white-color), 0.55);
+    --gsc-white-color-60: rgba(var(--gsc-white-color), 0.6);
+    --gsc-white-color-65: rgba(var(--gsc-white-color), 0.65);
+    --gsc-white-color-70: rgba(var(--gsc-white-color), 0.7);
+    --gsc-white-color-75: rgba(var(--gsc-white-color), 0.75);
+    --gsc-white-color-80: rgba(var(--gsc-white-color), 0.8);
+    --gsc-white-color-85: rgba(var(--gsc-white-color), 0.85);
+    --gsc-white-color-90: rgba(var(--gsc-white-color), 0.9);
+    --gsc-white-color-95: rgba(var(--gsc-white-color), 0.95);
+    --gsc-white-color-100: rgba(var(--gsc-white-color), 1);
+    --gsc-green-color-100: rgba(var(--gsc-green-color), 1);
+    --gsc-yellow-color-35: rgba(var(--gsc-yellow-color), 0.35);
+    --gsc-yellow-color-100: rgba(var(--gsc-yellow-color), 1);
+    --gsc-red-color-100: rgba(var(--gsc-red-color), 1);
+    --gsc-black-color-0: rgba(var(--gsc-black-color), 0);
+    --gsc-black-color-5: rgba(var(--gsc-black-color), 0.05);
+    --gsc-black-color-10: rgba(var(--gsc-black-color), 0.1);
+    --gsc-black-color-15: rgba(var(--gsc-black-color), 0.15);
+    --gsc-black-color-20: rgba(var(--gsc-black-color), 0.2);
+    --gsc-black-color-25: rgba(var(--gsc-black-color), 0.25);
+    --gsc-black-color-30: rgba(var(--gsc-black-color), 0.3);
+    --gsc-black-color-35: rgba(var(--gsc-black-color), 0.35);
+    --gsc-black-color-40: rgba(var(--gsc-black-color), 0.4);
+    --gsc-black-color-45: rgba(var(--gsc-black-color), 0.45);
+    --gsc-black-color-50: rgba(var(--gsc-black-color), 0.5);
+    --gsc-black-color-55: rgba(var(--gsc-black-color), 0.55);
+    --gsc-black-color-60: rgba(var(--gsc-black-color), 0.6);
+    --gsc-black-color-65: rgba(var(--gsc-black-color), 0.65);
+    --gsc-black-color-70: rgba(var(--gsc-black-color), 0.7);
+    --gsc-black-color-75: rgba(var(--gsc-black-color), 0.75);
+    --gsc-black-color-80: rgba(var(--gsc-black-color), 0.8);
+    --gsc-black-color-85: rgba(var(--gsc-black-color), 0.85);
+    --gsc-black-color-90: rgba(var(--gsc-black-color), 0.9);
+    --gsc-black-color-95: rgba(var(--gsc-black-color), 0.95);
+    --gsc-black-color-100: rgba(var(--gsc-black-color), 1);
+    }
+
+    :root {
+    --gsc-container-padding: var(--gsc-aside-padding-size);
+    --gsc-full-screen-container-width: 100%;
+    --gsc-large-container-width: 132rem;
+    --gsc-medium-container-width: 114rem;
+    --gsc-small-container-width: 96rem;
+    --gsc-xsmall-container-width: 72rem;
+
+    --gsc-container-header-padding: 2rem;
+    }
+
+    :root {
+    /* old font variables */
+
+    --gsc-fz-1: 4.6rem;
+    --gsc-fz-2: 4rem;
+    --gsc-fz-3: 3.6rem;
+    --gsc-fz-4: 3.2rem;
+    --gsc-fz-5: 2.8rem;
+    --gsc-fz-6: 2.6rem;
+    --gsc-fz-7: 2.4rem;
+    --gsc-fz-8: 2.2rem;
+    --gsc-fz-9: 2rem;
+    --gsc-fz-10: 1.8rem;
+    --gsc-fz-11: 1.6rem;
+    --gsc-fz-12: 1.4rem;
+    --gsc-fz-13: 1.3rem;
+    --gsc-fz-14: 1.2rem;
+    --gsc-lh-base: calc(24 / 16);
+    --gsc-lh-1: calc(28 / 16);
+    --gsc-lh-2: calc(28 / 18);
+    --gsc-lh-3: calc(26 / 18);
+    --gsc-lh-4: calc(24 / 16);
+    --gsc-lh-5: calc(22 / 14);
+    --gsc-lh-6: calc(16 / 12);
+    --gsc-lh-7: calc(18 / 13);
+    --gsc-lh-8: calc(26 / 20);
+    --gsc-lh-9: calc(32 / 22);
+    --gsc-lh-10: calc(36 / 28);
+    --gsc-lh-11: calc(28 / 20);
+    --gsc-lh-12: calc(30 / 22);
+    --gsc-lh-13: calc(32 / 20);
+    --gsc-lh-14: calc(28 / 14);
+    --gsc-lh-15: calc(18 / 12);
+    --gsc-lh-16: calc(20 / 13);
+
+    /* product card */
+
+    --gsc-product-card-price-font-size-xs: 1.4rem;
+    --gsc-product-card-price-font-size-sm: 1.6rem;
+    --gsc-product-card-price-font-size-md: 1.8rem;
+    --gsc-product-card-price-font-size-lg: 2rem;
+    --gsc-product-card-price-font-size-xl: 2.2rem;
+    --gsc-product-card-price-font-size-xxl: 2.4rem;
+    --gsc-product-card-price-line-height-xs: calc(22 / 14);
+    --gsc-product-card-price-line-height-sm: calc(24 / 16);
+    --gsc-product-card-price-line-height-md: calc(28 / 18);
+    --gsc-product-card-price-line-height-lg: calc(32 / 20);
+    --gsc-product-card-price-line-height-xl: calc(34 / 22);
+    --gsc-product-card-price-line-height-xxl: calc(36 / 24);
+    --gsc-product-card-old-price-font-size: 1.4rem;
+    --gsc-product-card-old-price-line-height: calc(22 / 14);
+    --gsc-product-card-old-price-font-weight: 500;
+    --gsc-product-sale-amount-badge-font-size: 1.3rem;
+    --gsc-product-sale-amount-badge-line-height: calc(20 / 13);
+    --gsc-product-sale-amount-badge-font-weight: 600;
+
+    /* new font variables */
+
+    --gsc-font-size-xs: 1.4rem;
+    --gsc-line-height-xs: calc(22 / 14);
+    --gsc-font-weight-bold: 700;
+    --gsc-font-weight-semibold: 600;
+    --gsc-font-weight-medium: 500;
+    --gsc-font-weight-normal: 400;
+
+    /* body text */
+
+    --gsc-body-letter-spacing: 0px;
+    --gsc-body-word-spacing: 0rem;
+
+    /* product in featured product/product/quick view sections */
+
+    --gsc-product-price-font-size-xs: 1.8rem;
+    --gsc-product-price-font-size-sm: 2.2rem;
+    --gsc-product-price-font-size-md: 2.8rem;
+    --gsc-product-price-font-size-lg: 3.2rem;
+    --gsc-product-price-font-size-xl: 3.6rem;
+    --gsc-product-price-font-size-xxl: 4rem;
+    --gsc-product-price-line-height-xs: calc(26 / 18);
+    --gsc-product-price-line-height-sm: calc(30 / 22);
+    --gsc-product-price-line-height-md: calc(36 / 28);
+    --gsc-product-price-line-height-lg: calc(38 / 32);
+    --gsc-product-price-line-height-xl: calc(46 / 36);
+    --gsc-product-price-line-height-xxl: calc(52 / 40);
+    --gsc-product-old-price-font-size: 1.4rem;
+    --gsc-product-old-price-font-weight: 500;
+    --gsc-product-old-price-line-height: calc(22 / 14);
+
+    /* article card */
+
+    --gsc-article-card-badge-font-size: 1.3rem;
+    --gsc-article-card-badge-line-height: calc(20 / 13);
+    --gsc-article-card-badge-font-weight: 600;
+
+    /* body text */
+
+    --gsc-body-font-size-xxl: calc(var(--gsc-body-font-scale) * 2.2rem);
+    --gsc-body-font-size-xl: calc(var(--gsc-body-font-scale) * 2rem);
+    --gsc-body-font-size-l: calc(var(--gsc-body-font-scale) * 1.8rem);
+    --gsc-body-font-size-m: calc(var(--gsc-body-font-scale) * 1.6rem);
+    --gsc-body-font-size-s: calc(var(--gsc-body-font-scale) * 1.4rem);
+    --gsc-body-font-size-xs: calc(var(--gsc-body-font-scale) * 1.3rem);
+    --gsc-body-font-size-xxs: calc(var(--gsc-body-font-scale) * 1.2rem);
+    --gsc-body-line-height-xxl: calc(34 / 22);
+    --gsc-body-line-height-xl: calc(32 / 20);
+    --gsc-body-line-height-l: calc(28 / 18);
+    --gsc-body-line-height-m: calc(26 / 16);
+    --gsc-body-line-height-s: calc(22 / 14);
+    --gsc-body-line-height-xs: calc(22 / 13);
+    --gsc-body-line-height-xxs: calc(20 / 12);
+
+    /* blockquote */
+
+    --gsc-blockquote-font-size: 2.2rem;
+    --gsc-blockquote-line-height: calc(32 / 22);
+
+    /* headings */
+    --gsc-display-1-font-size: clamp(5.2rem, -1.657rem + 8.929vw, 11.2rem);
+    --gsc-display-2-font-size: clamp(4.8rem, -0.686rem + 7.143vw, 9.6rem);
+    --gsc-display-3-font-size: clamp(4.4rem, 1.2rem + 4.167vw, 7.2rem);
+    --gsc-heading-1-font-size: calc(var(--gsc-headings-font-scale) * 3.6rem);
+    --gsc-heading-2-font-size: calc(var(--gsc-headings-font-scale) * 3.2rem);
+    --gsc-heading-3-font-size: calc(var(--gsc-headings-font-scale) * 2.8rem);
+    --gsc-heading-4-font-size: calc(var(--gsc-headings-font-scale) * 2.6rem);
+    --gsc-heading-5-font-size: calc(var(--gsc-headings-font-scale) * 2.4rem);
+    --gsc-heading-6-font-size: calc(var(--gsc-headings-font-scale) * 2rem);
+    --gsc-caption-1-font-size: 1.8rem;
+    --gsc-caption-2-font-size: 1.6rem;
+    --gsc-caption-3-font-size: 1.4rem;
+
+    --gsc-display-1-line-height: 110%;
+    --gsc-display-2-line-height: 110%;
+    --gsc-display-3-line-height: 110%;
+    --gsc-heading-1-line-height: calc(46 / 36);
+    --gsc-heading-2-line-height: calc(40 / 32);
+    --gsc-heading-3-line-height: calc(38 / 28);
+    --gsc-heading-4-line-height: calc(36 / 26);
+    --gsc-heading-5-line-height: calc(34 / 24);
+    --gsc-heading-6-line-height: calc(28 / 20);
+    --gsc-caption-1-line-height: calc(28 / 18);
+    --gsc-caption-2-line-height: calc(24 / 16);
+    --gsc-caption-3-line-height: calc(22 / 14);
+    }
+
+    :root {
+    /* image ratio */
+
+    --gsc-square-image-ratio: calc((1 / 1) * 100%);
+    --gsc-portrait-image-ratio: calc((4 / 3) * 100%);
+    --gsc-large-portrait-image-ratio: calc((3 / 2) * 100%);
+    --gsc-landscape-image-ratio: calc((3 / 4) * 100%);
+    --gsc-narrow-landscape-image-ratio: calc((0.565 / 1) * 100%);
+
+    /* icons */
+
+    --gsc-filled-star-24: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEyIDJMMTQuODQ0OSA5LjA4NDM2TDIyLjQ2MTYgOS42MDA4MUwxNi42MDMxIDE0LjQ5NTZMMTguNDY1NiAyMS44OTkyTDEyIDE3Ljg0TDUuNTM0MzYgMjEuODk5Mkw3LjM5Njg5IDE0LjQ5NTZMMS41MzgzOCA5LjYwMDgxTDkuMTU1MTIgOS4wODQzNkwxMiAyWiIgZmlsbD0iY3VycmVudENvbG9yIi8+Cjwvc3ZnPgo=);
+    --gsc-half-filled-star-24: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEyIDJMMTQuODQ0OSA5LjA4NDM2TDIyLjQ2MTYgOS42MDA4MUwxNi42MDMxIDE0LjQ5NTZMMTguNDY1NiAyMS44OTkyTDEyIDE3Ljg0TDUuNTM0MzYgMjEuODk5Mkw3LjM5Njg5IDE0LjQ5NTZMMS41MzgzOCA5LjYwMDgxTDkuMTU1MTIgOS4wODQzNkwxMiAyWiIgZmlsbD0iY3VycmVudENvbG9yIiBmaWxsLW9wYWNpdHk9IjAuNSIvPgo8bWFzayBpZD0ibWFzazBfNDczM182NDI2NCIgc3R5bGU9Im1hc2stdHlwZTphbHBoYSIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iMSIgeT0iMiIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIwIj4KPHBhdGggZD0iTTEyIDJMMTQuODQ0OSA5LjA4NDM2TDIyLjQ2MTYgOS42MDA4MUwxNi42MDMxIDE0LjQ5NTZMMTguNDY1NiAyMS44OTkyTDEyIDE3Ljg0TDUuNTM0MzYgMjEuODk5Mkw3LjM5Njg5IDE0LjQ5NTZMMS41MzgzOCA5LjYwMDgxTDkuMTU1MTIgOS4wODQzNkwxMiAyWiIgZmlsbD0iY3VycmVudENvbG9yIi8+CjwvbWFzaz4KPGcgbWFzaz0idXJsKCNtYXNrMF80NzMzXzY0MjY0KSI+CjxyZWN0IHg9IjEiIHk9IjIiIHdpZHRoPSIxMSIgaGVpZ2h0PSIyMC4xNjY3IiBmaWxsPSJjdXJyZW50Q29sb3IiLz4KPC9nPgo8L3N2Zz4K);
+    --gsc-half-filled-star-48: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTYiIGhlaWdodD0iNTYiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEyIDJMMTQuODQ0OSA5LjA4NDM2TDIyLjQ2MTYgOS42MDA4MUwxNi42MDMxIDE0LjQ5NTZMMTguNDY1NiAyMS44OTkyTDEyIDE3Ljg0TDUuNTM0MzYgMjEuODk5Mkw3LjM5Njg5IDE0LjQ5NTZMMS41MzgzOCA5LjYwMDgxTDkuMTU1MTIgOS4wODQzNkwxMiAyWiIgZmlsbD0iY3VycmVudENvbG9yIiBmaWxsLW9wYWNpdHk9IjAuNSIvPgo8bWFzayBpZD0ibWFzazBfNDczM182NDI2NCIgc3R5bGU9Im1hc2stdHlwZTphbHBoYSIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iMSIgeT0iMiIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIwIj4KPHBhdGggZD0iTTEyIDJMMTQuODQ0OSA5LjA4NDM2TDIyLjQ2MTYgOS42MDA4MUwxNi42MDMxIDE0LjQ5NTZMMTguNDY1NiAyMS44OTkyTDEyIDE3Ljg0TDUuNTM0MzYgMjEuODk5Mkw3LjM5Njg5IDE0LjQ5NTZMMS41MzgzOCA5LjYwMDgxTDkuMTU1MTIgOS4wODQzNkwxMiAyWiIgZmlsbD0iY3VycmVudENvbG9yIi8+CjwvbWFzaz4KPGcgbWFzaz0idXJsKCNtYXNrMF80NzMzXzY0MjY0KSI+CjxyZWN0IHg9IjEiIHk9IjIiIHdpZHRoPSIxMSIgaGVpZ2h0PSIyMC4xNjY3IiBmaWxsPSJjdXJyZW50Q29sb3IiLz4KPC9nPgo8L3N2Zz4K);
+    --gsc-filled-star-48: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEyIDJMMTQuODQ0OSA5LjA4NDM2TDIyLjQ2MTYgOS42MDA4MUwxNi42MDMxIDE0LjQ5NTZMMTguNDY1NiAyMS44OTkyTDEyIDE3Ljg0TDUuNTM0MzYgMjEuODk5Mkw3LjM5Njg5IDE0LjQ5NTZMMS41MzgzOCA5LjYwMDgxTDkuMTU1MTIgOS4wODQzNkwxMiAyWiIgZmlsbD0iY3VycmVudENvbG9yIi8+Cjwvc3ZnPgo=);
+    --gsc-filled-star-56: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTYiIGhlaWdodD0iNTYiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEyIDJMMTQuODQ0OSA5LjA4NDM2TDIyLjQ2MTYgOS42MDA4MUwxNi42MDMxIDE0LjQ5NTZMMTguNDY1NiAyMS44OTkyTDEyIDE3Ljg0TDUuNTM0MzYgMjEuODk5Mkw3LjM5Njg5IDE0LjQ5NTZMMS41MzgzOCA5LjYwMDgxTDkuMTU1MTIgOS4wODQzNkwxMiAyWiIgZmlsbD0iY3VycmVudENvbG9yIi8+Cjwvc3ZnPgo=);
+    --gsc-half-filled-star-56: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTYiIGhlaWdodD0iNTYiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEyIDJMMTQuODQ0OSA5LjA4NDM2TDIyLjQ2MTYgOS42MDA4MUwxNi42MDMxIDE0LjQ5NTZMMTguNDY1NiAyMS44OTkyTDEyIDE3Ljg0TDUuNTM0MzYgMjEuODk5Mkw3LjM5Njg5IDE0LjQ5NTZMMS41MzgzOCA5LjYwMDgxTDkuMTU1MTIgOS4wODQzNkwxMiAyWiIgZmlsbD0iY3VycmVudENvbG9yIiBmaWxsLW9wYWNpdHk9IjAuNSIvPgo8bWFzayBpZD0ibWFzazBfNDczM182NDI2NCIgc3R5bGU9Im1hc2stdHlwZTphbHBoYSIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iMSIgeT0iMiIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIwIj4KPHBhdGggZD0iTTEyIDJMMTQuODQ0OSA5LjA4NDM2TDIyLjQ2MTYgOS42MDA4MUwxNi42MDMxIDE0LjQ5NTZMMTguNDY1NiAyMS44OTkyTDEyIDE3Ljg0TDUuNTM0MzYgMjEuODk5Mkw3LjM5Njg5IDE0LjQ5NTZMMS41MzgzOCA5LjYwMDgxTDkuMTU1MTIgOS4wODQzNkwxMiAyWiIgZmlsbD0iY3VycmVudENvbG9yIi8+CjwvbWFzaz4KPGcgbWFzaz0idXJsKCNtYXNrMF80NzMzXzY0MjY0KSI+CjxyZWN0IHg9IjEiIHk9IjIiIHdpZHRoPSIxMSIgaGVpZ2h0PSIyMC4xNjY3IiBmaWxsPSJjdXJyZW50Q29sb3IiLz4KPC9nPgo8L3N2Zz4K);
+    }
+
+    :root {
+    --gsc-radii-1: 0rem;
+    --gsc-radii-2: 0.2rem;
+    --gsc-radii-3: 0.4rem;
+    --gsc-radii-4: 0.6rem;
+    --gsc-radii-5: 0.8rem;
+    --gsc-radii-6: 1rem;
+    --gsc-radii-7: 1.2rem;
+    --gsc-radii-8: 1.4rem;
+    --gsc-radii-9: 1.6rem;
+    --gsc-radii-10: 1.8rem;
+    --gsc-radii-11: 2rem;
+    --gsc-radii-12: 2.2rem;
+    --gsc-radii-13: 2.4rem;
+    --gsc-radii-14: 2.6rem;
+    --gsc-radii-15: 2.8rem;
+    }
+
+    .round-level-0 {
+    /* all zero values */
+    }
+
+    .round-level-1 {
+    /* controls group */
+    --gsc-dropdown-input-body-radii: 0.2rem; /* changed from 0.2 to 0.4rem */
+    --gsc-dropdown-input-radii: 0.4rem;
+    --gsc-dropdown-input-swatch-radii: 0.2rem;
+    --gsc-pill-radii: 0.2rem;
+    --gsc-pill-swatch-radii: 0.2rem;
+
+    /* checkbox group */
+    --gsc-checkbox-radii: 0.2rem;
+
+    /* pagination group */
+    --gsc-classic-pagination-item-radii: 0.2rem;
+
+    /* input and buttons group */
+    --gsc-input-radii: 0.2rem;
+    --gsc-button-radii: 0.2rem;
+
+    /* tag and badges group */
+    --gsc-badge-radii: 0.2rem;
+
+    /* basic product card */
+    --gsc-product-card-image-radii: 0.2rem;
+    --gsc-product-card-radii: 0.2rem;
+    --gsc-product-card-button-radii: 0.2rem;
+
+    /* vertical product card */
+    --gsc-vertical-product-card-image-radii: 0.2rem;
+    --gsc-hotspots-vertical-product-card-image-radii: 0.2rem;
+
+    /* horizontal product card */
+    --gsc-horizontal-product-card-radii: 0.2rem;
+    --gsc-horizontal-product-card-image-radii: 0.2rem;
+    --gsc-horizontal-product-card-button-radii: 0.2rem;
+
+    /* filters and product section swatches */
+    --gsc-product-section-allSize-swatch-radii: 0.2rem;
+    --gsc-filters-allSize-swatch-radii: 0.2rem;
+
+    /* product card swatches */
+    --gsc-product-card-size6-swatch-radii: 0.2rem;
+    --gsc-product-card-size5-swatch-radii: 0.2rem;
+    --gsc-product-card-size4-swatch-radii: 0.2rem;
+    --gsc-product-card-size3-swatch-radii: 0.2rem;
+    --gsc-product-card-size2-swatch-radii: 0.2rem;
+    --gsc-product-card-size1-swatch-radii: 0.2rem;
+
+    /* cart */
+    --gsc-cart-item-quantity-button-radii: 0.2rem;
+
+    /* header */
+    --gsc-header-menu-item-radii: 0.2rem;
+
+    /* product section */
+    --gsc-product-thumbnail-icon-radii: 0.2rem;
+
+    /* sort list */
+    --gsc-default-dropdown-radii: 0.2rem;
+    --gsc-default-dropdown-item-radii: 0.2rem;
+
+    /* blog */
+    --gsc-blog-tags-popover: 0.2rem;
+
+    /* hotspots */
+    --gsc-hotspots-card-image-radii: 0.2rem;
+
+    /* multicolumn */
+    --gsc-multicolumn-image-min-radii: 0.2rem;
+
+    /* section and blocks group */
+    --gsc-base-radii: 0.2rem;
+    --gsc-sidebar-radii: 0.2rem;
+    --gsc-image-inside-block-radii: 0.2rem;
+
+    /* filters active filter */
+    --gsc-active-filter-radii: 0.2rem;
+
+    /* article */
+    --gsc-article-footer-radii: 0.2rem;
+    }
+
+    .round-level-2 {
+    /* controls group */
+    --gsc-dropdown-input-body-radii: 0.2rem;
+    --gsc-dropdown-input-radii: 0.4rem; /* changed from 0.2 to 0.4rem */
+    --gsc-dropdown-input-swatch-radii: 0.2rem;
+    --gsc-pill-radii: 0.2rem;
+    --gsc-pill-swatch-radii: 0.2rem;
+
+    /* checkbox group */
+    --gsc-checkbox-radii: 0.2rem;
+
+    /* pagination group */
+    --gsc-classic-pagination-item-radii: 0.4rem;
+
+    /* input and buttons group */
+    --gsc-input-radii: 0.4rem;
+    --gsc-button-radii: 0.4rem;
+
+    /* tag and badges group */
+    --gsc-badge-radii: 0.2rem;
+
+    /* basic product card */
+    --gsc-product-card-image-radii: 0.4rem;
+    --gsc-product-card-radii: 0.4rem;
+    --gsc-product-card-button-radii: 0.2rem;
+
+    /* vertical product card */
+    --gsc-vertical-product-card-image-radii: 0.4rem;
+    --gsc-hotspots-vertical-product-card-image-radii: 0.2rem;
+
+    /* horizontal product card */
+    --gsc-horizontal-product-card-radii: 0.4rem;
+    --gsc-horizontal-product-card-image-radii: 0.2rem;
+    --gsc-horizontal-product-card-button-radii: 0.2rem;
+
+    /* filters and product section swatches */
+    --gsc-product-section-allSize-swatch-radii: 0.2rem;
+    --gsc-filters-allSize-swatch-radii: 0.2rem;
+
+    /* product card swatches */
+    --gsc-product-card-size6-swatch-radii: 0.4rem;
+    --gsc-product-card-size5-swatch-radii: 0.4rem;
+    --gsc-product-card-size4-swatch-radii: 0.4rem;
+    --gsc-product-card-size3-swatch-radii: 0.4rem;
+    --gsc-product-card-size2-swatch-radii: 0.4rem;
+    --gsc-product-card-size1-swatch-radii: 0.4rem;
+
+    /* cart */
+    --gsc-cart-item-quantity-button-radii: 0.2rem;
+
+    /* header */
+    --gsc-header-menu-item-radii: 0.2rem;
+
+    /* product section */
+    --gsc-product-thumbnail-icon-radii: 0.2rem;
+
+    /* sort list */
+    --gsc-default-dropdown-radii: 0.4rem;
+    --gsc-default-dropdown-item-radii: 0.2rem;
+
+    /* blog */
+    --gsc-blog-tags-popover: 0.4rem;
+
+    /* hotspots */
+    --gsc-hotspots-card-image-radii: 0.2rem;
+
+    /* multicolumn */
+    --gsc-multicolumn-image-min-radii: 0.4rem;
+
+    /* section and blocks group */
+    --gsc-base-radii: 0.4rem;
+    --gsc-sidebar-radii: 0.4rem;
+    --gsc-image-inside-block-radii: 0.2rem;
+
+    /* filters active filter */
+    --gsc-active-filter-radii: 0.2rem;
+
+    /* article */
+    --gsc-article-footer-radii: 0.2rem;
+    }
+
+    .round-level-3 {
+    /* controls group */
+    --gsc-dropdown-input-body-radii: 0.4rem;
+    --gsc-dropdown-input-radii: 0.4rem;
+    --gsc-dropdown-input-swatch-radii: 0.2rem;
+    --gsc-pill-radii: 0.4rem;
+    --gsc-pill-swatch-radii: 0.2rem;
+
+    /* checkbox group */
+    --gsc-checkbox-radii: 0.4rem;
+
+    /* pagination group */
+    --gsc-classic-pagination-item-radii: 0.8rem;
+
+    /* input and buttons group */
+    --gsc-input-radii: 0.8rem;
+    --gsc-button-radii: 0.8rem;
+
+    /* tag and badges group */
+    --gsc-badge-radii: 0.4rem;
+
+    /* basic product card */
+    --gsc-product-card-image-radii: 0.8rem;
+    --gsc-product-card-radii: 0.8rem;
+    --gsc-product-card-button-radii: 0.4rem;
+
+    /* vertical product card */
+    --gsc-vertical-product-card-image-radii: 0.8rem;
+    --gsc-hotspots-vertical-product-card-image-radii: 0.4rem;
+
+    /* horizontal product card */
+    --gsc-horizontal-product-card-radii: 0.8rem;
+    --gsc-horizontal-product-card-image-radii: 0.4rem;
+    --gsc-horizontal-product-card-button-radii: 0.4rem;
+
+    /* filters and product section swatches */
+    --gsc-product-section-allSize-swatch-radii: 0.4rem;
+    --gsc-filters-allSize-swatch-radii: 0.4rem;
+
+    /* product card swatches */
+    --gsc-product-card-size6-swatch-radii: 0.8rem;
+    --gsc-product-card-size5-swatch-radii: 0.8rem;
+    --gsc-product-card-size4-swatch-radii: 0.8rem;
+    --gsc-product-card-size3-swatch-radii: 0.8rem;
+    --gsc-product-card-size2-swatch-radii: 0.8rem;
+    --gsc-product-card-size1-swatch-radii: 0.6rem;
+
+    /* cart */
+    --gsc-cart-item-quantity-button-radii: 0.4rem;
+
+    /* header */
+    --gsc-header-menu-item-radii: 0.4rem;
+
+    /* product section */
+    --gsc-product-thumbnail-icon-radii: 0.4rem;
+
+    /* sort list */
+    --gsc-default-dropdown-radii: 0.8rem;
+    --gsc-default-dropdown-item-radii: 0.4rem;
+
+    /* blog */
+    --gsc-blog-tags-popover: 0.4rem;
+
+    /* hotspots */
+    --gsc-hotspots-card-image-radii: 0.4rem;
+
+    /* multicolumn */
+    --gsc-multicolumn-image-min-radii: 0.4rem;
+
+    /* section and blocks group */
+    --gsc-base-radii: 0.8rem;
+    --gsc-sidebar-radii: 0.8rem;
+    --gsc-image-inside-block-radii: 0.4rem;
+
+    /* filters active filter */
+    --gsc-active-filter-radii: 0.4rem;
+
+    /* article */
+    --gsc-article-footer-radii: 0.4rem;
+    }
+
+    .round-level-4 {
+    /* controls group */
+    --gsc-dropdown-input-body-radii: 0.6rem;
+    --gsc-dropdown-input-radii: 0.6rem;
+    --gsc-dropdown-input-swatch-radii: 0.4rem;
+    --gsc-pill-radii: 0.6rem;
+    --gsc-pill-swatch-radii: 0.4rem;
+
+    /* checkbox group */
+    --gsc-checkbox-radii: 0.6rem;
+
+    /* pagination group */
+    --gsc-classic-pagination-item-radii: 1.2rem;
+
+    /* input and buttons group */
+    --gsc-input-radii: 1.2rem;
+    --gsc-button-radii: 1.2rem;
+
+    /* tag and badges group */
+    --gsc-badge-radii: 0.6rem;
+
+    /* basic product card */
+    --gsc-product-card-image-radii: 1.2rem;
+    --gsc-product-card-radii: 1.2rem;
+    --gsc-product-card-button-radii: 0.8rem;
+
+    /* vertical product card */
+    --gsc-vertical-product-card-image-radii: 1.2rem;
+    --gsc-hotspots-vertical-product-card-image-radii: 0.6rem;
+
+    /* horizontal product card */
+    --gsc-horizontal-product-card-radii: 1.2rem;
+    --gsc-horizontal-product-card-image-radii: 0.6rem;
+    --gsc-horizontal-product-card-button-radii: 0.6rem;
+
+    /* filters and product section swatches */
+    --gsc-product-section-allSize-swatch-radii: 0.6rem;
+    --gsc-filters-allSize-swatch-radii: 0.6rem;
+
+    /* product card swatches */
+    --gsc-product-card-size6-swatch-radii: 1.2rem;
+    --gsc-product-card-size5-swatch-radii: 1.2rem;
+    --gsc-product-card-size4-swatch-radii: 1.2rem;
+    --gsc-product-card-size3-swatch-radii: 1.2rem;
+    --gsc-product-card-size2-swatch-radii: 1rem;
+    --gsc-product-card-size1-swatch-radii: 0.6rem;
+
+    /* cart */
+    --gsc-cart-item-quantity-button-radii: 0.6rem;
+
+    /* header */
+    --gsc-header-menu-item-radii: 0.6rem;
+
+    /* product section */
+    --gsc-product-thumbnail-icon-radii: 0.6rem;
+
+    /* sort list */
+    --gsc-default-dropdown-radii: 1.2rem;
+    --gsc-default-dropdown-item-radii: 0.6rem;
+
+    /* blog */
+    --gsc-blog-tags-popover: 0.6rem;
+
+    /* hotspots */
+    --gsc-hotspots-card-image-radii: 0.6rem;
+
+    /* multicolumn */
+    --gsc-multicolumn-image-min-radii: 0.4rem;
+
+    /* section and blocks group */
+    --gsc-base-radii: 1.2rem;
+    --gsc-sidebar-radii: 1.2rem;
+    --gsc-image-inside-block-radii: 0.6rem;
+
+    /* filters active filter */
+    --gsc-active-filter-radii: 0.6rem;
+
+    /* article */
+    --gsc-article-footer-radii: 0.6rem;
+    }
+
+    .round-level-5 {
+    /* controls group */
+    --gsc-dropdown-input-body-radii: 0.8rem;
+    --gsc-dropdown-input-radii: 0.8rem;
+    --gsc-dropdown-input-swatch-radii: 0.4rem;
+    --gsc-pill-radii: 0.8rem;
+    --gsc-pill-swatch-radii: 0.4rem;
+
+    /* checkbox group */
+    --gsc-checkbox-radii: 0.8rem;
+
+    /* pagination group */
+    --gsc-classic-pagination-item-radii: 1.6rem;
+
+    /* input and buttons group */
+    --gsc-input-radii: 1.6rem;
+    --gsc-button-radii: 1.6rem;
+
+    /* tag and badges group */
+    --gsc-badge-radii: 0.8rem;
+
+    /* basic product card */
+    --gsc-product-card-image-radii: 1.6rem;
+    --gsc-product-card-radii: 1.6rem;
+    --gsc-product-card-button-radii: 1rem;
+
+    /* vertical product card */
+    --gsc-vertical-product-card-image-radii: 1.6rem;
+    --gsc-hotspots-vertical-product-card-image-radii: 0.8rem;
+
+    /* horizontal product card */
+    --gsc-horizontal-product-card-radii: 1.6rem;
+    --gsc-horizontal-product-card-image-radii: 0.8rem;
+    --gsc-horizontal-product-card-button-radii: 0.8rem;
+
+    /* filters and product section swatches */
+    --gsc-product-section-allSize-swatch-radii: 0.8rem;
+    --gsc-filters-allSize-swatch-radii: 0.8rem;
+
+    /* product card swatches */
+    --gsc-product-card-size6-swatch-radii: 1.6rem;
+    --gsc-product-card-size5-swatch-radii: 1.6rem;
+    --gsc-product-card-size4-swatch-radii: 1.6rem;
+    --gsc-product-card-size3-swatch-radii: 1.2rem;
+    --gsc-product-card-size2-swatch-radii: 1rem;
+    --gsc-product-card-size1-swatch-radii: 0.6rem;
+
+    /* cart */
+    --gsc-cart-item-quantity-button-radii: 0.8rem;
+
+    /* header */
+    --gsc-header-menu-item-radii: 0.8rem;
+
+    /* product section */
+    --gsc-product-thumbnail-icon-radii: 1rem;
+
+    /* sort list */
+    --gsc-default-dropdown-radii: 1.6rem;
+    --gsc-default-dropdown-item-radii: 0.8rem;
+
+    /* blog */
+    --gsc-blog-tags-popover: 0.8rem;
+
+    /* hotspots */
+    --gsc-hotspots-card-image-radii: 0.8rem;
+
+    /* multicolumn */
+    --gsc-multicolumn-image-min-radii: 0.6rem;
+
+    /* section and blocks group */
+    --gsc-base-radii: 1.6rem;
+    --gsc-sidebar-radii: 1.6rem;
+    --gsc-image-inside-block-radii: 0.8rem;
+
+    /* filters active filter */
+    --gsc-active-filter-radii: 0.8rem;
+
+    /* article */
+    --gsc-article-footer-radii: 0.8rem;
+    }
+
+    .round-level-6 {
+    /* controls group */
+    --gsc-dropdown-input-body-radii: 1rem;
+    --gsc-dropdown-input-radii: 1rem;
+    --gsc-dropdown-input-swatch-radii: 0.6rem;
+    --gsc-pill-radii: 1rem;
+    --gsc-pill-swatch-radii: 0.6rem;
+
+    /* checkbox group */
+    --gsc-checkbox-radii: 0.8rem;
+
+    /* pagination group */
+    --gsc-classic-pagination-item-radii: 2rem;
+
+    /* input and buttons group */
+    --gsc-input-radii: 2rem;
+    --gsc-button-radii: 2rem;
+
+    /* tag and badges group */
+    --gsc-badge-radii: 1rem;
+
+    /* basic product card */
+    --gsc-product-card-image-radii: 2rem;
+    --gsc-product-card-radii: 2rem;
+    --gsc-product-card-button-radii: 1.6rem;
+
+    /* vertical product card */
+    --gsc-vertical-product-card-image-radii: 2rem;
+    --gsc-hotspots-vertical-product-card-image-radii: 1rem;
+
+    /* horizontal product card */
+    --gsc-horizontal-product-card-radii: 2rem;
+    --gsc-horizontal-product-card-image-radii: 1rem;
+    --gsc-horizontal-product-card-button-radii: 1rem;
+
+    /* filters and product section swatches */
+    --gsc-product-section-allSize-swatch-radii: 1rem;
+    --gsc-filters-allSize-swatch-radii: 1rem;
+
+    /* product card swatches */
+    --gsc-product-card-size6-swatch-radii: 2rem;
+    --gsc-product-card-size5-swatch-radii: 1.8rem;
+    --gsc-product-card-size4-swatch-radii: 1.6rem;
+    --gsc-product-card-size3-swatch-radii: 1.2rem;
+    --gsc-product-card-size2-swatch-radii: 1rem;
+    --gsc-product-card-size1-swatch-radii: 0.6rem;
+
+    /* cart */
+    --gsc-cart-item-quantity-button-radii: 1rem;
+
+    /* header */
+    --gsc-header-menu-item-radii: 1rem;
+
+    /* product section */
+    --gsc-product-thumbnail-icon-radii: 50%;
+
+    /* sort list */
+    --gsc-default-dropdown-radii: 2rem;
+    --gsc-default-dropdown-item-radii: 1rem;
+
+    /* blog */
+    --gsc-blog-tags-popover: 1rem;
+
+    /* hotspots */
+    --gsc-hotspots-card-image-radii: 1rem;
+
+    /* multicolumn */
+    --gsc-multicolumn-image-min-radii: 0.8rem;
+
+    /* section and blocks group */
+    --gsc-base-radii: 2rem;
+    --gsc-sidebar-radii: 2rem;
+    --gsc-image-inside-block-radii: 1rem;
+
+    /* filters active filter */
+    --gsc-active-filter-radii: 1rem;
+
+    /* article */
+    --gsc-article-footer-radii: 1rem;
+    }
+
+    .round-level-7 {
+    /* controls group */
+    --gsc-dropdown-input-body-radii: 1.2rem;
+    --gsc-dropdown-input-radii: 1.2rem;
+    --gsc-dropdown-input-swatch-radii: 0.6rem;
+    --gsc-pill-radii: 1.2rem;
+    --gsc-pill-swatch-radii: 0.6rem;
+
+    /* checkbox group */
+    --gsc-checkbox-radii: 0.8rem;
+
+    /* pagination group */
+    --gsc-classic-pagination-item-radii: 2.4rem;
+
+    /* input and buttons group */
+    --gsc-input-radii: 2.4rem;
+    --gsc-button-radii: 2.4rem;
+
+    /* tag and badges group */
+    --gsc-badge-radii: 1.4rem;
+
+    /* basic product card */
+    --gsc-product-card-image-radii: 2.4rem;
+    --gsc-product-card-radii: 2.4rem;
+    --gsc-product-card-button-radii: 2rem;
+
+    /* vertical product card */
+    --gsc-vertical-product-card-image-radii: 2.4rem;
+    --gsc-hotspots-vertical-product-card-image-radii: 1.4rem;
+
+    /* horizontal product card */
+    --gsc-horizontal-product-card-radii: 2.4rem;
+    --gsc-horizontal-product-card-image-radii: 1.4rem;
+    --gsc-horizontal-product-card-button-radii: 1.2rem;
+
+    /* filters and product section swatches */
+    --gsc-product-section-allSize-swatch-radii: 1.2rem;
+    --gsc-filters-allSize-swatch-radii: 1.2rem;
+
+    /* product card swatches */
+    --gsc-product-card-size6-swatch-radii: 2.4rem;
+    --gsc-product-card-size5-swatch-radii: 1.8rem;
+    --gsc-product-card-size4-swatch-radii: 1.6rem;
+    --gsc-product-card-size3-swatch-radii: 1.2rem;
+    --gsc-product-card-size2-swatch-radii: 1rem;
+    --gsc-product-card-size1-swatch-radii: 0.6rem;
+
+    /* cart */
+    --gsc-cart-item-quantity-button-radii: 1.2rem;
+
+    /* header */
+    --gsc-header-menu-item-radii: 1.2rem;
+
+    /* product section */
+    --gsc-product-thumbnail-icon-radii: 50%;
+
+    /* sort list */
+    --gsc-default-dropdown-radii: 2.4rem;
+    --gsc-default-dropdown-item-radii: 1.2rem;
+
+    /* blog */
+    --gsc-blog-tags-popover: 1.4rem;
+
+    /* hotspots */
+    --gsc-hotspots-card-image-radii: 1.4rem;
+
+    /* multicolumn */
+    --gsc-multicolumn-image-min-radii: 0.8rem;
+
+    /* section and blocks group */
+    --gsc-base-radii: 2.4rem;
+    --gsc-sidebar-radii: 2.4rem;
+    --gsc-image-inside-block-radii: 1.2rem;
+
+    /* filters active filter */
+    --gsc-active-filter-radii: 1.2rem;
+
+    /* article */
+    --gsc-article-footer-radii: 1.2rem;
+    }
+
+    .round-level-8 {
+    /* controls group */
+    --gsc-dropdown-input-body-radii: 1.4rem;
+    --gsc-dropdown-input-radii: 1.4rem;
+    --gsc-dropdown-input-swatch-radii: 0.8rem;
+    --gsc-pill-radii: 1.4rem;
+    --gsc-pill-swatch-radii: 0.8rem;
+
+    /* checkbox group */
+    --gsc-checkbox-radii: 0.8rem;
+
+    /* pagination group */
+    --gsc-classic-pagination-item-radii: 2.8rem;
+
+    /* input and buttons group */
+    --gsc-input-radii: 2.8rem;
+    --gsc-button-radii: 2.8rem;
+
+    /* tag and badges group */
+    --gsc-badge-radii: 1.6rem;
+
+    /* basic product card */
+    --gsc-product-card-image-radii: 2.8rem;
+    --gsc-product-card-radii: 2.8rem;
+    --gsc-product-card-button-radii: 2.4rem;
+
+    /* vertical product card */
+    --gsc-vertical-product-card-image-radii: 2.8rem;
+    --gsc-hotspots-vertical-product-card-image-radii: 1.6rem;
+
+    /* horizontal product card */
+    --gsc-horizontal-product-card-radii: 2.8rem;
+    --gsc-horizontal-product-card-image-radii: 1.6rem;
+    --gsc-horizontal-product-card-button-radii: 1.4rem;
+
+    /* filters and product section swatches */
+    --gsc-product-section-allSize-swatch-radii: 1.4rem;
+    --gsc-filters-allSize-swatch-radii: 1.4rem;
+
+    /* product card swatches */
+    --gsc-product-card-size6-swatch-radii: 2.4rem;
+    --gsc-product-card-size5-swatch-radii: 1.8rem;
+    --gsc-product-card-size4-swatch-radii: 1.6rem;
+    --gsc-product-card-size3-swatch-radii: 1.2rem;
+    --gsc-product-card-size2-swatch-radii: 1rem;
+    --gsc-product-card-size1-swatch-radii: 0.6rem;
+
+    /* cart */
+    --gsc-cart-item-quantity-button-radii: 1.4rem;
+
+    /* header */
+    --gsc-header-menu-item-radii: 1.4rem;
+
+    /* product section */
+    --gsc-product-thumbnail-icon-radii: 50%;
+
+    /* sort list */
+    --gsc-default-dropdown-radii: 2.8rem;
+    --gsc-default-dropdown-item-radii: 1.4rem;
+
+    /* blog */
+    --gsc-blog-tags-popover: 1.6rem;
+
+    /* hotspots */
+    --gsc-hotspots-card-image-radii: 1.6rem;
+
+    /* multicolumn */
+    --gsc-multicolumn-image-min-radii: 1.6rem;
+
+    /* section and blocks group */
+    --gsc-base-radii: 2.8rem;
+    --gsc-sidebar-radii: 2.8rem;
+    --gsc-image-inside-block-radii: 1.4rem;
+
+    /* filters active filter */
+    --gsc-active-filter-radii: 1.6rem;
+
+    /* article */
+    --gsc-article-footer-radii: 1.6rem;
+    }
+
+    :root {
+    --gsc-body-overlay-zIndex: 3;
+    --gsc-back-to-top-button-zIndex: 4;
+    --gsc-body-overlay-important-zIndex: 1000;
+    --gsc-sticky-cart-button-zIndex: 1111;
+    --gsc-sidebar-zIndex: 8888;
+    --gsc-search-sidebar-zIndex: 9998;
+    --gsc-popup-cookie-zIndex: 9999;
+    --gsc-QV-zIndex: 9999;
+    --gsc-modal-zIndex: 9999;
+    --gsc-dropdown-zIndex: 9999;
+    --gsc-tooltip-zIndex: 9999;
+    --gsc-product-information-drawer-zIndex: 9999;
+    --gsc-sort-list-dropdown-zIndex: 9999;
+    --gsc-cart-notification-popup-zIndex: 9998;
+    --gsc-pickup-availability-sidebar-zIndex: 9999;
+    --gsc-share-dropdown-zIndex: 9999;
+    --gsc-notification-zIndex: 9999;
+    --gsc-notification-body-zIndex: 9999;
+    --gsc-phone-dropdown-zIndex: 9999;
+    --gsc-localization-dropdown-zIndex: 9999;
+    --gsc-zoom-cursor-zIndex: 9999;
+    --gsc-close-cursor-zIndex: 9999;
+    --gsc-cart-drawer-zIndex: 9999;
+    --gsc-popup-base-zIndex: 9999;
+    --gsc-popup-flyout-zIndex: 8888;
+    --gsc-age-verifier-zIndex: 10000;
+    }
+    /* ^^ Moved this CSS to from line 359 inside of bundle.css */
+    :root {
+      /* product card */
+
+      --gsc-product-card-title-font-family: 'TT Norms Pro Compact', {{ settings.product_card_font_family.fallback_families }};
+      --gsc-product-card-title-font-style: {{ settings.product_card_font_family.style }};
+      --gsc-product-card-title-font-weight: {{ settings.product_card_font_family.weight }};
+      --gsc-product-card-title-transform: {{ settings.product_card_font_uppercase }};
+      --gsc-product-card-title-letter-spacing: {{ settings.product_card_font_letter_spacing }}px;
+      --gsc-product-card-title-font-size: calc(1.4rem * {{ settings.product_card_font_scale | times: 0.01 }});
+      --gsc-product-card-title-line-height: calc(22 / 14);
+
+      --gsc-product-card-price-font-size: var(--gsc-product-card-price-font-size-{{- settings.product_card_price_size -}});
+      --gsc-product-card-price-line-height: var(--gsc-product-card-price-line-height-{{- settings.product_card_price_size -}});
+      --gsc-product-card-price-font-weight: 700;
+
+      --gsc-product-sale-badge-background: rgba({{ settings.product_sale_badge_bg.red }}, {{ settings.product_sale_badge_bg.green }}, {{ settings.product_sale_badge_bg.blue }}, {{ settings.product_sale_badge_bg.alpha }});
+      --gsc-product-sale-badge-color: rgba({{ settings.product_sale_badge_color.red }}, {{ settings.product_sale_badge_color.green }}, {{ settings.product_sale_badge_color.blue }}, {{ settings.product_sale_badge_color.alpha }});
+
+      --gsc-product-sold-out-badge-background: {{ settings.product_card_sold_out_badge_bg.red }}, {{ settings.product_card_sold_out_badge_bg.green }}, {{ settings.product_card_sold_out_badge_bg.blue }};
+      --gsc-product-sold-out-badge-color: {{ settings.product_card_sold_out_badge_color.red }}, {{ settings.product_card_sold_out_badge_color.green }}, {{ settings.product_card_sold_out_badge_color.blue }};
+
+      --gsc-product-custom-badge-1-background:  rgba({{ settings.product_card_custom_badge_1_bg.red }}, {{ settings.product_card_custom_badge_1_bg.green }}, {{ settings.product_card_custom_badge_1_bg.blue }}, {{ settings.product_card_custom_badge_1_bg.alpha }});
+      --gsc-product-custom-badge-1-color:  rgba({{ settings.product_card_custom_badge_1_color.red }}, {{ settings.product_card_custom_badge_1_color.green }}, {{ settings.product_card_custom_badge_1_color.blue }}, {{ settings.product_card_custom_badge_1_color.alpha }});
+
+      --gsc-product-custom-badge-2-background:   rgba({{ settings.product_card_custom_badge_2_bg.red }}, {{ settings.product_card_custom_badge_2_bg.green }}, {{ settings.product_card_custom_badge_2_bg.blue }}, {{ settings.product_card_custom_badge_2_bg.alpha }});
+      --gsc-product-custom-badge-2-color:  rgba({{ settings.product_card_custom_badge_2_color.red }}, {{ settings.product_card_custom_badge_2_color.green }}, {{ settings.product_card_custom_badge_2_color.blue }}, {{ settings.product_card_custom_badge_2_color.alpha }});
+
+      --gsc-product-custom-badge-3-background:   rgba({{ settings.product_card_custom_badge_3_bg.red }}, {{ settings.product_card_custom_badge_3_bg.green }}, {{ settings.product_card_custom_badge_3_bg.blue }}, {{ settings.product_card_custom_badge_3_bg.alpha }});
+      --gsc-product-custom-badge-3-color:  rgba({{ settings.product_card_custom_badge_3_color.red }}, {{ settings.product_card_custom_badge_3_color.green }}, {{ settings.product_card_custom_badge_3_color.blue }}, {{ settings.product_card_custom_badge_3_color.alpha }});
+
+      /* product and product card badges */
+
+      --gsc-product-highlight-price-color:   rgba({{ settings.product_highlight_sale_price_color.red }}, {{ settings.product_highlight_sale_price_color.green }}, {{ settings.product_highlight_sale_price_color.blue }}, {{ settings.product_highlight_sale_price_color.alpha }});
+
+      --gsc-product-sale-amount-badge-background:   rgba({{ settings.product_sale_amount_badge_bg.red }}, {{ settings.product_sale_amount_badge_bg.green }}, {{ settings.product_sale_amount_badge_bg.blue }}, {{ settings.product_sale_amount_badge_bg.alpha }});
+      --gsc-product-sale-amount-badge-color:   rgba({{ settings.product_sale_badge_amount_color.red }}, {{ settings.product_sale_badge_amount_color.green }}, {{ settings.product_sale_badge_amount_color.blue }}, {{ settings.product_sale_badge_amount_color.alpha }});
+
+      /* cart icon in header */
+
+      --gsc-header-cart-icon-background-color: {{ settings.cart_status_background_color }};
+      --gsc-header-cart-icon-text-color: {{ settings.cart_status_text_color }};
+
+      /* shipping bar */
+
+      --gsc-free-shipping-bar-bg: {{ settings.cart_free_shipping_bar_bg.red }}, {{ settings.cart_free_shipping_bar_bg.green }}, {{ settings.cart_free_shipping_bar_bg.blue }};
+      --gsc-free-shipping-bar-gradient: {{ settings.cart_free_shipping_bar_gradient }};
+      --gsc-free-shipping-bar-color: {{ settings.cart_free_shipping_bar_color.red }}, {{ settings.cart_free_shipping_bar_color.green }}, {{ settings.cart_free_shipping_bar_color.blue }};
+
+      /* headings */
+
+      --gsc-headings-font-family: 'TT Norms Pro Compact', {{ settings.heading_font_family.fallback_families }};
+      --gsc-headings-font-style: {{ settings.heading_font_family.style }};
+      /* --gsc-headings-font-weight: {{ settings.heading_font_family.weight }}; */
+      --gsc-headings-font-weight: 800;
+      --gsc-headings-text-transform: {{ settings.heading_font_uppercase }};
+      --gsc-headings-letter-spacing: {{ settings.heading_font_letter_spacing }}px;
+      --gsc-headings-word-spacing: 0rem;
+      --gsc-headings-font-scale: {{ settings.heading_font_scale | times: 0.01 }};
+
+      /* body text */
+
+      --gsc-body-font-family: 'TT Norms Pro', {{ settings.body_font_family.fallback_families }};
+      --gsc-body-font-style: {{ settings.body_font_family.style }};
+      --gsc-body-font-weight: {{ settings.body_font_family.weight }};
+      --gsc-body-font-scale: {{ settings.body_font_scale | times: 0.01 }};
+      --gsc-body-font-opacity: {{ settings.body_font_opacity }}%;
+
+      /* button */
+
+      --gsc-button-font-family: 'TT Norms Pro Compact', {{ settings.button_font_family.fallback_families }};
+      --gsc-button-font-style: {{ settings.button_font_family.style }};
+      --gsc-button-font-weight: 700;
+      /* --gsc-button-font-weight: {{ settings.button_font_family.weight }}; */
+      --gsc-button-letter-spacing: {{ settings.button_font_letter_spacing }}px;
+      --gsc-button-font-size: calc(1.4rem * {{ settings.button_font_scale | times: 0.01 }});
+      --gsc-button-line-height: calc(22 / 14);
+      --gsc-button-text-transform: {{ settings.button_font_uppercase }};
+
+      /* menu */
+
+      --gsc-menu-font-family: 'TT Norms Pro Compact', {{ settings.menu_font_family.fallback_families }};
+      --gsc-menu-font-style: {{ settings.menu_font_family.style }};
+      --gsc-menu-font-weight: {{ settings.menu_font_family.weight }};
+      --gsc-menu-font-letter-spacing: {{ settings.menu_font_letter_spacing }}px;
+      --gsc-menu-font-size: calc(var(--gsc-fz-11) * {{ settings.menu_font_scale | times: 0.01 }});
+      --gsc-drawer-menu-font-size: calc(var(--gsc-fz-11) * {{ settings.drawer_menu_font_scale | times: 0.01 }});
+      --gsc-drawer-menu-font-letter-spacing: {{ settings.drawer_menu_font_letter_spacing }}px;
+      --gsc-menu-line-height: calc(24 / 16);
+      --gsc-menu-text-transform: {{ settings.menu_font_uppercase }};
+
+      /* icons */
+
+      --gsc-blockquote-icon: url({{ 'blockquote-icon.png' | asset_img_url: width: 64, height: 64 }});
+
+      /* container */
+      
+      --gsc-page-width: {{ settings.page_width }}px;
+      --gsc-aside-padding-size: max(12px, min(20px, {{ settings.aside_padding_size }}px));
+      --gsc-modals-and-header-paddings: min(20px, {{ settings.aside_padding_size }}px);
+
+      /* drawers and modals */
+      
+      --gsc-drawer-transition-duration: 0.5s;
+      --gsc-drawer-transition-timing: cubic-bezier(0.24, 0.25, 0, 1);
+
+      {% if settings.overlay_opacity == 0 and settings.overlay_blur == 0 %}
+        --gsc-drawer-modal-shadow: drop-shadow(0 1.2rem 4.8rem rgb(0, 0, 0, 12%));
+      {% else %}
+        --gsc-drawer-modal-shadow: none;
+      {% endif %}
+
+      {% case settings.default_img_ratio %}
+        {% when 'square' %}  
+          --gsc-default-card-image-ratio: var(--gsc-square-image-ratio);
+          --gsc-default-shape-fill-mode: cover;
+        {% when 'fit-square' %}
+          --gsc-default-card-image-ratio: var(--gsc-square-image-ratio);
+          --gsc-default-shape-fill-mode: contain;
+        {% when 'portrait' %}
+          --gsc-default-card-image-ratio: var(--gsc-portrait-image-ratio);
+          --gsc-default-shape-fill-mode: cover;
+        {% when 'fit-portrait' %}
+          --gsc-default-card-image-ratio: var(--gsc-portrait-image-ratio);
+          --gsc-default-shape-fill-mode: contain;
+        {% when 'portrait-xl' %}
+          --gsc-default-card-image-ratio: var(--gsc-large-portrait-image-ratio);
+          --gsc-default-shape-fill-mode: cover;
+        {% when 'fit-portrait-xl' %}
+          --gsc-default-card-image-ratio: var(--gsc-large-portrait-image-ratio);
+          --gsc-default-shape-fill-mode: contain;
+        {% when 'landscape' %}
+          --gsc-default-card-image-ratio: var(--gsc-landscape-image-ratio);
+          --gsc-default-shape-fill-mode: cover;
+        {% when 'fit-landscape' %}
+          --gsc-default-card-image-ratio: var(--gsc-landscape-image-ratio);
+          --gsc-default-shape-fill-mode: contain;
+      {% endcase %}
+    }
+
+
+    {% if settings.body_font_family.weight != '400' %}
+      .body-font-weight-from-global-settings {
+        font-weight: var(--gsc-body-font-weight);
+
+        --gsc-font-weight-bold: var(--gsc-body-font-weight);
+        --gsc-font-weight-semibold: var(--gsc-body-font-weight);
+        --gsc-font-weight-medium: var(--gsc-body-font-weight);
+      }
+    {% endif %}
+
+    body {
+      --gsc-overlay-color: {{ settings.overlay_color.red }}, {{ settings.overlay_color.green }}, {{ settings.overlay_color.blue }};
+      --gsc-overlay-opacity: {{ settings.overlay_opacity }}%;
+      --gsc-overlay-blur: {{ settings.overlay_blur | divided_by: 2.0 }}px;
+    }
+
+    .color-default {
+      --gsc-text-color: {{ settings[default_pallete_text_color_key].red }}, {{ settings[default_pallete_text_color_key].green }}, {{ settings[default_pallete_text_color_key].blue }};
+      --gsc-background-color: {{ settings[default_pallete_background_color_key].red }}, {{ settings[default_pallete_background_color_key].green }}, {{ settings[default_pallete_background_color_key].blue }};
+      --gsc-foreground-color: {{ settings[default_pallete_foreground_color_key].red }}, {{ settings[default_pallete_foreground_color_key].green }}, {{ settings[default_pallete_foreground_color_key].blue }};
+      --gsc-border-color: {{ settings[default_pallete_border_color_key].red }}, {{ settings[default_pallete_border_color_key].green }}, {{ settings[default_pallete_border_color_key].blue }};
+      --gsc-button-background-color: {{ settings[default_pallete_button_background_color_key].red }}, {{ settings[default_pallete_button_background_color_key].green }}, {{ settings[default_pallete_button_background_color_key].blue }};
+      --gsc-button-text-color: {{ settings[default_pallete_button_text_color_key].red }}, {{ settings[default_pallete_button_text_color_key].green }}, {{ settings[default_pallete_button_text_color_key].blue }};
+      --gsc-outline-button-background-color: {{ settings.[default_pallete_outline_button_background_color_key].red }}, {{ settings.[default_pallete_outline_button_background_color_key].green }}, {{ settings.[default_pallete_outline_button_background_color_key].blue }};
+      --gsc-outline-button-text-color: {{ settings.[default_pallete_outline_button_text_color_key].red }}, {{ settings.[default_pallete_outline_button_text_color_key].green }}, {{ settings.[default_pallete_outline_button_text_color_key].blue }};
+      --gsc-image-opacity-color: {{ settings.[default_pallete_image_overlay].red }}, {{ settings.[default_pallete_image_overlay].green }}, {{ settings.[default_pallete_image_overlay].blue }};
+    }
+
+    body,
+    .color-primary {
+      --gsc-text-color: {{ settings.primary_text_color.red }}, {{ settings.primary_text_color.green }}, {{ settings.primary_text_color.blue }};
+      --gsc-background-color: {{ settings.primary_background_color.red }}, {{ settings.primary_background_color.green }}, {{ settings.primary_background_color.blue }};
+      --gsc-foreground-color: {{ settings.primary_foreground_color.red }}, {{ settings.primary_foreground_color.green }}, {{ settings.primary_foreground_color.blue }};
+      --gsc-border-color: {{ settings.primary_border_color.red }}, {{ settings.primary_border_color.green }}, {{ settings.primary_border_color.blue }};
+      --gsc-button-background-color: {{ settings.primary_button_background_color.red }}, {{ settings.primary_button_background_color.green }}, {{ settings.primary_button_background_color.blue }};
+      --gsc-button-text-color: {{ settings.primary_button_text_color.red }}, {{ settings.primary_button_text_color.green }}, {{ settings.primary_button_text_color.blue }};
+      --gsc-outline-button-background-color: {{ settings.primary_outline_button_background_color.red }}, {{ settings.primary_outline_button_background_color.green }}, {{ settings.primary_outline_button_background_color.blue }};
+      --gsc-outline-button-text-color: {{ settings.primary_outline_button_text_color.red }}, {{ settings.primary_outline_button_text_color.green }}, {{ settings.primary_outline_button_text_color.blue }};
+      --gsc-image-opacity-color: {{ settings.primary_image_overlay.red }}, {{ settings.primary_image_overlay.green }}, {{ settings.primary_image_overlay.blue }};
+    }
+
+    .color-secondary {
+      --gsc-text-color: {{ settings.secondary_text_color.red }}, {{ settings.secondary_text_color.green }}, {{ settings.secondary_text_color.blue }};
+      --gsc-background-color: {{ settings.secondary_background_color.red }}, {{ settings.secondary_background_color.green }}, {{ settings.secondary_background_color.blue }};
+      --gsc-foreground-color: {{ settings.secondary_foreground_color.red }}, {{ settings.secondary_foreground_color.green }}, {{ settings.secondary_foreground_color.blue }};
+      --gsc-border-color: {{ settings.secondary_border_color.red }}, {{ settings.secondary_border_color.green }}, {{ settings.secondary_border_color.blue }};
+      --gsc-button-background-color: {{ settings.secondary_button_background_color.red }}, {{ settings.secondary_button_background_color.green }}, {{ settings.secondary_button_background_color.blue }};
+      --gsc-button-text-color: {{ settings.secondary_button_text_color.red }}, {{ settings.secondary_button_text_color.green }}, {{ settings.secondary_button_text_color.blue }};
+      --gsc-outline-button-background-color: {{ settings.secondary_outline_button_background_color.red }}, {{ settings.secondary_outline_button_background_color.green }}, {{ settings.secondary_outline_button_background_color.blue }};
+      --gsc-outline-button-text-color: {{ settings.secondary_outline_button_text_color.red }}, {{ settings.secondary_outline_button_text_color.green }}, {{ settings.secondary_outline_button_text_color.blue }};
+      --gsc-image-opacity-color: {{ settings.secondary_image_overlay.red }}, {{ settings.secondary_image_overlay.green }}, {{ settings.secondary_image_overlay.blue }};
+    }
+
+    .color-custom-1 {
+      --gsc-text-color: {{ settings.custom_1_text_color.red }}, {{ settings.custom_1_text_color.green }}, {{ settings.custom_1_text_color.blue }};
+      --gsc-background-color: {{ settings.custom_1_background_color.red }}, {{ settings.custom_1_background_color.green }}, {{ settings.custom_1_background_color.blue }};
+      --gsc-foreground-color: {{ settings.custom_1_foreground_color.red }}, {{ settings.custom_1_foreground_color.green }}, {{ settings.custom_1_foreground_color.blue }};
+      --gsc-border-color: {{ settings.custom_1_border_color.red }}, {{ settings.custom_1_border_color.green }}, {{ settings.custom_1_border_color.blue }};
+      --gsc-button-background-color: {{ settings.custom_1_button_background_color.red }}, {{ settings.custom_1_button_background_color.green }}, {{ settings.custom_1_button_background_color.blue }};
+      --gsc-button-text-color: {{ settings.custom_1_button_text_color.red }}, {{ settings.custom_1_button_text_color.green }}, {{ settings.custom_1_button_text_color.blue }};
+      --gsc-outline-button-background-color: {{ settings.custom_1_outline_button_background_color.red }}, {{ settings.custom_1_outline_button_background_color.green }}, {{ settings.custom_1_outline_button_background_color.blue }};
+      --gsc-outline-button-text-color: {{ settings.custom_1_outline_button_text_color.red }}, {{ settings.custom_1_outline_button_text_color.green }}, {{ settings.custom_1_outline_button_text_color.blue }};
+      --gsc-image-opacity-color: {{ settings.custom_1_image_overlay.red }}, {{ settings.custom_1_image_overlay.green }}, {{ settings.custom_1_image_overlay.blue }};
+    }
+
+    .color-custom-2 {
+      --gsc-text-color: {{ settings.custom_2_text_color.red }}, {{ settings.custom_2_text_color.green }}, {{ settings.custom_2_text_color.blue }};
+      --gsc-background-color: {{ settings.custom_2_background_color.red }}, {{ settings.custom_2_background_color.green }}, {{ settings.custom_2_background_color.blue }};
+      --gsc-foreground-color: {{ settings.custom_2_foreground_color.red }}, {{ settings.custom_2_foreground_color.green }}, {{ settings.custom_2_foreground_color.blue }};
+      --gsc-border-color: {{ settings.custom_2_border_color.red }}, {{ settings.custom_2_border_color.green }}, {{ settings.custom_2_border_color.blue }};
+      --gsc-button-background-color: {{ settings.custom_2_button_background_color.red }}, {{ settings.custom_2_button_background_color.green }}, {{ settings.custom_2_button_background_color.blue }};
+      --gsc-button-text-color: {{ settings.custom_2_button_text_color.red }}, {{ settings.custom_2_button_text_color.green }}, {{ settings.custom_2_button_text_color.blue }};
+      --gsc-outline-button-background-color: {{ settings.custom_2_outline_button_background_color.red }}, {{ settings.custom_2_outline_button_background_color.green }}, {{ settings.custom_2_outline_button_background_color.blue }};
+      --gsc-outline-button-text-color: {{ settings.custom_2_outline_button_text_color.red }}, {{ settings.custom_2_outline_button_text_color.green }}, {{ settings.custom_2_outline_button_text_color.blue }};
+      --gsc-image-opacity-color: {{ settings.custom_2_image_overlay.red }}, {{ settings.custom_2_image_overlay.green }}, {{ settings.custom_2_image_overlay.blue }};
+    }
+
+    .color-custom-3 {
+      --gsc-text-color: {{ settings.custom_3_text_color.red }}, {{ settings.custom_3_text_color.green }}, {{ settings.custom_3_text_color.blue }};
+      --gsc-background-color: {{ settings.custom_3_background_color.red }}, {{ settings.custom_3_background_color.green }}, {{ settings.custom_3_background_color.blue }};
+      --gsc-foreground-color: {{ settings.custom_3_foreground_color.red }}, {{ settings.custom_3_foreground_color.green }}, {{ settings.custom_3_foreground_color.blue }};
+      --gsc-border-color: {{ settings.custom_3_border_color.red }}, {{ settings.custom_3_border_color.green }}, {{ settings.custom_3_border_color.blue }};
+      --gsc-button-background-color: {{ settings.custom_3_button_background_color.red }}, {{ settings.custom_3_button_background_color.green }}, {{ settings.custom_3_button_background_color.blue }};
+      --gsc-button-text-color: {{ settings.custom_3_button_text_color.red }}, {{ settings.custom_3_button_text_color.green }}, {{ settings.custom_3_button_text_color.blue }};
+      --gsc-outline-button-background-color: {{ settings.custom_3_outline_button_background_color.red }}, {{ settings.custom_3_outline_button_background_color.green }}, {{ settings.custom_3_outline_button_background_color.blue }};
+      --gsc-outline-button-text-color: {{ settings.custom_3_outline_button_text_color.red }}, {{ settings.custom_3_outline_button_text_color.green }}, {{ settings.custom_3_outline_button_text_color.blue }};
+      --gsc-image-opacity-color: {{ settings.custom_3_image_overlay.red }}, {{ settings.custom_3_image_overlay.green }}, {{ settings.custom_3_image_overlay.blue }};
+    }
+
+    .color-white {
+      --gsc-text-color: {{ settings.white_text_color.red }}, {{ settings.white_text_color.green }}, {{ settings.white_text_color.blue }};
+      --gsc-background-color: {{ settings.white_background_color.red }}, {{ settings.white_background_color.green }}, {{ settings.white_background_color.blue }};
+      --gsc-foreground-color: {{ settings.white_foreground_color.red }}, {{ settings.white_foreground_color.green }}, {{ settings.white_foreground_color.blue }};
+      --gsc-border-color: {{ settings.white_border_color.red }}, {{ settings.white_border_color.green }}, {{ settings.white_border_color.blue }};
+      --gsc-button-background-color: {{ settings.white_button_background_color.red }}, {{ settings.white_button_background_color.green }}, {{ settings.white_button_background_color.blue }};
+      --gsc-button-text-color: {{ settings.white_button_text_color.red }}, {{ settings.white_button_text_color.green }}, {{ settings.white_button_text_color.blue }};
+      --gsc-outline-button-background-color: {{ settings.white_outline_button_background_color.red }}, {{ settings.white_outline_button_background_color.green }}, {{ settings.white_outline_button_background_color.blue }};
+      --gsc-outline-button-text-color: {{ settings.white_outline_button_text_color.red }}, {{ settings.white_outline_button_text_color.green }}, {{ settings.white_outline_button_text_color.blue }};
+      --gsc-image-opacity-color: {{ settings.white_image_overlay.red }}, {{ settings.white_image_overlay.green }}, {{ settings.white_image_overlay.blue }};
+    }
+
+    .color-black {
+      --gsc-text-color: {{ settings.black_text_color.red }}, {{ settings.black_text_color.green }}, {{ settings.black_text_color.blue }};
+      --gsc-background-color: {{ settings.black_background_color.red }}, {{ settings.black_background_color.green }}, {{ settings.black_background_color.blue }};
+      --gsc-foreground-color: {{ settings.black_foreground_color.red }}, {{ settings.black_foreground_color.green }}, {{ settings.black_foreground_color.blue }};
+      --gsc-border-color: {{ settings.black_border_color.red }}, {{ settings.black_border_color.green }}, {{ settings.black_border_color.blue }};
+      --gsc-button-background-color: {{ settings.black_button_background_color.red }}, {{ settings.black_button_background_color.green }}, {{ settings.black_button_background_color.blue }};
+      --gsc-button-text-color: {{ settings.black_button_text_color.red }}, {{ settings.black_button_text_color.green }}, {{ settings.black_button_text_color.blue }};
+      --gsc-outline-button-background-color: {{ settings.black_outline_button_background_color.red }}, {{ settings.black_outline_button_background_color.green }}, {{ settings.black_outline_button_background_color.blue }};
+      --gsc-outline-button-text-color: {{ settings.black_outline_button_text_color.red }}, {{ settings.black_outline_button_text_color.green }}, {{ settings.black_outline_button_text_color.blue }};
+      --gsc-image-opacity-color: {{ settings.black_image_overlay.red }}, {{ settings.black_image_overlay.green }}, {{ settings.black_image_overlay.blue }};
+    }
+
+    .color-custom-5 {
+      --gsc-text-color: {{ settings.custom_5_text_color.red }}, {{ settings.custom_5_text_color.green }}, {{ settings.custom_5_text_color.blue }};
+      --gsc-background-color: {{ settings.custom_5_background_color.red }}, {{ settings.custom_5_background_color.green }}, {{ settings.custom_5_background_color.blue }};
+      --gsc-foreground-color: {{ settings.custom_5_foreground_color.red }}, {{ settings.custom_5_foreground_color.green }}, {{ settings.custom_5_foreground_color.blue }};
+      --gsc-border-color: {{ settings.custom_5_border_color.red }}, {{ settings.custom_5_border_color.green }}, {{ settings.custom_5_border_color.blue }};
+      --gsc-button-background-color: {{ settings.custom_5_button_background_color.red }}, {{ settings.custom_5_button_background_color.green }}, {{ settings.custom_5_button_background_color.blue }};
+      --gsc-button-text-color: {{ settings.custom_5_button_text_color.red }}, {{ settings.custom_5_button_text_color.green }}, {{ settings.custom_5_button_text_color.blue }};
+      --gsc-outline-button-background-color: {{ settings.custom_5_outline_button_background_color.red }}, {{ settings.custom_5_outline_button_background_color.green }}, {{ settings.custom_5_outline_button_background_color.blue }};
+      --gsc-outline-button-text-color: {{ settings.custom_5_outline_button_text_color.red }}, {{ settings.custom_5_outline_button_text_color.green }}, {{ settings.custom_5_outline_button_text_color.blue }};
+      --gsc-image-opacity-color: {{ settings.custom_5_image_overlay.red }}, {{ settings.custom_5_image_overlay.green }}, {{ settings.custom_5_image_overlay.blue }};
+    }
+  {% endstyle %}
+{%- endcapture -%}
+
+{%- render 'inline-css-minifier', css: css -%}

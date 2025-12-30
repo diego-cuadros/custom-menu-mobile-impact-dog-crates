@@ -1,0 +1,481 @@
+{%- liquid
+  assign heading = section.settings.heading
+  assign cta_text = section.settings.cta_text
+  assign cta_url = section.settings.cta_url
+  assign color_scheme = section.settings.color_scheme
+  assign section_spacing_top = section.settings.section_spacing_top
+  assign section_spacing_bottom = section.settings.section_spacing_bottom
+  assign container_size = section.settings.container_size
+-%}
+
+{% capture css %}
+  {% style %}
+    .section-{{ section.id }} {
+      --section-spacing-top: {{ section_spacing_top }}px;
+      --section-spacing-bottom: {{ section_spacing_bottom }}px;
+    }
+  {% endstyle %}
+{% endcapture %}
+
+{% render 'inline-css-minifier', css: css %}
+
+<div class="three-step-process section section-{{ section.id }} color-{{ color_scheme }}">
+  <div class="three-step-process__container container container--{{ container_size }} section-spacing">
+    {%- if heading != blank or cta_text != blank -%}
+      <div class="three-step-process__header">
+        {%- if heading != blank -%}
+          <h1 class="three-step-process__heading">{{ heading }}</h1>
+        {%- endif -%}
+        {%- if cta_text != blank -%}
+          <a
+            class="btn btn--solid three-step-process__cta"
+            {% if cta_url != blank %}
+              href="{{ cta_url }}"
+            {% endif %}
+            aria-label="{{ cta_text | strip_html | escape }}"
+          >
+            {{ cta_text }}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="three-step-process__steps">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign image = block.settings.image
+            assign icon = block.settings.icon
+            assign custom_icon_image = block.settings.custom_icon_image
+            assign title = block.settings.title
+            assign description = block.settings.description
+          -%}
+
+          <div class="three-step-process__step" {{ block.shopify_attributes }}>
+            {%- if image != blank -%}
+              <div class="three-step-process__step-image-wrapper">
+                <img
+                  {% render 'image-attributes', image: image, size: 'large', class: 'three-step-process__step-image' %}
+                  loading="lazy"
+                >
+              </div>
+            {%- endif -%}
+
+            <div class="three-step-process__step-content">
+              {%- if custom_icon_image != blank or icon != 'none' -%}
+                <div class="three-step-process__step-icon-wrapper">
+                  {%- if custom_icon_image != blank -%}
+                    <img
+                      {% render 'image-attributes',
+                        image: custom_icon_image,
+                        size: 'small',
+                        class: 'three-step-process__step-icon-image'
+                      %}
+                      loading="lazy"
+                    >
+                  {%- elsif icon != 'none' -%}
+                    <div class="three-step-process__step-icon">
+                      {% render 'icon-pack', icon: icon, class: 'three-step-process__icon' %}
+                    </div>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+
+              {%- if title != blank -%}
+                <h3 class="three-step-process__step-title">{{ title }}</h3>
+              {%- endif -%}
+
+              {%- if description != blank -%}
+                <p class="three-step-process__step-description">{{ description }}</p>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<style>
+  .three-step-process__container {
+    padding-top: var(--section-spacing-top);
+    padding-bottom: var(--section-spacing-bottom);
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .three-step-process__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+
+  .three-step-process__heading {
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin: 0;
+    flex: 1;
+  }
+
+  .three-step-process__cta {
+    white-space: nowrap;
+    padding: 14px 32px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .three-step-process__steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .three-step-process__step {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .three-step-process__step-image-wrapper {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 0;
+    position: relative;
+    aspect-ratio: 4 / 3;
+  }
+
+  .three-step-process__step-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .three-step-process__step-content {
+    background-color: #f5f5f5;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+
+  .three-step-process__step-icon-wrapper {
+    margin-bottom: 8px;
+  }
+
+  .three-step-process__step-icon,
+  .three-step-process__step-icon-image {
+    width: 30px;
+    height: 30px;
+    display: block;
+  }
+
+  .three-step-process__step-title {
+    font-size: 2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .three-step-process__step-description {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Tablet */
+  @media screen and (max-width: 1024px) {
+    .three-step-process__heading {
+      font-size: 32px;
+    }
+
+    .three-step-process__steps {
+      gap: 24px;
+    }
+  }
+
+  /* Mobile */
+  @media screen and (max-width: 768px) {
+    .three-step-process__container {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    .three-step-process__header {
+      display: contents;
+    }
+
+    .three-step-process__heading {
+      font-size: 22px;
+      order: 1;
+      margin-bottom: 32px;
+      width: 100%;
+    }
+
+    .three-step-process__cta {
+      width: 100%;
+      text-align: center;
+      order: 3;
+      margin-top: 32px;
+    }
+
+    .three-step-process__steps {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      order: 2;
+    }
+
+    .three-step-process__step-content {
+      padding: 24px 20px;
+    }
+
+    .three-step-process__step-title {
+      font-size: 16px;
+    }
+
+    .three-step-process__step-description {
+      font-size: 14px;
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    .three-step-process__container {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    .three-step-process__heading {
+      font-size: 20px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Three Step Process",
+  "tag": "section",
+  "class": "three-step-process-section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:sections.general_section_settings.color_scheme_option_default_label"
+        },
+        {
+          "value": "primary",
+          "label": "t:sections.general_section_settings.color_scheme_option_primary_label"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sections.general_section_settings.color_scheme_option_secondary_label"
+        },
+        {
+          "value": "custom-1",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_1_label"
+        },
+        {
+          "value": "custom-2",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_2_label"
+        },
+        {
+          "value": "custom-3",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_3_label"
+        },
+        {
+          "value": "white",
+          "label": "t:sections.general_section_settings.color_scheme_option_white_text_label"
+        },
+        {
+          "value": "black",
+          "label": "t:sections.general_section_settings.color_scheme_option_black_text_label"
+        }
+      ],
+      "default": "default",
+      "label": "t:sections.general_section_settings.color_scheme_label"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "options": [
+        {
+          "value": "full-screen",
+          "label": "t:sections.general_section_settings.container_size.screen_width_option"
+        },
+        {
+          "value": "page-width",
+          "label": "t:sections.general_section_settings.container_size.page_width_option"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.general_section_settings.container_size.large_width_option"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.general_section_settings.container_size.medium_width_option"
+        }
+      ],
+      "default": "page-width",
+      "label": "t:sections.general_section_settings.container_size.label"
+    },
+    {
+      "type": "header",
+      "content": "Header Settings"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "RENT TO PROTECTING IN 1, 2, 3."
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Button Text",
+      "default": "RENT NOW"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.general_section_settings.paddings.header_title"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 80,
+      "unit": "t:sections.general_section_settings.paddings.section_spacing_top.unit",
+      "label": "t:sections.general_section_settings.paddings.section_spacing_top.label"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 80,
+      "unit": "t:sections.general_section_settings.paddings.section_spacing_bottom.unit",
+      "label": "t:sections.general_section_settings.paddings.section_spacing_bottom.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Step Image"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "calendar",
+              "label": "Calendar"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "shipping-box",
+              "label": "Shipping Box"
+            },
+            {
+              "value": "checkmark",
+              "label": "Checkmark"
+            },
+            {
+              "value": "settings",
+              "label": "Settings"
+            },
+            {
+              "value": "star-solid",
+              "label": "Star"
+            }
+          ],
+          "default": "calendar",
+          "label": "Icon"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_icon_image",
+          "label": "Custom Icon Image",
+          "info": "Optional: Upload a custom icon image instead of using a preset icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "SIGN UP"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "Rent online in minutes."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Three Step Process",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "title": "SIGN UP",
+            "description": "Rent online in minutes.",
+            "icon": "calendar"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "GET YOUR CRATE",
+            "description": "Receive your collapsible dog crate, with free shipping.",
+            "icon": "shipping-box"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "START PROTECTING",
+            "description": "Set up in 60 seconds with military-grade aluminum protection.",
+            "icon": "shield"
+          }
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3
+}
+{% endschema %}

@@ -1,0 +1,27 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "product.coll-limited-edition-sold.json",
+  "context": {
+    "market": "all-b2b"
+  },
+  "sections": {
+    "main": {
+      "settings": {},
+      "blocks": {
+        "6d6606d5-ae7e-4306-b3d7-67030f2e4136": {
+          "settings": {
+            "title": "You may also like"
+          }
+        }
+      }
+    }
+  }
+}

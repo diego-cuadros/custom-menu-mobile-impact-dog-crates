@@ -1,0 +1,294 @@
+{%- assign sectionId = section.id -%}
+{%- assign bid = block.id -%}
+
+{%- assign lifetime_image     = block.settings.lifetime_image -%}
+{%- assign lifetime_title     = block.settings.lifetime_title -%}
+{%- assign lifetime_text      = block.settings.lifetime_text -%}
+{%- assign lifetime_cta_text  = block.settings.lifetime_cta_text -%}
+
+{%- assign dd_product_handle = block.settings.dd_product -%}
+{%- if dd_product_handle != blank -%}
+  {%- assign dd_product_obj = all_products[dd_product_handle] -%}
+  {%- if dd_product_obj -%}
+    {%- assign dd_variant    = dd_product_obj.selected_or_first_available_variant -%}
+    {%- assign dd_variant_id = dd_variant.id -%}
+    {%- assign dd_price      = dd_variant.price -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- assign disable_toggle = block.settings.disable_toggle -%}
+{%- assign toggle_label = block.settings.toggle_label -%}
+
+{%- assign learn_more_intro = block.settings.learn_more_intro -%}
+{%- assign addon_title      = block.settings.addon_title -%}
+
+{%- assign covered_icon   = block.settings.covered_icon -%}
+{%- assign covered_title  = block.settings.covered_title -%}
+{%- assign covered_item_1 = block.settings.covered_item_1 -%}
+{%- assign covered_item_2 = block.settings.covered_item_2 -%}
+{%- assign covered_item_3 = block.settings.covered_item_3 -%}
+
+{%- assign not_covered_icon   = block.settings.not_covered_icon -%}
+{%- assign not_covered_title  = block.settings.not_covered_title -%}
+{%- assign not_covered_item_1 = block.settings.not_covered_item_1 -%}
+{%- assign not_covered_item_2 = block.settings.not_covered_item_2 -%}
+
+{%- assign how_icon   = block.settings.how_icon -%}
+{%- assign how_title  = block.settings.how_title -%}
+{%- assign how_item_1 = block.settings.how_item_1 -%}
+{%- assign how_item_2 = block.settings.how_item_2 -%}
+{%- assign how_item_3 = block.settings.how_item_3 -%}
+
+{%- assign duration_icon   = block.settings.duration_icon -%}
+{%- assign duration_title  = block.settings.duration_title -%}
+{%- assign duration_item_1 = block.settings.duration_item_1 -%}
+{%- assign duration_item_2 = block.settings.duration_item_2 -%}
+
+<div class="warranty-upsell-block block-{{ bid }}" {{ block.shopify_attributes }}>
+  <!-- Header -->
+  <div class="wu-header">
+    {% if lifetime_image != blank %}
+      <div class="wu-badge">
+        {{ lifetime_image | image_url: width: 140 | image_tag: class: 'wu-badge-img', loading: 'lazy', alt: lifetime_title }}
+      </div>
+    {% endif %}
+
+    <div class="wu-headings">
+      <h3 class="wu-title">{{ lifetime_title }}</h3>
+      <p class="wu-subtitle">{{ lifetime_text }}</p>
+      {% if lifetime_cta_text != blank %}
+        <span class="wu-learn">{{ lifetime_cta_text }}</span>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if lifetime_cta_text != blank %}
+    <div class="wu-details">
+      {% if learn_more_intro != blank %}
+        <div class="wu-intro">{{ learn_more_intro }}</div>
+      {% endif %}
+
+      <div class="wu-addon">
+        <h4 class="wu-addon-title">{{ addon_title }}</h4>
+
+        {% if covered_title != blank %}
+          <section class="wu-group wu-covered">
+            <div class="wu-group-head">
+              {% if covered_icon %}{{ covered_icon | image_url: width: 14 | image_tag: alt: covered_title }}{% endif %}
+              <h5 class="wu-group-title">{{ covered_title }}</h5>
+            </div>
+            <ul class="wu-list">
+              {% if covered_item_1 %}<li>{{ covered_item_1 }}</li>{% endif %}
+              {% if covered_item_2 %}<li>{{ covered_item_2 }}</li>{% endif %}
+              {% if covered_item_3 %}<li>{{ covered_item_3 }}</li>{% endif %}
+            </ul>
+          </section>
+        {% endif %}
+
+        {% if not_covered_title != blank %}
+          <section class="wu-group wu-not-covered">
+            <div class="wu-group-head">
+              {% if not_covered_icon %}{{ not_covered_icon | image_url: width: 14 | image_tag: alt: not_covered_title }}{% endif %}
+              <h5 class="wu-group-title">{{ not_covered_title }}</h5>
+            </div>
+            <ul class="wu-list">
+              {% if not_covered_item_1 %}<li>{{ not_covered_item_1 }}</li>{% endif %}
+              {% if not_covered_item_2 %}<li>{{ not_covered_item_2 }}</li>{% endif %}
+            </ul>
+          </section>
+        {% endif %}
+
+        {% if how_title != blank %}
+          <section class="wu-group wu-how">
+            <div class="wu-group-head">
+              {% if how_icon %}{{ how_icon | image_url: width: 14 | image_tag: alt: how_title }}{% endif %}
+              <h5 class="wu-group-title">{{ how_title }}</h5>
+            </div>
+            <ul class="wu-list wu-list--ol">
+              {% if how_item_1 %}<li>{{ how_item_1 }}</li>{% endif %}
+              {% if how_item_2 %}<li>{{ how_item_2 }}</li>{% endif %}
+              {% if how_item_3 %}<li>{{ how_item_3 }}</li>{% endif %}
+            </ul>
+          </section>
+        {% endif %}
+
+        {% if duration_title != blank %}
+          <section class="wu-group wu-duration">
+            <div class="wu-group-head">
+              {% if duration_icon %}{{ duration_icon | image_url: width: 14 | image_tag: alt: duration_title }}{% endif %}
+              <h5 class="wu-group-title">{{ duration_title }}</h5>
+            </div>
+            <ul class="wu-list">
+              {% if duration_item_1 %}<li>{{ duration_item_1 }}</li>{% endif %}
+              {% if duration_item_2 %}<li>{{ duration_item_2 }}</li>{% endif %}
+            </ul>
+          </section>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+
+  <!-- Toggle row -->
+<div class="wu-toggle-row">
+  <div class="wu-toggle-wrapper">
+    {% unless disable_toggle %}
+      <button
+        class="wu-toggle"
+        type="button"
+        role="switch"
+        aria-checked="false"
+        data-warranty-toggle
+        {% if dd_variant_id %}data-variant-id="{{ dd_variant_id }}"{% endif %}
+      >
+        <span class="wu-toggle-thumb" aria-hidden="true"></span>
+      </button>
+    {% endunless %}
+    <span class="wu-toggle-label">{{ toggle_label }}</span>
+  </div>
+
+  <div class="wu-price">
+    {% if disable_toggle %}
+      <span class="wu-price-money">Included</span>
+    {% elsif dd_price %}
+      <span class="wu-price-money">{{ dd_price | money }}</span>
+    {% endif %}
+  </div>
+</div>
+
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // Scope to this block instance
+  var block = document.querySelector('.warranty-upsell-block.block-{{ bid }}');
+  if (!block) return;
+
+  // Learn more
+  var learn = block.querySelector('.wu-learn');
+  if (learn) {
+    learn.addEventListener('click', function () {
+      block.classList.toggle('open');
+    });
+  }
+
+  // Toggle UI
+  var toggleBtn = block.querySelector('.wu-toggle');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', function () {
+      var checked = toggleBtn.getAttribute('aria-checked') === 'true';
+      toggleBtn.setAttribute('aria-checked', (!checked).toString());
+    });
+  }
+
+  // Find the product form that this block sits inside (or the nearest one on the page)
+  var form = block.closest('form[action*="/cart/add"]') || document.querySelector('form[action*="/cart/add"]');
+  if (!form) return;
+
+  form.addEventListener('submit', function (e) {
+    // Only intercept if toggle ON AND we have an upsell variant id
+    var isOn = toggleBtn && toggleBtn.getAttribute('aria-checked') === 'true';
+    var upsellVariantId = toggleBtn ? toggleBtn.getAttribute('data-variant-id') : null;
+
+    if (!isOn || !upsellVariantId) return; // let Shopify handle it
+
+    // Read main variant + qty from THIS form
+    var idInput  = form.querySelector('input[name="id"]');
+    var qtyInput = form.querySelector('[name="quantity"]');
+    var mainVariantId = idInput ? idInput.value : null;
+    var qty = qtyInput ? (parseInt(qtyInput.value, 10) || 1) : 1;
+
+    if (!mainVariantId) return;
+
+    // Intercept and add both line items in one request
+    e.preventDefault();
+
+    var items = [
+      { id: mainVariantId,    quantity: qty },
+      { id: upsellVariantId,  quantity: qty }
+    ];
+
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items: items })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        // Open cart drawer if present; otherwise trigger a generic update event
+        if (window.Shopify?.theme?.cartDrawer?.open) {
+          window.Shopify.theme.cartDrawer.open();
+        } else if (typeof CartDrawer !== 'undefined' && typeof CartDrawer.open === 'function') {
+          CartDrawer.open();
+        } else {
+          document.dispatchEvent(new CustomEvent('cart:updated', { detail: data }));
+        }
+      })
+      .catch(function () {
+        form.submit(); // fallback
+      });
+  });
+});
+</script>
+
+<style>
+.block-{{ block.id }}.warranty-upsell-block {
+  --wu-bg: #f4f6f7;
+  --wu-row: #e4e7e9;
+  --wu-text: #23272a;
+  --wu-sub: #4b4f54;
+  --wu-border: #d7dbdf;
+  --wu-radius: 4px;
+  --wu-pad: 16px;
+
+  color: var(--wu-text);
+  background: var(--wu-bg);
+  border-radius: var(--wu-radius);
+  overflow: hidden;
+}
+
+/* Header */
+.block-{{ block.id }} .wu-header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: var(--wu-pad);
+}
+.block-{{ block.id }} .wu-badge { width: 70px; }
+.block-{{ block.id }} .wu-badge-img { width: 100%; height: auto; display: block; }
+.block-{{ block.id }} .wu-headings { display: flex; flex-direction: column; gap: 4px; }
+.block-{{ block.id }} .wu-title { margin: 0; font-weight: 800; font-size: 16px; text-transform: uppercase; }
+.block-{{ block.id }} .wu-subtitle { margin: 0; font-size: 12px; color: var(--wu-sub); line-height: 1.4; }
+.block-{{ block.id }} .wu-learn { font-size: 12px; text-decoration: underline; cursor: pointer; }
+
+/* Details (collapsed by default) */
+.warranty-upsell-block .wu-details { display: none; border-top: 1px solid var(--wu-border); margin: 0 var(--wu-pad); padding-top: 14px; }
+.warranty-upsell-block.open .wu-details { display: block; }
+
+/* Sub-sections */
+.block-{{ block.id }} .wu-intro { font-size: 14px; line-height: 1.6; margin-bottom: 16px; }
+.block-{{ block.id }} .wu-addon { background: #e4e7e9; padding: 16px; margin-bottom: 14px; }
+.block-{{ block.id }} .wu-addon-title { margin: 0 0 10px; font-weight: 700; font-size: 14px; text-transform: uppercase; border-bottom: 1px solid rgba(0,0,0,.2); padding-bottom: 10px; }
+.block-{{ block.id }} .wu-group { margin: 12px 0; }
+.block-{{ block.id }} .wu-group-head { display: flex; align-items: center; gap: 10px; }
+.block-{{ block.id }} .wu-group-title { margin: 0; font-weight: 700; font-size: 14px; }
+.block-{{ block.id }} .wu-list { margin: 8px 0 0 28px; font-size: 12px; padding: 0; }
+.block-{{ block.id }} .wu-list li { margin: 4px 0; line-height: 1.6; }
+
+/* Toggle row */
+.block-{{ block.id }} .wu-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--wu-row);
+  padding: 8px 12px;
+  border-top: 1px solid rgba(0,0,0,.06);
+}
+.block-{{ block.id }} .wu-toggle-wrapper { display: flex; align-items: center; gap: 12px; }
+.block-{{ block.id }} .wu-toggle { --sw-w: 50px; --sw-h: 25px; position: relative; width: var(--sw-w); height: var(--sw-h); border-radius: 999px; background: #FFF; border: 1px solid #CCD2D6; cursor: pointer; }
+.block-{{ block.id }} .wu-toggle[aria-checked="true"] { background: #111; }
+.block-{{ block.id }} .wu-toggle-thumb { cursor: pointer; position: absolute; top: 50%; left: 1px; width: 21px; height: 21px; background: #000; border-radius: 50%; transform: translateY(-50%); transition: left .2s ease; }
+.block-{{ block.id }} .wu-toggle[aria-checked="true"] .wu-toggle-thumb { background: #FFF; left: calc(var(--sw-w) - 24px); }
+.block-{{ block.id }} .wu-toggle-label, .block-{{ block.id }} .wu-price { font-weight: 700; font-size: 14px; }
+</style>

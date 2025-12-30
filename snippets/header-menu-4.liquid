@@ -1,0 +1,247 @@
+{%- liquid
+  assign options = block.settings
+
+  assign show_item_1 = options.show_item_1
+  assign heading_size = options.heading_size
+  assign body_size = options.body_size
+  assign enable_vertical_text = options.enable_vertical_text
+  assign content_position = options.content_position
+  if content_position contains 'left'
+    assign content_align = 'left'
+  endif
+  if content_position contains 'center'
+    assign content_align = 'center'
+  endif
+  if content_position contains 'right'
+    assign content_align = 'right'
+  endif
+
+  assign hover_effect = options.hover_effect
+  assign block_visibility = options.block_visibility
+  assign enable_custom_colors = options.enable_custom_colors
+  assign item_1_btn_color = options.item_1_btn_color
+  assign item_1_btn_text_color = options.item_1_btn_text_color
+-%}
+
+<div
+    class='{{ class }} mega-menu__block mega-menu__block--images mega-menu__card-grid card-grid mega-menu-{{ block.id }} mega-menu__block--spaced {% if block_visibility != 'desktop_and_mobile' %} mega-menu__block--only-{{block_visibility}}-visible {% endif %} {% if enable_vertical_text %} mega-menu__block--vertical mega-menu__block--{{content_align}} {% endif %}'
+    block-id='{{ block.id }}'
+    id="shopify-block-{{ block.id }}"
+    {{ block.shopify_attributes }}
+>
+
+    <div class='sub-menu'>
+        <div class='sub-menu__block'>
+        {% if options.sub_menu_title_1 != blank %}
+            <div class='sub-menu__title {{ options.sub_menu_heading_size }}'>{{ options.sub_menu_title_1 }}</div>
+        {% endif %}
+            <div class='sub-menu__menu {{ options.sub_menu_body_size }}'>
+                {% for link in options.sub_menu_1.links %}
+                    {% assign is_highlighted = false %}
+                    {% assign is_sale_tag = false %}
+                
+                    {% if options.sub_menu_title_highlight_1 != blank and link.title contains options.sub_menu_title_highlight_1 %}
+                        {% assign is_highlighted = true %}
+                    {% endif %}
+                
+                    {% if options.sub_menu_title_sale_tag_1 != blank %}
+                        {% assign sale_tags = options.sub_menu_title_sale_tag_1 | split: ',' %}
+                        {% for tag in sale_tags %}
+                            {% assign clean_tag = tag | strip %}
+                            {% if clean_tag != '' and link.title contains clean_tag %}
+                                {% assign is_sale_tag = true %}
+                            {% endif %}
+                        {% endfor %}
+                    {% endif %}
+                
+                    <a
+                        class='sub-menu__menu-item underline-text body-color body-font-weight-from-global-settings'
+                        href='{{ link.url }}'
+                        aria-label='{{ link.title | strip_html | escape }}'
+                        style='{% if is_highlighted %}font-weight: 700; color: {{ options.sub_menu_title_color_1 }} !important;{% endif %}'
+                    >
+                        <span class='underline-text__label'>{{ link.title }}</span>
+                        {% if is_sale_tag %}
+                            <span class='sale-tag' style='
+                                background-color: {{ options.sub_menu_sale_tag_background_color_1 }};
+                                color: {{ options.sub_menu_sale_tag_text_color_1 }};
+                                padding: 4px 8px;
+                                border-radius: 4px;
+                                font-size: 10px;
+                                margin-left: 8px;
+                                font-weight: 700;
+                            '>
+                                {{ options.sub_menu_title_sale_tag_text_1 }}
+                            </span>
+                        {% endif %}
+                    </a>
+                {% endfor %}
+            </div>
+            {% if options.sub_menu_1_btn_text != blank %}
+                <a class='btn btn--solid btn--new-solid' {% if options.extra_btn_onClick != blank %} onclick="{{ options.extra_btn_onClick | strip_newlines | escape }}"{% endif %} href='{{ options.sub_menu_1_link }}'>{{ options.sub_menu_1_btn_text }}</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class='sub-menu'>
+        <div class='sub-menu__block'>
+        {% if options.sub_menu_title_2 != blank %}
+            <div class='sub-menu__title {{ options.sub_menu_heading_size }}'>{{ options.sub_menu_title_2 }}</div>
+        {% endif %}
+            <div class='sub-menu__menu {{ options.sub_menu_body_size }}'>
+                {% for link in options.sub_menu_2.links %}
+                    {% assign is_highlighted = false %}
+                    {% assign is_sale_tag = false %}
+                
+                    {% if options.sub_menu_title_highlight_2 != blank and link.title contains options.sub_menu_title_highlight_2 %}
+                        {% assign is_highlighted = true %}
+                    {% endif %}
+                
+                    {% if options.sub_menu_title_sale_tag_2 != blank %}
+                        {% assign sale_tags = options.sub_menu_title_sale_tag_2 | split: ',' %}
+                        {% for tag in sale_tags %}
+                            {% assign clean_tag = tag | strip %}
+                            {% if clean_tag != '' and link.title contains clean_tag %}
+                                {% assign is_sale_tag = true %}
+                            {% endif %}
+                        {% endfor %}
+                    {% endif %}
+                
+                    <a
+                        class='sub-menu__menu-item underline-text body-color body-font-weight-from-global-settings'
+                        href='{{ link.url }}'
+                        aria-label='{{ link.title | strip_html | escape }}'
+                        style='{% if is_highlighted %}font-weight: 700; color: {{ options.sub_menu_title_color_2 }} !important;{% endif %}'
+                    >
+                        <span class='underline-text__label'>{{ link.title }}</span>
+                        {% if is_sale_tag %}
+                            <span class='sale-tag' style='
+                                background-color: {{ options.sub_menu_sale_tag_background_color_2 }};
+                                color: {{ options.sub_menu_sale_tag_text_color_2 }};
+                                padding: 4px 8px;
+                                border-radius: 4px;
+                                font-size: 10px;
+                                margin-left: 8px;
+                                font-weight: 700;
+                            '>
+                                {{ options.sub_menu_title_sale_tag_text_2 }}
+                            </span>
+                        {% endif %}
+                    </a>
+                {% endfor %}
+            </div>
+            {% if options.sub_menu_2_btn_text != blank %}
+                <a class='btn btn--solid btn--new-solid' href='{{ options.sub_menu_2_link }}'>{{ options.sub_menu_2_btn_text }}</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class='sub-menu'>
+            <div class='sub-menu__block'>
+            {% if options.sub_menu_title_3 != blank %}
+                <div class='sub-menu__title {{ options.sub_menu_heading_size }}'>{{ options.sub_menu_title_3 }}</div>
+            {% endif %}
+                <div class='sub-menu__menu {{ options.sub_menu_body_size }}'>
+                    {% for link in options.sub_menu_3.links %}
+                        {% assign is_highlighted = false %}
+                        {% assign is_sale_tag = false %}
+                    
+                        {% if options.sub_menu_title_highlight_3 != blank and link.title contains options.sub_menu_title_highlight_3 %}
+                            {% assign is_highlighted = true %}
+                        {% endif %}
+                    
+                        {% if options.sub_menu_title_sale_tag_3 != blank %}
+                            {% assign sale_tags = options.sub_menu_title_sale_tag_3 | split: ',' %}
+                            {% for tag in sale_tags %}
+                                {% assign clean_tag = tag | strip %}
+                                {% if clean_tag != '' and link.title contains clean_tag %}
+                                    {% assign is_sale_tag = true %}
+                                {% endif %}
+                            {% endfor %}
+                        {% endif %}
+                    
+                        <a
+                            class='sub-menu__menu-item underline-text body-color body-font-weight-from-global-settings'
+                            href='{{ link.url }}'
+                            aria-label='{{ link.title | strip_html | escape }}'
+                            style='{% if is_highlighted %}font-weight: 700; color: {{ options.sub_menu_title_color_3 }} !important;{% endif %}'
+                        >
+                            <span class='underline-text__label'>{{ link.title }}</span>
+                            {% if is_sale_tag %}
+                                <span class='sale-tag' style='
+                                    background-color: {{ options.sub_menu_sale_tag_background_color_3 }};
+                                    color: {{ options.sub_menu_sale_tag_text_color_3 }};
+                                    padding: 4px 8px;
+                                    border-radius: 4px;
+                                    font-size: 10px;
+                                    margin-left: 8px;
+                                    font-weight: 700;
+                                '>
+                                    {{ options.sub_menu_title_sale_tag_text_3 }}
+                                </span>
+                            {% endif %}
+                        </a>
+                    {% endfor %}
+                </div>
+                {% if options.sub_menu_3_btn_text != blank %}
+                    <a class='btn btn--new-solid' href='{{ options.sub_menu_3_link }}'>{{ options.sub_menu_3_btn_text }}</a>
+                {% endif %}
+            </div>
+    </div>
+
+    {%- if show_item_1 == true -%}
+        {%- render 'image-block', 
+        class: 'card-grid__item color-custom-1', 
+        img_ratio: 'nature', 
+        heading_size: heading_size, 
+        body_size: body_size, 
+        enable_vertical_text: enable_vertical_text, 
+        title: options.item_1_title, 
+        text: options.item_1_text, 
+        image: options.item_1_img, 
+        video: options.item_1_video, 
+        link: options.item_1_link, 
+        link_text: options.item_1_btn_text, 
+        btn_style: options.item_1_btn_style, 
+        hover_effect: hover_effect 
+        -%}
+    {%- endif -%}
+
+</div>
+
+
+{% style %}
+#shopify-block-{{ block.id }} .sub-menu {
+    display: flex;
+}
+#shopify-block-{{ block.id }} .sub-menu__block {
+    border-top: 1px solid #C0C6CC;
+    padding-top: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    overflow: hidden;
+    width: 100%;
+}
+#shopify-block-{{ block.id }} .sub-menu__block .btn--new-solid {
+    margin-top: auto;
+}
+#shopify-block-{{ block.id }} .sub-menu__title {}
+#shopify-block-{{ block.id }} .sub-menu__menu {
+    margin-bottom: 2.4rem;
+}
+#shopify-block-{{ block.id }}.sub-menu__menu-item {}
+@media (max-width: 991px) {
+    #shopify-block-{{ block.id }} .sub-menu__block .btn--new-solid {
+        width: 100%;
+    }
+}
+
+{% if enable_custom_colors %}
+    #shopify-block-{{ block.id }} .image-block__content .image-block__btn .btn {
+        background-color: {{ item_1_btn_color }};
+        color: {{ item_1_btn_text_color }};
+    }
+{% endif %}
+
+{% endstyle %}

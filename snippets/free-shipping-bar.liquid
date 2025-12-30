@@ -1,0 +1,105 @@
+{%- liquid
+  assign free_shipping_threshold_value = settings.cart_free_shipping_bar_threshold
+
+  assign threshold_without_currency = free_shipping_threshold_value | times: 100
+  assign cart_total_without_currency = cart.total_price | times: 1.0
+  assign difference = threshold_without_currency | minus: cart_total_without_currency
+  assign difference_with_currency = difference | money_without_currency | prepend: '$'
+  assign difference_percent = cart_total_without_currency | divided_by: threshold_without_currency | times: 100
+
+  assign cart_total_display = cart.total_price | divided_by: 100.0
+  assign threshold_display = free_shipping_threshold_value
+-%}
+
+<free-shipping-bar
+  class='free-shipping-bar'
+  data-achieved-message='{{ 'general.free_shipping_bar.store_front.achieved_message' | t }}'
+  data-progress-message='{{ 'general.free_shipping_bar.store_front.progress_message' | t }}'
+  data-free-shipping-difference='{{ difference_with_currency | strip_html }}'
+  data-free-shipping-difference-percent='{{ difference_percent }}'
+  data-cart-total='{{ cart_total_display | round: 0 }}'
+  data-threshold='{{ threshold_display }}'
+>
+  <div
+    class='free-shipping-bar__title {{ settings.cart_free_shipping_heading_size }}'
+    data-free-shipping-bar-message
+  >
+    {{ message }}
+  </div>
+
+  <div class='free-shipping-bar__progress {% if settings.cart_free_shipping_bar_gradient != blank %} free-shipping-bar__progress--with-gradient {% endif %}'>
+    <div class='free-shipping-bar__progress-bar'></div>
+    <div class='free-shipping-bar__progress-bar-dots' data-free-shipping-progress-bar-dots></div>
+    <div class='free-shipping-bar__amount-text' data-free-shipping-amount-text>
+      ${{ cart_total_display | round: 0 }} / ${{ threshold_display }}
+    </div>
+  </div>
+</free-shipping-bar>
+
+{% style %}
+.free-shipping-bar {
+  display: block;
+}
+
+.free-shipping-bar__title {
+  margin-bottom: 1.2rem;
+  text-align: center;
+  color: rgb(var(--gsc-free-shipping-bar-color));
+}
+
+.free-shipping-bar__progress {
+  position: relative;
+  width: 100%;
+  height: 20px;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: #B5B5B5;
+}
+
+.free-shipping-bar__progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #B5B5B5;
+  border-radius: 12px;
+}
+
+.free-shipping-bar__progress-bar-dots {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  background: rgb(var(--gsc-free-shipping-bar-bg));
+  -webkit-transition: -webkit-transform 0.25s ease-in-out;
+  transition: -webkit-transform 0.25s ease-in-out;
+  transition: transform 0.25s ease-in-out;
+  transition: transform 0.25s ease-in-out, -webkit-transform 0.25s ease-in-out;
+}
+
+.free-shipping-bar__amount-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+.free-shipping-bar__progress--with-gradient .free-shipping-bar__progress-bar {
+  background-color: #B5B5B5;
+  border-radius: 12px;
+}
+
+.free-shipping-bar__progress--with-gradient .free-shipping-bar__progress-bar-dots {
+  background: var(--gsc-free-shipping-bar-gradient);
+}
+{% endstyle %}

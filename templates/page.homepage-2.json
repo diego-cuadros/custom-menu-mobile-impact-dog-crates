@@ -1,0 +1,810 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "slideshow_wewzci": {
+      "type": "slideshow",
+      "blocks": {
+        "image_banner_APBpYC": {
+          "type": "image-banner",
+          "settings": {
+            "color_scheme": "custom-1",
+            "video": "shopify://files/videos/Impact Summer Horizontal-compressed1.mp4",
+            "desktop_overlay_opacity": 20,
+            "mobile_overlay_opacity": 20,
+            "caption": "",
+            "title": "<p>Owning a dog can be tough.<br/>It doesn't need to be.</p>",
+            "title_html": "",
+            "heading_size": "h0",
+            "text": "",
+            "body_size": "body3",
+            "desktop_content_position": "align-items:flex-end;justify-content:center;",
+            "desktop_content_align": "center",
+            "content_max_width": 824,
+            "content_spacing": 116,
+            "mobile_content_position": "align-items:flex-end;justify-content:center;",
+            "mobile_content_align": "center",
+            "desktop_content_background": "shadow",
+            "mobile_content_background": "none",
+            "btn_text": "Buy Now",
+            "btn_url": "shopify://collections/dog-crates",
+            "btn_style": "solid",
+            "extra_btn_text": "Read Reviews",
+            "extra_btn_url": "shopify://pages/reviews",
+            "extra_btn_style": "outline"
+          }
+        }
+      },
+      "block_order": [
+        "image_banner_APBpYC"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_ratio": 0.5,
+        "mobile_ratio": 1.6,
+        "enable_circle_navigation": true,
+        "show_navigation_arrows": "on_hover",
+        "arrows_style": "corner-buttons",
+        "transition_style": "swipe",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "show_button_for_autoplay": true,
+        "accessibility_alt_text": "Slideshow about our brand",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 48,
+        "enable_promo_banner": false,
+        "promo_background_color": "#23272a",
+        "promo_text_color": "#fcfcff",
+        "promo_text_align": "flex-start",
+        "promo_btn_text": "Shop Now",
+        "promo_btn_url": "",
+        "promo_button_color": "#fbac49",
+        "promo_button_text_color": "#23272a",
+        "countdown_timer_enabled": false,
+        "countdown_text": "<p>FREE SHIPPING & RETURNS!</p>",
+        "year": "2024",
+        "month": "01",
+        "day": "1",
+        "hour": "12",
+        "minute": "00",
+        "hide_timer": false,
+        "hide_timer_message": "",
+        "promo_title": "<h4>24 Hour Shipping</h4>"
+      }
+    },
+    "scrolling_text_imVm4z": {
+      "type": "scrolling-text",
+      "blocks": {
+        "announcement_n8bre4": {
+          "type": "announcement",
+          "settings": {
+            "announcement_text": "FREE SHIPPING ON ORDERS OVER $99",
+            "font_family": "heading",
+            "font_style": "solid",
+            "font_size": 24,
+            "letter_spacing": 0,
+            "spacing_between_messages": 40,
+            "top_and_bottom_spacing": 0,
+            "link": "",
+            "phone_number_html": "tel:+12089080118",
+            "icon": "shipping-box",
+            "icon_size": 40,
+            "scrolling_direction": "right_to_left",
+            "scrolling_speed": 30,
+            "background_color": "#ffffff",
+            "background_color_gradient": "",
+            "text_color": "#000000",
+            "text_color_gradient": ""
+          }
+        }
+      },
+      "block_order": [
+        "announcement_n8bre4"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "full-screen",
+        "section_layout": "parallel",
+        "inclination_degree": 0,
+        "crossing_point_position": 0,
+        "overlay_opacity": 0,
+        "add_side_paddings": false,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 48
+      }
+    },
+    "collage_QUAPme": {
+      "type": "collage",
+      "blocks": {
+        "rich_text_GE6R4A": {
+          "type": "rich-text",
+          "settings": {
+            "color_scheme": "custom-3",
+            "desktop_columns": 3,
+            "desktop_rows": 2,
+            "caption": "",
+            "title": "The key to a well trained dog, starts with a crate that dogs love.",
+            "heading_size": "h2",
+            "text": "",
+            "body_size": "body3",
+            "content_align": "center",
+            "btn_text": "Buy Now",
+            "btn_url": "",
+            "btn_style": "solid"
+          }
+        },
+        "image_TEr9En": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 2,
+            "desktop_rows": 3,
+            "image": "shopify://shop_images/woman_desert_gray_collapsible_dog_crate.jpg",
+            "overlay_opacity": 0,
+            "caption": "",
+            "title": "",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "",
+            "link": "",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "zoom"
+          }
+        },
+        "image_3Q6EJ3": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "custom-5",
+            "desktop_columns": 1,
+            "desktop_rows": 2,
+            "image": "shopify://shop_images/white_front-collapsible-crate_product.png",
+            "overlay_opacity": 0,
+            "caption": "",
+            "title": "Collapsible Crate",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "Shop Now",
+            "link": "shopify://products/collapsible-dog-crate",
+            "btn_style": "link",
+            "content_position": "bottom-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "show_button"
+          }
+        },
+        "image_XyhTHn": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 2,
+            "desktop_rows": 2,
+            "image": "shopify://shop_images/optimized_A7400278.png",
+            "overlay_opacity": 0,
+            "caption": "",
+            "title": "",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "",
+            "link": "",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "zoom"
+          }
+        },
+        "image_gt7jNA": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "custom-5",
+            "desktop_columns": 1,
+            "desktop_rows": 2,
+            "image": "shopify://shop_images/white_front-high-anxiety-crate_product.png",
+            "overlay_opacity": 0,
+            "caption": "",
+            "title": "High Anxiety Crate",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "Shop Now",
+            "link": "shopify://products/high-anxiety-crate-xl",
+            "btn_style": "link",
+            "content_position": "bottom-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "show_button"
+          }
+        },
+        "image_EwQUwi": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 1,
+            "desktop_rows": 1,
+            "image": "shopify://shop_images/practice_crate_training_tips.jpg",
+            "overlay_opacity": 0,
+            "caption": "",
+            "title": "",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "",
+            "link": "",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "zoom"
+          }
+        },
+        "image_EggMeT": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 3,
+            "desktop_rows": 3,
+            "image": "shopify://shop_images/How_to_Improve_Your_dogs_Mental_Health_a6ec9d1e-c833-4dc9-ac67-7ed5c32fdee3.png",
+            "overlay_opacity": 0,
+            "caption": "",
+            "title": "",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "",
+            "link": "",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "zoom"
+          }
+        },
+        "image_qti6Hb": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 1,
+            "desktop_rows": 1,
+            "image": "shopify://shop_images/custom_resized_9be79282-2c43-4179-9680-dd0be457083c.jpg",
+            "overlay_opacity": 0,
+            "caption": "",
+            "title": "",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "",
+            "link": "",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "zoom"
+          }
+        },
+        "rich_text_VTxhdP": {
+          "type": "rich-text",
+          "settings": {
+            "color_scheme": "custom-3",
+            "desktop_columns": 1,
+            "desktop_rows": 1,
+            "caption": "",
+            "title": "The last crate you'll ever need.",
+            "heading_size": "h5",
+            "text": "",
+            "body_size": "body3",
+            "content_align": "center",
+            "btn_text": "Buy Now",
+            "btn_url": "",
+            "btn_style": "solid"
+          }
+        },
+        "image_EjQnRK": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 1,
+            "desktop_rows": 1,
+            "image": "shopify://shop_images/dachsund-bantam-1_cropped.jpg",
+            "overlay_opacity": 0,
+            "caption": "",
+            "title": "",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "",
+            "link": "",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "zoom"
+          }
+        },
+        "image_dtkiXA": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "custom-5",
+            "desktop_columns": 1,
+            "desktop_rows": 2,
+            "image": "shopify://shop_images/white_front-stationary-crate_product.png",
+            "overlay_opacity": 0,
+            "caption": "",
+            "title": "Stationary Crate",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "Shop Now",
+            "link": "shopify://products/stationary-dog-crate",
+            "btn_style": "link",
+            "content_position": "bottom-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "show_button"
+          }
+        },
+        "image_HpaPT8": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 1,
+            "desktop_rows": 1,
+            "image": "shopify://shop_images/A7404285-Enhanced-NR.jpg",
+            "overlay_opacity": 0,
+            "caption": "",
+            "title": "",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "",
+            "link": "",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "zoom"
+          }
+        },
+        "rich_text_teUHt6": {
+          "type": "rich-text",
+          "settings": {
+            "color_scheme": "custom-3",
+            "desktop_columns": 1,
+            "desktop_rows": 1,
+            "caption": "",
+            "title": "Strengthen the bond between you and your furry friend today!",
+            "heading_size": "h5",
+            "text": "",
+            "body_size": "body3",
+            "content_align": "center",
+            "btn_text": "Buy Now",
+            "btn_url": "",
+            "btn_style": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "rich_text_GE6R4A",
+        "image_TEr9En",
+        "image_3Q6EJ3",
+        "image_XyhTHn",
+        "image_gt7jNA",
+        "image_EwQUwi",
+        "image_EggMeT",
+        "image_qti6Hb",
+        "rich_text_VTxhdP",
+        "image_EjQnRK",
+        "image_dtkiXA",
+        "image_HpaPT8",
+        "rich_text_teUHt6"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "title": "",
+        "heading_size": "h5",
+        "alignment": "left",
+        "columns": 5,
+        "desktop_space_between_cards": 16,
+        "mobile_layout": "carousel",
+        "mobile_row_height": 500,
+        "mobile_space_between_cards": 16,
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 48
+      }
+    },
+    "featured_collection_TQmmBT": {
+      "type": "featured-collection",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "title": "",
+        "heading_size": "h5",
+        "alignment": "center",
+        "collection": "dog-crates",
+        "featured_products": [],
+        "img_ratio": "default",
+        "product_card_align": "left",
+        "cards_to_show": 16,
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "show_navigation_on_hover": false,
+        "collection_card_position": "none",
+        "collection_card_content_position": "on-image-bottom",
+        "collection_card_content_align": "left",
+        "collection_card_heading_size": "h6",
+        "collection_card_show_product_count": true,
+        "collection_card_overlay_opacity": 15,
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 48
+      }
+    },
+    "featured_collection_VcF8dQ": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "desktop_layout": "grid",
+        "mobile_layout": "carousel",
+        "title": "",
+        "heading_size": "h2",
+        "alignment": "center",
+        "collection": "accessories",
+        "featured_products": [],
+        "img_ratio": "default",
+        "product_card_align": "left",
+        "cards_to_show": 11,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "show_navigation_on_hover": false,
+        "collection_card_position": "after-all-items",
+        "collection_card_content_position": "on-image-bottom",
+        "collection_card_content_align": "left",
+        "collection_card_heading_size": "h6",
+        "collection_card_show_product_count": false,
+        "collection_card_overlay_opacity": 15,
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 48
+      }
+    },
+    "collage_L3jFPd": {
+      "type": "collage",
+      "blocks": {
+        "image_Bxqxc7": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 2,
+            "desktop_rows": 3,
+            "image": "shopify://shop_images/blonde_woman_forest_fog_biothane_collar.jpg",
+            "overlay_opacity": 0,
+            "caption": "",
+            "title": "",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "Biothane Dog Leash",
+            "link": "shopify://products/biothane-dog-leash",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "show_button"
+          }
+        },
+        "image_BnFCYU": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 2,
+            "desktop_rows": 2,
+            "image": "shopify://shop_images/grooming-pad-1.jpg",
+            "overlay_opacity": 0,
+            "caption": "",
+            "title": "",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "Grooming Pad",
+            "link": "shopify://products/grooming-pad",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "show_button"
+          }
+        },
+        "image_KN3yCN": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 1,
+            "desktop_rows": 2,
+            "image": "shopify://shop_images/A7401626_2.jpg",
+            "overlay_opacity": 0,
+            "caption": "",
+            "title": "",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "Dog Den",
+            "link": "shopify://products/the-impact-den",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "show_button"
+          }
+        },
+        "image_LNLCfn": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 3,
+            "desktop_rows": 2,
+            "image": "shopify://shop_images/Jake-cali.jpg",
+            "overlay_opacity": 0,
+            "caption": "",
+            "title": "",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "Orthopedic Dog Bed",
+            "link": "shopify://products/impact-orthopedic-dog-bed",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "show_button"
+          }
+        },
+        "image_qiTKre": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 1,
+            "desktop_rows": 2,
+            "image": "shopify://shop_images/puppy-divider-6.jpg",
+            "overlay_opacity": 0,
+            "caption": "",
+            "title": "",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "Puppy Divider",
+            "link": "shopify://products/puppy-divider",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "show_button"
+          }
+        },
+        "image_7U76ei": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 1,
+            "desktop_rows": 1,
+            "image": "shopify://shop_images/A7405909.jpg",
+            "overlay_opacity": 0,
+            "caption": "",
+            "title": "",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "Anti Chew Spray",
+            "link": "",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "show_button"
+          }
+        },
+        "image_dTjDnB": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 3,
+            "desktop_rows": 3,
+            "video": "shopify://files/videos/Website Banner Highlight Video V1-compressed.mp4",
+            "overlay_opacity": 0,
+            "caption": "",
+            "title": "",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "",
+            "link": "",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "zoom"
+          }
+        },
+        "image_qMwGwK": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 1,
+            "desktop_rows": 1,
+            "image": "shopify://shop_images/A7406001.jpg",
+            "overlay_opacity": 0,
+            "caption": "",
+            "title": "",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "Stain + Odor Remover",
+            "link": "",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "show_button"
+          }
+        },
+        "image_NgnkiL": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 1,
+            "desktop_rows": 1,
+            "image": "shopify://shop_images/A7405293.jpg",
+            "overlay_opacity": 0,
+            "caption": "",
+            "title": "",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "Dog Crate Wheel Cart",
+            "link": "shopify://products/dog-crate-cart-200",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "show_button"
+          }
+        },
+        "image_bp7JNw": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 1,
+            "desktop_rows": 2,
+            "image": "shopify://shop_images/lab-tongue-pad.jpg",
+            "overlay_opacity": 0,
+            "caption": "",
+            "title": "",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "Orthopedic Crate Pad",
+            "link": "shopify://products/impact-orthopedic-crate-pad",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "show_button"
+          }
+        },
+        "image_NE3MdG": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 1,
+            "desktop_rows": 1,
+            "image": "shopify://shop_images/A7404402-Enhanced-NR.jpg",
+            "overlay_opacity": 0,
+            "caption": "",
+            "title": "",
+            "heading_size": "h6",
+            "text": "",
+            "body_size": "body3",
+            "link_text": "Crate Fan",
+            "link": "shopify://products/new-impact-crate-fan",
+            "btn_style": "link",
+            "content_position": "center-center",
+            "mobile_position": "bottom-center",
+            "hover_effect": "show_button"
+          }
+        }
+      },
+      "block_order": [
+        "image_Bxqxc7",
+        "image_BnFCYU",
+        "image_KN3yCN",
+        "image_LNLCfn",
+        "image_qiTKre",
+        "image_7U76ei",
+        "image_dTjDnB",
+        "image_qMwGwK",
+        "image_NgnkiL",
+        "image_bp7JNw",
+        "image_NE3MdG"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "title": "",
+        "heading_size": "h5",
+        "alignment": "left",
+        "columns": 5,
+        "desktop_space_between_cards": 16,
+        "mobile_layout": "carousel",
+        "mobile_row_height": 500,
+        "mobile_space_between_cards": 16,
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 48
+      }
+    },
+    "featured_collection_tC3Tzk": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "desktop_layout": "grid",
+        "mobile_layout": "carousel",
+        "title": "",
+        "heading_size": "h5",
+        "alignment": "center",
+        "collection": "accessories",
+        "featured_products": [],
+        "img_ratio": "default",
+        "product_card_align": "left",
+        "cards_to_show": 8,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "show_navigation_on_hover": true,
+        "collection_card_position": "after-all-items",
+        "collection_card_content_position": "on-image-bottom",
+        "collection_card_content_align": "left",
+        "collection_card_heading_size": "h6",
+        "collection_card_show_product_count": true,
+        "collection_card_overlay_opacity": 15,
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "page",
+    "slideshow_wewzci",
+    "scrolling_text_imVm4z",
+    "collage_QUAPme",
+    "featured_collection_TQmmBT",
+    "featured_collection_VcF8dQ",
+    "collage_L3jFPd",
+    "featured_collection_tC3Tzk"
+  ]
+}

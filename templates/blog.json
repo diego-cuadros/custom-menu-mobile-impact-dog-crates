@@ -1,0 +1,90 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "featured-blog-posts": {
+      "type": "featured-blog-post",
+      "blocks": {
+        "post-1": {
+          "type": "featured_post",
+          "settings": {
+            "article": "puppy-news/press-release-impact-dog-crates-celebrates-key-role-in-historic-colorado-wolf-reintroduction"
+          }
+        },
+        "featured_post_6FPmik": {
+          "type": "featured_post",
+          "disabled": true,
+          "settings": {
+            "article": "puppy-news/a-guide-to-crate-training-your-dog"
+          }
+        },
+        "post-2": {
+          "type": "featured_post",
+          "disabled": true,
+          "settings": {
+            "article": "puppy-news/what-is-dog-separation-anxiety"
+          }
+        }
+      },
+      "block_order": [
+        "post-1",
+        "featured_post_6FPmik",
+        "post-2"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "show_author": true,
+        "show_date": true,
+        "show_comment_count": true,
+        "show_subheading": true,
+        "show_read_more": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
+      }
+    },
+    "blog": {
+      "type": "blog",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "full-screen",
+        "show_title": true,
+        "show_rss_icon": false,
+        "show_navigation_tags": "none",
+        "selected_tags": "",
+        "collapse_extra_tags": false,
+        "img_ratio": 0.7,
+        "show_author": true,
+        "show_date": true,
+        "show_comment_count": true,
+        "show_subheading": true,
+        "show_read_more": true,
+        "article_per_page": 6,
+        "article_per_row": 3,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "pagination_type": "load-button-pagination",
+        "show_card_tags": "all",
+        "selected_card_tags": "",
+        "tags_card_position": "on_image",
+        "collapse_extra_card_tags": false,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "featured-blog-posts",
+    "blog"
+  ]
+}

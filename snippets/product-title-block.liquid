@@ -1,0 +1,39 @@
+<div class='product-general-info-block product-title-pdp' {{ block.shopify_attributes }}>
+  {%- if sectionId contains 'MainSection' -%}
+    <h1 class='{{ block.settings.heading_size }}'>
+      {%- if product != blank -%}
+        {{ product.title }}
+      {%- else -%}
+        {{ 'product.store_front.default_title' | t }}
+      {%- endif -%}
+    </h1>
+    {% if block.settings.enable_reviews_stars %}
+      {% render 'okendo-reviews-product-rating-summary', product: product %}
+    {% endif %}
+  {%- else -%}
+    <a
+      class='unstyled-link'
+      {% if product.url != blank %}
+        href='{{ product.url }}'
+      {% endif %}
+    >
+      <h3 class='{{ block.settings.heading_size }}'>
+        {%- if product != blank -%}
+          {{ product.title }}
+        {%- else -%}
+          {{ 'product.store_front.default_title' | t }}
+        {%- endif -%}
+      </h3>
+    </a>
+  {%- endif -%}
+</div>
+
+
+{% style %}
+  .product-title-pdp {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+{% endstyle %}

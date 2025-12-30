@@ -1,0 +1,445 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "ff03a7f7-70a4-4aa2-8e65-56be8e7dbefc": {
+      "type": "breadcrumbs",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "show_breadcrumbs_product_title": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 16,
+        "section_spacing_bottom": 0
+      }
+    },
+    "main": {
+      "type": "product",
+      "blocks": {
+        "new_title_QVG6MR": {
+          "type": "new-title",
+          "settings": {
+            "new_heading_size": "h5",
+            "enable_rating": true,
+            "enable_description": true,
+            "enable_bullet_points": false,
+            "brief_description": "",
+            "bullet_point_1": "",
+            "bullet_point_2": "",
+            "bullet_point_3": ""
+          }
+        },
+        "variant_picker_m9MzTX": {
+          "type": "variant_picker",
+          "settings": {
+            "enable_fragile_subscribe": false,
+            "option_type": "dropdown-outline",
+            "primary_swatch_option_type": "swatches",
+            "secondary_swatch_option_type": "swatches",
+            "hide_single_value_options": false,
+            "enable_dog_sizing_input": true,
+            "default_input_text": "Find Your Dogs Crate Size:",
+            "option_name": "Size",
+            "information_drawer_button_pre_label": "",
+            "information_drawer_button_label": "",
+            "enable_sizing_genius_button": false,
+            "disable_sidebar_button": false,
+            "custom_icon_html": "",
+            "text": "",
+            "page": "",
+            "sizing_genius_btn_url": "",
+            "sizing_genius_btn_onClick": "window.dgchat.methods.launchWidget(); return false;",
+            "image_width": 60,
+            "enable_siblings": false,
+            "siblings_label": "Available Colors",
+            "siblings_product_list": [],
+            "siblings_metafield_value": "custom.color_name",
+            "siblings_swatch_type": "variant-images",
+            "siblings_swatch_shape": "round",
+            "siblings_swatch_size": 3,
+            "siblings_swatch_patterns": "Yellow::#FFCA22\nDesert Tan::#D2B48C\nTeal::#80C4CF\nOD Green::#809E44"
+          }
+        },
+        "free_gift_banner_new_WqhacD": {
+          "type": "free-gift-banner-new",
+          "settings": {
+            "free_gift_image_new": "shopify://shop_images/18_2_10.png",
+            "free_gift_product_title_new": "Fi Coller Series 3+ | 6 Month Membership",
+            "free_gift_product_price_old": "$100",
+            "new_free_gift_product_price_new": "FREE",
+            "free_gift_promo_tag_text_new": "Free Gift On Us",
+            "free_gift_promo_tag_text_color_new": "#23272a",
+            "free_gift_promo_tag_background_color_new": "#fedf00",
+            "free_gift_info_text_new": "*With crate purchase",
+            "free_gift_tooltip_text": "$20 activation fee not included"
+          }
+        },
+        "new_upsell_slider_gNaDnk": {
+          "type": "new-upsell-slider",
+          "settings": {
+            "upsell_slider_title": "Pairs Best With:",
+            "upsell_slider_heading_size": "h6",
+            "more_info_title": "More Info",
+            "upsell_slider_alignment": "left",
+            "upsell_slider_featured_products": [
+              "impact-orthopedic-crate-pad"
+            ]
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "enable_pickup_availability": false,
+            "enable_fragile": false,
+            "enable_shipping_info": true,
+            "shipping_info_text": "Free Shipping,",
+            "shipping_info_prefix": "Ships Out In",
+            "shipping_info_text_2": "4-6 Weeks",
+            "enable_gift_card": false,
+            "enable_quantity_selector": false,
+            "add_to_cart_btn_style": "solid",
+            "checkout_btn_style": "outline",
+            "enable_shop_pay": false,
+            "enable_affirm_section": false,
+            "enable_new_pricing_section": false,
+            "enable_custom_sale_tag": false,
+            "enable_pdq_promise": false,
+            "custom_sale_tag_background_color": "#f6d6ad",
+            "custom_sale_tag_text_color": "#23272a",
+            "custom_sale_tag_border_color": "#fbac49",
+            "custom_sale_tag_text": "Save $200"
+          }
+        },
+        "collapsible_row_mVEPcg": {
+          "type": "collapsible_row",
+          "settings": {
+            "style": "collapsible_row_closed",
+            "title": "Description",
+            "heading_size": "caption2",
+            "icon": "none",
+            "custom_icon_image": "shopify://shop_images/file-sharp-solid.svg",
+            "text": "<p>Transform your pet's space with the Impact Dog Den, a stylish and comfortable castle for small to medium breeds. Featuring a sleek black and white powder-coat finish and a chic vaulted ceiling, it seamlessly complements any home decor. The removable door can be easily stored on the back of the crate when not in use, while the rear handle allows for convenient movement. The removable tray simplifies cleaning and daily maintenance. For added comfort, consider the optional Impact Vinyl Pad to make the den even cozier for your beloved pet.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 60
+          }
+        },
+        "collapsible_row_db6QTH": {
+          "type": "collapsible_row",
+          "settings": {
+            "style": "collapsible_row_closed",
+            "title": "Free Shipping",
+            "heading_size": "caption2",
+            "icon": "none",
+            "custom_icon_image": "shopify://shop_images/24-hour-shipping.svg",
+            "text": "<p><strong>Shipping:</strong> All dens will ship within 4-6 weeks. </p><p><strong>We're Here to Help:</strong> Your satisfaction is our priority. Stay informed every step of the way with updates from our dedicated team. For immediate availability or any inquiries, don't hesitate to reach out via Chat or give us a call.</p><p><strong>Delivery & Tracking:</strong> As soon as your crate, in any size or color, is ready, it will be shipped via FedEx or UPS. Look out for an email with your tracking information, allowing you to follow its journey straight to your home.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 60
+          }
+        },
+        "collapsible_row_Kbcqee": {
+          "type": "collapsible_row",
+          "settings": {
+            "style": "collapsible_row_closed",
+            "title": "Free Returns & Exchanges",
+            "heading_size": "caption2",
+            "icon": "none",
+            "custom_icon_image": "shopify://shop_images/rotate-sharp-solid.svg",
+            "text": "<p><strong>Return Policy:</strong> You have 30 calendar days to return your unused product from the date of delivery.</p><p>If the return is initiated <em>after</em> the first 10 calendar days of receiving your product, you will be charged a minimum 10% restocking fee. (higher if returned damaged or used)</p><p>All items must be returned in original condition, must include manufacturer packaging, tags and documentation. Returns will be refused if items arrive used or damaged due to improper packaging. Please ensure returns are carefully packaged.</p><p><strong>Exchange Policy: </strong>We allow one free product exchange per order for customers located within the contiguous 48 States. </p><p>Exchange must be claimed within 10 calendar days of receiving the product.</p><p>To be valid for an exchange, the product must be returned in original condition including manufacturer packaging, tags and documentation. Exchanges will be refused if items arrive used or damaged due to improper packaging. Please ensure your product is carefully packaged. <br/><br/><a href=\"/pages/returns\" title=\"Returns & Exchanges\">Learn More</a></p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 60
+          }
+        }
+      },
+      "block_order": [
+        "new_title_QVG6MR",
+        "variant_picker_m9MzTX",
+        "free_gift_banner_new_WqhacD",
+        "new_upsell_slider_gNaDnk",
+        "buy_buttons",
+        "collapsible_row_mVEPcg",
+        "collapsible_row_db6QTH",
+        "collapsible_row_Kbcqee"
+      ],
+      "settings": {
+        "color_scheme": "primary",
+        "container_size": "large",
+        "layout": "thumbnails-bottom",
+        "desktop_space_between_media": 20,
+        "thumbnails_size": 88,
+        "mobile_layout": "carousel-1-5",
+        "img_ratio": "square",
+        "show_only_selected_variants": true,
+        "enable_image_zoom": true,
+        "enable_video_looping": true,
+        "enable_video_autoplay": true,
+        "scale_video": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 15,
+        "section_spacing_bottom": 48
+      }
+    },
+    "crate_features_carousel_pdhfqj": {
+      "type": "crate-features-carousel",
+      "blocks": {
+        "slide_EjjHeB": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/A7400978.jpg",
+            "title": "Easy Setup",
+            "subtitle": "Quick & easy assembly, tools included - ready in minutes."
+          }
+        },
+        "slide_Gcf8Um": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/impact-dog-den.png",
+            "title": "Removable Door",
+            "subtitle": "Removable door for an easy den experience."
+          }
+        },
+        "slide_mTzaMU": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/cutest_dog_den.jpg",
+            "title": "Comfort",
+            "subtitle": "Provide your dog with comfort with the den like experience."
+          }
+        }
+      },
+      "block_order": [
+        "slide_EjjHeB",
+        "slide_Gcf8Um",
+        "slide_mTzaMU"
+      ],
+      "name": "Crate Features Carousel",
+      "settings": {
+        "background_color": "#f4f6f7",
+        "text_color": "#23272a",
+        "add_spacing": false,
+        "heading": "THE CRATE YOUR DOG DESERVES"
+      }
+    },
+    "sizing_specifications_6YTth6": {
+      "type": "sizing-specifications",
+      "blocks": {
+        "slide_dA4fWn": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/24_Inch_27b17d44-2f53-4f85-81f0-2810286b7afa.png",
+            "title": "SIZING INFORMATION",
+            "subtitle": "24\" (Small)",
+            "weight": "Weight",
+            "weight_text": "11 LBS",
+            "dimension": "Dimensions",
+            "dimension_text": "24”L x 18”W x 24.5”H",
+            "more_dimensions": "",
+            "more_dimension_text": "",
+            "material": "Material",
+            "material_text": "100% Aluminum",
+            "origin": "",
+            "origin_text": "",
+            "breeds": "Recommended Breeds",
+            "breeds_text": "Beagle, Boston Terrier, Cavalier King Charles Spaniel, Dachshund, French Bulldog, Jack Russel Terrier, Javanese, Maltese, Miniature Pinscher, Miniature Schnauzer, Pomeranian, Pug, Shiba Inu, Shih Tzu, Yorkshire Terrier"
+          }
+        },
+        "slide_nqBY33": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/34_Inch_42ea2e81-a974-4c20-8b75-c45bf2e366c8.png",
+            "title": "SIZING INFORMATION",
+            "subtitle": "34\" (Intermediate)",
+            "weight": "Weight",
+            "weight_text": "18 LBS",
+            "dimension": "Dimensions",
+            "dimension_text": "34”L x 22.5”W x 30”H",
+            "more_dimensions": "",
+            "more_dimension_text": "",
+            "material": "Material",
+            "material_text": "100% Aluminum",
+            "origin": "",
+            "origin_text": "",
+            "breeds": "Recommended Breeds",
+            "breeds_text": "Labrador, Poodle, Pit Bull, Border Collie, Chow Chow, Goldendoodle, Labradoodle, Dalmation, Golden Retriever"
+          }
+        },
+        "slide_cckkRJ": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/48_Inch.png",
+            "title": "SIZING INFORMATION",
+            "subtitle": "48\" (Double Extra Large)",
+            "weight": "Weight",
+            "weight_text": "26 LBS",
+            "dimension": "Dimensions",
+            "dimension_text": "48\"L x 24.5\"W x 34\"H",
+            "more_dimensions": "",
+            "more_dimension_text": "",
+            "material": "Material",
+            "material_text": "100% Aluminum",
+            "origin": "",
+            "origin_text": "",
+            "breeds": "Recommended Breeds",
+            "breeds_text": "Bernese Mountain Dog, Tibetan Mastiff, St. Bernard, Shiloh Shepherd, Scottish Deerhound, Presa Canario, Newfoundland"
+          }
+        }
+      },
+      "block_order": [
+        "slide_dA4fWn",
+        "slide_nqBY33",
+        "slide_cckkRJ"
+      ],
+      "settings": {
+        "background_color": "#23272a",
+        "text_color": "#ffffff",
+        "add_spacing": true
+      }
+    },
+    "images_with_text_c7ECwn": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_inqUFq": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/collapsible-collapsing.jpg"
+          }
+        },
+        "image_7YFwcA": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "video": "shopify://files/videos/Impact Dog Den 1x1.mp4"
+          }
+        },
+        "image_eAKX8P": {
+          "type": "image",
+          "settings": {
+            "video": "shopify://files/videos/-7338332795651444822den_door_teaser_reel.mov"
+          }
+        }
+      },
+      "block_order": [
+        "image_inqUFq",
+        "image_7YFwcA",
+        "image_eAKX8P"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": false,
+        "blob_enabled": false,
+        "blob_shape": "blob_6_gray",
+        "icon": "none",
+        "subheading": "",
+        "heading": "A Modern Dog Den",
+        "heading_size": "h2",
+        "body": "<p>Stylish and comfortable castle-like space for small to medium size dog breeds. It features a black and white powder-coat finish, vaulted ceiling, rear handle, removable tray, and a removable door that can be easily stored on the back of the crate, making it practical for everyday use and a perfect complement to your home decor.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "spacer_xNkMFt": {
+      "type": "spacer",
+      "name": "t:sections.spacer.name",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "full-screen",
+        "desktop_height": 200,
+        "mobile_height": 40,
+        "show_separator": false
+      }
+    },
+    "1712078550ebeca199": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_L9CAAg": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "the-impact-den",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_L9CAAg"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "custom_liquid": "",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "small",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "title": "You may also like",
+        "heading_size": "h2",
+        "alignment": "center",
+        "product_recommendations_type": "manually",
+        "featured_collection": "accessories",
+        "featured_products": [
+          "impact-orthopedic-crate-pad",
+          "the-liner",
+          "impact-orthopedic-dog-bed",
+          "impact-anti-chew-spray",
+          "impact-stain-odor-remover"
+        ],
+        "img_ratio": "square",
+        "product_card_align": "center",
+        "cards_to_show": 7,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 12,
+        "mobile_space_between_cards": 16,
+        "show_navigation_on_hover": true,
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "ff03a7f7-70a4-4aa2-8e65-56be8e7dbefc",
+    "main",
+    "crate_features_carousel_pdhfqj",
+    "sizing_specifications_6YTth6",
+    "images_with_text_c7ECwn",
+    "spacer_xNkMFt",
+    "1712078550ebeca199",
+    "product-recommendations"
+  ]
+}

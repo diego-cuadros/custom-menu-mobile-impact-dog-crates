@@ -1,0 +1,612 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "image_banner_TJKnRh": {
+      "type": "image-banner",
+      "settings": {
+        "color_scheme": "custom-1",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_ratio": 0.3,
+        "mobile_ratio": 1,
+        "desktop_img": "shopify://shop_images/ortho-pad-cali.jpg",
+        "mobile_img": "shopify://shop_images/ortho-pad-cali.jpg",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "caption": "",
+        "pre_header_text_size": 24,
+        "mobile_pre_header_text_size": 16,
+        "letter_spacing": 0,
+        "sale_tag": "",
+        "sale_tag_align": "center",
+        "mobile_sale_tag_align": "mobile-center",
+        "stars_html": "",
+        "title": "<p>Reviews</p>",
+        "title_html": "",
+        "heading_size": "display3",
+        "enable_manual_mobile_header_size": false,
+        "mobile_heading_size": 28,
+        "text": "",
+        "letter_spacing_body": 0,
+        "body_size": "body3",
+        "desktop_content_position": "align-items:center;justify-content:center;",
+        "desktop_content_align": "center",
+        "content_max_width": 1304,
+        "content_spacing": 116,
+        "mobile_content_position": "align-items:center;justify-content:center;",
+        "enable_mobile_header_separate": false,
+        "mobile_content_align": "center",
+        "desktop_content_background": "shadow",
+        "mobile_content_background": "shadow",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_style": "solid",
+        "add_side_paddings": false,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 48,
+        "enable_icon_section": false,
+        "background_color": "#23272a",
+        "text_color": "#ffffff",
+        "icon_color": "#ffffff",
+        "custom_icon_1": "",
+        "title_1": "",
+        "custom_icon_2": "",
+        "title_2": "",
+        "custom_icon_3": "",
+        "title_3": "",
+        "custom_icon_4": "",
+        "title_4": "",
+        "enable_promo_banner": false,
+        "promo_banner_position": "-121px",
+        "promo_background_color": "#a30e1f",
+        "promo_sale_text_color": "#fcfcff",
+        "promo_text_color": "#e6d394",
+        "promo_background_img": "",
+        "enable_promo_ribbon": true,
+        "promo_ribbon_color": "#0ea392",
+        "promo_ribbon_text_color": "#fcfcff",
+        "promo_ribbon_icon": "",
+        "promo_ribbon_title": "Black Friday Sale",
+        "promo_sale_prefix": "up to",
+        "promo_sale_offer": "30% off",
+        "promo_sale_subject": "All Crates",
+        "promo_sale_prefix_position_left": "168px",
+        "promo_sale_prefix_position_left_mobile": "114px",
+        "promo_sale_prefix_position_top": "-4px",
+        "promo_sale_prefix_position_top_mobile": "-2px",
+        "promo_text_align": "left",
+        "promo_sale_prefix_text_size": "27px",
+        "promo_sale_prefix_text_size_mobile": "18px",
+        "promo_sale_offer_text_size": "80px",
+        "promo_sale_offer_text_size_mobile": "54px",
+        "promo_sale_subject_text_size": "33px",
+        "promo_sale_subject_text_size_mobile": "21px",
+        "promo_btn_text": "Shop Now",
+        "promo_btn_url": "",
+        "promo_button_color": "#fcfcff",
+        "promo_button_text_color": "#a30e1f",
+        "promo_button_border_color": "#ead283",
+        "promo_button_hover_color": "#ead283",
+        "promo_button_hover_text_color": "#23272a",
+        "promo_button_hover_border_color": "#ead283",
+        "countdown_text_color": "#fcfcff",
+        "countdown_numbers_color": "#e6d394",
+        "countdown_timer_enabled": false,
+        "countdown_text": "<p>Free Shipping & Returns!</p>",
+        "countdown_alignment": "center",
+        "countdown_title_text_size": 45,
+        "mobile_countdown_title_text_size": 26,
+        "countdown_title_font_weight": "700",
+        "countdown_text_size": 36,
+        "mobile_countdown_text_size": 32,
+        "year": "2024",
+        "month": "01",
+        "day": "1",
+        "hour": "12",
+        "minute": "00",
+        "hide_timer": false,
+        "hide_timer_message": "Sale has ended, thank you!",
+        "enable_promo_banner_new": false,
+        "promo_title": "<h4>30% OFF</h4>",
+        "promo_banner_new_text_align": "left",
+        "promo_btn_text_new": "Shop Now",
+        "promo_btn_url_new": ""
+      }
+    },
+    "rich_text_ewFtFR": {
+      "type": "rich-text",
+      "blocks": {
+        "caption_HjRr3g": {
+          "type": "caption",
+          "settings": {
+            "caption": "GUARANTEED TO"
+          }
+        },
+        "heading_jRYx4i": {
+          "type": "heading",
+          "settings": {
+            "title": "LAST A LIFETIME",
+            "heading_size": "h2"
+          }
+        },
+        "text_w9RPY9": {
+          "type": "text",
+          "settings": {
+            "text": "<p>“We were at the point where we were going to get rid of this dog. Impact Dog Crates has really saved the family member that we call Scout, as well as everything else in our house. This is the last dog crate we will ever purchase.”<br/><br/><strong>Brian, customer since 2022</strong></p>",
+            "text_2": "",
+            "text_3": "",
+            "body_size": "body3"
+          }
+        }
+      },
+      "block_order": [
+        "caption_HjRr3g",
+        "heading_jRYx4i",
+        "text_w9RPY9"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "small",
+        "content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 15
+      }
+    },
+    "video_banner_6GN39E": {
+      "type": "video-banner",
+      "settings": {
+        "color_scheme": "custom-1",
+        "enable_background_around_container": false,
+        "container_size": "large",
+        "desktop_ratio": 0.5,
+        "mobile_ratio": 0.6,
+        "youtube_or_vimeo_video": "https://www.youtube.com/watch?v=2F6LMEHrQLk&t=24s",
+        "video_alt_text": "SCOUT'S ANXIETY RELIEVED",
+        "enable_autoplay": false,
+        "enable_controls": true,
+        "enable_looping": true,
+        "mute_video": true,
+        "cover_image": "shopify://shop_images/Web_Scouts_Anxiety_Thumbnail.png",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "subheading": "",
+        "heading": "",
+        "heading_size": "h1",
+        "text": "",
+        "body_size": "body3",
+        "desktop_content_position": "center",
+        "desktop_content_align": "center",
+        "content_width": 528,
+        "content_spacing": 116,
+        "mobile_content_position": "center",
+        "mobile_content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
+      }
+    },
+    "rich_text_tw8jLj": {
+      "type": "rich-text",
+      "blocks": {
+        "caption_cEXiTc": {
+          "type": "caption",
+          "settings": {
+            "caption": "PROVIDING"
+          }
+        },
+        "heading_n8FChV": {
+          "type": "heading",
+          "settings": {
+            "title": "SAFETY & PROTECTION",
+            "heading_size": "h2"
+          }
+        },
+        "text_TgfFCD": {
+          "type": "text",
+          "settings": {
+            "text": "<p>“When I found out about the Impact Crate and I started crate training her in that, her anxiety levels went down so much. It felt like it was her little Zen zone, her little wolf den that she could just go in and relax. And when she was relaxed, I could relax. That really changed the whole picture for her and I, and our relationship”<br/><br/><strong>Brittany, customer since 2018</strong></p>",
+            "text_2": "",
+            "text_3": "",
+            "body_size": "body3"
+          }
+        }
+      },
+      "block_order": [
+        "caption_cEXiTc",
+        "heading_n8FChV",
+        "text_TgfFCD"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "large",
+        "content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 15
+      }
+    },
+    "video_banner_8fXCCK": {
+      "type": "video-banner",
+      "settings": {
+        "color_scheme": "custom-1",
+        "enable_background_around_container": false,
+        "container_size": "large",
+        "desktop_ratio": 0.5,
+        "mobile_ratio": 0.6,
+        "youtube_or_vimeo_video": "https://youtu.be/oZmOUhvvXKc",
+        "video_alt_text": "Brittany's Crate Training Success",
+        "enable_autoplay": false,
+        "enable_controls": true,
+        "enable_looping": true,
+        "mute_video": true,
+        "cover_image": "shopify://shop_images/Web_Brittany_Crate_Training_Thumbnail.png",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "subheading": "",
+        "heading": "",
+        "heading_size": "h2",
+        "text": "",
+        "body_size": "body3",
+        "desktop_content_position": "center",
+        "desktop_content_align": "center",
+        "content_width": 528,
+        "content_spacing": 116,
+        "mobile_content_position": "center",
+        "mobile_content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 50
+      }
+    },
+    "image_banner_eCi4Kd": {
+      "type": "image-banner",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "white",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_ratio": 0.4,
+        "mobile_ratio": 1.6,
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "caption": "IMAGE BANNER",
+        "pre_header_text_size": 24,
+        "mobile_pre_header_text_size": 16,
+        "letter_spacing": 0,
+        "sale_tag": "",
+        "sale_tag_align": "center",
+        "mobile_sale_tag_align": "mobile-center",
+        "stars_html": "",
+        "title": "<p>Image with text</p>",
+        "title_html": "Image with text",
+        "heading_size": "h2",
+        "enable_manual_mobile_header_size": false,
+        "mobile_heading_size": 28,
+        "text": "<p>Fill in the text to tell customers by what your products are inspired.</p>",
+        "letter_spacing_body": 0,
+        "body_size": "body3",
+        "desktop_content_position": "align-items:center;justify-content:center;",
+        "desktop_content_align": "center",
+        "content_max_width": 528,
+        "content_spacing": 116,
+        "mobile_content_position": "align-items:center;justify-content:center;",
+        "enable_mobile_header_separate": false,
+        "mobile_content_align": "center",
+        "desktop_content_background": "none",
+        "mobile_content_background": "none",
+        "btn_text": "Button label",
+        "btn_url": "",
+        "btn_style": "solid",
+        "extra_btn_text": "Button label",
+        "extra_btn_url": "",
+        "extra_btn_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "enable_icon_section": false,
+        "background_color": "#23272a",
+        "text_color": "#ffffff",
+        "icon_color": "#ffffff",
+        "custom_icon_1": "",
+        "title_1": "",
+        "custom_icon_2": "",
+        "title_2": "",
+        "custom_icon_3": "",
+        "title_3": "",
+        "custom_icon_4": "",
+        "title_4": "",
+        "enable_promo_banner": false,
+        "promo_banner_position": "-121px",
+        "promo_background_color": "#a30e1f",
+        "promo_sale_text_color": "#fcfcff",
+        "promo_text_color": "#e6d394",
+        "promo_background_img": "",
+        "enable_promo_ribbon": true,
+        "promo_ribbon_color": "#0ea392",
+        "promo_ribbon_text_color": "#fcfcff",
+        "promo_ribbon_icon": "",
+        "promo_ribbon_title": "Black Friday Sale",
+        "promo_sale_prefix": "up to",
+        "promo_sale_offer": "30% off",
+        "promo_sale_subject": "All Crates",
+        "promo_sale_prefix_position_left": "168px",
+        "promo_sale_prefix_position_left_mobile": "114px",
+        "promo_sale_prefix_position_top": "-4px",
+        "promo_sale_prefix_position_top_mobile": "-2px",
+        "promo_text_align": "left",
+        "promo_sale_prefix_text_size": "27px",
+        "promo_sale_prefix_text_size_mobile": "18px",
+        "promo_sale_offer_text_size": "80px",
+        "promo_sale_offer_text_size_mobile": "54px",
+        "promo_sale_subject_text_size": "33px",
+        "promo_sale_subject_text_size_mobile": "21px",
+        "promo_btn_text": "Shop Now",
+        "promo_btn_url": "",
+        "promo_button_color": "#fcfcff",
+        "promo_button_text_color": "#a30e1f",
+        "promo_button_border_color": "#ead283",
+        "promo_button_hover_color": "#ead283",
+        "promo_button_hover_text_color": "#23272a",
+        "promo_button_hover_border_color": "#ead283",
+        "countdown_text_color": "#fcfcff",
+        "countdown_numbers_color": "#e6d394",
+        "countdown_timer_enabled": false,
+        "countdown_text": "<p>Free Shipping & Returns!</p>",
+        "countdown_alignment": "center",
+        "countdown_title_text_size": 45,
+        "mobile_countdown_title_text_size": 26,
+        "countdown_title_font_weight": "700",
+        "countdown_text_size": 36,
+        "mobile_countdown_text_size": 32,
+        "year": "2024",
+        "month": "01",
+        "day": "1",
+        "hour": "12",
+        "minute": "00",
+        "hide_timer": false,
+        "hide_timer_message": "Sale has ended, thank you!",
+        "enable_promo_banner_new": false,
+        "promo_title": "<h4>30% OFF</h4>",
+        "promo_banner_new_text_align": "left",
+        "promo_btn_text_new": "Shop Now",
+        "promo_btn_url_new": ""
+      }
+    },
+    "rich_text_xgLVri": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_bX36Lh": {
+          "type": "heading",
+          "settings": {
+            "title": "Reviews",
+            "heading_size": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_bX36Lh"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "page-width",
+        "content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
+      }
+    },
+    "1711648358ed976525": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_yezPLG": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_yezPLG"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "custom_liquid": "",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "multicolumn_WAdeQg": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_with_icon_RjrXyB": {
+          "type": "column_with_icon",
+          "disabled": true,
+          "settings": {
+            "icon": "none",
+            "custom_icon_image": "shopify://shop_images/love_FILL1_wght400_GRAD200_opsz24.svg",
+            "custom_icon_html": "",
+            "icon_size": 64,
+            "title": "We Love Dogs!",
+            "text": "<p>At Impact Dog Crates, our love for dogs goes beyond mere words; it's woven into the very fabric of our brand, driving us to create a world where your furry friends are not just safe and comfortable, but truly cherished, just as much as you cherish them.</p>",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": ""
+          }
+        },
+        "column_with_icon_nxPjxV": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "discount-outline",
+            "custom_icon_image": "shopify://shop_images/lifetime-guarantee-fill1-wght400-grad200-opsz24.svg",
+            "custom_icon_html": "",
+            "icon_size": 64,
+            "title": "Peace of Mind",
+            "text": "<p>Lifetime Manufacturing Warranty on all of our crates!</p>",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": ""
+          }
+        },
+        "column_with_icon_VjkjLk": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "none",
+            "custom_icon_image": "shopify://shop_images/house-heart-sharp-solid.svg",
+            "custom_icon_html": "",
+            "icon_size": 64,
+            "title": "Anxiety Reducing",
+            "text": "<p>Our crates are designed to help reduce anxiety, and keep your loved ones calm.</p>",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": ""
+          }
+        },
+        "column_with_icon_zGVEe8": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "none",
+            "custom_icon_image": "shopify://shop_images/trusted-by-professionals-fill1-wght400-grad200-opsz24.svg",
+            "custom_icon_html": "",
+            "icon_size": 64,
+            "title": "Trusted by Professionals",
+            "text": "<p>Our crates are trusted by professionals around the world. From Dog Trainers to vets, and more!</p>",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_with_icon_RjrXyB",
+        "column_with_icon_nxPjxV",
+        "column_with_icon_VjkjLk",
+        "column_with_icon_zGVEe8"
+      ],
+      "settings": {
+        "color_scheme": "primary",
+        "container_size": "large",
+        "desktop_layout": "grid",
+        "mobile_layout": "one-column-grid",
+        "title": "Why People Love Impact Dog Crates",
+        "heading_size": "h2",
+        "text": "Here's a hint... It's not just our products",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "column_heading_size": "h6",
+        "column_body_size": "body4",
+        "column_alignment": "center",
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 24,
+        "desktop_content_spacing": 24,
+        "mobile_space_between_cards": 16,
+        "mobile_content_spacing": 24,
+        "show_column_background": true,
+        "show_navigation_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 50
+      }
+    },
+    "rich_text_gEjJ4X": {
+      "type": "rich-text",
+      "blocks": {
+        "caption_PcAKVb": {
+          "type": "caption",
+          "settings": {
+            "caption": "IMPACT SUPPORT"
+          }
+        },
+        "heading_fi3bR8": {
+          "type": "heading",
+          "settings": {
+            "title": "Have a question?",
+            "heading_size": "h2"
+          }
+        },
+        "text_Gx9e7a": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Check out our Frequently Asked Questions page for answers to the questions we receive most often</p>",
+            "text_2": "",
+            "text_3": "",
+            "body_size": "body3"
+          }
+        },
+        "buttons_fLHgz4": {
+          "type": "buttons",
+          "settings": {
+            "btn_text": "FAQs",
+            "btn_url": "https://info.impactdogcrates.com/en-US",
+            "btn_style": "solid",
+            "extra_btn_text": "",
+            "extra_btn_url": "",
+            "extra_btn_style": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "caption_PcAKVb",
+        "heading_fi3bR8",
+        "text_Gx9e7a",
+        "buttons_fLHgz4"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "page-width",
+        "content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 15,
+        "section_spacing_bottom": 15
+      }
+    }
+  },
+  "order": [
+    "page",
+    "image_banner_TJKnRh",
+    "rich_text_ewFtFR",
+    "video_banner_6GN39E",
+    "rich_text_tw8jLj",
+    "video_banner_8fXCCK",
+    "image_banner_eCi4Kd",
+    "rich_text_xgLVri",
+    "1711648358ed976525",
+    "multicolumn_WAdeQg",
+    "rich_text_gEjJ4X"
+  ]
+}

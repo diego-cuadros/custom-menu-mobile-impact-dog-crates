@@ -1,0 +1,248 @@
+<div class='product-general-info-block new-product-title-pdp' {{ block.shopify_attributes }}>
+
+  <div class="stars-title">
+    {% if block.settings.enable_rating %}
+      {% render 'okendo-reviews-product-rating-summary', product: product %}
+    {% endif %}
+
+    {%- if sectionId contains 'MainSection' -%}
+      <h1 class='{{ block.settings.new_heading_size }} new-title__heading'>
+        {%- if product != blank -%}
+          {{ product.title }}
+        {%- else -%}
+          {{ 'product.store_front.default_title' | t }}
+        {%- endif -%}
+      </h1>
+    {%- else -%}
+      <a class='unstyled-link' {% if product.url != blank %} href='{{ product.url }}' {% endif %}>
+        <h3 class='{{ block.settings.new_heading_size }}'>
+          {%- if product != blank -%}
+            {{ product.title }}
+          {%- else -%}
+            {{ 'product.store_front.default_title' | t }}
+          {%- endif -%}
+        </h3>
+      </a>
+    {%- endif %}
+  </div>
+  <!-- Pricing Section -->
+  <div class="pricing-container">
+    <!-- Pay Now Column -->
+    <div id="pay-now-container" class="pay-now">
+      <div class="product-price__cost">
+        {% render 'product-price-block-custom', product: product, section: section, block: block, sectionId: sectionId %}
+      </div>
+    </div>
+
+    <!-- "or" Divider (if Affirm enabled) -->
+    <div class="or-divider-new">
+      <div class="or-line-new"></div>
+      <span class="or-text-new">or</span>
+      <div class="or-line-new"></div>
+    </div>
+
+    <!-- Affirm Section -->
+    <div id="pay-later-container" class="pay-later">
+      <div class="affirm-price"></div>
+      <div class="affirm-messaging">
+        <p
+          class="affirm-as-low-as"
+          data-page-type="category"
+          data-learnmore-show="false"
+          data-amount="{{ product.price }}">
+        </p>
+      </div>
+    </div>
+  </div>
+
+  {% if block.settings.enable_description %}
+    {% if block.settings.enable_bullet_points %}
+      <!-- New Bullet Points Layout -->
+      <div class="bullet-points-container">
+        {% if block.settings.bullet_point_1 != blank %}
+          <div class="bullet-point-item">
+            <i class="fa-sharp fa-solid fa-check checkmark-icon"></i>
+            <div class="bullet-point-text">
+              {{ block.settings.bullet_point_1 }}
+            </div>
+          </div>
+        {% endif %}
+
+        {% if block.settings.bullet_point_2 != blank %}
+          <div class="bullet-point-item">
+            <i class="fa-sharp fa-solid fa-check checkmark-icon"></i>
+            <div class="bullet-point-text">
+              {{ block.settings.bullet_point_2 }}
+            </div>
+          </div>
+        {% endif %}
+
+        {% if block.settings.bullet_point_3 != blank %}
+          <div class="bullet-point-item">
+            <i class="fa-sharp fa-solid fa-check checkmark-icon"></i>
+            <div class="bullet-point-text">
+              {{ block.settings.bullet_point_3 }}
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    {% else %}
+      <!-- Original Single Description -->
+      <div class="description">
+        {% if product.metafields.custom.short_description != blank %}
+          {{ product.metafields.custom.short_description }}
+        {% elsif block.settings.brief_description != blank %}
+          {{ block.settings.brief_description }}
+        {% else %}
+          {{ product.description }}
+        {% endif %}
+      </div>
+    {% endif %}
+  {% endif %}
+</div>
+
+{% style %}
+/* --- Stars + Title --- */
+.stars-title {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+[data-oke-star-rating] {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  margin: 0;
+}
+
+h1.new-title__heading,
+.stars-title h3 {
+  margin: 0;
+  line-height: 1.1;
+}
+
+.description {
+  padding-bottom: 20px;
+  border-bottom: 1px solid #CCD2D6;
+}
+
+/* Pricing Container */
+.pricing-container {
+  display: flex;
+  flex-wrap: nowrap;   /* keep columns in a row */
+  align-items: stretch;
+  column-gap: 16px;    /* matches Replo's column gap */
+  margin: 0;
+  padding: 16px 0 20px;
+}
+
+/* Pay Now */
+#pay-now-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;  /* align price to left */
+  justify-content: flex-start;
+  flex: 0 0 auto;           /* only take space needed */
+  max-width: 100%;
+}
+
+#pay-now-container .product-price__cost {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* Pay Later */
+#pay-later-container {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;        /* take remaining space */
+  flex-basis: 0;       /* important for flex-grow to work */
+  align-items: flex-start;
+  justify-content: center;
+  background-color: #F2F2F2;
+  border-radius: 4px;
+  padding: 20px 12px;
+}
+
+/* --- Divider --- */
+.or-divider-new {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 5%;
+}
+
+.or-line-new {
+  width: 1px;
+  height: 15px;
+  background-color: #23272A;
+}
+
+.or-text-new {
+  font-size: 16px;
+  color: #23272A;
+  margin: 4px 0;
+  font-weight: 800;
+}
+
+/* --- Bullet Points Container --- */
+.bullet-points-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #CCD2D6;
+}
+
+.bullet-point-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.checkmark-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #23272A;
+  font-size: 20px;
+}
+
+.bullet-point-text {
+  flex: 1;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #23272A;
+}
+
+.bullet-point-text strong {
+  font-weight: 700;
+}
+
+@media (max-width: 767px) {
+  .new-product-title-pdp {
+    margin-top: 1.6rem !important;
+  }
+}
+
+@media (max-width: 767px) {
+  #pay-now-container {
+    width: 22%;
+  }
+  .or-divider-new {
+    width: 5%;
+  }
+  #pay-later-container {
+    width: 60%;
+  }
+}
+
+@media (max-width: 400px) {
+  #pay-now-container {
+    width: 25%;
+  }
+}
+{% endstyle %}

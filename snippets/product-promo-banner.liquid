@@ -1,0 +1,35 @@
+
+{%- if block.settings.banner_image != blank -%}
+  <div class="product-promo-banner" {{ block.shopify_attributes }}>
+    {{
+      block.settings.banner_image
+      | image_url: width: 800
+      | image_tag:
+        alt: block.settings.banner_alt,
+        loading: 'eager',
+        width: 400,
+        height: 80,
+        class: 'product-promo-banner__image'
+    }}
+  </div>
+{%- endif -%}
+
+
+{% style %}
+.product-promo-banner {
+  margin-bottom: 1rem;
+}
+
+.product-promo-banner__image {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  border-radius: 8px;
+}
+@media (max-width: 767px) {
+  .product-promo-banner {
+    margin-top: 1rem !important;
+  }
+}
+{% endstyle %}

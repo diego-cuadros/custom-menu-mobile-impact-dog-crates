@@ -1,0 +1,415 @@
+{%- liquid
+  assign options = block.settings
+  assign enable_pickup_availability = options.enable_pickup_availability
+  assign show_pickup_availability = false
+  assign selected_variant = product.selected_or_first_available_variant
+  assign available = selected_variant.available
+  assign product_form_id = 'product-form-' | append: product.id | append: '-' | append: sectionId
+  assign pick_up_locations = product.selected_or_first_available_variant.store_availabilities | where: 'pick_up_enabled', true
+  assign pick_up_availabilities = false
+  assign add_to_cart_label = 'product.store_front.add_to_cart' | t
+  assign sold_out_label = 'product.store_front.sold_out' | t
+  assign add_to_cart_btn_style = options.add_to_cart_btn_style
+  assign checkout_btn_style = options.checkout_btn_style
+  assign enable_pdq_promise = options.enable_pdq_promise
+
+
+  for location in pick_up_locations
+    if location.available == true
+      assign pick_up_availabilities = true
+    endif
+  endfor
+
+  assign enable_gift_card = false
+  if options.enable_gift_card and product.gift_card?
+    assign enable_gift_card = true
+  endif
+
+  assign show_dynamic_checkout = false
+  if options.show_dynamic_checkout and enable_gift_card == false
+    assign show_dynamic_checkout = true
+  endif
+
+  if product.template_suffix contains 'pre-order'
+    assign show_dynamic_checkout = false
+    assign add_to_cart_label = 'product.store_front.pre_order' | t
+  endif
+
+  if enable_pickup_availability and pick_up_availabilities == true
+    unless product.template_suffix contains 'pre-order'
+      assign show_pickup_availability = true
+    endunless
+  endif
+-%}
+
+{%- if product != blank -%}
+  <div class='product-add-to-cart' {{ block.shopify_attributes }}>
+
+  {% if block.settings.enable_new_pricing_section != false %}
+    <div class="new-price-section">
+      {% render 'product-price-block', product: product, section: section, block: block, sectionId: sectionId %}
+      {% if block.settings.enable_custom_sale_tag != false %}
+      <div class='product-sale-badge-new'>
+        <p>{{ block.settings.custom_sale_tag_text }}</p>
+      </div>
+      {% endif %}
+    </div>
+      {% if block.settings.enable_affirm_section != false %}
+        <p class="affirm-as-low-as" data-page-type="category" data-amount="{{ product.price }}"></p>
+      {% endif %}
+  {% endif %}
+
+    {% comment %} COME BACK AND FIX SO THAT THE SALE BADGE WORKS PROPERLY
+    <div
+      class='{{ class }} product-sale-amount-badge {% if prepared_section_background_color == settings.product_sale_amount_badge_bg %} product-sale-amount-badge--with-inner-border {% endif %}'>
+      {% render 'sale-amount-badge-text', price: product.price, old_price: product.compare_at_price %}
+    </div>
+    {% endcomment %}
+
+    <product-form data-product-id='{{ product.id }}' id='product-form-component-{{ product.id }}-{{ sectionId }}'>
+      {%- form 'product',
+        product,
+        id: product_form_id,
+        class: 'product-form',
+        novalidate: 'novalidate',
+        data-type: 'add-to-cart-form'
+      -%}
+        {% if enable_gift_card %}
+          {% render 'gift-card-recipient-form', product: product, form: form, section: section, block: block %}
+        {% endif %}
+
+        <input
+          type='hidden'
+          name='id'
+          value='{{ selected_variant.id }}'
+          data-product-form-variant
+          id='{{ product_form_id }}-IdInput-{{ form.id }}'
+        >
+      {% comment %} {% if block.settings.enable_shop_pay != false %}
+        {{ form | payment_terms }} 
+      {% endif %} {% endcomment %}
+        <div class='product-form__btns'>
+          {% if template.name == 'product' and sectionId contains '---MainSection' %}
+            <div class="button-quantity-wrapper">
+              {% if block.settings.enable_quantity_selector and available %}
+                {% render 'product-quantity-block', product: product, sectionId: sectionId, quantity: quantity %}
+              {% endif %}
+
+              <div class='product-form__btn-wrapper d'>
+                <button
+                  type='submit'
+                  name='add'
+                  id='product-buy-btn-{{ product.id }}-{{ sectionId }}'
+                  class='product-form__btn btn btn--lg btn--{{add_to_cart_btn_style}}'
+                  {% if available == false %}
+                    disabled
+                  {% endif %}
+                  aria-label='{%- if available -%}{{ add_to_cart_label | strip_html | escape }}{%- else -%}{{ sold_out_label | strip_html | escape }}{%- endif -%}'
+                >
+                  <span class="add-to-cart-text-price s" data-button-text>
+                    {%- if available -%}
+                      {{ add_to_cart_label }}
+                    {%- else -%}
+                      {{ sold_out_label }}
+                    {%- endif -%}
+                  </span>
+                  <div class="loading-spinner btn__loading-spinner"></div>
+                </button>
+              </div>
+            </div>
+
+            {% if block.settings.enable_shop_pay != false %}
+              <div class="shop-pay-terms">
+                {{ form | payment_terms }}
+              </div>
+            {% endif %}
+
+            <product-form-button class='product-form__mobile-sticky-button'>
+              <div
+                class='product-form__btn-wrapper product-form__btn-wrapper--sticky-mobile-button'
+              >
+                <button
+                  type='submit'
+                  name='add'
+                  id='sticky-product-buy-btn-{{ product.id }}-{{ sectionId }}'
+                  class='product-form__btn btn btn--lg btn--{{add_to_cart_btn_style}}'
+                  {% if available == false %}
+                    disabled
+                  {% endif %}
+                  aria-label='{%- if available -%}{{ add_to_cart_label | strip_html | escape }}{%- else -%}{{ sold_out_label | strip_html | escape }}{%- endif -%}'
+                >
+                  <span class="add-to-cart-text-price" data-button-text>
+                    {%- if available -%}
+                      {{ add_to_cart_label }}
+                    {%- else -%}
+                      {{ sold_out_label }}
+                    {%- endif -%}
+                  </span>
+                  <div class="loading-spinner btn__loading-spinner"></div>
+                </button>
+              </div>
+            </product-form-button>
+          {%- else -%}
+            <button
+              type='submit'
+              name='add'
+              id='product-buy-btn-{{ product.id }}-{{ sectionId }}'
+              class='product-form__btn btn btn--lg btn--{{add_to_cart_btn_style}}'
+              {% if available == false %}
+                disabled
+              {% endif %}
+              aria-label='{%- if available -%}{{ add_to_cart_label | strip_html | escape }}{%- else -%}{{ sold_out_label | strip_html | escape }}{%- endif -%}'
+            >
+              <span class="add-to-cart-text-price" data-button-text>
+                {%- if available -%}
+                  {{ add_to_cart_label }} 
+                {%- else -%}
+                  {{ sold_out_label }}
+                {%- endif -%}
+              </span>
+              <div class="loading-spinner btn__loading-spinner"></div>
+            </button>
+          {% endif %}
+
+          {%- if show_dynamic_checkout == true -%}
+            <div class='dynamic-checkout-buttons dynamic-checkout-buttons--{{checkout_btn_style}}'>
+              {{ form | payment_button }}
+            </div>
+          {%- endif -%}
+        </div>
+        {% comment %} {% if block.settings.enable_shop_pay != false %}
+          <div class="shop-pay-terms">
+            {{ form | payment_terms }}
+          </div>
+        {% endif %} {% endcomment %}
+        {% if block.settings.enable_affirm_section != false %}
+          <p
+            class="affirm-as-low-as"
+            data-page-type="category"
+            data-amount="{{ product.price }}">
+          </p>
+        {% endif %}
+        {% if block.settings.enable_shipping_info %}
+          {% comment %} Build variant shipping data for JS {% endcomment %}
+          {% capture variant_shipping_data %}
+            {
+              {% for variant in product.variants %}
+                "{{ variant.id }}": {{ variant.metafields.custom.alternate_shipping | json }}{% unless forloop.last %},{% endunless %}
+              {% endfor %}
+            }
+          {% endcapture %}
+
+          <span class="delivery-text" id="delivery-text-{{ section.id }}" aria-live="polite"
+            data-variant-shipping='{{ variant_shipping_data }}'
+            data-default-text="{{ block.settings.shipping_info_text }}"
+            data-default-prefix="{{ block.settings.shipping_info_prefix }}"
+            data-default-text2="{{ block.settings.shipping_info_text_2 }}"
+          >
+            <span class="delivery-strong">{{ block.settings.shipping_info_text }}</span>
+            {% if block.settings.shipping_info_prefix != blank %}
+              <span class="delivery-prefix">{{ block.settings.shipping_info_prefix }}</span>
+            {% endif %}
+            {% if block.settings.shipping_info_text_2 != blank %}
+              <span class="delivery-highlight">{{ block.settings.shipping_info_text_2 }}</span>
+            {% endif %}
+          </span>
+          <script>
+            (function() {
+              var deliveryText = document.getElementById('delivery-text-{{ section.id }}');
+              if (!deliveryText) return;
+              
+              // Prevent double init
+              if (deliveryText.dataset.shippingInited) return;
+              deliveryText.dataset.shippingInited = 'true';
+              
+              var variantShippingData = {};
+              try {
+                variantShippingData = JSON.parse(deliveryText.dataset.variantShipping || '{}');
+              } catch (e) {}
+              
+              var strongEl = deliveryText.querySelector('.delivery-strong');
+              var prefixEl = deliveryText.querySelector('.delivery-prefix');
+              var highlightEl = deliveryText.querySelector('.delivery-highlight');
+              
+              var defaultText = deliveryText.dataset.defaultText;
+              var defaultPrefix = deliveryText.dataset.defaultPrefix;
+              var defaultText2 = deliveryText.dataset.defaultText2;
+              
+              function updateShippingInfo(variantId) {
+                if (!variantId) return;
+                var alternateText = variantShippingData[String(variantId)];
+                
+                if (alternateText) {
+                  // Metafield has value — show alternate shipping
+                  if (strongEl) strongEl.textContent = alternateText;
+                  if (prefixEl) prefixEl.style.display = 'none';
+                  if (highlightEl) highlightEl.style.display = 'none';
+                } else {
+                  // No metafield — restore default
+                  if (strongEl) strongEl.textContent = defaultText;
+                  if (prefixEl) {
+                    prefixEl.textContent = defaultPrefix;
+                    prefixEl.style.display = '';
+                  }
+                  if (highlightEl) {
+                    highlightEl.textContent = defaultText2;
+                    highlightEl.style.display = '';
+                  }
+                }
+              }
+              
+              // Initial paint
+              updateShippingInfo({{ selected_variant.id | json }});
+              
+              // Listen for variant:change (if theme uses it)
+              document.addEventListener('variant:change', function(e) {
+                var vari = e && e.detail && (e.detail.variant || e.detail.selectedVariant);
+                if (vari && vari.id) updateShippingInfo(vari.id);
+              }, { passive: true });
+              
+              // Fallback: watch the variant id input for changes
+              var sectionEl = document.getElementById('shopify-section-{{ section.id }}') || document;
+              sectionEl.querySelectorAll('form[action^="/cart/add"] [name="id"]').forEach(function(input) {
+                input.addEventListener('change', function() { 
+                  updateShippingInfo(input.value); 
+                });
+              });
+            })();
+          </script>
+        {% endif %}
+      {%- endform -%}
+    </product-form>
+
+    {% if enable_pdq_promise %}
+      <PDQProductPromise></PDQProductPromise>
+    {% endif %}
+
+    {%- if show_pickup_availability == true -%}
+      <pickup-availability
+        class='pickup-availability body-font-weight-from-global-settings'
+        data-base-url='{{ shop.url }}{{ routes.root_url }}'
+        data-variant-id='{{ selected_variant.id }}'
+        data-has-only-default-variant='{{ product.has_only_default_variant }}'
+        id='product-pickup-availability-{{ product.id }}-{{ sectionId }}'
+      >
+        <pickup-availability-content class='pickup-availability-info'> </pickup-availability-content>
+      </pickup-availability>
+    {%- endif -%}
+  </div>
+  {% if block.settings.enable_fragile %}
+    {% if product.handle == 'collapsible-dog-crate' or product.handle == 'seconds-collapsible-dog-crate' %}
+      {% render 'fragile-subscribe-button' %}
+    {% endif %}
+  {% endif %}
+{%- endif -%}
+
+{% style %} 
+
+{% if block.settings.enable_new_pricing_section != false %}
+  .product-add-to-cart {
+    background-color: #F2F2F2;
+    padding: 24px 16px;
+    border-radius: var(--gsc-base-radii, 0);
+  }
+{% endif %}
+{% if block.settings.enable_quantity_selector and available %}
+  .button-quantity-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 1rem;
+  }
+  .product-quantity__wrap {
+    flex: 1 1 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #CFCFCF;
+    border-radius: var(--gsc-base-radii);
+  }
+  .product-form__btn-wrapper {
+    flex: 3 1 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .quantity__btn {
+    cursor: pointer;
+  }
+  .quantity__input {
+    width: 2rem;
+    text-align: center;
+    border-radius: 4px;
+    margin: 0 0.4rem;
+  }
+{% endif %}
+  .new-price-section {
+    display: flex;
+    align-items: center;
+    column-gap: 1.6rem;
+    flex-wrap: wrap;
+    -webkit-box-align: center;
+  }
+  .product-add-to-cart .product-price__current-price {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #23272A;
+  }
+  .product-add-to-cart .product-price__old-price {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #919599;
+    text-decoration: strikethrough;
+  }
+  .product-sale-badge-new {
+    background-color: {{ block.settings.custom_sale_tag_background_color }};
+    border: 2px solid {{ block.settings.custom_sale_tag_border_color }};
+    border-radius: 8px;
+    padding: 8px 16px;
+  }
+  .product-sale-badge-new p {
+    color: {{ block.settings.custom_sale_tag_text_color }};
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .shop-pay-terms {
+    font-size: 14px;
+  }
+  .affirm-as-low-as {
+    text-align: left;
+  }
+  .delivery-message {
+    margin-top: 12px;
+  }
+  .delivery-text {
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 400;
+    text-align: center;
+  }
+  .delivery-strong {
+    font-weight: 700;
+    color: #23272A;
+  }
+  .delivery-normal {
+    color: #23272A;
+  }
+  .delivery-highlight {
+    font-weight: 700;
+    color: #1B73FF;
+  }
+  @media(max-width: 767px) {
+    .affirm-as-low-as {
+        font-size: 12px;
+    }
+  }
+  @media (max-width: 589px) {
+    .new-price-section {
+      column-gap: 0;
+      justify-content: space-between;
+    }
+    .product-add-to-cart .product-price__old-price {
+      font-size: 2rem;
+    }
+  }
+{% endstyle %}

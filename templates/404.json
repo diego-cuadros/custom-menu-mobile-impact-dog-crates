@@ -1,0 +1,41 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page_404": {
+      "type": "page_404",
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "caption": "404",
+        "title": "Page not found",
+        "heading_size": "h2",
+        "text": "<p>The page you're looking for no longer exists</p>",
+        "body_size": "body3",
+        "desktop_content_background": "none",
+        "mobile_content_background": "none",
+        "btn_text": "GO TO HOME PAGE",
+        "btn_url": "/",
+        "btn_style": "solid",
+        "extra_btn_text": "RETURN TO PRODUCTS",
+        "extra_btn_url": "shopify://collections/all",
+        "extra_btn_style": "outline",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "page_404"
+  ]
+}

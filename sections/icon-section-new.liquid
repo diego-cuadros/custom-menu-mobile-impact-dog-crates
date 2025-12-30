@@ -1,0 +1,285 @@
+
+
+<div class="new-icon-section__box">
+    <div id="shopify-section-{{ section.id }}" class="new-icon-section__container" data-aos="logo__animation">
+    
+        {% if section.blocks.size > 0 %}
+            <div class="new-icon-bar new-icon-bar--{{ section.id }}">
+                {%- for block in section.blocks -%}
+                    {%- case block.type -%}
+                        {%- when 'logo_image' -%}
+                            <div class="new-icon-bar__item" {{ block.shopify_attributes }} style="background-color: {{ block.settings.background_color }}; color: {{ block.settings.text_color }};">
+                                <div class="new-icon-bar__icon">
+                                    {{ block.settings.custom_icon }}
+                                </div>
+                                <div class="new-icon-title">
+                                    <span>{{ block.settings.title }}</span>
+                                </div>
+                            </div>
+                        {%- when 'button' -%}
+                            <a href="{{ block.settings.cta_url }}" class="new-icon-bar__button new-icon-button" {{ block.shopify_attributes }}
+                                style="background-color: {{ block.settings.background_color }}; color: {{ block.settings.text_color }};">
+                                {{ block.settings.cta_text }}
+                            </a>
+                        {%- when 'custom' -%}
+                            <div class='custom-liquid new-icon-bar__item section section-{{ section.id }}' style="background-color: {{ block.settings.background_color }}; color: {{ block.settings.text_color }};">
+                                <div class='container'>
+                                    <div class='rte'>
+                                        {{ block.settings.custom_liquid }}
+                                    </div>
+                                </div>
+                            </div>
+                    {%- endcase -%}
+                {%- endfor -%}
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+
+{%- style -%}
+    #shopify-section-{{ section.id }}.new-icon-section__container {
+        background-color: {{ section.settings.background_color }};
+        height: auto;
+        padding: 48px 0;
+        margin: 0 15px;
+    }
+    .new-icon-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        max-width: 1200px;
+        height: auto;
+        margin: 0 auto;
+    }
+    .new-icon-bar__item {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        align-content: center;
+        gap: 4px;
+        padding: 20px 24px;
+        flex: 1 0 0;
+        flex-wrap: wrap;
+        height: 77px;
+        border: 1px solid #23272A;
+        border-radius: var(--gsc-base-radii);
+        text-align: center;
+        box-sizing: border-box;
+    }
+    .new-icon-bar__button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        align-content: center;
+        gap: 4px;
+        padding: 20px 24px;
+        flex: 1 0 0;
+        flex-wrap: wrap;
+        height: 77px;
+        border: 1px solid #23272A;
+        border-radius: var(--gsc-base-radii);
+        text-align: center;
+        box-sizing: border-box;
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 1.25px;
+    }
+    .new-icon-bar__button a {
+        display: inline-block;
+        text-align: center;
+        padding: 10px 20px;
+        color: #ffffff;
+        background-color: #23272A;
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 4px;
+    }
+    .new-icon-bar__button:hover {
+        cursor: pointer; /* Optional, for better UX */
+    }
+    .new-icon-bar__icon {
+        display: flex;
+        font-size: 24px;
+        width: 24px;
+        justify-content: center;
+        align-items: center;
+        color: {{ section.settings.icon_color }};
+    }
+    .new-icon-title {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 8px;
+    }
+    .new-icon-title span {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.5;
+        font-weight: 700;
+        color: {{ section.settings.text_color }};
+    }
+
+    @media(max-width: 991px) {
+        .new-icon-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .new-icon-bar__item:nth-child(1) {
+            grid-column: 1 / -1;
+        }
+        .new-icon-bar__item:nth-child(2),
+        .new-icon-bar__item:nth-child(3) {
+            grid-column: span 1;
+        }
+        .new-icon-bar__button:nth-child(4) {
+            grid-column: 1 / -1;
+        }
+        /* Uncomment below and remove css above to revert to column instead of grid */
+        /* .new-icon-bar {
+            align-items: center;
+            flex-direction: column;
+            height: auto;
+            width: 100%;
+        }
+        .new-icon-bar__item {
+            text-align: center;
+            width: 100%;
+        } */
+        .new-icon-bar__icon {
+            width: auto;
+        }
+    }
+    @media(max-width: 589px) {
+        #shopify-section-{{ section.id }}.new-icon-section__container {
+            height: auto;
+            padding: 24px 0;
+        }
+        .new-icon-bar__item {
+            margin: 0;
+            height: 100%;
+            padding: 8px 12px;
+        }
+        .new-icon-title span {
+            font-size: 12px;
+        }
+    }
+{%- endstyle -%}
+
+{% schema %}
+{
+    "name": "Icon Section New",
+    "class": "icon-index-section",
+    "max_blocks": 10,
+    "settings": [
+        {
+            "type": "color",
+            "id": "background_color",
+            "label": "Background Color"
+        },
+        {
+            "type": "color",
+            "id": "text_color",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "icon_color",
+            "label": "Icon Color"
+        },
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Heading"
+        }
+    ],
+    "blocks": [
+        {
+            "type": "logo_image",
+            "name": "Icon",
+            "settings": [
+                {
+                    "type": "html",
+                    "id": "custom_icon",
+                    "label": "Custom Icon (HTML)"
+                },
+                {
+                    "type": "text",
+                    "id": "title",
+                    "label": "Icon Title"
+                }
+            ]
+        },
+        {
+            "type": "button",
+            "name": "Button",
+            "settings": [
+                {
+                    "type": "color",
+                    "id": "background_color",
+                    "label": "Button Background Color"
+                },
+                {
+                    "type": "color",
+                    "id": "text_color",
+                    "label": "Button Text Color"
+                },
+                {
+                    "type": "text",
+                    "id": "cta_text",
+                    "label": "CTA Text",
+                    "default": "Buy Now"
+                },
+                {
+                    "type": "url",
+                    "id": "cta_url",
+                    "label": "CTA URL"
+                }
+            ]
+        },
+        {
+            "type": "custom",
+            "name": "Custom",
+            "settings": [
+                {
+                    "type": "color",
+                    "id": "background_color",
+                    "label": "Button Background Color"
+                },
+                {
+                    "type": "color",
+                    "id": "text_color",
+                    "label": "Button Text Color"
+                },
+                {
+                    "type": "liquid",
+                    "id": "custom_liquid",
+                    "label": "t:sections.general_section_settings.liquid.label",
+                    "info": "t:sections.general_section_settings.liquid.info"
+                }
+            ]
+        }
+    ],
+        "presets": [
+        {
+            "name": "Icon Section - New",
+            "blocks": [
+                {
+                    "type": "custom"
+                }, 
+                {
+                    "type": "logo_image"
+                }, 
+                {
+                    "type": "logo_image"
+                },
+                {
+                    "type": "button"
+                }
+            ]
+        }
+    ]
+}
+{% endschema %}

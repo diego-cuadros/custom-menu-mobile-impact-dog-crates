@@ -1,0 +1,690 @@
+{%- liquid
+  assign options = block.settings
+  assign title = options.title
+  assign widget_id = 'VideoWidget-' | append: block.id | append: '-' | append: sectionId
+
+  assign videos = '' | split: ','
+  if options.video_1 != blank
+    assign videos = videos | concat: options.video_1 | split: '|||SPLIT|||'
+  endif
+-%}
+
+{%- capture video_items -%}
+  {%- if options.video_1 != blank -%}
+    {%- render 'product-video-widget-tile', video: options.video_1, index: 1, widget_id: widget_id -%}
+  {%- endif -%}
+  {%- if options.video_2 != blank -%}
+    {%- render 'product-video-widget-tile', video: options.video_2, index: 2, widget_id: widget_id -%}
+  {%- endif -%}
+  {%- if options.video_3 != blank -%}
+    {%- render 'product-video-widget-tile', video: options.video_3, index: 3, widget_id: widget_id -%}
+  {%- endif -%}
+  {%- if options.video_4 != blank -%}
+    {%- render 'product-video-widget-tile', video: options.video_4, index: 4, widget_id: widget_id -%}
+  {%- endif -%}
+  {%- if options.video_5 != blank -%}
+    {%- render 'product-video-widget-tile', video: options.video_5, index: 5, widget_id: widget_id -%}
+  {%- endif -%}
+  {%- if options.video_6 != blank -%}
+    {%- render 'product-video-widget-tile', video: options.video_6, index: 6, widget_id: widget_id -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- if video_items != blank -%}
+  <div class='product-video-widget block-{{ block.id }}' id='{{ widget_id }}' {{ block.shopify_attributes }}>
+    {%- if title != blank -%}
+      <h2 class='product-video-widget__title'>{{ title }}</h2>
+    {%- endif -%}
+
+    <div class='product-video-widget__carousel-wrapper'>
+      <button
+        class='product-video-widget__arrow product-video-widget__arrow--prev'
+        type='button'
+        aria-label='Previous videos'
+        data-video-widget-prev
+      >
+        <svg width='10' height='18' viewBox='0 0 10 18' fill='none' xmlns='http://www.w3.org/2000/svg'>
+          <path d='M7.797 16.664.648 9.204A1.071 1.071 0 0 1 .375 8.5c0-.195.078-.43.234-.625L7.758.415a.932.932 0 0 1 1.328-.04c.39.352.39.938.039 1.328L2.602 8.5l6.562 6.875a.932.932 0 0 1-.039 1.328.932.932 0 0 1-1.328-.039Z' fill='currentColor'></path>
+        </svg>
+      </button>
+
+      <div class='product-video-widget__carousel' data-video-widget-carousel>
+        {{ video_items }}
+      </div>
+
+      <button
+        class='product-video-widget__arrow product-video-widget__arrow--next'
+        type='button'
+        aria-label='Next videos'
+        data-video-widget-next
+      >
+        <svg width='10' height='18' viewBox='0 0 10 18' fill='none' xmlns='http://www.w3.org/2000/svg'>
+          <path d='M7.797 16.664.648 9.204A1.071 1.071 0 0 1 .375 8.5c0-.195.078-.43.234-.625L7.758.415a.932.932 0 0 1 1.328-.04c.39.352.39.938.039 1.328L2.602 8.5l6.562 6.875a.932.932 0 0 1-.039 1.328.932.932 0 0 1-1.328-.039Z' fill='currentColor'></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Fullscreen Modal -->
+  <div
+    class='product-video-widget-modal'
+    id='{{ widget_id }}-modal'
+    role='dialog'
+    aria-modal='true'
+    aria-label='Video player'
+    tabindex='-1'
+    data-video-widget-modal
+  >
+    <div class='product-video-widget-modal__backdrop' data-video-widget-close></div>
+    <div class='product-video-widget-modal__container'>
+      <button
+        class='product-video-widget-modal__close'
+        type='button'
+        aria-label='Close video'
+        data-video-widget-close
+      >
+        <svg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'>
+          <path d='M18 6L6 18M6 6l12 12' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/>
+        </svg>
+      </button>
+
+      <div class='product-video-widget-modal__video-wrapper' data-video-widget-modal-content>
+        <!-- Video will be injected here -->
+      </div>
+
+      <!-- Navigation arrows wrapper -->
+      <div class='product-video-widget-modal__nav-wrapper'>
+        <button
+          class='product-video-widget-modal__nav product-video-widget-modal__nav--prev'
+          type='button'
+          aria-label='Previous video'
+          data-video-widget-nav-prev
+        >
+          <svg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'>
+            <path d='M18 15l-6-6-6 6' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/>
+          </svg>
+        </button>
+        <button
+          class='product-video-widget-modal__nav product-video-widget-modal__nav--next'
+          type='button'
+          aria-label='Next video'
+          data-video-widget-nav-next
+        >
+          <svg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'>
+            <path d='M6 9l6 6 6-6' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  {% style %}
+    .product-video-widget.block-{{ block.id }} {
+      margin: 1.5rem 0;
+    }
+
+    .product-video-widget__title {
+      font-size: 16px;
+      font-weight: 800;
+      color: rgb(35, 39, 42);
+      margin: 0 0 12px 0;
+      text-align: left;
+    }
+
+    .product-video-widget__carousel-wrapper {
+      position: relative;
+    }
+
+    .product-video-widget__carousel {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 4px 0;
+    }
+
+    .product-video-widget__carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .product-video-widget__arrow {
+      position: absolute;
+      top: 0;
+      z-index: 13;
+      min-width: 20px;
+      min-height: 20px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border: none;
+      cursor: pointer;
+      color: #090A0B;
+      padding: 0;
+      transition: opacity 0.3s;
+    }
+
+    .product-video-widget__arrow:hover {
+      opacity: 0.8;
+    }
+
+    .product-video-widget__arrow[data-hidden='true'] {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .product-video-widget__arrow--prev {
+      left: 0;
+    }
+
+    .product-video-widget__arrow--next {
+      right: 0;
+    }
+
+    .product-video-widget__arrow--next svg {
+      transform: rotate(180deg);
+    }
+
+    /* Tile styles */
+    .product-video-widget__tile {
+      flex-shrink: 0;
+      width: 135px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    .product-video-widget__tile-inner {
+      position: relative;
+      width: 135px;
+      height: 250px;
+      border-radius: 8px;
+      border: 2px solid rgb(35, 39, 42);
+      padding: 2px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .product-video-widget__tile-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .product-video-widget__tile-play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .product-video-widget__tile:hover .product-video-widget__tile-play {
+      opacity: 1;
+    }
+
+    .product-video-widget__tile-play svg {
+      width: 48px;
+      height: 48px;
+      color: #fff;
+    }
+
+    /* Modal styles */
+    .product-video-widget-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+    }
+
+    .product-video-widget-modal.is-open {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-video-widget-modal__backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+    }
+
+    .product-video-widget-modal__container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 400px;
+      max-height: 90vh;
+    }
+
+    .product-video-widget-modal__close {
+      position: absolute;
+      top: -48px;
+      right: 0;
+      z-index: 10;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      color: #fff;
+      transition: background 0.2s;
+    }
+
+    .product-video-widget-modal__close:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .product-video-widget-modal__video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #000;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .product-video-widget-modal__video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* Slide animation */
+    .product-video-widget-modal__video.slide-up-enter {
+      animation: slideUpEnter 0.3s ease-out forwards;
+    }
+
+    .product-video-widget-modal__video.slide-down-enter {
+      animation: slideDownEnter 0.3s ease-out forwards;
+    }
+
+    @keyframes slideUpEnter {
+      from {
+        opacity: 0;
+        transform: translateY(100%);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideDownEnter {
+      from {
+        opacity: 0;
+        transform: translateY(-100%);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Navigation arrows - overlaying video with glassmorphism */
+    .product-video-widget-modal__nav-wrapper {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 15;
+    }
+
+    .product-video-widget-modal__nav {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      cursor: pointer;
+      color: #fff;
+      transition: background 0.2s, opacity 0.2s, transform 0.2s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .product-video-widget-modal__nav:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: scale(1.05);
+    }
+
+    .product-video-widget-modal__nav[data-hidden='true'] {
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    /* Desktop: Bottom right mini player */
+    @media screen and (min-width: 768px) {
+      .product-video-widget-modal__backdrop {
+        background: transparent;
+        pointer-events: none;
+      }
+
+      .product-video-widget-modal.is-open {
+        align-items: flex-end;
+        justify-content: flex-end;
+        pointer-events: none;
+      }
+
+      .product-video-widget-modal__container {
+        pointer-events: auto;
+        margin: 0 20px 20px 0;
+        max-width: 300px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        border-radius: 12px;
+      }
+
+      .product-video-widget-modal__close {
+        top: 8px;
+        right: 8px;
+        width: 32px;
+        height: 32px;
+        background: rgba(0, 0, 0, 0.6);
+      }
+
+      .product-video-widget-modal__close:hover {
+        background: rgba(0, 0, 0, 0.8);
+      }
+
+      .product-video-widget-modal__video-wrapper {
+        border-radius: 12px;
+      }
+
+      /* Desktop nav arrows - overlay on video */
+      .product-video-widget-modal__nav {
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    /* Mobile: Fullscreen */
+    @media screen and (max-width: 767px) {
+      .product-video-widget__arrow {
+        display: none;
+      }
+
+      .product-video-widget-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .product-video-widget-modal__backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .product-video-widget-modal__container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        max-width: 100%;
+        max-height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 20px 20px 20px;
+      }
+
+      .product-video-widget-modal__close {
+        position: fixed;
+        top: 16px;
+        left: 16px;
+        right: auto;
+      }
+
+      .product-video-widget-modal__video-wrapper {
+        max-height: calc(100vh - 100px);
+      }
+
+      /* Mobile nav arrows - overlay on video */
+      .product-video-widget-modal__nav {
+        width: 36px;
+        height: 36px;
+      }
+    }
+  {% endstyle %}
+
+  <script>
+    (function() {
+      const widget = document.getElementById('{{ widget_id }}');
+      const modal = document.getElementById('{{ widget_id }}-modal');
+      if (!widget || !modal) return;
+
+      const carousel = widget.querySelector('[data-video-widget-carousel]');
+      const prevBtn = widget.querySelector('[data-video-widget-prev]');
+      const nextBtn = widget.querySelector('[data-video-widget-next]');
+      const tiles = Array.from(widget.querySelectorAll('.product-video-widget__tile'));
+      const modalContent = modal.querySelector('[data-video-widget-modal-content]');
+      const closeButtons = modal.querySelectorAll('[data-video-widget-close]');
+      const navPrevBtn = modal.querySelector('[data-video-widget-nav-prev]');
+      const navNextBtn = modal.querySelector('[data-video-widget-nav-next]');
+
+      let currentVideoIndex = 0;
+      let touchStartY = 0;
+      let touchEndY = 0;
+
+      // Arrow visibility for carousel
+      function updateCarouselArrows() {
+        if (prevBtn) prevBtn.dataset.hidden = carousel.scrollLeft <= 0;
+        if (nextBtn) nextBtn.dataset.hidden = carousel.scrollLeft >= carousel.scrollWidth - carousel.clientWidth - 10;
+      }
+
+      carousel.addEventListener('scroll', updateCarouselArrows);
+      updateCarouselArrows();
+
+      // Carousel arrow click handlers
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          carousel.scrollBy({ left: -280, behavior: 'smooth' });
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          carousel.scrollBy({ left: 280, behavior: 'smooth' });
+        });
+      }
+
+      // Tile hover - play video muted
+      tiles.forEach(tile => {
+        const video = tile.querySelector('video');
+        if (!video) return;
+
+        tile.addEventListener('mouseenter', () => {
+          video.play().catch(() => {});
+        });
+
+        tile.addEventListener('mouseleave', () => {
+          video.pause();
+          video.currentTime = 0;
+        });
+      });
+
+      // Update modal navigation arrows visibility
+      function updateNavArrows() {
+        if (navPrevBtn) navPrevBtn.dataset.hidden = currentVideoIndex <= 0;
+        if (navNextBtn) navNextBtn.dataset.hidden = currentVideoIndex >= tiles.length - 1;
+      }
+
+      // Play video at index with optional animation direction
+      function playVideoAtIndex(index, direction = 'none') {
+        if (index < 0 || index >= tiles.length) {
+          return;
+        }
+
+        const previousIndex = currentVideoIndex;
+        currentVideoIndex = index;
+        const tile = tiles[index];
+        const videoSrc = tile.dataset.videoSrc;
+        const posterSrc = tile.dataset.posterSrc;
+
+        // Determine animation class based on direction
+        let animationClass = '';
+        if (direction === 'next') {
+          animationClass = 'slide-up-enter';
+        } else if (direction === 'prev') {
+          animationClass = 'slide-down-enter';
+        }
+
+        modalContent.innerHTML = `
+          <video
+            class="product-video-widget-modal__video ${animationClass}"
+            src="${videoSrc}"
+            poster="${posterSrc}"
+            controls
+            autoplay
+            playsinline
+          ></video>
+        `;
+
+        // Update navigation arrows
+        updateNavArrows();
+
+        // Add ended event listener for auto-play next
+        const video = modalContent.querySelector('video');
+        if (video) {
+          video.addEventListener('ended', () => {
+            if (currentVideoIndex < tiles.length - 1) {
+              playVideoAtIndex(currentVideoIndex + 1, 'next');
+            }
+          });
+        }
+      }
+
+      // Navigate to next video
+      function goToNextVideo() {
+        if (currentVideoIndex < tiles.length - 1) {
+          playVideoAtIndex(currentVideoIndex + 1, 'next');
+        }
+      }
+
+      // Navigate to previous video
+      function goToPrevVideo() {
+        if (currentVideoIndex > 0) {
+          playVideoAtIndex(currentVideoIndex - 1, 'prev');
+        }
+      }
+
+      // Modal navigation arrow click handlers
+      if (navPrevBtn) {
+        navPrevBtn.addEventListener('click', goToPrevVideo);
+      }
+
+      if (navNextBtn) {
+        navNextBtn.addEventListener('click', goToNextVideo);
+      }
+
+      // Swipe gesture handling (mobile only)
+      const isMobile = () => window.innerWidth < 768;
+
+      function handleTouchStart(e) {
+        if (!isMobile()) return;
+        touchStartY = e.touches[0].clientY;
+        touchEndY = touchStartY; // Initialize to same value
+      }
+
+      function handleTouchMove(e) {
+        if (!isMobile()) return;
+        touchEndY = e.touches[0].clientY;
+      }
+
+      function handleTouchEnd() {
+        if (!isMobile()) return;
+
+        const swipeDistance = touchStartY - touchEndY;
+        const minSwipeDistance = 80; // Increased threshold for more intentional swipes
+
+        // Only trigger if there was actual movement (not just a tap)
+        if (touchStartY !== 0 && touchEndY !== 0 && Math.abs(swipeDistance) > minSwipeDistance) {
+          if (swipeDistance > 0) {
+            // Swiped up - go to next video
+            goToNextVideo();
+          } else {
+            // Swiped down - go to previous video
+            goToPrevVideo();
+          }
+        }
+
+        // Reset values
+        touchStartY = 0;
+        touchEndY = 0;
+      }
+
+      // Add swipe listeners to modal content (mobile only)
+      modalContent.addEventListener('touchstart', handleTouchStart, { passive: true });
+      modalContent.addEventListener('touchmove', handleTouchMove, { passive: true });
+      modalContent.addEventListener('touchend', handleTouchEnd);
+
+      // Tile click - open modal
+      tiles.forEach((tile, index) => {
+        tile.addEventListener('click', () => {
+          playVideoAtIndex(index, 'none');
+          modal.classList.add('is-open');
+          document.body.style.overflow = window.innerWidth < 768 ? 'hidden' : '';
+        });
+      });
+
+      // Close modal
+      function closeModal() {
+        modal.classList.remove('is-open');
+        document.body.style.overflow = '';
+        const video = modalContent.querySelector('video');
+        if (video) {
+          video.pause();
+        }
+        modalContent.innerHTML = '';
+        currentVideoIndex = 0;
+      }
+
+      closeButtons.forEach(btn => {
+        btn.addEventListener('click', closeModal);
+      });
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (!modal.classList.contains('is-open')) return;
+
+        if (e.key === 'Escape') {
+          closeModal();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          goToPrevVideo();
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          goToNextVideo();
+        }
+      });
+    })();
+  </script>
+{%- endif -%}

@@ -1,0 +1,913 @@
+{%- liquid
+  assign options = section.settings
+
+  assign img_before = options.before_img
+  assign img_after = options.after_img
+  assign heading = options.heading
+  assign before_img_label = options.before_img_label
+  assign after_img_label = options.after_img_label
+  assign drag_position = options.drag
+  assign enable_auto_slide = options.enable_auto_slide
+  assign auto_slide_duration = options.auto_slide_duration
+  assign image_position = options.image_position
+
+  comment
+    Review Stars Settings
+  endcomment
+  assign show_review_stars = options.show_review_stars
+  assign review_count = options.review_count
+  assign star_rating = options.star_rating
+
+  comment
+    Testimonial Settings
+  endcomment
+  assign show_testimonial = options.show_testimonial
+  assign testimonial_avatar = options.testimonial_avatar
+  assign testimonial_name = options.testimonial_name
+  assign testimonial_verified = options.testimonial_verified
+  assign testimonial_quote = options.testimonial_quote
+  assign testimonial_star_rating = options.testimonial_star_rating
+
+  comment
+    Padding Settings
+  endcomment
+  assign section_padding_top = options.section_padding_top
+  assign section_padding_bottom = options.section_padding_bottom
+  assign mobile_padding_top = options.mobile_padding_top
+  assign mobile_padding_bottom = options.mobile_padding_bottom
+-%}
+
+<section class="ba-v2-section-{{ section.id }}">
+  <div class="ba-v2__container">
+    {%- comment -%} Header with Stars & Heading {%- endcomment -%}
+    <div class="ba-v2__header">
+      {%- if show_review_stars -%}
+        <div class="ba-v2__review-stars">
+          <div class="ba-v2__stars">
+            {%- for i in (1..5) -%}
+              {%- if i <= star_rating -%}
+                <svg class="ba-v2__star" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10 1.66667L12.575 6.88334L18.3333 7.725L14.1667 11.7833L15.15 17.5167L10 14.8083L4.85 17.5167L5.83333 11.7833L1.66667 7.725L7.425 6.88334L10 1.66667Z" fill="currentColor"/>
+                </svg>
+              {%- else -%}
+                <svg class="ba-v2__star" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10 1.66667L12.575 6.88334L18.3333 7.725L14.1667 11.7833L15.15 17.5167L10 14.8083L4.85 17.5167L5.83333 11.7833L1.66667 7.725L7.425 6.88334L10 1.66667Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          {%- if review_count != blank -%}
+            <span class="ba-v2__review-count">{{ review_count }}</span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if heading != blank -%}
+        <h2 class="ba-v2__heading">{{ heading }}</h2>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Before/After Slider {%- endcomment -%}
+    <div class="ba-v2__slider-wrapper">
+      <div 
+        class="ba-v2__slider" 
+        data-ba-slider
+        data-initial-position="{{ drag_position }}"
+        {% if enable_auto_slide %}data-auto-slide="true"{% endif %}
+        data-auto-slide-duration="{{ auto_slide_duration | default: 3000 }}"
+        style="--drag-position: {{ drag_position }}%; --drag-position-num: {{ drag_position }};"
+      >
+        {%- comment -%} After image (background layer) {%- endcomment -%}
+        <div class="ba-v2__after">
+          {%- if img_after != blank -%}
+            <img
+              src="{{ img_after | image_url: width: 1920 }}"
+              srcset="{{ img_after | image_url: width: 960 }} 960w,
+                      {{ img_after | image_url: width: 1440 }} 1440w,
+                      {{ img_after | image_url: width: 1920 }} 1920w"
+              sizes="(max-width: 991px) calc(100vw - 30px), 960px"
+              alt="{{ after_img_label | default: 'After' | escape }}"
+              loading="lazy"
+              class="ba-v2__image"
+            >
+          {%- else -%}
+            {{ 'image' | placeholder_svg_tag: 'ba-v2__image placeholder-image' }}
+          {%- endif -%}
+          {%- if after_img_label != blank -%}
+            <span class="ba-v2__label ba-v2__label--after">{{ after_img_label }}</span>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} Before image (foreground layer, clipped) {%- endcomment -%}
+        <div class="ba-v2__before">
+          <div class="ba-v2__image-wrapper">
+            {%- if img_before != blank -%}
+              <img
+                src="{{ img_before | image_url: width: 1920 }}"
+                srcset="{{ img_before | image_url: width: 960 }} 960w,
+                        {{ img_before | image_url: width: 1440 }} 1440w,
+                        {{ img_before | image_url: width: 1920 }} 1920w"
+                sizes="(max-width: 991px) calc(100vw - 30px), 960px"
+                alt="{{ before_img_label | default: 'Before' | escape }}"
+                loading="lazy"
+                class="ba-v2__image"
+              >
+            {%- else -%}
+              {{ 'image' | placeholder_svg_tag: 'ba-v2__image placeholder-image' }}
+            {%- endif -%}
+          </div>
+          {%- if before_img_label != blank -%}
+            <span class="ba-v2__label ba-v2__label--before">{{ before_img_label }}</span>
+          {%- endif -%}
+        </div>
+
+        <button 
+          class="ba-v2__handle" 
+          type="button" 
+          aria-label="Drag to compare before and after images"
+          data-ba-handle
+        >
+          <span class="ba-v2__handle-icon">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16 10L8 20L16 30" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M24 10L32 20L24 30" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    {%- comment -%} Testimonial Card {%- endcomment -%}
+    {%- if show_testimonial -%}
+      <div class="ba-v2__testimonial">
+        <div class="ba-v2__testimonial-author">
+          {%- if testimonial_avatar != blank -%}
+            <div class="ba-v2__testimonial-avatar">
+              <img 
+                src="{{ testimonial_avatar | image_url: width: 128 }}"
+                srcset="{{ testimonial_avatar | image_url: width: 64 }} 64w,
+                        {{ testimonial_avatar | image_url: width: 128 }} 128w"
+                sizes="64px"
+                alt="{{ testimonial_name | escape }}"
+                loading="lazy"
+                width="64"
+                height="64"
+              >
+            </div>
+          {%- else -%}
+            <div class="ba-v2__testimonial-avatar ba-v2__testimonial-avatar--placeholder">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="currentColor"/>
+                <path d="M12 14.5C6.99 14.5 2.91 17.86 2.91 22C2.91 22.28 3.13 22.5 3.41 22.5H20.59C20.87 22.5 21.09 22.28 21.09 22C21.09 17.86 17.01 14.5 12 14.5Z" fill="currentColor"/>
+              </svg>
+            </div>
+          {%- endif -%}
+          <div class="ba-v2__testimonial-info">
+            <div class="ba-v2__testimonial-stars">
+              {%- for i in (1..5) -%}
+                {%- if i <= testimonial_star_rating -%}
+                  <svg class="ba-v2__star" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 1.66667L12.575 6.88334L18.3333 7.725L14.1667 11.7833L15.15 17.5167L10 14.8083L4.85 17.5167L5.83333 11.7833L1.66667 7.725L7.425 6.88334L10 1.66667Z" fill="currentColor"/>
+                  </svg>
+                {%- else -%}
+                  <svg class="ba-v2__star" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 1.66667L12.575 6.88334L18.3333 7.725L14.1667 11.7833L15.15 17.5167L10 14.8083L4.85 17.5167L5.83333 11.7833L1.66667 7.725L7.425 6.88334L10 1.66667Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+            {%- if testimonial_name != blank -%}
+              <span class="ba-v2__testimonial-name">{{ testimonial_name }}</span>
+            {%- endif -%}
+            {%- if testimonial_verified -%}
+              <span class="ba-v2__testimonial-verified">
+                <i class="fa-sharp fa-solid fa-badge-check"></i>
+                VERIFIED BUYER
+              </span>
+            {%- endif -%}
+          </div>
+        </div>
+        {%- if testimonial_quote != blank -%}
+          <div class="ba-v2__testimonial-quote">
+            <p>"{{ testimonial_quote }}"</p>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (function() {
+    const slider = document.querySelector('.ba-v2-section-{{ section.id }} [data-ba-slider]');
+    if (!slider) return;
+
+    const handle = slider.querySelector('[data-ba-handle]');
+    const beforeDiv = slider.querySelector('.ba-v2__before');
+    const imageWrapper = slider.querySelector('.ba-v2__image-wrapper');
+    
+    let isDragging = false;
+    let sliderRect = null;
+
+    function updatePosition(percentage) {
+      slider.style.setProperty('--drag-position', `${percentage}%`);
+      slider.style.setProperty('--drag-position-num', percentage);
+      
+      // Update image wrapper width to maintain full image display
+      if (imageWrapper && percentage > 0) {
+        imageWrapper.style.width = `${(100 / percentage) * 100}%`;
+      }
+    }
+
+    function onStart(e) {
+      isDragging = true;
+      sliderRect = slider.getBoundingClientRect();
+      
+      // Stop auto-slide if running
+      if (animationId) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+        isAutoSliding = false;
+      }
+      
+      const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+      const x = clientX - sliderRect.left;
+      const percentage = Math.max(1, Math.min(99, (x / sliderRect.width) * 100));
+      updatePosition(percentage);
+      
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onEnd);
+      document.addEventListener('touchmove', onMove, { passive: false });
+      document.addEventListener('touchend', onEnd);
+    }
+
+    function onMove(e) {
+      if (!isDragging) return;
+      e.preventDefault();
+      
+      const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+      const x = clientX - sliderRect.left;
+      const percentage = Math.max(1, Math.min(99, (x / sliderRect.width) * 100));
+      updatePosition(percentage);
+    }
+
+    function onEnd() {
+      isDragging = false;
+      sliderRect = null;
+      
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onEnd);
+      document.removeEventListener('touchmove', onMove);
+      document.removeEventListener('touchend', onEnd);
+      
+      // Optionally restart auto-slide after delay
+      if (autoSlideEnabled) {
+        setTimeout(() => {
+          if (!isDragging) {
+            startAutoSlide();
+          }
+        }, 2000);
+      }
+    }
+
+    // Add event listeners to handle
+    handle.addEventListener('mousedown', onStart);
+    handle.addEventListener('touchstart', onStart, { passive: true });
+    
+    // Also allow clicking anywhere on slider
+    slider.addEventListener('click', (e) => {
+      if (e.target === handle || handle.contains(e.target)) return;
+      sliderRect = slider.getBoundingClientRect();
+      const x = e.clientX - sliderRect.left;
+      const percentage = Math.max(1, Math.min(99, (x / sliderRect.width) * 100));
+      updatePosition(percentage);
+    });
+
+    // Auto-slide functionality
+    const autoSlideEnabled = slider.dataset.autoSlide === 'true';
+    const duration = parseInt(slider.dataset.autoSlideDuration) || 3000;
+    let animationId = null;
+    let startTime = null;
+    let direction = 1;
+    let currentPosition = parseInt(slider.dataset.initialPosition) || 50;
+    let isAutoSliding = false;
+
+    function animate(timestamp) {
+      if (!startTime) startTime = timestamp;
+      const elapsed = timestamp - startTime;
+      const progress = (elapsed % duration) / duration;
+
+      let newPosition;
+      if (direction === 1) {
+        newPosition = 1 + (progress * 98);
+        if (newPosition >= 99) {
+          direction = -1;
+          startTime = timestamp;
+        }
+      } else {
+        newPosition = 99 - (progress * 98);
+        if (newPosition <= 1) {
+          direction = 1;
+          startTime = timestamp;
+        }
+      }
+
+      updatePosition(newPosition);
+
+      if (isAutoSliding) {
+        animationId = requestAnimationFrame(animate);
+      }
+    }
+
+    function startAutoSlide() {
+      isAutoSliding = true;
+      startTime = null;
+      animationId = requestAnimationFrame(animate);
+    }
+
+    // Initialize image wrapper width
+    const initialPosition = parseInt(slider.dataset.initialPosition) || 50;
+    if (imageWrapper && initialPosition > 0) {
+      imageWrapper.style.width = `${(100 / initialPosition) * 100}%`;
+    }
+
+    if (autoSlideEnabled) {
+      startAutoSlide();
+    }
+  })();
+</script>
+
+{% style %}
+/* ==========================================================================
+   Before/After Images V2 - Matching Figma Design Exactly
+   ========================================================================== */
+
+.ba-v2-section-{{ section.id }} {
+  background-color: #ffffff;
+  padding: {{ section_padding_top }}px 15px {{ section_padding_bottom }}px;
+}
+
+.ba-v2__container {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-items: center;
+}
+
+/* Header Area */
+.ba-v2__header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+}
+
+.ba-v2__review-stars {
+  display: flex;
+  align-items: center;
+  gap: 8.87px;
+}
+
+.ba-v2__stars {
+  display: flex;
+  gap: 2px;
+}
+
+.ba-v2__star {
+  width: 14px;
+  height: 14px;
+  color: #23272A;
+}
+
+.ba-v2__review-count {
+  font-size: 16px;
+  font-weight: 400;
+  color: #23272A;
+  text-decoration: underline;
+  line-height: 0.9;
+}
+
+.ba-v2__heading {
+  font-size: 32px;
+  font-weight: 800;
+  color: #23272A;
+  text-transform: uppercase;
+  text-align: center;
+  letter-spacing: -0.64px;
+  line-height: 1.2;
+  opacity: 0.96;
+  margin: 0;
+}
+
+/* Slider Container */
+.ba-v2__slider-wrapper {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.ba-v2__slider {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 960 / 599;
+  overflow: hidden;
+}
+
+/* After image - sits behind, full width */
+.ba-v2__after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ba-v2__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center {{ image_position }};
+}
+
+/* Before image - sits in front, clipped by width */
+.ba-v2__before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--drag-position, 50%);
+  height: 100%;
+  overflow: hidden;
+  border-right: 6px solid #ffffff;
+  box-sizing: content-box;
+}
+
+.ba-v2__before .ba-v2__image-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* This makes the image container match the slider width, not the clipped width */
+  width: calc((100 / var(--drag-position-num, 50)) * 100%);
+}
+
+.ba-v2__label {
+  position: absolute;
+  top: 16px;
+  background-color: #23272A;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 4px 16px;
+  border-radius: 100px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+.ba-v2__label--before {
+  left: 16px;
+}
+
+.ba-v2__label--after {
+  right: 16px;
+}
+
+/* Slider Handle */
+.ba-v2__handle {
+  position: absolute;
+  top: 50%;
+  left: var(--drag-position, 50%);
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  background-color: #ffffff;
+  border-radius: 100px;
+  padding: 16px;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  cursor: ew-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  touch-action: none;
+}
+
+.ba-v2__handle-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #23272A;
+}
+
+.ba-v2__handle-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Testimonial Card */
+.ba-v2__testimonial {
+  width: 100%;
+  background-color: #f4f6f7;
+  border-radius: 8px;
+  padding: 16px 48px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.ba-v2__testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.ba-v2__testimonial-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 100px;
+  overflow: hidden;
+  background-color: #dadada;
+  flex-shrink: 0;
+}
+
+.ba-v2__testimonial-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ba-v2__testimonial-avatar--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+}
+
+.ba-v2__testimonial-avatar--placeholder svg {
+  width: 32px;
+  height: 32px;
+}
+
+.ba-v2__testimonial-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ba-v2__testimonial-stars {
+  display: flex;
+  gap: 2px;
+}
+
+.ba-v2__testimonial-stars .ba-v2__star {
+  width: 12px;
+  height: 12px;
+}
+
+.ba-v2__testimonial-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: #23272A;
+  line-height: 1.4;
+}
+
+.ba-v2__testimonial-verified {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #23272A;
+  line-height: 1.4;
+}
+
+.ba-v2__testimonial-verified svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ba-v2__testimonial-quote {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.34;
+  color: #23272A;
+  opacity: 0.96;
+}
+
+.ba-v2__testimonial-quote p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   Tablet Styles (max-width: 1200px)
+   ========================================================================== */
+
+@media screen and (max-width: 1200px) {
+  .ba-v2__testimonial {
+    padding: 16px 32px;
+    gap: 24px;
+  }
+
+  .ba-v2__testimonial-quote {
+    font-size: 15px;
+  }
+}
+
+/* ==========================================================================
+   Mobile Styles (max-width: 991px)
+   ========================================================================== */
+
+@media screen and (max-width: 991px) {
+  .ba-v2-section-{{ section.id }} {
+    padding: {{ mobile_padding_top }}px 15px {{ mobile_padding_bottom }}px;
+  }
+
+  .ba-v2__container {
+    gap: 24px;
+  }
+
+  .ba-v2__slider {
+    aspect-ratio: 358 / 250;
+  }
+
+  .ba-v2__slider-wrapper {
+    border-radius: 8px;
+  }
+
+  .ba-v2__before {
+    border-right-width: 3px;
+  }
+
+  .ba-v2__label {
+    top: 8px;
+    font-size: 12px;
+    padding: 3px 8px;
+  }
+
+  .ba-v2__label--before {
+    left: 8px;
+  }
+
+  .ba-v2__label--after {
+    right: 8px;
+  }
+
+  .ba-v2__handle {
+    padding: 16px;
+  }
+
+  .ba-v2__handle-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .ba-v2__testimonial {
+    flex-direction: column;
+    padding: 12px;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .ba-v2__testimonial-author {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ba-v2__testimonial-info {
+    align-items: center;
+  }
+
+  .ba-v2__testimonial-stars {
+    justify-content: center;
+  }
+
+  .ba-v2__testimonial-verified {
+    justify-content: center;
+  }
+
+  .ba-v2__testimonial-quote {
+    text-align: center;
+  }
+}
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Before/After Images V2",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Review Stars"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_review_stars",
+      "label": "Show review stars",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "star_rating",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 5,
+      "label": "Star rating"
+    },
+    {
+      "type": "text",
+      "id": "review_count",
+      "label": "Review count text",
+      "default": "2500+ Reviews"
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What Dog Lovers Are Saying"
+    },
+    {
+      "type": "header",
+      "content": "Before/After Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "before_img",
+      "label": "Before image"
+    },
+    {
+      "type": "text",
+      "id": "before_img_label",
+      "default": "BEFORE",
+      "label": "Before image label"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_img",
+      "label": "After image"
+    },
+    {
+      "type": "text",
+      "id": "after_img_label",
+      "default": "AFTER",
+      "label": "After image label"
+    },
+    {
+      "type": "range",
+      "id": "drag",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "unit": "%",
+      "label": "Initial slider position"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image vertical position",
+      "options": [
+        {
+            "value": "top",
+            "label": "Top"
+        },
+        {
+            "value": "center",
+            "label": "Center"
+        },
+        {
+            "value": "bottom",
+            "label": "Bottom"
+        }
+    ],
+        "default": "center",
+        "info": "Controls which part of the image is visible when cropped"
+    },
+    {
+      "type": "header",
+      "content": "Auto-Slide"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_auto_slide",
+      "label": "Enable automatic sliding",
+      "default": false,
+      "info": "Slider will automatically animate back and forth"
+    },
+    {
+      "type": "range",
+      "id": "auto_slide_duration",
+      "min": 1000,
+      "max": 9000,
+      "step": 500,
+      "default": 3000,
+      "unit": "ms",
+      "label": "Animation duration"
+    },
+    {
+      "type": "header",
+      "content": "Testimonial"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_testimonial",
+      "label": "Show testimonial",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "testimonial_avatar",
+      "label": "Reviewer avatar"
+    },
+    {
+      "type": "range",
+      "id": "testimonial_star_rating",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 5,
+      "label": "Testimonial star rating"
+    },
+    {
+      "type": "text",
+      "id": "testimonial_name",
+      "label": "Reviewer name",
+      "default": "Jacquelyn O."
+    },
+    {
+      "type": "checkbox",
+      "id": "testimonial_verified",
+      "label": "Show verified buyer badge",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "testimonial_quote",
+      "label": "Testimonial quote",
+      "default": "This is a much better design than the wire crates. Those are bulky and dangerous. My pup was getting his legs caught up in the spacing of those. Introduce the impact crate. Easy to use. Secure and no way my pup could harm himself. He goes into the impact crate more willingly too. It feels more den like."
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 64,
+      "unit": "px",
+      "label": "Desktop padding top"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 64,
+      "unit": "px",
+      "label": "Desktop padding bottom"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "default": 32,
+      "unit": "px",
+      "label": "Mobile padding top"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "default": 32,
+      "unit": "px",
+      "label": "Mobile padding bottom"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Before/After Images V2"
+    }
+  ]
+}
+{% endschema %}

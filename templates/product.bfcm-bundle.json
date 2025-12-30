@@ -1,0 +1,252 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "ff03a7f7-70a4-4aa2-8e65-56be8e7dbefc": {
+      "type": "breadcrumbs",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "show_breadcrumbs_product_title": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 16,
+        "section_spacing_bottom": 0
+      }
+    },
+    "main": {
+      "type": "product",
+      "blocks": {
+        "new_title_3PEQgw": {
+          "type": "new-title",
+          "disabled": true,
+          "settings": {
+            "new_heading_size": "h5",
+            "enable_rating": false,
+            "enable_description": false,
+            "brief_description": ""
+          }
+        },
+        "title_nVwJU7": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h5",
+            "enable_reviews_stars": false
+          }
+        },
+        "price_aAnrrf": {
+          "type": "price",
+          "settings": {
+            "price_size": "md",
+            "enable_affirm": false,
+            "show_tax_status": false,
+            "show_sale_amount_badge": true,
+            "highlight_sale_price": true
+          }
+        },
+        "variant_picker_EXgpeQ": {
+          "type": "variant_picker",
+          "disabled": true,
+          "settings": {
+            "enable_fragile_subscribe": false,
+            "option_type": "dropdown-outline",
+            "primary_swatch_option_type": "swatches",
+            "secondary_swatch_option_type": "swatches",
+            "hide_single_value_options": false,
+            "enable_dog_sizing_input": false,
+            "default_input_text": "Find Your Dogs Crate Size:",
+            "option_name": "",
+            "information_drawer_button_pre_label": "",
+            "information_drawer_button_label": "",
+            "enable_sizing_genius_button": false,
+            "disable_sidebar_button": false,
+            "custom_icon_html": "",
+            "text": "",
+            "page": "",
+            "sizing_genius_btn_url": "",
+            "sizing_genius_btn_onClick": "window.dgchat.methods.launchWidget(); return false;",
+            "image_width": 60,
+            "enable_siblings": false,
+            "siblings_label": "Available Colors",
+            "siblings_product_list": [],
+            "siblings_metafield_value": "custom.color_name",
+            "siblings_swatch_type": "variant-images",
+            "siblings_swatch_shape": "round",
+            "siblings_swatch_size": 3,
+            "siblings_swatch_patterns": "Yellow::#FFCA22\nDesert Tan::#D2B48C\nTeal::#80C4CF\nOD Green::#809E44"
+          }
+        },
+        "button_7r7nkq": {
+          "type": "button",
+          "settings": {
+            "text": "Learn More",
+            "url": "https://www.impactdogcrates.com/pages/bfcm-collapsibe",
+            "phone_number_html": "",
+            "btn_style": "solid",
+            "icon": "none",
+            "button_background_color": "#23272a",
+            "button_text_color": "#ffffff"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "disabled": true,
+          "settings": {
+            "show_dynamic_checkout": false,
+            "enable_pickup_availability": false,
+            "enable_fragile": false,
+            "enable_shipping_info": true,
+            "shipping_info_text": "Fast & Free Delivery",
+            "shipping_info_prefix": "Ships Out In",
+            "shipping_info_text_2": "24 Hours",
+            "enable_gift_card": false,
+            "enable_quantity_selector": false,
+            "add_to_cart_btn_style": "solid",
+            "checkout_btn_style": "outline",
+            "enable_shop_pay": false,
+            "enable_affirm_section": false,
+            "enable_new_pricing_section": false,
+            "enable_custom_sale_tag": false,
+            "enable_pdq_promise": false,
+            "custom_sale_tag_background_color": "#f6d6ad",
+            "custom_sale_tag_text_color": "#23272a",
+            "custom_sale_tag_border_color": "#fbac49",
+            "custom_sale_tag_text": "Save $199"
+          }
+        },
+        "flexible_payments_zL7AAt": {
+          "type": "flexible_payments",
+          "disabled": true,
+          "settings": {
+            "title": "Flexible Payment Options",
+            "hsa_fsa_code": "<div id=\"truemed-instructions\" style=\"font-size: 14px;\" icon-height=\"12\" data-public-id=\"tm_qual_xwvrmex8d7\"></div>\n<script src=\"https://static.truemed.com/widgets/product-page-widget.min.js\" defer></script>",
+            "enable_shop_pay": true
+          }
+        },
+        "description_CUVnbN": {
+          "type": "description",
+          "disabled": true,
+          "settings": {
+            "title": "Description",
+            "heading_size": "caption3",
+            "body_size": "body3",
+            "block_style": "static",
+            "icon": "none",
+            "custom_icon_image": "shopify://shop_images/file-sharp-solid.svg"
+          }
+        },
+        "collapsible_row_iTBXQg": {
+          "type": "collapsible_row",
+          "disabled": true,
+          "settings": {
+            "style": "collapsible_row_closed",
+            "title": "Product Description",
+            "heading_size": "caption2",
+            "icon": "none",
+            "custom_icon_image": "shopify://shop_images/file-sharp-solid.svg",
+            "text": "<p>Give your furry friend the royal treatment with the Impact Orthopedic Dog Crate Pad! Crafted with love and Ballistic Nylon, it's tough enough for playful chewers and scratchers. The memory foam core guarantees dreamy naps and happy joints for all dog breeds and sizes. Plus, the removable, machine-washable cover makes cleaning a breeze! Your pup is going to love this comfy addition inside their Impact Dog Crate. Just remember, no bed is indestructible – pups will be pups!</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 60
+          }
+        },
+        "collapsible_row_xERfCb": {
+          "type": "collapsible_row",
+          "disabled": true,
+          "settings": {
+            "style": "collapsible_row_closed",
+            "title": "Shipping",
+            "heading_size": "caption2",
+            "icon": "none",
+            "custom_icon_image": "shopify://shop_images/24-hour-shipping.svg",
+            "text": "<p><strong>Shipping:</strong> Right now our accessories have a 4 week lead time. </p><p><strong>We're Here to Help:</strong> Your satisfaction is our priority. Stay informed every step of the way with updates from our dedicated team. For immediate availability or any inquiries, don't hesitate to reach out via Chat or give us a call.</p><p><strong>Delivery & Tracking:</strong> As soon as your accessory is ready, it will be shipped via FedEx or UPS. Look out for an email with your tracking information, allowing you to follow its journey straight to your home.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 60
+          }
+        },
+        "collapsible_row_nXgHD6": {
+          "type": "collapsible_row",
+          "disabled": true,
+          "settings": {
+            "style": "collapsible_row_closed",
+            "title": "Free Returns & Exchanges",
+            "heading_size": "caption2",
+            "icon": "none",
+            "custom_icon_image": "shopify://shop_images/rotate-sharp-solid.svg",
+            "text": "<p><strong>Return Policy:</strong> You have 30 calendar days to return your unused product from the date of delivery.</p><p>If the return is initiated <em>after</em> the first 10 calendar days of receiving your product, you will be charged a minimum 10% restocking fee. (higher if returned damaged or used)</p><p>All items must be returned in original condition, must include manufacturer packaging, tags and documentation. Returns will be refused if items arrive used or damaged due to improper packaging. Please ensure returns are carefully packaged.</p><p><strong>Exchange Policy: </strong>We allow one free product exchange per order for customers located within the contiguous 48 States. </p><p>Exchange must be claimed within 10 calendar days of receiving the product.</p><p>To be valid for an exchange, the product must be returned in original condition including manufacturer packaging, tags and documentation. Exchanges will be refused if items arrive used or damaged due to improper packaging. Please ensure your product is carefully packaged. <br/><br/><a href=\"/pages/returns\" title=\"Returns & Exchanges\">Learn More</a></p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 60
+          }
+        }
+      },
+      "block_order": [
+        "new_title_3PEQgw",
+        "title_nVwJU7",
+        "price_aAnrrf",
+        "variant_picker_EXgpeQ",
+        "button_7r7nkq",
+        "buy_buttons",
+        "flexible_payments_zL7AAt",
+        "description_CUVnbN",
+        "collapsible_row_iTBXQg",
+        "collapsible_row_xERfCb",
+        "collapsible_row_nXgHD6"
+      ],
+      "settings": {
+        "color_scheme": "primary",
+        "container_size": "large",
+        "layout": "thumbnails-bottom",
+        "desktop_space_between_media": 20,
+        "thumbnails_size": 88,
+        "mobile_layout": "carousel-1-5",
+        "img_ratio": "square",
+        "show_only_selected_variants": true,
+        "enable_image_zoom": true,
+        "enable_video_looping": true,
+        "enable_video_autoplay": true,
+        "scale_video": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 15,
+        "section_spacing_bottom": 48
+      }
+    },
+    "17120824054d0ec7a0": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_kycrFy": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_kycrFy"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "custom_liquid": "",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "ff03a7f7-70a4-4aa2-8e65-56be8e7dbefc",
+    "main",
+    "17120824054d0ec7a0"
+  ]
+}

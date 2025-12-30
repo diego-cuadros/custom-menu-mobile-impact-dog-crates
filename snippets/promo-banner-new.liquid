@@ -1,0 +1,119 @@
+<div class="promo-banner-new__container">
+    <div class="promo-banner-new__wrapper">
+        <div class="promo-banner-new__img">
+            <img src="{{ section.settings.promo_img_new | image_url: width: '175px', height: '145px' }}" alt="{{ section.settings.promo_img_new.alt }}" width="600" height="250" />
+        </div>
+
+        <div class="promo-banner-new__content-container">
+            <div class="promo-banner-new__content-wrapper">    
+                {% if promo_title != blank %}
+                    <div class="promo-banner-new__heading">
+                        {{ promo_title | newline_to_br }}
+                    </div>
+                {% endif %}
+                {% if promo_btn_text_new != blank %}
+                    <div class="promo-banner-new__footer">
+                        <a href="{{ promo_btn_url_new }}" class="btn promo-banner-new__btn btn--solid" id="promo_banner_new_cta">
+                            <span>{{ promo_btn_text_new }}</span>
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+{% style %}
+.slideshow-wrapper {
+    position: relative;
+}
+.promo-banner-new__container {
+    position: absolute;
+    bottom: 45px;
+    right: 45px;
+    width: 350px;
+    color: #fff;
+    font-weight: 500;
+    line-height: normal;
+}
+.promo-banner-new__wrapper {
+    display: flex;
+    flex-direction: row;
+    background-color: rgba(35, 39, 42, 0.50);
+    border-radius: 4px;
+    width: 100%;
+    height: auto;
+    padding: 8px;
+    backdrop-filter: blur(4px);
+}
+.promo-banner-new__img {
+    flex: 0 0 auto;
+    width: 45%;
+    overflow: hidden;
+    border-radius: 2px;
+}
+.promo-banner-new__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.promo-banner-new__content-container {
+    box-sizing: border-box;
+    position: relative;
+    width: 100%;
+    padding: 0 0 0 16px;
+}
+.promo-banner-new__content-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+.promo-banner-new__heading * {
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    text-align: {{ promo_banner_new_text_align }};
+    text-transform: uppercase;
+}
+.promo-banner-new__footer {
+    margin-top: 10px;
+}
+.promo-banner-new__btn {
+    display: inline-block;
+    padding: 12px 20px;
+    font-size: 14px;
+    width: 100%;
+    color: #fff;
+    border: 2px solid #FFF;
+    border-radius: 2px;
+    text-decoration: none;
+    letter-spacing: 1.25px;
+    background-color: #4B7EC5;
+    font-weight: 700;
+    transition: background 0.3s ease;
+}
+.promo-banner-new__btn:hover {
+    background-color: #fff;
+}
+@media (max-width: 991px) {
+    .promo-banner-new__container {
+        position: relative;
+        bottom: 0;
+        right: 0;
+        margin: 0 auto;
+    }
+    .promo-banner-new__wrapper {
+        margin-top: 1.6rem;
+    }
+}
+@media (max-width: 589px) {
+    .promo-banner-new__container {
+        width: calc(100% - 30px);
+    }
+    .promo-banner-new__heading * {
+        font-size: 18px;
+    }
+}
+{% endstyle %}

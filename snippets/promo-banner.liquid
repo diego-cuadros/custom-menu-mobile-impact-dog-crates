@@ -1,0 +1,569 @@
+<div class="promo-banner__container">
+    <div class="promo-banner__wrapper">
+        <div class="promo-banner__content-container">
+            <div class="promo-banner__content-wrapper">
+                {% if enable_promo_ribbon_2 %}
+                <div class="promo-banner__ribbon2-wrapper">
+                    <div class="promo-banner__ribbon2">{{ promo_ribbon_title_2 }}</div>
+                </div>
+                {% elsif enable_promo_ribbon %}
+                    <span class="promo-banner__ribbon">{{ promo_ribbon_title }}</span>
+                {% endif %}
+                {% if countdown_timer_enabled %}
+                    {%- if countdown_text != blank -%}
+                        <div class="promo-banner__countdown-text-container">
+                            <span class="promo-banner__countdown-text"
+                                data-text="{{ countdown_text | strip_html | handle }}">
+                                {{ countdown_text | newline_to_br }}
+                            </span>
+                        </div>
+                    {% endif %}
+                    <div class="promo-banner-countdown__section" {{ section.shopify_attributes }}>
+                        <universal-countdown-timer 
+                            data-year="{{ section.settings.year }}"
+                            data-month="{{ section.settings.month }}" 
+                            data-day="{{ section.settings.day }}"
+                            data-hour="{{ section.settings.hour }}" 
+                            data-minute="{{ section.settings.minute }}"
+                            data-hide-timer="{{ section.settings.hide_timer }}"
+                            data-complete-message="{{ section.settings.hide_timer_message }}">
+
+                            <!-- Countdown Display -->
+                            <div class="promo-banner-countdown__display promo-banner-countdown__display--visible" data-time-display>
+                                <!-- Days Block -->
+                                <div class="promo-banner-countdown__display-block">
+                                    <h2 date-days-placeholder>12</h2>
+                                    <span>Days</span>
+                                </div>
+                                <!-- Hours Block -->
+                                <div class="promo-banner-countdown__display-block">
+                                    <h2 date-hours-placeholder>12</h2>
+                                    <span>Hours</span>
+                                </div>
+                                <!-- Minutes Block -->
+                                <div class="promo-banner-countdown__display-block">
+                                    <h2 date-minutes-placeholder>12</h2>
+                                    <span>Min</span>
+                                </div>
+                                <!-- Seconds Block -->
+                                <div class="promo-banner-countdown__display-block">
+                                    <h2 date-seconds-placeholder>12</h2>
+                                    <span>Sec</span>
+                                </div>
+                            </div>
+
+                            <!-- Timer Complete Message -->
+                            <div class="promo-banner-countdown__timer-message" data-message-placeholder style="display: none;">
+                                {{ section.settings.hide_timer_message }}
+                            </div>
+                        </universal-countdown-timer>
+                    </div>
+                {% else %}
+                    <div class="promo-banner__heading">
+                        <h2>
+                            <strong><span>{{ promo_sale_prefix }}</span> {{ promo_sale_offer }}</strong> {{ promo_sale_subject }}
+                        </h2>
+                    </div>
+                {% endif %}
+                {% if promo_btn_text != blank %}
+                    <div class="promo-banner__footer">
+                        <a href="{{ promo_btn_url }}" class="btn promo-banner__btn btn--solid {% if enable_button_snow_effect %}promo-banner__btn--snow{% endif %}" id="promo_banner_cta">
+                            <span>{{ promo_btn_text }}</span>
+                            {% if enable_button_snow_effect %}
+                            {% render 'promo-btn-snow-svgs' %}
+                            {% endif %}
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        <div class="promo-banner__img">
+            <img 
+                src="{{ section.settings.promo_img | image_url: width: 64, format: 'webp', quality: 50 }}"
+                srcset="{{ section.settings.promo_img | image_url: width: 200, format: 'webp', quality: 85 }} 200w,
+                        {{ section.settings.promo_img | image_url: width: 300, format: 'webp', quality: 85 }} 300w,
+                        {{ section.settings.promo_img | image_url: width: 400, format: 'webp', quality: 85 }} 400w,
+                        {{ section.settings.promo_img | image_url: width: 600, format: 'webp', quality: 85 }} 600w,
+                        {{ section.settings.promo_img | image_url: width: 800, format: 'webp', quality: 85 }} 800w"
+                sizes="(max-width: 767px) 100vw, 50vw"
+                alt="{{ section.settings.promo_img.alt | escape }}"
+                loading="lazy"
+                fetchpriority="auto"
+                width="{{ section.settings.promo_img.width }}"
+                height="{{ section.settings.promo_img.height }}"
+                class="lazyload"
+            />
+        </div>
+    </div>
+</div>
+
+{% style %}
+.promo-banner__container {
+    margin: 0 auto;
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 400px;
+    color: #fff;
+    font-weight: 500;
+    line-height: normal;
+    text-wrap: pretty;
+}
+.promo-banner__wrapper {
+    display: flex;
+    flex-direction: column;
+    padding-top: 15px;
+}
+{% if enable_promo_ribbon %}
+    .promo-banner__wrapper {
+        padding-top: 20px !important;
+    }
+{% endif %}
+.promo-banner__img {
+    height: 135px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 0 0 8px 8px;
+    background-color: {{ promo_background_color }};
+}
+.promo-banner__img img {
+    object-position: {{ section.settings.promo_img_position }};
+    object-fit: cover;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+}
+.promo-banner__content-container {
+    box-sizing: border-box;
+    position: relative;
+    background-size: cover;
+    background-position: top right;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px 8px 0 0;
+    /* padding: 20px 20px 8px; */
+    padding: 25px 20px 15px;
+    background-color: {{ promo_background_color }};
+    background-image: url('{{ promo_background_img }}');
+    /* background-image: url(https://images.litter-robot.com/media/wysiwyg/Litter-Robot/hero/holiday-2024/background.jpg); */
+}
+/* .promo-banner__content-wrapper {
+    width: 100%;
+} */
+.promo-banner__content-container p {
+    margin: 0;
+}
+.promo-banner__ribbon {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateY(-50%) translateX(-50%);
+    font-weight: bold;
+    font-size: 13px;
+    padding: 7px 2px;
+    margin-left: 6px;
+    white-space: nowrap;
+    background-color: {{ promo_ribbon_color }};
+    color: {{ promo_ribbon_text_color }};
+}
+.promo-banner__ribbon:before,
+.promo-banner__ribbon:after {
+    content: '';
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background-color: inherit;
+}
+.promo-banner__ribbon:before {
+    width: 42px;
+    right: 99%;
+    clip-path: polygon(30% 0%, 100% 0, 100% 100%, 30% 100%, 0% 75%, 0% 25%);
+    background-repeat: no-repeat;
+    background-position: 0 50%;
+    background-size: 100%;
+    background-image: url('{{ promo_ribbon_icon }}');
+}
+.promo-banner__ribbon:after {
+    width: 30px;
+    left: 99%;
+    clip-path: polygon(0% 0%, 100% 0%, 40% 50%, 100% 100%, 0% 100%);
+}
+.promo-banner__heading {
+    font-weight: 700;
+    font-size: 15px;
+}
+.promo-banner__heading h2 {
+    margin: 0;
+    line-height: normal;
+    font-weight: 500;
+    font-size: {{ promo_sale_subject_text_size_mobile }};
+    text-align: {{ promo_text_align }};
+    color: {{ promo_text_color }};
+}
+.promo-banner__heading strong {
+    display: block;
+    position: relative;
+    line-height: 1;
+    margin-bottom: -4px;
+    font-size: {{ promo_sale_offer_text_size_mobile }};
+    color: {{ promo_sale_text_color }};
+}
+.promo-banner__heading strong span {
+    display: block;
+    position: absolute;
+    font-weight: 500;
+    font-size: {{ promo_sale_prefix_text_size_mobile }};
+    color: {{ promo_sale_text_color }};
+    left: {{ promo_sale_prefix_position_left_mobile }};
+    top: {{ promo_sale_prefix_position_top_mobile }};
+}
+.promo-banner__footer {
+    display: flex;
+    align-items: center;
+    margin-top: 5px;
+    font-size: 13px;
+}
+.promo-banner__footer .promo-banner__btn {
+    white-space: nowrap;
+    margin: 0;
+    padding: 5px 15px;
+    font-size: 14px;
+    width: 100%;
+    /* border-radius: var(--gsc-base-radii); */
+    border-radius: 8px;
+    color: {{ promo_button_text_color }};
+    background-color: {{ promo_button_color }};
+    border: 2px solid {{ promo_button_border_color }};
+}
+.promo-banner__footer .promo-banner__btn:hover,
+.promo-banner__footer .promo-banner__btn:active,
+.promo-banner__footer .promo-banner__btn:focus {
+    color: {{ promo_button_hover_text_color }};
+    background-color: {{ promo_button_hover_color }};
+    border: 2px solid {{ promo_button_hover_border_color }};
+}
+.promo-banner__ribbon2-wrapper {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10; /* Ensures it's above other positioned content */
+}
+.promo-banner__ribbon2 {
+  position: relative;
+  padding: 4px 24px;
+  background-color: {{ section.settings.promo_ribbon_color_2 }}; /* old color: #9A383D; */
+  color: {{ section.settings.promo_ribbon_text_color_2 }}; /* old color: #F4D1A7; */
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  width: auto;
+  min-width: 200px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.promo-banner__ribbon2::before,
+.promo-banner__ribbon2::after {
+  content: '';
+  position: absolute;
+  width: 28px;
+  height: 20px;
+  background-color: {{ section.settings.promo_ribbon_color_2 | color_darken: 10 }}; /* old color: #7A3038; */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 25% 50%);
+  top: 3.5px;
+  z-index: -1;
+}
+.promo-banner__ribbon2::before {
+  left: -21px;
+}
+.promo-banner__ribbon2::after {
+  right: -21px;
+  transform: scaleX(-1);
+}
+
+/* Snow Effect Styles */
+.promo-banner__btn--snow {
+    position: relative;
+    overflow: visible;
+}
+.promo-btn-snow {
+    position: absolute;
+    pointer-events: none;
+}
+.promo-btn-snow--left {
+    left: -7%;
+    top: -65%;
+    display: block;
+}
+.promo-btn-snow--right {
+    right: -4%;
+    top: -35%;
+    display: block;
+}
+
+
+@media (min-width: 768px) {
+    .promo-banner__container {
+        max-width: 1170px;
+        border-radius: 16px;
+    }
+    .w-pb-desktop {
+        display: block;
+    }
+    .w-pb-mobile {
+        display: none;
+    }
+    .promo-banner__wrapper {
+        flex-direction: row-reverse;
+        min-height: 235px;
+    }
+    .promo-banner__img {
+        height: auto;
+        width: 50%;
+        border-radius: 16px 0 0 16px;
+    }
+    .promo-banner__content-container {
+        width: 50%;
+        border-radius: 0 16px 16px 0;
+        padding: 40px 35px 30px;
+    }
+    .promo-banner__heading {
+        font-size: 22px;
+    }
+    .promo-banner__ribbon2-wrapper {
+        top: -14px;
+    }
+    .promo-banner__ribbon2 {
+        font-size: 16px;
+    }
+    .promo-banner__ribbon2::before,
+    .promo-banner__ribbon2::after {
+        width: 32px;
+        height: 23px;
+        top: 3px;
+    }
+
+    .promo-btn-snow--left {
+        left: -6.5%;
+        top: -65%;
+    }
+    .promo-btn-snow--right {
+        right: -4%;
+    }
+}
+@media (min-width: 992px) {
+    .promo-banner__container {
+        margin-bottom: 32px;
+        margin-top: {{ promo_banner_position }};
+        /* max-width: 985px; */
+    }
+    .promo-banner__wrapper {
+        padding-top: 0 !important;
+        margin: 0 10px;
+    }
+    .promo-banner__ribbon {
+        font-size: 20px;
+        padding: 10px 2px;
+        margin-left: 16px;
+    }
+    .promo-banner__ribbon:before {
+        width: 65px;
+    }
+    .promo-banner__ribbon:after {
+        width: 32px;
+    }
+    .promo-banner__heading h2 {
+        font-size: {{ promo_sale_subject_text_size }};
+    }
+    .promo-banner__heading strong {
+        font-size: {{ promo_sale_offer_text_size }};
+    }
+    .promo-banner__heading strong span {
+        font-size: {{ promo_sale_prefix_text_size }};
+        left: {{ promo_sale_prefix_position_left }};
+        top: {{ promo_sale_prefix_position_top }};
+    }
+    .promo-banner__footer {
+        margin-top: 6px;
+    }
+    .promo-banner__footer .promo-banner__btn {
+        padding: 7px 26px !important;
+        font-size: 18px;
+    }
+    .promo-banner__ribbon2-wrapper {
+        top: -15px
+    }
+    .promo-banner__ribbon2 {
+        font-size: 18px;
+    }
+    .promo-banner__ribbon2::before,
+    .promo-banner__ribbon2::after {
+        width: 37px;
+        top: 3.5px;
+    }
+
+    .promo-btn-snow--left {
+        left: -5%;
+    }
+    .promo-btn-snow--right {
+        right: -2.5%;
+        top: -40%;
+    }
+}
+
+/* Countdown Styling */
+.promo-banner__countdown-text-container {
+    text-align: center;
+}
+
+.promo-banner__countdown-text {
+    font-size: {{ countdown_title_text_size }}px;
+    font-weight: {{ countdown_title_font_weight }};
+    color: {{ promo_sale_text_color }};
+    line-height: 1;
+}
+
+.promo-banner-countdown__section {}
+
+.promo-banner-countdown__display {
+    display: flex;
+    flex-direction: row;
+    justify-content: {{ countdown_alignment }};
+    text-align: center;
+    align-items: center;
+    padding: 5px 0;
+}
+
+.promo-banner-countdown__display--visible {}
+
+.promo-banner-countdown__display-block {
+    padding: 0 10px;
+    text-align: center;
+    min-width: 50px; /* Ensures the block is wide enough to fit two digits */
+    display: flex;
+    flex-direction: column;
+}
+
+.promo-banner-countdown__display-block span {
+    font-size: 12px;
+    color: {{ countdown_text_color }};
+}
+
+.promo-banner-countdown__display-block h2[date-days-placeholder], 
+.promo-banner-countdown__display-block h2[date-hours-placeholder],
+.promo-banner-countdown__display-block h2[date-minutes-placeholder], 
+.promo-banner-countdown__display-block h2[date-seconds-placeholder] {
+    font-size: {{ countdown_text_size }}px;
+    margin: 0;
+    color: {{ countdown_numbers_color }};
+    width: 2ch;
+    display: inline-block;
+    line-height: 1;
+}
+
+.promo-banner-countdown__timer-message {
+    text-align: center;
+}
+
+/* Tablet View */
+@media (max-width: 991px) {
+    .promo-banner__countdown-text {
+        font-size: {{ mobile_countdown_title_text_size }}px;
+    }
+
+    .promo-banner-countdown__display-block h2[date-days-placeholder], 
+    .promo-banner-countdown__display-block h2[date-hours-placeholder],
+    .promo-banner-countdown__display-block h2[date-minutes-placeholder], 
+    .promo-banner-countdown__display-block h2[date-seconds-placeholder] {
+        font-size: {{ mobile_countdown_text_size }}px;
+        width: 2ch; /* Ensures consistent size in mobile */
+    }
+}
+
+/* Mobile View */
+@media (max-width: 767px) {
+    .promo-banner__countdown-text-container {
+        text-align: center;
+    }
+}
+
+@media (min-width: 767px) and (max-width: 991px) {
+    .promo-banner__container {
+        padding: 0 15px;
+    }
+}
+
+@media (max-width: 429px) {
+    .promo-banner__container {
+        padding: 0 15px;
+    }
+}
+{% endstyle %}
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const countdownTimers = document.querySelectorAll('universal-countdown-timer');
+
+        countdownTimers.forEach(timer => {
+            const year = timer.dataset.year;
+            const month = timer.dataset.month;
+            const day = timer.dataset.day;
+            const hour = timer.dataset.hour;
+            const minute = timer.dataset.minute;
+            const hideTimer = timer.dataset.hideTimer === 'true';
+            const completeMessage = timer.dataset.completeMessage;
+
+            const endDate = new Date(year, month - 1, day, hour, minute);
+
+            const timerDisplay = timer.querySelector('[data-time-display]');
+            const timerMessage = timer.querySelector('[data-message-placeholder]');
+
+            // Ensure the message element is hidden initially
+            if (timerMessage) {
+                timerMessage.style.display = 'none';
+            }
+
+            function updateTimer() {
+                const now = new Date();
+                const timeDifference = endDate - now;
+
+                if (timeDifference <= 0) {
+
+                    // Hide the countdown display
+                    if (timerDisplay) {
+                        timerDisplay.style.display = 'none';
+                    }
+
+                    // Show the timer message
+                    if (timerMessage) {
+                        timerMessage.textContent = completeMessage;
+                        timerMessage.style.display = 'block';
+                    }
+
+                    return;
+                }
+
+                // Calculate time units
+                const days = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timeDifference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeDifference % (1000 * 60)) / 1000);
+
+                // Update the countdown placeholders
+                if (timerDisplay) {
+                    timer.querySelector('[date-days-placeholder]').textContent = days;
+                    timer.querySelector('[date-hours-placeholder]').textContent = hours;
+                    timer.querySelector('[date-minutes-placeholder]').textContent = minutes;
+                    timer.querySelector('[date-seconds-placeholder]').textContent = seconds;
+                }
+            }
+
+            setInterval(updateTimer, 1000);
+            updateTimer();
+        });
+    });
+</script>

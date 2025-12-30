@@ -1,0 +1,296 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "image_banner_KT3Uez": {
+      "type": "image-banner",
+      "settings": {
+        "color_scheme": "custom-1",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_ratio": 0.4,
+        "mobile_ratio": 1.6,
+        "desktop_img": "shopify://shop_images/Police-K9.jpg",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "caption": "",
+        "pre_header_text_size": 24,
+        "mobile_pre_header_text_size": 16,
+        "letter_spacing": 0,
+        "sale_tag": "",
+        "sale_tag_align": "center",
+        "mobile_sale_tag_align": "mobile-center",
+        "stars_html": "",
+        "title": "<p>K9 Vehicle Equipment</p>",
+        "title_html": "",
+        "heading_size": "h2",
+        "enable_manual_mobile_header_size": false,
+        "mobile_heading_size": 28,
+        "text": "",
+        "letter_spacing_body": 0,
+        "body_size": "body3",
+        "desktop_content_position": "align-items:center;justify-content:center;",
+        "desktop_content_align": "center",
+        "content_max_width": 528,
+        "content_spacing": 116,
+        "mobile_content_position": "align-items:center;justify-content:center;",
+        "enable_mobile_header_separate": false,
+        "mobile_content_align": "center",
+        "desktop_content_background": "none",
+        "mobile_content_background": "none",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_style": "solid",
+        "add_side_paddings": false,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "enable_icon_section": false,
+        "background_color": "#23272A",
+        "text_color": "#FFFFFF",
+        "icon_color": "#FFFFFF",
+        "custom_icon_1": "",
+        "title_1": "",
+        "custom_icon_2": "",
+        "title_2": "",
+        "custom_icon_3": "",
+        "title_3": "",
+        "custom_icon_4": "",
+        "title_4": "",
+        "enable_promo_banner": false,
+        "promo_banner_position": "-121px",
+        "promo_background_color": "#a30e1f",
+        "promo_sale_text_color": "#fcfcff",
+        "promo_text_color": "#e6d394",
+        "promo_background_img": "",
+        "enable_promo_ribbon": true,
+        "promo_ribbon_color": "#0ea392",
+        "promo_ribbon_text_color": "#fcfcff",
+        "promo_ribbon_icon": "",
+        "promo_ribbon_title": "Black Friday Sale",
+        "promo_sale_prefix": "up to",
+        "promo_sale_offer": "30% off",
+        "promo_sale_subject": "All Crates",
+        "promo_sale_prefix_position_left": "168px",
+        "promo_sale_prefix_position_left_mobile": "114px",
+        "promo_sale_prefix_position_top": "-4px",
+        "promo_sale_prefix_position_top_mobile": "-2px",
+        "promo_text_align": "left",
+        "promo_sale_prefix_text_size": "27px",
+        "promo_sale_prefix_text_size_mobile": "18px",
+        "promo_sale_offer_text_size": "80px",
+        "promo_sale_offer_text_size_mobile": "54px",
+        "promo_sale_subject_text_size": "33px",
+        "promo_sale_subject_text_size_mobile": "21px",
+        "promo_btn_text": "Shop Now",
+        "promo_btn_url": "",
+        "promo_button_color": "#fcfcff",
+        "promo_button_text_color": "#a30e1f",
+        "promo_button_border_color": "#ead283",
+        "promo_button_hover_color": "#ead283",
+        "promo_button_hover_text_color": "#23272a",
+        "promo_button_hover_border_color": "#ead283",
+        "countdown_text_color": "#fcfcff",
+        "countdown_numbers_color": "#e6d394",
+        "countdown_timer_enabled": false,
+        "countdown_text": "<p>Free Shipping & Returns!</p>",
+        "countdown_alignment": "center",
+        "countdown_title_text_size": 45,
+        "mobile_countdown_title_text_size": 26,
+        "countdown_title_font_weight": "700",
+        "countdown_text_size": 36,
+        "mobile_countdown_text_size": 32,
+        "year": "2024",
+        "month": "01",
+        "day": "1",
+        "hour": "12",
+        "minute": "00",
+        "hide_timer": false,
+        "hide_timer_message": "Sale has ended, thank you!",
+        "enable_promo_banner_new": false,
+        "promo_title": "<h4>30% OFF</h4>",
+        "promo_banner_new_text_align": "left",
+        "promo_btn_text_new": "Shop Now",
+        "promo_btn_url_new": ""
+      }
+    },
+    "images_with_text_DchErL": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_wMNRxe": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Police_shutterstock_451072666.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_wMNRxe"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": false,
+        "blob_enabled": false,
+        "blob_shape": "blob_1_blue",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Why Choose Our K9 Vehicle Equipment?",
+        "heading_size": "h2",
+        "body": "<p>We understand the critical role K9 units play in law enforcement. Our specialized equipment is designed to ensure your canine partner's safety, comfort, and efficiency in every mission. Trusted by agencies nationwide, we provide reliable solutions built to withstand the demands of duty.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 800,
+        "first_button_text": "Explore Crates",
+        "first_button_link": "shopify://products/collapsible-dog-crate",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "video_banner_kNbeeR": {
+      "type": "video-banner",
+      "settings": {
+        "color_scheme": "white",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_ratio": 0.4,
+        "mobile_ratio": 1.6,
+        "youtube_or_vimeo_video": "https://youtu.be/GaZHLjRRKVo?feature=shared",
+        "video_alt_text": "",
+        "enable_autoplay": true,
+        "enable_controls": true,
+        "enable_looping": false,
+        "mute_video": true,
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "subheading": "",
+        "heading": "",
+        "heading_size": "h2",
+        "text": "",
+        "body_size": "body3",
+        "desktop_content_position": "center",
+        "desktop_content_align": "center",
+        "content_width": 528,
+        "content_spacing": 116,
+        "mobile_content_position": "center",
+        "mobile_content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
+      }
+    },
+    "instagram_DN4fKQ": {
+      "type": "instagram",
+      "blocks": {
+        "post_AbgX6b": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/police-officer-compressed.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_LRGHgW": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/policek9-k1k9.png",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_xaWn4f": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/german-od-green-desktop.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_ERfQLV": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/belgian_malinois_dog_in_gray_collapsible_impact_crate_stacked_large_cc23fb73-cd9e-4340-8e51-c59ce91263ac.webp",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_DVLYnq": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Copy_of_A7407558-Enhanced-NR.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "post_AbgX6b",
+        "post_LRGHgW",
+        "post_xaWn4f",
+        "post_ERfQLV",
+        "post_DVLYnq"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "desktop_layout": "grid",
+        "mobile_layout": "carousel",
+        "title": "",
+        "heading_size": "h5",
+        "text": "",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "img_ratio": 1,
+        "desktop_columns": 5,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "show_arrows_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "page",
+    "image_banner_KT3Uez",
+    "images_with_text_DchErL",
+    "video_banner_kNbeeR",
+    "instagram_DN4fKQ"
+  ]
+}

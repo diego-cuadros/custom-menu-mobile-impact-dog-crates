@@ -1,0 +1,653 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "products": {
+      "type": "products",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "full-screen",
+        "enable_sorting": true,
+        "show_product_count": true,
+        "show_column_count_switcher": true,
+        "enable_filtering": true,
+        "filters_position": "left",
+        "filter_style": "closed-embed",
+        "categories_style": "static",
+        "option_style": "checkbox-solid",
+        "show_color_swatches": true,
+        "show_divider": true,
+        "enable_uppercase_title": true,
+        "img_ratio": "default",
+        "product_card_align": "center",
+        "product_per_page": 12,
+        "desktop_columns": "3",
+        "desktop_space_between_cards": 12,
+        "mobile_columns": "1",
+        "mobile_space_between_cards": 8,
+        "pagination_type": "load-button-pagination",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "image_banner_LVfdBw": {
+      "type": "image-banner",
+      "settings": {
+        "color_scheme": "custom-1",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_ratio": 0.3,
+        "mobile_ratio": 1,
+        "desktop_img": "shopify://shop_images/german-od-green-desktop.jpg",
+        "mobile_img": "shopify://shop_images/german-od-green-mobile.jpg",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "caption": "",
+        "pre_header_text_size": 24,
+        "mobile_pre_header_text_size": 16,
+        "letter_spacing": 0,
+        "sale_tag": "",
+        "sale_tag_align": "center",
+        "mobile_sale_tag_align": "mobile-center",
+        "stars_html": "",
+        "title": "<p>Dog Crates</p>",
+        "title_html": "",
+        "heading_size": "display3",
+        "enable_manual_mobile_header_size": false,
+        "mobile_heading_size": 28,
+        "text": "",
+        "letter_spacing_body": 0,
+        "body_size": "body3",
+        "desktop_content_position": "align-items:center;justify-content:center;",
+        "desktop_content_align": "center",
+        "content_max_width": 1304,
+        "content_spacing": 116,
+        "mobile_content_position": "align-items:center;justify-content:center;",
+        "enable_mobile_header_separate": false,
+        "mobile_content_align": "center",
+        "desktop_content_background": "none",
+        "mobile_content_background": "none",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_onClick": "window.dgchat.methods.launchWidget(); return false;",
+        "extra_btn_style": "solid",
+        "add_side_paddings": false,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "enable_icon_section": true,
+        "background_color": "#23272a",
+        "text_color": "#ffffff",
+        "icon_color": "#ffffff",
+        "custom_icon_1": "<i class=\"fa-kit fa-lifetime-guarantee-fill1-wght400-grad200-opsz24 fa-fw\"></i>",
+        "title_1": "Lifetime Warranty",
+        "custom_icon_2": "<i class=\"fa-kit fa-star-fill1-wght400-grad200-opsz24\"></i>",
+        "title_2": "7K+ 5-star Reviews",
+        "custom_icon_3": "<i class=\"fa-kit fa-escape-proof-fill1-wght400-grad200-opsz24\"></i>",
+        "title_3": "Escape Proof",
+        "custom_icon_4": "<i class=\"fa-kit fa-calendar-today\"></i>",
+        "title_4": "30 Day Risk-Free Trial",
+        "enable_promo_banner": false,
+        "promo_banner_position": "-121px",
+        "promo_background_color": "#a30e1f",
+        "promo_sale_text_color": "#fcfcff",
+        "promo_text_color": "#e6d394",
+        "promo_background_img": "",
+        "enable_promo_ribbon": true,
+        "promo_ribbon_color": "#0ea392",
+        "promo_ribbon_text_color": "#fcfcff",
+        "promo_ribbon_icon": "",
+        "promo_ribbon_title": "Black Friday Sale",
+        "promo_sale_prefix": "up to",
+        "promo_sale_offer": "30% off",
+        "promo_sale_subject": "All Crates",
+        "promo_sale_prefix_position_left": "168px",
+        "promo_sale_prefix_position_left_mobile": "114px",
+        "promo_sale_prefix_position_top": "-4px",
+        "promo_sale_prefix_position_top_mobile": "-2px",
+        "promo_text_align": "left",
+        "promo_sale_prefix_text_size": "27px",
+        "promo_sale_prefix_text_size_mobile": "18px",
+        "promo_sale_offer_text_size": "80px",
+        "promo_sale_offer_text_size_mobile": "54px",
+        "promo_sale_subject_text_size": "33px",
+        "promo_sale_subject_text_size_mobile": "21px",
+        "promo_btn_text": "Shop Now",
+        "promo_btn_url": "",
+        "promo_button_color": "#fcfcff",
+        "promo_button_text_color": "#a30e1f",
+        "promo_button_border_color": "#ead283",
+        "promo_button_hover_color": "#ead283",
+        "promo_button_hover_text_color": "#23272a",
+        "promo_button_hover_border_color": "#ead283",
+        "countdown_text_color": "#fcfcff",
+        "countdown_numbers_color": "#e6d394",
+        "countdown_timer_enabled": false,
+        "countdown_text": "<p>Free Shipping & Returns!</p>",
+        "countdown_alignment": "center",
+        "countdown_title_text_size": 45,
+        "mobile_countdown_title_text_size": 26,
+        "countdown_title_font_weight": "700",
+        "countdown_text_size": 36,
+        "mobile_countdown_text_size": 32,
+        "year": "2024",
+        "month": "01",
+        "day": "1",
+        "hour": "12",
+        "minute": "00",
+        "hide_timer": false,
+        "hide_timer_message": "Sale has ended, thank you!",
+        "enable_promo_banner_new": false,
+        "promo_title": "<h4>30% OFF</h4>",
+        "promo_banner_new_text_align": "left",
+        "promo_btn_text_new": "Shop Now",
+        "promo_btn_url_new": ""
+      }
+    },
+    "countdown_banner_4nYtV9": {
+      "type": "countdown-banner",
+      "blocks": {
+        "heading_t8Lzdz": {
+          "type": "heading",
+          "settings": {
+            "heading": "Cyber Monday Sale Extended",
+            "heading_size": "display3"
+          }
+        },
+        "text_GRGpXy": {
+          "type": "text",
+          "settings": {
+            "body": "Up to 30% Off sitewide!",
+            "body_size": "body1"
+          }
+        },
+        "countdown_ardwBU": {
+          "type": "countdown",
+          "settings": {
+            "color_scheme": "custom-1",
+            "background_type": "separate",
+            "background_style": "transparent",
+            "enable_separators": true,
+            "captitalize_unit_labels": true,
+            "timer_desktop_width": 75,
+            "mode": "fixed",
+            "year": "2024",
+            "month": "december",
+            "day": "5",
+            "hour": "23",
+            "minute": "59",
+            "hide_on_complete": true,
+            "evergreen_unit": "day",
+            "evergreen_value": 1,
+            "evergreen_on_complete": "restart"
+          }
+        }
+      },
+      "block_order": [
+        "heading_t8Lzdz",
+        "text_GRGpXy",
+        "countdown_ardwBU"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "custom-1",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_ratio": 0.2,
+        "mobile_ratio": 1,
+        "desktop_img": "shopify://shop_images/A7407191.jpg",
+        "mobile_img": "shopify://shop_images/A7407184.jpg",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "desktop_content_position": "align-items:center;justify-content:center;",
+        "desktop_content_align": "center",
+        "content_max_width": 1000,
+        "content_spacing": 116,
+        "mobile_content_position": "align-items:center;justify-content:center;",
+        "mobile_content_align": "center",
+        "desktop_content_background": "none",
+        "mobile_content_background": "none",
+        "add_side_paddings": true,
+        "section_spacing_top": 20,
+        "section_spacing_bottom": 20,
+        "enable_promo_banner": false,
+        "promo_banner_position": "-121px",
+        "promo_background_color": "#a30e1f",
+        "promo_sale_text_color": "#fcfcff",
+        "promo_text_color": "#e6d394",
+        "promo_background_img": "",
+        "enable_promo_ribbon": true,
+        "promo_ribbon_color": "#0ea392",
+        "promo_ribbon_text_color": "#fcfcff",
+        "promo_ribbon_icon": "",
+        "promo_ribbon_title": "Black Friday Sale",
+        "promo_sale_prefix": "up to",
+        "promo_sale_offer": "30% off",
+        "promo_sale_subject": "All Crates",
+        "promo_sale_prefix_position_left": "168px",
+        "promo_sale_prefix_position_left_mobile": "114px",
+        "promo_sale_prefix_position_top": "-4px",
+        "promo_sale_prefix_position_top_mobile": "-2px",
+        "promo_text_align": "left",
+        "promo_sale_prefix_text_size": "27px",
+        "promo_sale_prefix_text_size_mobile": "18px",
+        "promo_sale_offer_text_size": "80px",
+        "promo_sale_offer_text_size_mobile": "54px",
+        "promo_sale_subject_text_size": "33px",
+        "promo_sale_subject_text_size_mobile": "21px",
+        "promo_btn_text": "Shop Now",
+        "promo_btn_url": "",
+        "promo_button_color": "#fcfcff",
+        "promo_button_text_color": "#a30e1f",
+        "promo_button_border_color": "#ead283",
+        "promo_button_hover_color": "#ead283",
+        "promo_button_hover_text_color": "#23272a",
+        "promo_button_hover_border_color": "#ead283",
+        "countdown_text_color": "#fcfcff",
+        "countdown_numbers_color": "#e6d394",
+        "countdown_timer_enabled": false,
+        "countdown_text": "<p>Free Shipping & Returns!</p>",
+        "countdown_alignment": "center",
+        "countdown_title_text_size": 45,
+        "mobile_countdown_title_text_size": 26,
+        "countdown_title_font_weight": "700",
+        "countdown_text_size": 36,
+        "mobile_countdown_text_size": 32,
+        "year": "2024",
+        "month": "01",
+        "day": "1",
+        "hour": "12",
+        "minute": "00",
+        "hide_timer": false,
+        "hide_timer_message": "Sale has ended, thank you!"
+      }
+    },
+    "icon_section_NPbaPP": {
+      "type": "icon-section",
+      "blocks": {
+        "logo_image_YxpaGe": {
+          "type": "logo_image",
+          "settings": {
+            "custom_icon": "<i class=\"fa-kit fa-lifetime-guarantee-fill1-wght400-grad200-opsz24 fa-fw\"></i>",
+            "title": "Peace of Mind"
+          }
+        },
+        "logo_image_KJDM7i": {
+          "type": "logo_image",
+          "settings": {
+            "custom_icon": "<i class=\"fa-kit fa-built-to-last-fill1-wght400-grad200-opsz24\"></i>",
+            "title": "Built to Last"
+          }
+        },
+        "logo_image_AdirW7": {
+          "type": "logo_image",
+          "settings": {
+            "custom_icon": "<i class=\"fa-solid fa-house-heart fa-fw\"></i>",
+            "title": "Easy Living"
+          }
+        },
+        "logo_image_CNyLmY": {
+          "type": "logo_image",
+          "settings": {
+            "custom_icon": "<i class=\"fa-kit fa-love-fill1-wght400-grad200-opsz24\"></i>",
+            "title": "Relieve Stress"
+          }
+        }
+      },
+      "block_order": [
+        "logo_image_YxpaGe",
+        "logo_image_KJDM7i",
+        "logo_image_AdirW7",
+        "logo_image_CNyLmY"
+      ],
+      "disabled": true,
+      "settings": {
+        "background_color": "",
+        "text_color": "#23272a",
+        "icon_color": "#23272a",
+        "space_around": false,
+        "enable_max_width": false,
+        "title": ""
+      }
+    },
+    "product_comparison_new_3gB3f6": {
+      "type": "product-comparison-new",
+      "blocks": {
+        "product_g3HcWh": {
+          "type": "product",
+          "settings": {
+            "main_product": "collapsible-dog-crate",
+            "image": "shopify://shop_images/collapsible-prod-compare.png",
+            "video": "shopify://files/videos/COLL.mp4",
+            "sale_text": "25% Off",
+            "product_link": "shopify://pages/collapsible-crate-1",
+            "product_title": "Collapsible",
+            "product_desc": "Best For Travel",
+            "product_security": "Security",
+            "security_score": 4,
+            "product_mobility": "Mobility",
+            "mobility_score": 5,
+            "product_trait_3_greyed_out": true,
+            "product_trait_3": "Escape Proof",
+            "product_trait_3_answer": "",
+            "product_trait_4_greyed_out": false,
+            "product_trait_4": "Airline Compliant",
+            "product_trait_4_answer": "*With Rear Airline Rail",
+            "product_trait_5_greyed_out": true,
+            "product_trait_5": "Lifetime Dog Damage Guarantee",
+            "product_trait_5_answer": "",
+            "product_trait_6_greyed_out": false,
+            "product_trait_6": "60 Second Setup",
+            "product_trait_6_answer": "",
+            "product_trait_7_greyed_out": false,
+            "product_trait_7": "No Tools Required",
+            "product_trait_7_answer": "",
+            "product_trait_8_greyed_out": false,
+            "product_trait_8": "",
+            "product_trait_8_answer": "",
+            "product_trait_9_greyed_out": false,
+            "product_trait_9": "",
+            "product_trait_9_answer": "",
+            "product_trait_10_greyed_out": false,
+            "product_trait_10": "Crate Weight (lbs)",
+            "product_trait_10_answer": "28.5 - 70",
+            "product_trait_11_greyed_out": false,
+            "product_trait_11": "Breed Sizes",
+            "product_trait_11_answer": "M - 3XL",
+            "product_trait_12_greyed_out": false,
+            "product_trait_12": "Colors",
+            "product_trait_12_answer": "<p>#808080, #23272A, #FCFCFF</p>",
+            "product_trait_13_greyed_out": false,
+            "product_trait_13": "Limited Editions",
+            "product_trait_13_answer": "<p>#23272A/#FFCA22, #80c4cf, #809e44</p>",
+            "discount_text": "SUMMER SALE",
+            "disclaimer_text": "",
+            "custom_cta_text": "",
+            "custom_cta_url": "",
+            "dimensions_header": "Crate Dimensions"
+          }
+        },
+        "product_CqbKyU": {
+          "type": "product",
+          "settings": {
+            "main_product": "high-anxiety-crate-xl",
+            "image": "shopify://shop_images/highanxiety-prod-compare.png",
+            "video": "shopify://files/videos/HA.mp4",
+            "sale_text": "25% Off",
+            "product_link": "shopify://pages/high-anxiety-crate",
+            "product_title": "High Anxiety",
+            "product_desc": "Best for Security",
+            "product_security": "Security",
+            "security_score": 5,
+            "product_mobility": "Mobility",
+            "mobility_score": 3,
+            "product_trait_3_greyed_out": false,
+            "product_trait_3": "Escape Proof",
+            "product_trait_3_answer": "",
+            "product_trait_4_greyed_out": true,
+            "product_trait_4": "Airline Compliant",
+            "product_trait_4_answer": "",
+            "product_trait_5_greyed_out": false,
+            "product_trait_5": "Lifetime Dog Damage Guarantee",
+            "product_trait_5_answer": "",
+            "product_trait_6_greyed_out": true,
+            "product_trait_6": "60 Second Setup",
+            "product_trait_6_answer": "",
+            "product_trait_7_greyed_out": true,
+            "product_trait_7": "No Tools Required",
+            "product_trait_7_answer": "",
+            "product_trait_8_greyed_out": false,
+            "product_trait_8": "",
+            "product_trait_8_answer": "",
+            "product_trait_9_greyed_out": false,
+            "product_trait_9": "",
+            "product_trait_9_answer": "",
+            "product_trait_10_greyed_out": false,
+            "product_trait_10": "Crate Weight (lbs)",
+            "product_trait_10_answer": "45 - 79",
+            "product_trait_11_greyed_out": false,
+            "product_trait_11": "Breed Sizes",
+            "product_trait_11_answer": "M - 2XL",
+            "product_trait_12_greyed_out": false,
+            "product_trait_12": "Colors",
+            "product_trait_12_answer": "<p>#808080, #23272A, #FCFCFF</p>",
+            "product_trait_13_greyed_out": true,
+            "product_trait_13": "Limited Editions",
+            "product_trait_13_answer": "",
+            "discount_text": "SUMMER SALE",
+            "disclaimer_text": "",
+            "custom_cta_text": "",
+            "custom_cta_url": "",
+            "dimensions_header": "Crate Dimensions"
+          }
+        },
+        "product_U4C3ex": {
+          "type": "product",
+          "disabled": true,
+          "settings": {
+            "main_product": "stationary-dog-crate",
+            "image": "shopify://shop_images/stationary-prod-compare.png",
+            "video": "shopify://files/videos/STA.mp4",
+            "sale_text": "30% Off",
+            "product_link": "shopify://pages/stationary-crate-explore-now",
+            "product_title": "Stationary",
+            "product_desc": "Best Entry Crate",
+            "product_security": "Security",
+            "security_score": 4,
+            "product_mobility": "Mobility",
+            "mobility_score": 4,
+            "product_trait_3_greyed_out": true,
+            "product_trait_3": "Escape Proof",
+            "product_trait_3_answer": "",
+            "product_trait_4_greyed_out": true,
+            "product_trait_4": "Airline Compliant",
+            "product_trait_4_answer": "",
+            "product_trait_5_greyed_out": true,
+            "product_trait_5": "Lifetime Dog Damage Guarantee",
+            "product_trait_5_answer": "",
+            "product_trait_6_greyed_out": true,
+            "product_trait_6": "60 Second Setup",
+            "product_trait_6_answer": "",
+            "product_trait_7_greyed_out": true,
+            "product_trait_7": "No Tools Required",
+            "product_trait_7_answer": "",
+            "product_trait_8_greyed_out": false,
+            "product_trait_8": "",
+            "product_trait_8_answer": "",
+            "product_trait_9_greyed_out": false,
+            "product_trait_9": "",
+            "product_trait_9_answer": "",
+            "product_trait_10_greyed_out": false,
+            "product_trait_10": "Crate Weight (lbs)",
+            "product_trait_10_answer": "15 - 54",
+            "product_trait_11_greyed_out": false,
+            "product_trait_11": "Breed Sizes",
+            "product_trait_11_answer": "XS - 2XL",
+            "product_trait_12_greyed_out": false,
+            "product_trait_12": "Colors",
+            "product_trait_12_answer": "<p>#808080, #23272A, #FCFCFF</p>",
+            "product_trait_13_greyed_out": true,
+            "product_trait_13": "Limited Editions",
+            "product_trait_13_answer": "",
+            "discount_text": "WINTER SALE",
+            "disclaimer_text": "",
+            "custom_cta_text": "",
+            "custom_cta_url": "",
+            "dimensions_header": "Crate Dimensions"
+          }
+        }
+      },
+      "block_order": [
+        "product_g3HcWh",
+        "product_CqbKyU",
+        "product_U4C3ex"
+      ],
+      "settings": {
+        "background_color": "",
+        "text_color": "",
+        "pre_header_color": "#4b7ec5",
+        "image_background_color": "",
+        "traits_background_color": "#f2f2f2",
+        "bar_filled_color": "#4b7ec5",
+        "sale_tag_color": "#ead283",
+        "sale_tag_text_color": "#23272a",
+        "discount_text_color": "#4b7ec5",
+        "desc_background_color": "#23272a",
+        "desc_text_color": "#fcfcff",
+        "sticky_background_color": "#ffffff",
+        "enable_reviews": true,
+        "enable_pricing": false,
+        "enable_affirm": true,
+        "page_width_enabled": true,
+        "space_around": true,
+        "enable_explore_now": false,
+        "sticky_title_enabled": true,
+        "pre_header": "SUMMER SALE",
+        "header": "Compare Our Crates",
+        "header_text_size": 45,
+        "mobile_header_text_size": 32,
+        "header_weight": "800",
+        "pre_header_text_size": 24,
+        "mobile_pre_header_text_size": 16,
+        "pre_header_text_weight": "600",
+        "title_size": 34,
+        "mobile_title_size": 24,
+        "align_text": "center",
+        "text_size": 16,
+        "mobile_text_size": 12
+      }
+    },
+    "rich_text_mWj4Ak": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_PVq7Lw": {
+          "type": "heading",
+          "settings": {
+            "title": "Find the perfect dog crate - take the crate quiz today!",
+            "heading_size": "h2"
+          }
+        },
+        "buttons_dgfrQP": {
+          "type": "buttons",
+          "settings": {
+            "btn_text": "",
+            "btn_url": "",
+            "custom_cta_url": "#",
+            "custom_cta_onClick": "window.dgchat.methods.launchWidget(); return false;",
+            "custom_cta_text": "Take the Crate Quiz",
+            "btn_style": "solid",
+            "extra_btn_text": "",
+            "extra_btn_url": "",
+            "extra_btn_style": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "heading_PVq7Lw",
+        "buttons_dgfrQP"
+      ],
+      "settings": {
+        "color_scheme": "custom-1",
+        "enable_background_around_container": false,
+        "container_size": "page-width",
+        "content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
+      }
+    },
+    "images_with_text_dHVQzp": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_RMtQrg": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/MMWLF-411.jpg"
+          }
+        },
+        "image_hJyVkh": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Hermes_the_Yorkie_standing_in_front_of_an_Impact_Dog_Den.webp"
+          }
+        }
+      },
+      "block_order": [
+        "image_RMtQrg",
+        "image_hJyVkh"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "primary",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_6_gray",
+        "icon": "none",
+        "subheading": "INTRODUCING",
+        "heading": "Impact Dog Den",
+        "heading_size": "h2",
+        "body": "<p>Stylish and comfortable castle-like space for small to medium size dog breeds. It features a black and white powder-coat finish, vaulted ceiling, rear handle, removable tray, and a removable door that can be easily stored on the back of the crate, making it practical for everyday use and perfect for your home decor.</p>",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "desktop_content_width": 600,
+        "first_button_text": "Shop Now",
+        "first_button_link": "shopify://products/the-impact-den",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "1738622497eff39d45": {
+      "type": "apps",
+      "blocks": {
+        "okendo_media_grid_Dn6TkU": {
+          "type": "shopify://apps/okendo/blocks/media-grid/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "high-anxiety-crate-xl"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_media_grid_Dn6TkU"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "custom_liquid": "",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "products",
+    "image_banner_LVfdBw",
+    "countdown_banner_4nYtV9",
+    "icon_section_NPbaPP",
+    "product_comparison_new_3gB3f6",
+    "rich_text_mWj4Ak",
+    "images_with_text_dHVQzp",
+    "1738622497eff39d45"
+  ]
+}

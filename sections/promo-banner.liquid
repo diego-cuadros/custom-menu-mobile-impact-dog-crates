@@ -1,0 +1,163 @@
+<div id="shopify-section-{{ section.id }}" class="limited-edition-crate-section">
+    <div class="limited-edition-content">
+        <span>{{ section.settings.pretitle }}</span>
+        <h2>{{ section.settings.title | newline_to_br }}</h2>
+
+        <a class='btn btn--solid promo-banner__btn' href='{{ section.settings.promo_btn_url }}'
+            aria-label='{% if section.settings.promo_btn_text != blank %}{{ section.settings.promo_btn_text | strip_html | escape }}{% elsif section.settings.promo_btn_url.title != blank %}{{ section.settings.promo_btn_url.title | strip_html | escape }}{% else %}#{% endif %}'>
+            {{- section.settings.promo_btn_text -}}
+        </a>
+    </div>
+</div>
+
+
+{% style %}
+#shopify-section-{{ section.id }} {
+    background-image: url({{ section.settings.background_image | image_url: width: '800px', height: '400px' }});
+    background-color: {{ section.settings.background_color }};
+    color: {{ section.settings.text_color }};
+}
+
+.limited-edition-crate-section {
+    background-size: cover;
+    background-position: center;
+    height: 375px;
+    max-height: 400px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 50px;
+    position: relative;
+}
+
+.limited-edition-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 60%;
+    /* text-align: left; */
+}
+
+.limited-edition-content span {
+    font-size: 1.4rem;
+    margin-bottom: 0;
+    color: {{ section.settings.text_color }};
+    letter-spacing: 1.12px;
+    line-height: 90%;
+    font-weight: 450px;
+}
+
+.limited-edition-content h2 {
+    font-size: 4.8rem;
+    margin-bottom: 20px;
+    color: {{ section.settings.text_color }};
+    text-align: center;
+    line-height: 90%;
+    font-weight: 700;
+}
+
+#shopify-section-{{ section.id }} a.promo-btn.btn--solid.promo-banner__btn {
+    background-color: #FCFCFF; /* White */
+    color: #23272A; /* Black Text */
+    background-size: 200% 100%; /* Makes the gradient appear off-screen initially */
+    background-image: linear-gradient(to right, #FCFCFF 50%, #23272A 50%); /* Left: White, Right: Black */
+    transition: background-position 0.5s ease; /* Smooth transition effect */
+}
+
+#shopify-section-{{ section.id }} a.promo-btn.btn--solid.promo-banner__btn:hover {
+    background-position: -100% 0; /* Move the background gradient to the left to reveal the black */
+    color: #FCFCFF; /* White text when hovered */
+}
+
+
+@media (max-width: 991px) {
+    #shopify-section-{{ section.id }} {
+        background-image: url({{ section.settings.mobile_background_image | img_url: 'master' }});
+    }
+
+    .limited-edition-crate-section {
+        padding-left: 0;
+        padding-top: 25px;
+        align-items: flex-start;
+        height: 400px;
+    }
+
+    .limited-edition-content {
+        width: 100%;
+    }
+
+    .limited-edition-content h2 {
+        font-size: 2.4rem;
+    }
+
+    .limited-edition-content span {
+        font-size: 1.2rem;
+    }
+}
+
+
+{% endstyle %}
+
+{% schema %}
+  {
+    "name": "Promo Banner",
+    "settings": [
+        {
+            "type": "color",
+            "id": "background_color",
+            "label": "Background Color"
+        },
+        {
+            "type": "color",
+            "id": "image_background_color",
+            "label": "Image Background Color",
+            "default": "#F0F5F7"
+        },
+        {
+            "type": "color",
+            "id": "text_color",
+            "label": "Text Color"
+        },
+        {
+            "type": "text",
+            "id": "pretitle",
+            "label": "Pre Heading",
+            "default": "Collapsible Dog Crate"
+        },
+        {
+            "type": "richtext",
+            "id": "title",
+            "label": "Heading",
+            "default": "<h2>Limited Edition: Halloween</h2>"
+        },
+        {
+            "type": "image_picker",
+            "id": "background_image",
+            "label": "Background image"
+        },
+        {
+            "type": "image_picker",
+            "id": "mobile_background_image",
+            "label": "Mobile Background image"
+        },
+        {
+            "type": "text",
+            "id": "promo_btn_text",
+            "default": "Shop Now",
+            "label": "Promo Button label"
+        },
+        {
+            "type": "url",
+            "id": "promo_btn_url",
+            "label": "Promo Button URL"
+        }
+    ],
+    "presets": [
+        {
+            "name": "Promo Banner"
+        }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,2069 @@
+{%- liquid
+  assign options = section.settings
+
+  assign desktop_img = options.desktop_img
+  assign mobile_img = options.mobile_img
+
+  assign video = options.video
+
+  assign heading_size = options.heading_size
+  assign body_size = options.body_size
+
+  assign enable_background_around_container = options.enable_background_around_container
+
+  assign mobile_heading_size = options.mobile_heading_size
+  assign enable_manual_mobile_header_size = options.enable_manual_mobile_header_size
+  assign title = options.title
+  assign title_html = options.title_html
+  assign sale_tag = options.sale_tag
+  assign sale_tag_align = options.sale_tag_align
+  assign mobile_sale_tag_align = options.mobile_sale_tag_align
+  assign sale_tag_solid = options.sale_tag_solid
+  assign sale_tag_bg_color = options.sale_tag_bg_color
+  assign sale_tag_text_color = options.sale_tag_text_color
+  assign stars_html = options.stars_html
+  assign caption = options.caption
+  assign text = options.text
+  assign letter_spacing_body = options.letter_spacing_body
+  assign pre_header_text_size = options.pre_header_text_size
+  assign mobile_pre_header_text_size = options.mobile_pre_header_text_size
+  assign letter_spacing = options.letter_spacing
+  assign enable_mobile_header_separate = options.enable_mobile_header_separate
+
+  assign btn_text = options.btn_text
+  assign btn_url = options.btn_url
+  assign btn_style = options.btn_style
+
+  assign extra_btn_text = options.extra_btn_text
+  assign extra_btn_url = options.extra_btn_url
+  assign extra_btn_style = options.extra_btn_style
+
+  assign color_scheme = options.color_scheme
+  assign mobile_ratio = options.mobile_ratio
+  assign desktop_ratio = options.desktop_ratio
+  assign add_side_paddings = options.add_side_paddings
+  assign section_spacing_top = options.section_spacing_top
+  assign section_spacing_bottom = options.section_spacing_bottom
+  assign container_size = options.container_size
+
+  assign mobile_content_position = options.mobile_content_position
+  assign desktop_content_position = options.desktop_content_position
+
+  assign desktop_content_align = options.desktop_content_align
+  assign mobile_content_align = options.mobile_content_align
+
+  assign mobile_content_background = options.mobile_content_background
+  assign desktop_content_background = options.desktop_content_background
+
+  assign mobile_overlay_opacity = options.mobile_overlay_opacity | times: 0.01
+  assign desktop_overlay_opacity = options.desktop_overlay_opacity | times: 0.01
+
+  assign content_max_width = options.content_max_width | divided_by: 10.0
+  assign content_spacing = options.content_spacing | divided_by: 10.0
+
+  assign has_content = false
+
+  if caption != blank or title != blank or text != blank or btn_text != blank or extra_btn_text != blank
+    assign has_content = true
+  endif
+-%}
+
+{% capture css %}
+  {% style %}
+    .section-{{section.id}}{
+    --gsc-section-ratio: {{ mobile_ratio | times: 100 }}%;
+    --gsc-overlay-opacity: {{mobile_overlay_opacity}};
+    --gsc-content-width: {{ content_max_width }}rem;
+    --gsc-content-spacing: {% if has_content %} {{ content_spacing }}rem {% else %} 0rem {% endif %};
+    --gsc-content-align: {{ mobile_content_align }};
+    --gsc-section-spacing-top: {{ section_spacing_top }}px;
+    --gsc-section-spacing-bottom: {{ section_spacing_bottom }}px;
+    }
+
+    .section-{{ section.id }} .image-banner__content-wrap {
+    {{ mobile_content_position }}
+    }
+
+    .image-banner__caption {
+      letter-spacing: {{ letter_spacing }}px;
+      font-size: {{ mobile_pre_header_text_size }}px;
+    }
+
+    {% if add_side_paddings != false%}
+      .section-{{ section.id }} .image-banner {
+        border-radius: var(--gsc-base-radii);
+      }
+      {% else %}
+      .section-{{ section.id }} .image-banner {
+        border-radius: 0;
+      }
+    {% endif %}
+
+    @media {% render 'media-queries', screen: 'sm' %} {
+    .section-{{ section.id }} .image-banner__content-wrap {
+    {{ desktop_content_position }}
+    }
+
+      .section-{{ section.id }}{
+      --gsc-section-ratio: {{ desktop_ratio | times: 100 }}%;
+      --gsc-overlay-opacity: {{ desktop_overlay_opacity }};
+      --gsc-content-align: {{ desktop_content_align }};
+      }
+      .image-banner__caption {
+        font-size: {{ pre_header_text_size }}px;
+      }
+    }
+  {% endstyle %}
+{% endcapture %}
+
+{% render 'inline-css-minifier', css: css %}
+
+<div class='section-{{ section.id }} {% if enable_background_around_container %} section color-{{ color_scheme }} {% endif %}'>
+  <div class='section-spacing container slideshow-wrapper container--{{ container_size }} image-banner__outer-container {% if add_side_paddings == true %}container--with-aside-paddings{% endif %}'>
+    <div class='image-banner {% unless enable_background_around_container %} section color-{{ color_scheme }} {% endunless %}'>
+      <div class='image-banner__container {% if mobile_content_background != 'none' %} image-banner__container--mobile-content-with-background {% endif %}'>
+        {%- if btn_text == blank and extra_btn_text == blank -%}
+          {%- if btn_url.url != blank or extra_btn_url.url != blank -%}
+            <a
+                    class='image-banner__link'
+                    href='{% if btn_url.url != blank %}{{ btn_url.url }}{% else %}{{ extra_btn_url.url }}{% endif %}'
+                    aria-label='{% if btn_text != blank %}{{ btn_text | strip_html | escape }}{% elsif extra_btn_text != blank %}{{ extra_btn_text | strip_html | escape }}{% elsif btn_url.title != blank %}{{ btn_url.title | strip_html | escape }}{% elsif extra_btn_url.title != blank %}{{ extra_btn_url.title | strip_html | escape }}{% else %}#{% endif %}'
+            ></a>
+          {%- endif -%}
+        {%- endif -%}
+        {%- render 'media-with-art-direction',
+                with_overlay: true,
+                with_placeholder: true,
+                class: 'image-banner__media',
+                desktop_img: desktop_img,
+                mobile_img: mobile_img,
+                desktop_video: video,
+                mobile_video: video,
+                loading: 'lazy'
+        -%}
+        {%- render 'image-banner-content-2',
+                heading_size: heading_size,
+                body_size: body_size,
+                title: title,
+                title_html: title_html,
+                sale_tag: sale_tag,
+                sale_tag_align: sale_tag_align,
+                mobile_sale_tag_align: mobile_sale_tag_align,
+                sale_tag_solid: sale_tag_solid,
+                sale_tag_bg_color: sale_tag_bg_color,
+                sale_tag_text_color: sale_tag_text_color,
+                stars_html: stars_html,
+                caption: caption,
+                pre_header_text_size: pre_header_text_size,
+                mobile_pre_header_text_size: mobile_pre_header_text_size,
+                letter_spacing: letter_spacing,
+                text: text,
+                btn_text: btn_text,
+                btn_url: btn_url,
+                extra_btn_text: extra_btn_text,
+                extra_btn_url: extra_btn_url,
+                btn_style: btn_style,
+                extra_btn_style: extra_btn_style,
+                mobile_content_background: mobile_content_background,
+                desktop_content_background: desktop_content_background,
+                mobile_heading_size: mobile_heading_size,
+                enable_manual_mobile_header_size: enable_manual_mobile_header_size,
+                letter_spacing_body: letter_spacing_body,
+                enable_mobile_header_separate: enable_mobile_header_separate
+        -%}
+      </div>
+    </div>
+    {% if section.settings.enable_icon_section %}
+      {%- render 'hero-icon-section',
+        background_color: section.settings.background_color,
+        text_color: section.settings.text_color,
+        icon_color: section.settings.icon_color,
+        image_1: section.settings.image_1,
+        custom_icon_1: section.settings.custom_icon_1,
+        title_1: section.settings.title_1,
+        image_2: section.settings.image_2,
+        custom_icon_2: section.settings.custom_icon_2,
+        title_2: section.settings.title_2,
+        image_3: section.settings.image_3,
+        custom_icon_3: section.settings.custom_icon_3,
+        title_3: section.settings.title_3,
+        image_4: section.settings.image_4,
+        custom_icon_4: section.settings.custom_icon_4,
+        title_4: section.settings.title_4
+      -%}
+    {% endif %}
+    {% if section.settings.enable_promo_banner %}
+      {%- render 'promo-banner',
+          enable_promo_banner: section.settings.enable_promo_banner,
+          promo_banner_position: section.settings.promo_banner_position,
+          promo_background_color: section.settings.promo_background_color,
+          promo_sale_text_color: section.settings.promo_sale_text_color,
+          promo_text_color: section.settings.promo_text_color,
+          promo_img: section.settings.promo_img,
+          promo_background_img: section.settings.promo_background_img,
+          promo_img_position: section.settings.promo_img_position,
+          enable_promo_ribbon: section.settings.enable_promo_ribbon,
+          promo_ribbon_color: section.settings.promo_ribbon_color,
+          promo_ribbon_text_color: section.settings.promo_ribbon_text_color,
+          promo_ribbon_icon: section.settings.promo_ribbon_icon,
+          promo_ribbon_title: section.settings.promo_ribbon_title,
+          enable_promo_ribbon_2: section.settings.enable_promo_ribbon_2,
+          promo_ribbon_color_2: section.settings.promo_ribbon_color_2,
+          promo_ribbon_text_color_2: section.settings.promo_ribbon_text_color_2,
+          promo_ribbon_title_2: section.settings.promo_ribbon_title_2,
+          promo_sale_prefix: section.settings.promo_sale_prefix,
+          promo_sale_offer: section.settings.promo_sale_offer,
+          promo_sale_subject: section.settings.promo_sale_subject,
+          promo_text_align: section.settings.promo_text_align,
+          promo_sale_prefix_position_left: section.settings.promo_sale_prefix_position_left,
+          promo_sale_prefix_position_left_mobile: section.settings.promo_sale_prefix_position_left_mobile,
+          promo_sale_prefix_position_top: section.settings.promo_sale_prefix_position_top,
+          promo_sale_prefix_position_top_mobile: section.settings.promo_sale_prefix_position_top_mobile,
+          promo_sale_prefix_text_size: section.settings.promo_sale_prefix_text_size,
+          promo_sale_prefix_text_size_mobile: section.settings.promo_sale_prefix_text_size_mobile,
+          promo_sale_offer_text_size: section.settings.promo_sale_offer_text_size,
+          promo_sale_offer_text_size_mobile: section.settings.promo_sale_offer_text_size_mobile,
+          promo_sale_subject_text_size: section.settings.promo_sale_subject_text_size
+          promo_sale_subject_text_size_mobile: section.settings.promo_sale_subject_text_size_mobile,
+          promo_btn_text: section.settings.promo_btn_text,
+          promo_btn_url: section.settings.promo_btn_url,
+          promo_button_color: section.settings.promo_button_color,
+          promo_button_text_color: section.settings.promo_button_text_color,
+          promo_button_border_color: section.settings.promo_button_border_color,
+          promo_button_hover_color: section.settings.promo_button_hover_color,
+          promo_button_hover_text_color: section.settings.promo_button_hover_text_color,
+          promo_button_hover_border_color: section.settings.promo_button_hover_border_color,
+          countdown_timer_enabled: section.settings.countdown_timer_enabled,
+          countdown_text_color: section.settings.countdown_text_color,
+          countdown_numbers_color: section.settings.countdown_numbers_color,
+          countdown_text: section.settings.countdown_text,
+          countdown_alignment: section.settings.countdown_alignment,
+          countdown_title_text_size: section.settings.countdown_title_text_size,
+          mobile_countdown_title_text_size: section.settings.mobile_countdown_title_text_size,
+          countdown_text_size: section.settings.countdown_text_size,
+          mobile_countdown_text_size: section.settings.mobile_countdown_text_size,
+          countdown_title_font_weight: section.settings.countdown_title_font_weight,
+          year: section.settings.year,
+          month: section.settings.month,
+          day: section.settings.day,
+          hour: section.settings.hour,
+          minute: section.settings.minute,
+          hide_timer: section.settings.hide_timer,
+          hide_timer_message: section.settings.hide_timer_message
+      -%}
+    {% endif %}
+
+    {% if section.settings.enable_promo_banner_new %}
+      {%- render 'promo-banner-new',
+          enable_promo_banner_new: section.settings.enable_promo_banner_new,
+          promo_img_new: section.settings.promo_img_new,
+          promo_title: section.settings.promo_title,
+          promo_banner_new_text_align: section.settings.promo_banner_new_text_align,
+          promo_btn_text_new: section.settings.promo_btn_text_new,
+          promo_btn_url_new: section.settings.promo_btn_url_new,
+      -%}
+    {% endif %}
+  </div>
+</div>
+
+{% render 'save-section-data-in-global-scope', section: section %}
+
+{% style %}
+  {% if section.settings.enable_icon_section %}
+    @media (min-width: 992px) {
+      .promo-banner-new__container {
+        bottom: 125px;
+        right: 45px;
+      }
+    }
+  {% endif %}
+
+  .image-banner-no-border-radius {
+      border-radius: 0 !important;
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Image Banner (h2)",
+  "tag": "section",
+  "class": "place-under-transparent-header",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:sections.general_section_settings.color_scheme_option_default_label"
+        },
+        {
+          "value": "primary",
+          "label": "t:sections.general_section_settings.color_scheme_option_primary_label"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sections.general_section_settings.color_scheme_option_secondary_label"
+        },
+        {
+          "value": "custom-1",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_1_label"
+        },
+        {
+          "value": "custom-2",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_2_label"
+        },
+        {
+          "value": "custom-3",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_3_label"
+        },
+        {
+          "value": "white",
+          "label": "t:sections.general_section_settings.color_scheme_option_white_text_label"
+        },
+        {
+          "value": "black",
+          "label": "t:sections.general_section_settings.color_scheme_option_black_text_label"
+        },
+        {
+          "value": "custom-5",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_5_label"
+        }
+      ],
+      "default": "white",
+      "label": "t:sections.general_section_settings.color_scheme_label",
+      "info": "t:sections.general_section_settings.color_scheme_tip"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_background_around_container",
+      "default": false,
+      "label": "t:sections.general_section_settings.enable_background_around_container_label"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "options": [
+        {
+          "value": "full-screen",
+          "label": "t:sections.general_section_settings.container_size.screen_width_option"
+        },
+        {
+          "value": "page-width",
+          "label": "t:sections.general_section_settings.container_size.page_width_option"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.general_section_settings.container_size.large_width_option"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.general_section_settings.container_size.medium_width_option"
+        },
+        {
+          "value": "small",
+          "label": "t:sections.general_section_settings.container_size.small_width_option"
+        }
+      ],
+      "default": "full-screen",
+      "label": "t:sections.general_section_settings.container_size.label"
+    },
+    {
+      "type": "range",
+      "id": "desktop_ratio",
+      "min": 0.1,
+      "max": 1.5,
+      "step": 0.1,
+      "default": 0.4,
+      "unit": "t:sections.image_banner.desktop_ratio.unit",
+      "label": "t:sections.image_banner.desktop_ratio.label"
+    },
+    {
+      "type": "range",
+      "id": "mobile_ratio",
+      "min": 0.2,
+      "max": 2.5,
+      "step": 0.1,
+      "default": 1.6,
+      "unit": "t:sections.image_banner.mobile_ratio.unit",
+      "label": "t:sections.image_banner.mobile_ratio.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.image_banner.image_settings_header"
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_img",
+      "label": "t:sections.general_section_settings.label_for_desktop_image_setting"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_img",
+      "label": "t:sections.general_section_settings.label_for_mobile_image_setting"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:sections.general_section_settings.label_for_desktop_video_setting"
+    },
+    {
+      "type": "range",
+      "id": "desktop_overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 20,
+      "unit": "t:sections.image_banner.unit_for_desktop_overlay_opacity_setting",
+      "label": "t:sections.image_banner.label_for_desktop_overlay_opacity_setting"
+    },
+    {
+      "type": "range",
+      "id": "mobile_overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 20,
+      "unit": "t:sections.image_banner.unit_for_mobile_overlay_opacity_setting",
+      "label": "t:sections.image_banner.label_for_mobile_overlay_opacity_setting"
+    },
+
+    {
+      "type": "header",
+      "content": "t:sections.image_banner.content_settings_header"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "default": "IMAGE BANNER",
+      "label": "t:sections.image_banner.label_for_caption_setting"
+    },
+    {
+      "type": "range",
+      "id": "pre_header_text_size",
+      "label": "Pre Heading Text Size",
+      "default": 24,
+      "min": 12,
+      "max": 80,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_pre_header_text_size",
+      "label": "Mobile Heading Text Size",
+      "default": 16,
+      "min": 12,
+      "max": 40,
+      "unit": "px"
+    },
+    {
+      "type": "number",
+      "id": "letter_spacing",
+      "label": "Letter Spacing (px)",
+      "info": "Letter Spacing for Subheading",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "sale_tag",
+      "label": "Sale Tag"
+    },
+    {
+      "type": "select",
+      "id": "sale_tag_align",
+      "label": "Sale Tag Align",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "mobile_sale_tag_align",
+      "label": "Mobile Sale Tag Align",
+      "options": [
+        {
+          "value": "mobile-left",
+          "label": "Left"
+        },
+        {
+          "value": "mobile-center",
+          "label": "Center"
+        }
+      ],
+      "default": "mobile-center"
+    },
+    {
+      "type": "checkbox",
+      "id": "sale_tag_solid",
+      "label": "Solid Sale Tag",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "sale_tag_bg_color",
+      "label": "Sale Tag Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "sale_tag_text_color",
+      "label": "Sale Tag Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "html",
+      "id": "stars_html",
+      "label": "stars_html"
+    },
+    {
+      "type": "richtext",
+      "id": "title",
+      "label": "t:sections.image_banner.label_for_title_setting"
+    },
+    {
+      "type": "html",
+      "id": "title_html",
+      "default": "Image with text",
+      "label": "Heading (HTML)",
+      "info": "ie. Not just a pet, <br>but <span class=underline-blue>family.</span>"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.general_section_settings.label_for_heading_size_setting",
+      "options": [
+        {
+          "value": "display1",
+          "label": "t:sections.general_section_settings.display_size_1_option"
+        },
+        {
+          "value": "display2",
+          "label": "t:sections.general_section_settings.display_size_2_option"
+        },
+        {
+          "value": "display3",
+          "label": "t:sections.general_section_settings.display_size_3_option"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.general_section_settings.heading_size_1_option"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.general_section_settings.heading_size_2_option"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.general_section_settings.heading_size_3_option"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.general_section_settings.heading_size_4_option"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.general_section_settings.heading_size_5_option"
+        },
+        {
+          "value": "h6",
+          "label": "t:sections.general_section_settings.heading_size_6_option"
+        },
+        {
+          "value": "caption1",
+          "label": "t:sections.general_section_settings.caption_size_1_option"
+        },
+        {
+          "value": "caption2",
+          "label": "t:sections.general_section_settings.caption_size_2_option"
+        },
+        {
+          "value": "caption3",
+          "label": "t:sections.general_section_settings.caption_size_3_option"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_manual_mobile_header_size",
+      "default": false,
+      "label": "Enable Manual Mobile Header Size"
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "label": "Mobile Heading Size",
+      "default": 28,
+      "min": 12,
+      "max": 50,
+      "unit": "px"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "default": "<p>Fill in the text to tell customers by what your products are inspired.</p>",
+      "label": "t:sections.image_banner.label_for_text_setting"
+    },
+    {
+      "type": "number",
+      "id": "letter_spacing_body",
+      "label": "Letter Spacing (px)",
+      "info": "Letter Spacing for Body",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "body_size",
+      "label": "t:sections.general_section_settings.label_for_body_size_setting",
+      "info": "t:sections.general_section_settings.info_for_body_size_setting",
+      "options": [
+        {
+          "value": "body0",
+          "label": "t:sections.general_section_settings.body_size_0_option"
+        },
+        {
+          "value": "body1",
+          "label": "t:sections.general_section_settings.body_size_1_option"
+        },
+        {
+          "value": "body2",
+          "label": "t:sections.general_section_settings.body_size_2_option"
+        },
+        {
+          "value": "body3",
+          "label": "t:sections.general_section_settings.body_size_3_option"
+        },
+        {
+          "value": "body4",
+          "label": "t:sections.general_section_settings.body_size_4_option"
+        },
+        {
+          "value": "body5",
+          "label": "t:sections.general_section_settings.body_size_5_option"
+        },
+        {
+          "value": "body6",
+          "label": "t:sections.general_section_settings.body_size_6_option"
+        }
+      ],
+      "default": "body3"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.image_banner.content_position_settings_header"
+    },
+    {
+      "type": "select",
+      "id": "desktop_content_position",
+      "label": "t:sections.general_section_settings.desktop_position_label",
+      "options": [
+        {
+          "value": "align-items:flex-start;justify-content:flex-start;",
+          "label": "t:sections.general_section_settings.position_option_top_left_label"
+        },
+        {
+          "value": "align-items:flex-start;justify-content:center;",
+          "label": "t:sections.general_section_settings.position_option_top_center_label"
+        },
+        {
+          "value": "align-items:flex-start;justify-content:flex-end;",
+          "label": "t:sections.general_section_settings.position_option_top_right_label"
+        },
+        {
+          "value": "align-items:center;justify-content:flex-start;",
+          "label": "t:sections.general_section_settings.position_option_center_left_label"
+        },
+        {
+          "value": "align-items:center;justify-content:center;",
+          "label": "t:sections.general_section_settings.position_option_center_center_label"
+        },
+        {
+          "value": "align-items:center;justify-content:flex-end;",
+          "label": "t:sections.general_section_settings.position_option_center_right_label"
+        },
+        {
+          "value": "align-items:flex-end;justify-content:flex-start;",
+          "label": "t:sections.general_section_settings.position_option_bottom_left_label"
+        },
+        {
+          "value": "align-items:flex-end;justify-content:center;",
+          "label": "t:sections.general_section_settings.position_option_bottom_center_label"
+        },
+        {
+          "value": "align-items:flex-end;justify-content:flex-end;",
+          "label": "t:sections.general_section_settings.position_option_bottom_right_label"
+        }
+      ],
+      "default": "align-items:center;justify-content:center;"
+    },
+    {
+      "type": "select",
+      "id": "desktop_content_align",
+      "label": "t:sections.general_section_settings.dekstop_alignment_label",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.general_section_settings.alignment_option_left_label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.general_section_settings.alignment_option_center_label"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "min": 528,
+      "max": 1304,
+      "step": 8,
+      "default": 528,
+      "unit": "t:sections.image_banner.unit_for_content_max_width_setting",
+      "label": "t:sections.image_banner.label_for_content_max_width_setting"
+    },
+    {
+      "type": "range",
+      "id": "content_spacing",
+      "min": 0,
+      "max": 128,
+      "step": 4,
+      "default": 116,
+      "unit": "t:sections.image_banner.unit_for_content_spacing_setting",
+      "label": "t:sections.image_banner.label_for_content_spacing_setting",
+      "info": "t:sections.image_banner.info_for_content_spacing_setting"
+    },
+    {
+      "type": "select",
+      "id": "mobile_content_position",
+      "label": "t:sections.general_section_settings.mobile_position_label",
+      "options": [
+        {
+          "value": "align-items:flex-start;justify-content:center;",
+          "label": "t:sections.general_section_settings.position_option_top_label"
+        },
+        {
+          "value": "align-items:center;justify-content:center;",
+          "label": "t:sections.general_section_settings.position_option_center_label"
+        },
+        {
+          "value": "align-items:flex-end;justify-content:center;",
+          "label": "t:sections.general_section_settings.position_option_bottom_label"
+        }
+      ],
+      "default": "align-items:center;justify-content:center;"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_mobile_header_separate",
+      "default": false,
+      "label": "Enable Mobile Header Separate",
+      "info": "Enabling this will separate the txt and button"
+    },
+    {
+      "type": "select",
+      "id": "mobile_content_align",
+      "label": "t:sections.general_section_settings.mobile_alignment_label",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.general_section_settings.alignment_option_left_label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.general_section_settings.alignment_option_center_label"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.image_banner.background_settings_header"
+    },
+    {
+      "type": "select",
+      "id": "desktop_content_background",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.image_banner.label_for_none_option_in_show_background_setting"
+        },
+        {
+          "value": "solid",
+          "label": "t:sections.image_banner.label_for_solid_option_in_show_background_setting"
+        },
+        {
+          "value": "outline",
+          "label": "t:sections.image_banner.label_for_outline_option_in_show_background_setting"
+        },
+        {
+          "value": "shadow",
+          "label": "t:sections.image_banner.label_for_shadow_option_in_show_background_setting"
+        },
+        {
+          "value": "transparent",
+          "label": "t:sections.image_banner.label_for_transparent_option_in_show_background_setting"
+        },
+        {
+          "value": "new-transparent",
+          "label": "t:sections.image_banner.label_for_new_transparent_option_in_show_background_setting"
+        }
+      ],
+      "default": "none",
+      "label": "t:sections.image_banner.label_for_show_background_on_desktop_setting"
+    },
+    {
+      "type": "select",
+      "id": "mobile_content_background",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.image_banner.label_for_none_option_in_show_background_setting"
+        },
+        {
+          "value": "solid",
+          "label": "t:sections.image_banner.label_for_solid_option_in_show_background_setting"
+        },
+        {
+          "value": "outline",
+          "label": "t:sections.image_banner.label_for_outline_option_in_show_background_setting"
+        },
+        {
+          "value": "shadow",
+          "label": "t:sections.image_banner.label_for_shadow_option_in_show_background_setting"
+        },
+        {
+          "value": "transparent",
+          "label": "t:sections.image_banner.label_for_transparent_option_in_show_background_setting"
+        },
+        {
+          "value": "new-transparent",
+          "label": "t:sections.image_banner.label_for_new_transparent_option_in_show_background_setting"
+        }
+      ],
+      "default": "none",
+      "label": "t:sections.image_banner.label_for_show_background_on_mobile_setting"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.image_banner.buttons_settings_header"
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "default": "Button label",
+      "label": "t:sections.image_banner.label_for_button_text_setting"
+    },
+    {
+      "type": "url",
+      "id": "btn_url",
+      "label": "t:sections.image_banner.label_for_button_url_setting",
+      "info": "t:sections.image_banner.info_for_button_url_setting"
+    },
+    {
+      "type": "select",
+      "id": "btn_style",
+      "options": [
+        {
+          "value": "solid",
+          "label": "t:sections.image_banner.label_for_solid_option_in_button_style_setting"
+        },
+        {
+          "value": "outline",
+          "label": "t:sections.image_banner.label_for_outline_option_in_button_style_setting"
+        },
+        {
+          "value": "link",
+          "label": "t:sections.image_banner.label_for_link_option_in_button_style_setting"
+        }
+      ],
+      "default": "solid",
+      "label": "t:sections.image_banner.label_for_button_style_setting"
+    },
+    {
+      "type": "text",
+      "id": "extra_btn_text",
+      "default": "Button label",
+      "label": "t:sections.image_banner.label_for_extra_button_text_setting"
+    },
+    {
+      "type": "url",
+      "id": "extra_btn_url",
+      "label": "t:sections.image_banner.label_for_extra_button_url_setting"
+    },
+    {
+      "type": "select",
+      "id": "extra_btn_style",
+      "options": [
+        {
+          "value": "solid",
+          "label": "t:sections.image_banner.label_for_solid_option_in_extra_button_style_setting"
+        },
+        {
+          "value": "outline",
+          "label": "t:sections.image_banner.label_for_outline_option_in_extra_button_style_setting"
+        },
+        {
+          "value": "link",
+          "label": "t:sections.image_banner.label_for_link_option_in_extra_button_style_setting"
+        }
+      ],
+      "default": "solid",
+      "label": "t:sections.image_banner.label_for_extra_button_style_setting"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.general_section_settings.paddings.header_title"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": true,
+      "label": "t:sections.general_section_settings.paddings.add_side_paddings.label"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0,
+      "unit": "t:sections.general_section_settings.paddings.section_spacing_top.unit",
+      "label": "t:sections.general_section_settings.paddings.section_spacing_top.label"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0,
+      "unit": "t:sections.general_section_settings.paddings.section_spacing_bottom.unit",
+      "label": "t:sections.general_section_settings.paddings.section_spacing_bottom.label"
+    },
+    {
+      "type": "header",
+      "content": "Icon Section"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_icon_section",
+      "default": false,
+      "label": "Enable Icon Section"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#23272A"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Icon"
+    },
+    {
+      "type": "html",
+      "id": "custom_icon_1",
+      "label": "Custom Icon (HTML)"
+    },
+    {
+      "type": "text",
+      "id": "title_1",
+      "label": "Icon Title"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Icon"
+    },
+    {
+      "type": "html",
+      "id": "custom_icon_2",
+      "label": "Custom Icon (HTML)"
+    },
+    {
+      "type": "text",
+      "id": "title_2",
+      "label": "Icon Title"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Icon"
+    },
+    {
+      "type": "html",
+      "id": "custom_icon_3",
+      "label": "Custom Icon (HTML)"
+    },
+    {
+      "type": "text",
+      "id": "title_3",
+      "label": "Icon Title"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Icon"
+    },
+    {
+      "type": "html",
+      "id": "custom_icon_4",
+      "label": "Custom Icon (HTML)"
+    },
+    {
+      "type": "text",
+      "id": "title_4",
+      "label": "Icon Title"
+    },
+    {
+      "type": "header",
+      "content": "Promo Banner"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_promo_banner",
+      "default": false,
+      "label": "Enable Promo Banner"
+    },
+    {
+      "type": "text",
+      "id": "promo_banner_position",
+      "default": "-121px",
+      "label": "Promo Banner Position",
+      "info": "Adjust this to make the banner centered between both sections (-121px when countdown is disabled)"
+    },
+    {
+      "type": "color",
+      "id": "promo_background_color",
+      "label": "Promo Background Color",
+      "default": "#A30E1F"
+    },
+    {
+      "type": "color",
+      "id": "promo_sale_text_color",
+      "label": "Promo Sale Text Color",
+      "info": "Sale Prefix & Sale Offer Color",
+      "default": "#FCFCFF"
+    },
+    {
+      "type": "color",
+      "id": "promo_text_color",
+      "label": "Promo Text Color",
+      "info": "Sale Subject Color",
+      "default": "#E6D394"
+    },
+    {
+      "type": "header",
+      "content": "Promo Banner - Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "promo_img",
+      "label": "Promo Image"
+    },
+    {
+      "type": "url",
+      "id": "promo_background_img",
+      "label": "Promo Background Image (URL)"
+    },
+    {
+      "type": "select",
+      "id": "promo_img_position",
+      "label": "Promo Image Position",
+      "options": [
+        { "value": "top", "label": "Top" },
+        { "value": "center", "label": "Center" },
+        { "value": "bottom", "label": "Bottom" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Promo Banner - Ribbon"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_promo_ribbon",
+      "default": true,
+      "label": "Enable Promo Ribbon"
+    },
+    {
+      "type": "color",
+      "id": "promo_ribbon_color",
+      "label": "Promo Ribbon Color",
+      "default": "#0EA392"
+    },
+    {
+      "type": "color",
+      "id": "promo_ribbon_text_color",
+      "label": "Promo Ribbon Text Color",
+      "default": "#FCFCFF"
+    },
+    {
+      "type": "url",
+      "id": "promo_ribbon_icon",
+      "label": "Promo Ribbon Icon (URL)"
+    },
+    {
+      "type": "text",
+      "id": "promo_ribbon_title",
+      "default": "Black Friday Sale",
+      "label": "Promo Ribbon Title"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_promo_ribbon_2",
+      "label": "Enable Second Promo Ribbon"
+    },
+    {
+      "type": "color",
+      "id": "promo_ribbon_color_2",
+      "label": "Promo Ribbon 2 Color",
+      "default": "#0EA392"
+    },
+    {
+      "type": "color",
+      "id": "promo_ribbon_text_color_2",
+      "label": "Promo Ribbon 2 Text Color",
+      "default": "#FCFCFF"
+    },
+    {
+      "type": "text",
+      "id": "promo_ribbon_title_2",
+      "label": "Second Promo Ribbon Title",
+      "default": "Anniversary Deal"
+    },
+    {
+      "type": "header",
+      "content": "Promo Banner - Sales Text"
+    },
+    {
+      "type": "text",
+      "id": "promo_sale_prefix",
+      "default": "up to",
+      "label": "Promo Sale Prefix",
+      "info": "Sale Prefix (up to, save, starting at, as low as, etc.)"
+    },
+    {
+      "type": "text",
+      "id": "promo_sale_offer",
+      "default": "30% off",
+      "label": "Promo Sale Offer",
+      "info": "Sale Offer ($100 off, 20% off, Free, etc.)"
+    },
+    {
+      "type": "text",
+      "id": "promo_sale_subject",
+      "default": "All Crates",
+      "label": "Promo Sale Subject",
+      "info": "Sale Subject (Bundles, All Crates, Accessories, etc.)"
+    },
+    {
+      "type": "header",
+      "content": "Promo Banner - Sales Text Settings"
+    },
+    {
+      "type": "text",
+      "id": "promo_sale_prefix_position_left",
+      "label": "Promo Sale Prefix Position (Left/Right)",
+      "info": "Moves prefix left or right (ie. 183px)",
+      "default": "168px"
+    },
+    {
+      "type": "text",
+      "id": "promo_sale_prefix_position_left_mobile",
+      "label": "Promo Sale Prefix Position - Mobile (Left/Right)",
+      "info": "Moves prefix left or right (ie. 122px)",
+      "default": "114px"
+    },
+    {
+      "type": "text",
+      "id": "promo_sale_prefix_position_top",
+      "label": "Promo Sale Prefix Position (Top/Bottom)",
+      "info": "Moves prefix up or down (ie. -4px)",
+      "default": "-4px"
+    },
+    {
+      "type": "text",
+      "id": "promo_sale_prefix_position_top_mobile",
+      "label": "Promo Sale Prefix Position - Mobile (Top/Bottom)",
+      "info": "Moves prefix up or down (ie. -2px)",
+      "default": "-2px"
+    },
+    {
+      "type": "select",
+      "id": "promo_text_align",
+      "label": "Promo Text Align",
+      "options": [
+        {
+          "value": "left",
+          "label": "left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "promo_sale_prefix_text_size",
+      "label": "Promo Sale Prefix Text Size",
+      "default": "27px"
+    },
+    {
+      "type": "text",
+      "id": "promo_sale_prefix_text_size_mobile",
+      "label": "Promo Sale Prefix Text Size - Mobile",
+      "default": "18px"
+    },
+    {
+      "type": "text",
+      "id": "promo_sale_offer_text_size",
+      "label": "Promo Sale Offer Text Size",
+      "default": "80px"
+    },
+    {
+      "type": "text",
+      "id": "promo_sale_offer_text_size_mobile",
+      "label": "Promo Sale Offer Text Size - Mobile",
+      "default": "54px"
+    },
+    {
+      "type": "text",
+      "id": "promo_sale_subject_text_size",
+      "label": "Promo Sale Subject Text Size",
+      "default": "33px"
+    },
+    {
+      "type": "text",
+      "id": "promo_sale_subject_text_size_mobile",
+      "label": "Promo Sale Subject Text Size - Mobile",
+      "default": "21px"
+    },
+    {
+      "type": "header",
+      "content": "Promo Banner - Button"
+    },
+    {
+      "type": "text",
+      "id": "promo_btn_text",
+      "default": "Shop Now",
+      "label": "Promo Button label"
+    },
+    {
+      "type": "url",
+      "id": "promo_btn_url",
+      "label": "Promo Button URL"
+    },
+    {
+      "type": "color",
+      "id": "promo_button_color",
+      "label": "Promo Button Background Color",
+      "default": "#FCFCFF"
+    },
+    {
+      "type": "color",
+      "id": "promo_button_text_color",
+      "label": "Promo Button Text Color",
+      "default": "#A30E1F"
+    },
+    {
+      "type": "color",
+      "id": "promo_button_border_color",
+      "label": "Promo Button Border Color",
+      "default": "#EAD283"
+    },
+    {
+      "type": "color",
+      "id": "promo_button_hover_color",
+      "label": "Promo Button Hover Background Color",
+      "default": "#EAD283"
+    },
+    {
+      "type": "color",
+      "id": "promo_button_hover_text_color",
+      "label": "Promo Button Hover Text Color",
+      "default": "#23272A"
+    },
+    {
+      "type": "color",
+      "id": "promo_button_hover_border_color",
+      "label": "Promo Button Hover Border Color",
+      "default": "#EAD283"
+    },
+    {
+      "type": "header",
+      "content": "Promo Banner - Countdown"
+    },
+    {
+      "type": "color",
+      "id": "countdown_text_color",
+      "label": "Countdown Title Color",
+      "info": "Color for title and text under numbers",
+      "default": "#FCFCFF"
+    },
+    {
+      "type": "color",
+      "id": "countdown_numbers_color",
+      "label": "Countdown Numbers Color",
+      "default": "#E6D394"
+    },
+    {
+      "type": "checkbox",
+      "id": "countdown_timer_enabled",
+      "default": false,
+      "label": "Enable Countdown Timer"
+    },
+    {
+      "type": "richtext",
+      "id": "countdown_text",
+      "label": "Countdown text",
+      "default": "<p>Free Shipping & Returns!</p>",
+      "info": "When closed, the announcement will remain closed until the next visit. Change the text to see it again."
+    },
+    {
+      "type": "select",
+      "id": "countdown_alignment",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "space-evenly",
+          "label": "space-evenly"
+        }
+      ],
+      "default": "center",
+      "label": "Countdown Alignment"
+    },
+    {
+      "type": "range",
+      "id": "countdown_title_text_size",
+      "label": "Countdown Title Text Size",
+      "default": 45,
+      "min": 18,
+      "max": 80,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_countdown_title_text_size",
+      "label": "Countdown Title Text Size - Mobile",
+      "default": 26,
+      "min": 10,
+      "max": 40,
+      "unit": "px"
+    },
+    {
+        "type": "select",
+        "id": "countdown_title_font_weight",
+        "label": "Countdown Title Font Weight",
+        "default": "700",
+        "options": [
+            {
+                "value": "400",
+                "label": "400"
+            },
+            {
+                "value": "500",
+                "label": "500"
+            },
+            {
+                "value": "600",
+                "label": "600"
+            },
+            {
+                "value": "700",
+                "label": "700"
+            }
+        ]
+    },
+    {
+      "type": "range",
+      "id": "countdown_text_size",
+      "label": "Countdown Text Size",
+      "info": "Text Size for Countdown Numbers",
+      "default": 36,
+      "min": 18,
+      "max": 80,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_countdown_text_size",
+      "label": "Countdown Text Size - Mobile",
+      "info": "Text Size for Countdown Numbers",
+      "default": 32,
+      "min": 12,
+      "max": 40,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "year",
+      "label": "Year",
+      "default": "2024",
+      "options": [
+        {
+          "value": "2023",
+          "label": "2023"
+        },
+        {
+          "value": "2024",
+          "label": "2024"
+        },
+        {
+          "value": "2025",
+          "label": "2025"
+        },
+        {
+          "value": "2026",
+          "label": "2026"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "month",
+      "label": "Month",
+      "default": "01",
+      "options": [
+        {
+          "value": "01",
+          "label": "January"
+        },
+        {
+          "value": "02",
+          "label": "February"
+        },
+        {
+          "value": "03",
+          "label": "March"
+        },
+        {
+          "value": "04",
+          "label": "April"
+        },
+        {
+          "value": "05",
+          "label": "May"
+        },
+        {
+          "value": "06",
+          "label": "June"
+        },
+        {
+          "value": "07",
+          "label": "July"
+        },
+        {
+          "value": "08",
+          "label": "August"
+        },
+        {
+          "value": "09",
+          "label": "September"
+        },
+        {
+          "value": "10",
+          "label": "October"
+        },
+        {
+          "value": "11",
+          "label": "November"
+        },
+        {
+          "value": "12",
+          "label": "December"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "day",
+      "label": "Day",
+      "default": "1",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        },
+        {
+          "value": "5",
+          "label": "5"
+        },
+        {
+          "value": "6",
+          "label": "6"
+        },
+        {
+          "value": "7",
+          "label": "7"
+        },
+        {
+          "value": "8",
+          "label": "8"
+        },
+        {
+          "value": "9",
+          "label": "9"
+        },
+        {
+          "value": "10",
+          "label": "10"
+        },
+        {
+          "value": "11",
+          "label": "11"
+        },
+        {
+          "value": "12",
+          "label": "12"
+        },
+        {
+          "value": "13",
+          "label": "13"
+        },
+        {
+          "value": "14",
+          "label": "14"
+        },
+        {
+          "value": "15",
+          "label": "15"
+        },
+        {
+          "value": "16",
+          "label": "16"
+        },
+        {
+          "value": "17",
+          "label": "17"
+        },
+        {
+          "value": "18",
+          "label": "18"
+        },
+        {
+          "value": "19",
+          "label": "19"
+        },
+        {
+          "value": "20",
+          "label": "20"
+        },
+        {
+          "value": "21",
+          "label": "21"
+        },
+        {
+          "value": "22",
+          "label": "22"
+        },
+        {
+          "value": "23",
+          "label": "23"
+        },
+        {
+          "value": "24",
+          "label": "24"
+        },
+        {
+          "value": "25",
+          "label": "25"
+        },
+        {
+          "value": "26",
+          "label": "26"
+        },
+        {
+          "value": "27",
+          "label": "27"
+        },
+        {
+          "value": "28",
+          "label": "28"
+        },
+        {
+          "value": "29",
+          "label": "29"
+        },
+        {
+          "value": "30",
+          "label": "30"
+        },
+        {
+          "value": "31",
+          "label": "31"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "hour",
+      "label": "Hour",
+      "default": "12",
+      "options": [
+        {
+          "value": "00",
+          "label": "12 AM"
+        },
+        {
+          "value": "01",
+          "label": "01 AM"
+        },
+        {
+          "value": "02",
+          "label": "02 AM"
+        },
+        {
+          "value": "03",
+          "label": "03 AM"
+        },
+        {
+          "value": "04",
+          "label": "04 AM"
+        },
+        {
+          "value": "05",
+          "label": "05 AM"
+        },
+        {
+          "value": "06",
+          "label": "06 AM"
+        },
+        {
+          "value": "07",
+          "label": "07 AM"
+        },
+        {
+          "value": "08",
+          "label": "08 AM"
+        },
+        {
+          "value": "09",
+          "label": "09 AM"
+        },
+        {
+          "value": "10",
+          "label": "10 AM"
+        },
+        {
+          "value": "11",
+          "label": "11 AM"
+        },
+        {
+          "value": "12",
+          "label": "12 PM"
+        },
+        {
+          "value": "13",
+          "label": "1 PM"
+        },
+        {
+          "value": "14",
+          "label": "2 PM"
+        },
+        {
+          "value": "15",
+          "label": "3 PM"
+        },
+        {
+          "value": "16",
+          "label": "4 PM"
+        },
+        {
+          "value": "17",
+          "label": "5 PM"
+        },
+        {
+          "value": "18",
+          "label": "6 PM"
+        },
+        {
+          "value": "19",
+          "label": "7 PM"
+        },
+        {
+          "value": "20",
+          "label": "8 PM"
+        },
+        {
+          "value": "21",
+          "label": "9 PM"
+        },
+        {
+          "value": "22",
+          "label": "10 PM"
+        },
+        {
+          "value": "23",
+          "label": "11 PM"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "minute",
+      "label": "Minute",
+      "default": "00",
+      "options": [
+        {
+          "value": "00",
+          "label": "00"
+        },
+        {
+          "value": "01",
+          "label": "01"
+        },
+        {
+          "value": "02",
+          "label": "02"
+        },
+        {
+          "value": "03",
+          "label": "03"
+        },
+        {
+          "value": "04",
+          "label": "04"
+        },
+        {
+          "value": "05",
+          "label": "05"
+        },
+        {
+          "value": "06",
+          "label": "06"
+        },
+        {
+          "value": "07",
+          "label": "07"
+        },
+        {
+          "value": "08",
+          "label": "08"
+        },
+        {
+          "value": "09",
+          "label": "09"
+        },
+        {
+          "value": "10",
+          "label": "10"
+        },
+        {
+          "value": "11",
+          "label": "11"
+        },
+        {
+          "value": "12",
+          "label": "12"
+        },
+        {
+          "value": "13",
+          "label": "13"
+        },
+        {
+          "value": "14",
+          "label": "14"
+        },
+        {
+          "value": "15",
+          "label": "15"
+        },
+        {
+          "value": "16",
+          "label": "16"
+        },
+        {
+          "value": "17",
+          "label": "17"
+        },
+        {
+          "value": "18",
+          "label": "18"
+        },
+        {
+          "value": "19",
+          "label": "19"
+        },
+        {
+          "value": "20",
+          "label": "20"
+        },
+        {
+          "value": "21",
+          "label": "21"
+        },
+        {
+          "value": "22",
+          "label": "22"
+        },
+        {
+          "value": "23",
+          "label": "23"
+        },
+        {
+          "value": "24",
+          "label": "24"
+        },
+        {
+          "value": "25",
+          "label": "25"
+        },
+        {
+          "value": "26",
+          "label": "26"
+        },
+        {
+          "value": "27",
+          "label": "27"
+        },
+        {
+          "value": "28",
+          "label": "28"
+        },
+        {
+          "value": "29",
+          "label": "29"
+        },
+        {
+          "value": "30",
+          "label": "30"
+        },
+        {
+          "value": "31",
+          "label": "31"
+        },
+        {
+          "value": "32",
+          "label": "32"
+        },
+        {
+          "value": "33",
+          "label": "33"
+        },
+        {
+          "value": "34",
+          "label": "34"
+        },
+        {
+          "value": "35",
+          "label": "35"
+        },
+        {
+          "value": "36",
+          "label": "36"
+        },
+        {
+          "value": "37",
+          "label": "37"
+        },
+        {
+          "value": "38",
+          "label": "38"
+        },
+        {
+          "value": "39",
+          "label": "39"
+        },
+        {
+          "value": "40",
+          "label": "40"
+        },
+        {
+          "value": "41",
+          "label": "41"
+        },
+        {
+          "value": "42",
+          "label": "42"
+        },
+        {
+          "value": "43",
+          "label": "43"
+        },
+        {
+          "value": "44",
+          "label": "44"
+        },
+        {
+          "value": "45",
+          "label": "45"
+        },
+        {
+          "value": "46",
+          "label": "46"
+        },
+        {
+          "value": "47",
+          "label": "47"
+        },
+        {
+          "value": "48",
+          "label": "48"
+        },
+        {
+          "value": "49",
+          "label": "49"
+        },
+        {
+          "value": "50",
+          "label": "50"
+        },
+        {
+          "value": "51",
+          "label": "51"
+        },
+        {
+          "value": "52",
+          "label": "52"
+        },
+        {
+          "value": "53",
+          "label": "53"
+        },
+        {
+          "value": "54",
+          "label": "54"
+        },
+        {
+          "value": "55",
+          "label": "55"
+        },
+        {
+          "value": "56",
+          "label": "56"
+        },
+        {
+          "value": "57",
+          "label": "57"
+        },
+        {
+          "value": "58",
+          "label": "58"
+        },
+        {
+          "value": "59",
+          "label": "59"
+        },
+        {
+          "value": "60",
+          "label": "60"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_timer",
+      "label": "Hide Timer on Complete",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "hide_timer_message",
+      "label": "Timer Complete Message",
+      "default": "Sale has ended, thank you!"
+    },
+    {
+      "type": "header",
+      "content": "Promo Banner - New"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_promo_banner_new",
+      "default": false,
+      "label": "Enable Promo Banner"
+    },
+    {
+      "type": "image_picker",
+      "id": "promo_img_new",
+      "label": "Promo Image"
+    },
+    {
+      "type": "richtext",
+      "id": "promo_title",
+      "label": "Promo Title",
+      "default": "<h4>30% OFF</h4>"
+    },
+    {
+      "type": "select",
+      "id": "promo_banner_new_text_align",
+      "label": "Promo Text Align",
+      "options": [
+        {
+          "value": "left",
+          "label": "left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "promo_btn_text_new",
+      "default": "Shop Now",
+      "label": "Promo Button label"
+    },
+    {
+      "type": "url",
+      "id": "promo_btn_url_new",
+      "label": "Promo Button URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image Banner (h2)"
+    }
+  ]
+}
+{% endschema %}

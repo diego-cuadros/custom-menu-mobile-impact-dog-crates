@@ -1,0 +1,520 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "rich_text_h1_q3YQLc": {
+      "type": "rich-text-h1",
+      "blocks": {
+        "heading_N6brKW": {
+          "type": "heading",
+          "settings": {
+            "title": "High Anxiety Dog Crate",
+            "heading_size": "h1"
+          }
+        },
+        "sub_heading_6Ym3D6": {
+          "type": "sub_heading",
+          "settings": {
+            "sub_title": "Your Pup's New Safe Haven",
+            "sub_heading_text_color": "#9e9e9e",
+            "sub_heading_size": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "heading_N6brKW",
+        "sub_heading_6Ym3D6"
+      ],
+      "custom_css": [
+        ".rich-text__outer-container.section-template--16632502026285__rich_text_Czp9rF.container--with-aside-paddings .rich-text__container--with-aside-spacing {padding: 0;}",
+        ".rich-text__caption,.rich-text__heading,.rich-text__text-wrapper {margin: 0;}"
+      ],
+      "name": "Rich Text (H1)",
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "page-width",
+        "content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
+      }
+    },
+    "1738606336863e0ee3": {
+      "type": "apps",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "custom_liquid": "",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "video_banner_q9xBrY": {
+      "type": "video-banner",
+      "settings": {
+        "color_scheme": "custom-1",
+        "enable_background_around_container": false,
+        "container_size": "page-width",
+        "desktop_ratio": 0.3,
+        "mobile_ratio": 0.8,
+        "shopify_video": "shopify://files/videos/High Anxiety Callout V1 Horitontal-compressed.mp4",
+        "youtube_or_vimeo_video": "",
+        "video_alt_text": "",
+        "enable_autoplay": true,
+        "enable_controls": true,
+        "enable_looping": true,
+        "mute_video": true,
+        "cover_image": "shopify://shop_images/best_at_home_dog_crate.jpg",
+        "desktop_overlay_opacity": 25,
+        "mobile_overlay_opacity": 30,
+        "subheading": "",
+        "heading": "High Anxiety Crate",
+        "heading_size": "display3",
+        "text": "<p>SAFE. SECURE. STRESS-FREE.</p>",
+        "body_size": "body2",
+        "desktop_content_position": "bottom-center",
+        "desktop_content_align": "center",
+        "content_width": 1000,
+        "content_spacing": 116,
+        "mobile_content_position": "bottom-center",
+        "mobile_content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 15,
+        "section_spacing_bottom": 25
+      }
+    },
+    "icon_section_new_9NRXQw": {
+      "type": "icon-section-new",
+      "blocks": {
+        "custom_hw99EL": {
+          "type": "custom",
+          "settings": {
+            "background_color": "",
+            "text_color": "",
+            "custom_liquid": "{% render 'okendo-custom-star-rating-2' %}"
+          }
+        },
+        "logo_image_WncnME": {
+          "type": "logo_image",
+          "settings": {
+            "custom_icon": "<i class=\"fa-kit fa-lifetime-guarantee-fill1-wght400-grad200-opsz24 fa-fw\"></i>",
+            "title": "Lifetime Warranty"
+          }
+        },
+        "logo_image_qCDEyj": {
+          "type": "logo_image",
+          "settings": {
+            "custom_icon": "<i class=\"fa-kit fa-24-hour-shipping\"></i>",
+            "title": "Ships in 24 hours"
+          }
+        },
+        "button_MdxTpQ": {
+          "type": "button",
+          "settings": {
+            "background_color": "#23272a",
+            "text_color": "#ffffff",
+            "cta_text": "Buy Now",
+            "cta_url": "shopify://products/high-anxiety-crate-xl"
+          }
+        }
+      },
+      "block_order": [
+        "custom_hw99EL",
+        "logo_image_WncnME",
+        "logo_image_qCDEyj",
+        "button_MdxTpQ"
+      ],
+      "settings": {
+        "background_color": "",
+        "text_color": "",
+        "icon_color": "",
+        "title": ""
+      }
+    },
+    "icon_section_XpDaLa": {
+      "type": "icon-section",
+      "blocks": {
+        "logo_image_kpcbyx": {
+          "type": "logo_image",
+          "settings": {
+            "custom_icon": "<i class=\"fa-kit fa-lifetime-guarantee-fill1-wght400-grad200-opsz24 fa-fw\"></i>",
+            "title": "Lifetime Warranty"
+          }
+        },
+        "logo_image_yxd4WD": {
+          "type": "logo_image",
+          "settings": {
+            "custom_icon": "<i class=\"fa-kit fa-star-fill1-wght400-grad200-opsz24\"></i>",
+            "title": "7K+ 5-star Reviews"
+          }
+        },
+        "logo_image_8anqQF": {
+          "type": "logo_image",
+          "settings": {
+            "custom_icon": "<i class=\"fa-kit fa-24-hour-shipping\"></i>",
+            "title": "Ships in 24 Hours"
+          }
+        },
+        "logo_image_FjnDfy": {
+          "type": "logo_image",
+          "settings": {
+            "custom_icon": "<i class=\"fa-kit fa-flexible-financing-fill1-wght400-grad200-opsz24\"></i>",
+            "title": "As low as $32/mo"
+          }
+        }
+      },
+      "block_order": [
+        "logo_image_kpcbyx",
+        "logo_image_yxd4WD",
+        "logo_image_8anqQF",
+        "logo_image_FjnDfy"
+      ],
+      "disabled": true,
+      "settings": {
+        "background_color": "",
+        "text_color": "#23272a",
+        "icon_color": "#23272a",
+        "space_around": true,
+        "enable_max_width": false,
+        "title": ""
+      }
+    },
+    "images_with_text_Vhebgp": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_JKep9r": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/HighAnxiety14.jpg"
+          }
+        },
+        "image_GQXpBQ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/high_anxiety.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_JKep9r",
+        "image_GQXpBQ"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_3_gray",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Reduces Anxiety",
+        "heading_size": "h2",
+        "body": "<p>Designed with privacy and security in mind, our High Anxiety Crate significantly reduces anxiety by providing a secure, enclosed space that serves as a tranquil haven for anxious pets.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "link",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_jP6piA": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_NJggzK": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/High-Anxiety238-Enhanced-NR.jpg"
+          }
+        },
+        "image_7ebdTg": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/High-Anxiety405.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_NJggzK",
+        "image_7ebdTg"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_3_gray",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Escape Proof",
+        "heading_size": "h2",
+        "body": "<p>Crafted from 62% thicker aluminum alloy and secured with four extra butterfly latches plus a zinc-plated steel paddle latch, our crate offers unmatched strength and an escape-proof design that withstands even the most determined attempts, ensuring your pet's safety and your peace of mind.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "link",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_Bwdtnn": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_gxXJmn": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/compressed_High-Anxiety132.jpg"
+          }
+        },
+        "image_J8anwM": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/High-Anxiety070.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_gxXJmn",
+        "image_J8anwM"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_3_gray",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Safety In Every Detail",
+        "heading_size": "h2",
+        "body": "<p>The small circle ventilation holes, measuring at 0.5 inches, are specifically designed to prevent dogs from getting their K9 teeth in and potentially harming themselves. These ventilation holes provide adequate air flow while ensuring your pet's safety.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "link",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_PwXLnp": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_gTdia8": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/High-Anxiety433-Enhanced-NR.jpg"
+          }
+        },
+        "image_jpEjjK": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/A7404063.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_gTdia8",
+        "image_jpEjjK"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_3_gray",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Sleek & Secure",
+        "heading_size": "h2",
+        "body": "<p>Crafted for style and security, our crate features military-grade handles for dependable transport and a stackable design for efficient space use, ensuring your pet's safety with a sleek touch.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "link",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_337YYQ": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_fVyn9L": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/cali-bernese.jpg"
+          }
+        },
+        "image_KY6ijE": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/HighAnxiety42.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_fVyn9L",
+        "image_KY6ijE"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_3_gray",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Peace of Mind",
+        "heading_size": "h2",
+        "body": "<p>With a Lifetime Dog Damage Guarantee and a Lifetime Warranty, our High Anxiety Crate is more than a product—it's a promise for a stress-free home. <strong>If your dog breaks it, we'll replace it!</strong> Ensure peace of mind for every member of the family with a crate that truly stands the test of time.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "link",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "rich_text_gKVPr4": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_zXh3CY": {
+          "type": "heading",
+          "settings": {
+            "title": "Reviews",
+            "heading_size": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "heading_zXh3CY"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "page-width",
+        "content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
+      }
+    },
+    "17122539303c0cfb28": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_6qAFDQ": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "disabled": true,
+          "settings": {
+            "product": "high-anxiety-crate-xl",
+            "widget_type": "reviews_widget"
+          }
+        },
+        "okendo_media_grid_j3rhTH": {
+          "type": "shopify://apps/okendo/blocks/media-grid/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "high-anxiety-crate-xl"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_6qAFDQ",
+        "okendo_media_grid_j3rhTH"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "custom_liquid": "",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "page",
+    "rich_text_h1_q3YQLc",
+    "1738606336863e0ee3",
+    "video_banner_q9xBrY",
+    "icon_section_new_9NRXQw",
+    "icon_section_XpDaLa",
+    "images_with_text_Vhebgp",
+    "images_with_text_jP6piA",
+    "images_with_text_Bwdtnn",
+    "images_with_text_PwXLnp",
+    "images_with_text_337YYQ",
+    "rich_text_gKVPr4",
+    "17122539303c0cfb28"
+  ]
+}

@@ -1,0 +1,164 @@
+{%- liquid
+    assign options = section.settings
+    assign color_scheme = options.color_scheme
+    assign background_color = options.background_color
+    assign text_color = options.text_color
+    assign image = options.image
+    assign icon_size = options.icon_size
+    assign title = options.title
+    assign title_text_size = options.title_text_size
+    assign mobile_title_text_size = options.mobile_title_text_size
+    assign title_weight = options.title_weight
+    assign custom_cta_text = options.custom_cta_text
+    assign custom_cta_url = options.custom_cta_url
+    assign section_spacing_top = options.section_spacing_top
+    assign section_spacing_bottom = options.section_spacing_bottom
+-%}
+
+<div class="financing-bar__container">
+    <div class="financing-bar__wrapper">
+        {%- if image != blank -%}
+            <div class="financing-bar__image">
+                <img {% render 'image-attributes', image: image, size: 'small', class: 'financing-bar__logo' %}>
+            </div>
+        {% endif %}
+        {%- if title != blank -%}
+            <div class="financing-bar__title">
+                <h2>{{ title }}</h2>
+            </div>
+        {% endif %}
+        {%- if custom_cta_text != blank -%}
+            <div class="financing-bar__button">
+                <a href="{{ custom_cta_url }}" class="financing-bar__main-btn">{{ custom_cta_text }}</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+{% style %}
+    .financing-bar__container {
+        max-width: 1440px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 0 15px;
+    }
+    .financing-bar__wrapper {
+        background-color: {{ background_color }};
+        border-radius: var(--gsc-base-radii, 0);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 24px;
+    }
+    .financing-bar__image {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+    }
+    .financing-bar__image img {
+        height: {{ icon_size }}px;
+        width: auto;
+    }
+    .financing-bar__title {
+        flex: 1;
+        text-align: center;
+    }
+    .financing-bar__title h2 {
+        color: {{ text_color }};
+        text-align: center;
+        font-size: 3.0rem;
+        font-weight: 800;
+        margin: 0;
+    }
+    .financing-bar__button {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+    }
+    .financing-bar__button a {
+        border: 1px solid {{ text_color }};
+        color: {{ text_color }};
+        padding: 6px 14px;
+        font-size: 14px;
+        text-transform: uppercase;
+        text-decoration: none;
+        border-radius: 4px;
+        transition: all 0.3s ease-in-out;
+    }
+    .financing-bar__button a:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+    }
+    @media (max-width: 991px) {
+        .financing-bar__container {
+            max-width: 100%;
+        }
+        .financing-bar__wrapper {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .financing-bar__title h2 {
+            font-size: 2.4rem;
+        }
+        .financing-bar__image, .financing-bar__title {
+            margin-bottom: 24px;
+        }
+    }
+{% endstyle %}
+
+{% schema %}
+    {
+        "name": "Financing Bar",
+        "settings": [
+        {
+            "type": "color",
+            "id": "background_color",
+            "label": "Background Color",
+            "default": "#23272A"
+        },
+        {
+            "type": "color",
+            "id": "text_color",
+            "label": "Text Color",
+            "default": "#FFFFFF"
+        },
+        {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Pick a Custom Image"
+        },
+        {
+            "type": "range",
+            "id": "icon_size",
+            "min": 20,
+            "max": 100,
+            "step": 1,
+            "default": 25,
+            "unit": "px",
+            "label": "Icon Size"
+        },
+        {
+            "type": "text",
+            "id": "title",
+            "label": "title",
+            "default": "Get Your Dog Crate Today, Pay Over Time!"
+        },
+        {
+            "type": "text",
+            "id": "custom_cta_text",
+            "label": "Custom CTA Text"
+        },
+        {
+            "type": "url",
+            "id": "custom_cta_url",
+            "label": "Custom CTA URL"
+        }
+    ],
+    "presets": [
+        {
+            "name": "Financing Bar"
+        }
+    ]
+}
+{% endschema %}

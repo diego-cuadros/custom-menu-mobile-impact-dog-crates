@@ -1,0 +1,39 @@
+{%  comment  %} NOT USING THIS SNIPPET / BLOCK IN BUILT INLINE FOR NOW / NEED TO MAKE THIS WORK {% endcomment %}
+
+{% if block.settings.enable_dog_sizing_input %}
+    <div class="breed-search-wrapper" style="margin-top: 1.6rem;">
+    <label class="breed-input" for="breed-input" style="text-transform: uppercase; font-weight: 700; font-size: 1.4rem;">
+        {{ block.settings.default_input_text }}
+    </label>
+    <div style="display: flex; gap: 8px; margin-top: 5px;">
+        <input
+        type="text"
+        id="breed-input"
+        placeholder="Type in your dogs breed..."
+        style="flex: 1; padding: 8px;"
+        />
+        <a id="breed-search-btn" class="btn btn--solid" href="#" role="button">Search</a>
+    </div>
+    <p id="breed-size-result" style="margin-top: 10px; font-style: italic; color: #23272a; font-size: 1.4rem;"></p>
+    </div>
+{% endif %}
+
+{% style %}
+@keyframes glistenOutline {
+    0%   { outline-color: #3a86ff; }
+    25%  { outline-color: #75aaff; }
+    50%  { outline-color: #b0cfff; }
+    75%  { outline-color: #75aaff; }
+    100% { outline-color: #3a86ff; }
+  }
+  .flash-outline {
+    outline: 3px solid #3a86ff;
+    outline-offset: 2px;
+    animation: glistenOutline 1.5s ease-in-out infinite;
+  }
+  #breed-size-result a {
+    color: #3a86ff;
+    text-decoration: underline;
+    font-weight: 500;
+}
+{% endstyle %}

@@ -1,0 +1,1240 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "ff03a7f7-70a4-4aa2-8e65-56be8e7dbefc": {
+      "type": "breadcrumbs",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "show_breadcrumbs_product_title": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 16,
+        "section_spacing_bottom": 0
+      }
+    },
+    "main": {
+      "type": "product",
+      "blocks": {
+        "badges_EpaTa3": {
+          "type": "badges",
+          "disabled": true,
+          "settings": {
+            "show_sold_out_badge": true,
+            "show_sale_badge": true,
+            "show_custom_1_badge": true,
+            "show_custom_2_badge": true,
+            "show_custom_3_badge": true
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h5",
+            "enable_reviews_stars": true
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "price_size": "sm",
+            "enable_affirm": true,
+            "show_tax_status": false,
+            "show_sale_amount_badge": true,
+            "highlight_sale_price": true
+          }
+        },
+        "collapsible_row_mrcQq6": {
+          "type": "collapsible_row",
+          "disabled": true,
+          "settings": {
+            "style": "static",
+            "title": "Best For:",
+            "heading_size": "caption2",
+            "icon": "none",
+            "custom_icon_image": "shopify://shop_images/Lifetime_Dog_Damage_Guarantee.svg",
+            "text": "<p>Our collapsible crate is the perfect solution for anyone seeking portable, space-saving storage—ideal for frequent movers, campers, and those with limited storage space.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 60
+          }
+        },
+        "description_icons_MiQcLi": {
+          "type": "description-icons",
+          "disabled": true,
+          "settings": {
+            "description_icon_text": "Lifetime Warranty",
+            "description_icon": "<i class=\"fa-kit fa-lifetime-guarantee-fill1-wght400-grad200-opsz24\"></i>",
+            "description_icon_text_2": "Quick Setup",
+            "description_icon_2": "<i class=\"fa-kit fa-quick-setup-fill1-wght400-grad200-opsz24\"></i>",
+            "description_icon_text_3": "Airline Approved (With IATA Brackets)",
+            "description_icon_3": "<i class=\"fa-kit fa-iata-brackets-fill1-wght400-grad200-opsz24\"></i>",
+            "description_icon_text_4": "Free Exchanges",
+            "description_icon_4": "<i class=\"fa-kit fa-free-exchanges-fill1-wght400-grad200-opsz24\"></i>",
+            "description_icon_text_5": "Flexible Financing",
+            "description_icon_5": "<i class=\"fa-kit fa-flexible-financing-fill1-wght400-grad200-opsz24\"></i>",
+            "description_icon_text_6": "Built to Last",
+            "description_icon_6": "<i class=\"fa-kit fa-built-to-last-fill1-wght400-grad200-opsz24\"></i>"
+          }
+        },
+        "collapsible_row_m6bc7w": {
+          "type": "collapsible_row",
+          "disabled": true,
+          "settings": {
+            "style": "static",
+            "title": "",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Don't settle for outdated dog crates that hog space in your home. Upgrade to the Impact Collapsible Dog Crate! Its innovative folding design saves room while ensuring top-notch safety and comfort for your pup. Crafted from lightweight yet durable material, it's easy to transport and a must-have for pet travel.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 60
+          }
+        },
+        "inventory_status": {
+          "type": "inventory_status",
+          "disabled": true,
+          "settings": {
+            "show_inventory_status": "always",
+            "inventory_threshhold": 11,
+            "text_when_many_in_stock": "Many in stock",
+            "text_when_few_in_stock": "Act now, few in stock!",
+            "show_inventory_counter": true,
+            "high_level_indicator_color": "#00c853",
+            "low_level_indicator_color": "#ff3d3d",
+            "color_inventory_label": false
+          }
+        },
+        "28586830-d855-4547-8946-94914bac9e85": {
+          "type": "description",
+          "disabled": true,
+          "settings": {
+            "title": "",
+            "heading_size": "caption3",
+            "body_size": "body3",
+            "block_style": "static",
+            "icon": "none"
+          }
+        },
+        "c9188b10-e29c-4c63-b385-a3faa860d64a": {
+          "type": "information_tag",
+          "disabled": true,
+          "settings": {
+            "tag_style": "solid",
+            "enable_inline_header": false,
+            "heading": "<p>Sizing Genius</p>",
+            "heading_size": "caption3",
+            "body": "<p>Need help finding the right size crate? Click here to find out!</p>",
+            "body_size": "body4",
+            "content_alignment": "left",
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-kit fa-sizing-genius-fill1-wght400-grad200-opsz24\"></i>",
+            "icon_size": 24,
+            "icon_position": "inline",
+            "tag_background_color": "#f5f5ff",
+            "tag_gradient_background_color": "linear-gradient(68deg, rgba(90, 115, 220, 1) 2%, rgba(187, 48, 254, 1) 98%)",
+            "tag_text_color": "#23272a",
+            "enable_drawer": true,
+            "drawer_text": "<p>Introducing our Sizing Genius! Please enter your dogs breed and it will let you know which size to get!</p>",
+            "drawer_page": "sizing-genius",
+            "drawer_body_size": "body3",
+            "drawer_media_size": 60
+          }
+        },
+        "variant_picker_edULKb": {
+          "type": "variant_picker",
+          "settings": {
+            "enable_fragile_subscribe": false,
+            "option_type": "button-outline",
+            "primary_swatch_option_type": "variant-images",
+            "secondary_swatch_option_type": "button-outline",
+            "hide_single_value_options": false,
+            "enable_dog_sizing_input": false,
+            "default_input_text": "Find Your Dogs Crate Size:",
+            "option_name": "Size",
+            "information_drawer_button_pre_label": "",
+            "information_drawer_button_label": "Find the perfect crate size - Sizing Genius",
+            "enable_sizing_genius_button": true,
+            "disable_sidebar_button": false,
+            "custom_icon_html": "<i class=\"fa-kit fa-sizing-genius-fill1-wght400-grad200-opsz24\"></i>",
+            "text": "",
+            "page": "sizing-genius",
+            "sizing_genius_btn_url": "",
+            "sizing_genius_btn_onClick": "window.dgchat.methods.launchWidget(); return false;",
+            "image_width": 60,
+            "enable_siblings": false,
+            "siblings_label": "Available Colors",
+            "siblings_product_list": [],
+            "siblings_metafield_value": "custom.color_name",
+            "siblings_swatch_type": "variant-images",
+            "siblings_swatch_shape": "round",
+            "siblings_swatch_size": 3,
+            "siblings_swatch_patterns": "Yellow::#FFCA22\nDesert Tan::#D2B48C\nTeal::#80C4CF\nOD Green::#809E44"
+          }
+        },
+        "siblings_iai6qG": {
+          "type": "siblings",
+          "disabled": true,
+          "settings": {
+            "label": "Limited Editions",
+            "product_list": [
+              "collapsible-crate-no-bad-dogs"
+            ],
+            "metafield_sibling_value": "",
+            "swatch_type": "variant-images",
+            "swatch_shape": "square",
+            "swatch_size": 3,
+            "swatch_patterns": "Ultramarine::#0437F2\nCherry blossom::#FFB7C5\nSunny day::yellow/green/blue/\nSummertime::#F9FAFB/#0F9D58/#4285F4"
+          }
+        },
+        "free_gift_banner_twTpL9": {
+          "type": "free-gift-banner",
+          "settings": {
+            "background_color": "#fcfcff",
+            "border_color": "#23272a",
+            "text_color": "#23272a",
+            "free_gift_image": "shopify://shop_images/Fi-Collar-Hover-square.jpg",
+            "free_gift_product_title": "Fi Collar + 6 Month Membership",
+            "free_gift_product_price": "",
+            "free_gift_product_price_new": "FREE",
+            "free_gift_product_price_new_color": "#5a73dc",
+            "free_gift_promo_tag_text": "Free Gift On Us",
+            "free_gift_promo_tag_text_color": "#23272a",
+            "free_gift_promo_tag_background_color": "#ffff01",
+            "free_gift_info_text": "$20 Activation fee not included",
+            "free_gift_inventory_text": "",
+            "free_gift_savings_icon_enabled": false,
+            "free_gift_savings_text": "With Crate Purchase"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "enable_pickup_availability": false,
+            "enable_fragile": false,
+            "enable_shipping_info": false,
+            "shipping_info_text": "Fast & Free Delivery",
+            "shipping_info_prefix": "Ships Out In",
+            "shipping_info_text_2": "24 Hours",
+            "enable_gift_card": false,
+            "enable_quantity_selector": true,
+            "add_to_cart_btn_style": "solid",
+            "checkout_btn_style": "outline",
+            "enable_shop_pay": true,
+            "enable_affirm_section": false,
+            "enable_new_pricing_section": false,
+            "enable_custom_sale_tag": false,
+            "enable_pdq_promise": false,
+            "custom_sale_tag_background_color": "#f6d6ad",
+            "custom_sale_tag_text_color": "#23272a",
+            "custom_sale_tag_border_color": "#fbac49",
+            "custom_sale_tag_text": "Save $200"
+          }
+        },
+        "pdq_checkout_fulfill_ship_product_delivery_promise_bxHwgH": {
+          "type": "shopify://apps/prettydamnquick-pdq/blocks/product-delivery-promise/a668eab0-b569-4206-8f4c-a0f244820a6b",
+          "settings": {}
+        },
+        "information_tag_C6zwqj": {
+          "type": "information_tag",
+          "disabled": true,
+          "settings": {
+            "tag_style": "solid",
+            "enable_inline_header": false,
+            "heading": "<p>Ships in 24 Hours</p>",
+            "heading_size": "caption3",
+            "body": "",
+            "body_size": "body4",
+            "content_alignment": "center",
+            "icon": "shipping-box",
+            "custom_icon_html": "",
+            "icon_size": 24,
+            "icon_position": "inline",
+            "tag_background_color": "#f1f1f1",
+            "tag_gradient_background_color": "",
+            "tag_text_color": "#141416",
+            "enable_drawer": false,
+            "drawer_text": "",
+            "drawer_page": "",
+            "drawer_body_size": "body3",
+            "drawer_media_size": 60
+          }
+        },
+        "information_tag_jBwYpP": {
+          "type": "information_tag",
+          "disabled": true,
+          "settings": {
+            "tag_style": "none",
+            "enable_inline_header": false,
+            "heading": "Click here to learn more",
+            "heading_size": "caption3",
+            "body": "",
+            "body_size": "body4",
+            "content_alignment": "left",
+            "icon": "none",
+            "custom_icon_html": "",
+            "icon_size": 24,
+            "icon_position": "inline",
+            "tag_background_color": "#e9ffcd",
+            "tag_gradient_background_color": "",
+            "tag_text_color": "#141416",
+            "enable_drawer": true,
+            "drawer_text": "",
+            "drawer_page": "product-description-icons-collapsible",
+            "drawer_body_size": "body3",
+            "drawer_media_size": 60
+          }
+        },
+        "6d6606d5-ae7e-4306-b3d7-67030f2e4136": {
+          "type": "related_products",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "primary",
+            "show_background": true,
+            "show_in_quick_view": true,
+            "block_layout": "grid-with-horizontal-cards",
+            "img_ratio": "square",
+            "title": "Buy a Crate, Get 30% Off Add-Ons",
+            "heading_size": "h6",
+            "alignment": "left",
+            "product_recommendations_type": "manually",
+            "featured_collection": "",
+            "featured_products": [
+              "impact-crate-training-course",
+              "impact-orthopedic-crate-pad",
+              "the-liner",
+              "dog-crate-cart-200",
+              "puppy-divider"
+            ],
+            "products_to_show": 5,
+            "show_navigation_on_hover": true,
+            "autoplay_mode": "one_at_time",
+            "autoplay_interval": 3
+          }
+        },
+        "button_WDJrxp": {
+          "type": "button",
+          "settings": {
+            "text": "Talk to an expert",
+            "url": "",
+            "phone_number_html": "tel:+12089080118",
+            "btn_style": "outline",
+            "icon": "phone",
+            "button_background_color": "#23272a",
+            "button_text_color": "#23272a"
+          }
+        },
+        "collapsible_row_KgWrP3": {
+          "type": "collapsible_row",
+          "disabled": true,
+          "settings": {
+            "style": "collapsible_row_closed",
+            "title": "Shipping",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Pair image with text to tell more about your product: care instructions, country of origin, manufacturer information, matching colors and accessories.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 60
+          }
+        },
+        "collapsible_row_z9RdAF": {
+          "type": "collapsible_row",
+          "disabled": true,
+          "settings": {
+            "style": "collapsible_row_closed",
+            "title": "Returns & Exchanges",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Pair image with text to tell more about your product: care instructions, country of origin, manufacturer information, matching colors and accessories.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 60
+          }
+        },
+        "product_drawer_with_tabs_cjba8V": {
+          "type": "product_drawer_with_tabs",
+          "disabled": true,
+          "settings": {
+            "btn_style": "text",
+            "popup_link_text": "<p>Drawer with tabs</p>",
+            "heading_size": "caption3",
+            "icon": "information",
+            "icon_size": 24,
+            "button_background_color": "#e9ffcd",
+            "button_text_color": "#141416",
+            "tab_1_title": "Tab 1",
+            "tab_1_text": "<p>Tell more about your product, care instructions, country of origin, manufacturer information, matching colors and accessories.</p>",
+            "tab_1_page": "",
+            "tab_1_body_size": "body3",
+            "tab_2_title": "Tab 2",
+            "tab_2_text": "<p>Tell more about your product, care instructions, country of origin, manufacturer information, matching colors and accessories.</p>",
+            "tab_2_page": "",
+            "tab_2_body_size": "body3",
+            "tab_3_title": "Tab 3",
+            "tab_3_text": "<p>Tell more about your product, care instructions, country of origin, manufacturer information, matching colors and accessories.</p>",
+            "tab_3_page": "",
+            "tab_3_body_size": "body3"
+          }
+        },
+        "related_products_3AXqKU": {
+          "type": "related_products",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "default",
+            "show_background": true,
+            "show_in_quick_view": true,
+            "block_layout": "carousel-with-horizontal-cards",
+            "img_ratio": "square",
+            "title": "Buy 2 Collars, Get 1 Leash Free!",
+            "heading_size": "h6",
+            "alignment": "left",
+            "product_recommendations_type": "manually",
+            "featured_collection": "",
+            "featured_products": [
+              "impact-dog-collar",
+              "impact-dog-collar-2",
+              "biothane-dog-collar",
+              "impact-dog-leash-1",
+              "biothane-dog-leash"
+            ],
+            "products_to_show": 6,
+            "show_navigation_on_hover": true,
+            "autoplay_mode": "one_at_time",
+            "autoplay_interval": 3
+          }
+        }
+      },
+      "block_order": [
+        "badges_EpaTa3",
+        "title",
+        "price",
+        "collapsible_row_mrcQq6",
+        "description_icons_MiQcLi",
+        "collapsible_row_m6bc7w",
+        "inventory_status",
+        "28586830-d855-4547-8946-94914bac9e85",
+        "c9188b10-e29c-4c63-b385-a3faa860d64a",
+        "variant_picker_edULKb",
+        "siblings_iai6qG",
+        "free_gift_banner_twTpL9",
+        "buy_buttons",
+        "pdq_checkout_fulfill_ship_product_delivery_promise_bxHwgH",
+        "information_tag_C6zwqj",
+        "information_tag_jBwYpP",
+        "6d6606d5-ae7e-4306-b3d7-67030f2e4136",
+        "button_WDJrxp",
+        "collapsible_row_KgWrP3",
+        "collapsible_row_z9RdAF",
+        "product_drawer_with_tabs_cjba8V",
+        "related_products_3AXqKU"
+      ],
+      "settings": {
+        "color_scheme": "primary",
+        "container_size": "large",
+        "layout": "121-column",
+        "desktop_space_between_media": 20,
+        "thumbnails_size": 86,
+        "mobile_layout": "carousel-1-5",
+        "img_ratio": "square",
+        "show_only_selected_variants": true,
+        "enable_image_zoom": true,
+        "enable_video_looping": false,
+        "enable_video_autoplay": true,
+        "scale_video": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 15,
+        "section_spacing_bottom": 15
+      }
+    },
+    "product_details_e7VfwA": {
+      "type": "product-details",
+      "blocks": {
+        "description_39tPxq": {
+          "type": "description",
+          "settings": {
+            "title": "Description",
+            "heading_size": "caption3",
+            "body_size": "body3",
+            "icon": "document"
+          }
+        },
+        "collapsible_row_gpLfKW": {
+          "type": "collapsible_row",
+          "settings": {
+            "title": "Shipping",
+            "heading_size": "caption3",
+            "icon": "shipping-box",
+            "text": "<p><strong>Fast Shipping on Most Sizes:</strong> All crate sizes, except our 54\", ship within 24 hours.</p><p><strong>We're Here to Help:</strong> Your satisfaction is our priority. Stay informed every step of the way with updates from our dedicated team. For immediate availability or any inquiries, don't hesitate to reach out via Chat or give us a call.</p><p><strong>Delivery & Tracking:</strong> As soon as your crate, in any size or color, is ready, it will be shipped via FedEx or UPS. Look out for an email with your tracking information, allowing you to follow its journey straight to your home.<br/><br/><strong>Color Availability & Processing Times (54\" Model):</strong></p><ul><li><strong>Standard Colors (Gray, White, Black):</strong> Our popular shades are ready to go, with an estimated processing time of approximately 3 - 7 business days.</li><li><strong>Specialty Colors (Teal, Tan, OD Green):</strong> For those looking for a splash of color, please allow a bit more time. These unique options have a processing time of approximately 14 - 21 days.</li></ul>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 45
+          }
+        },
+        "collapsible_row_TnAiEi": {
+          "type": "collapsible_row",
+          "disabled": true,
+          "settings": {
+            "title": "Warranty",
+            "heading_size": "caption3",
+            "icon": "medal",
+            "text": "<p>Lifetime Manufacture warranty</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "collapsible_row_eV7GJr": {
+          "type": "collapsible_row",
+          "settings": {
+            "title": "Returns & Exchanges",
+            "heading_size": "caption3",
+            "icon": "easy-returns",
+            "text": "<h4>Return Policy</h4><p>You have 30 calendar days to return your unused product from the date of delivery.</p><p>If the return is initiated <em>after</em> the first 10 calendar days of receiving your product, you will be charged a minimum 10% restocking fee. (higher if returned damaged or used)</p><p>All items must be returned in original condition, must include manufacturer packaging, tags and documentation. Returns will be refused if items arrive used or damaged due to improper packaging. Please ensure returns are carefully packaged.</p><p></p><h4>Exchange Policy</h4><p>We allow one free product exchange per order for customers located within the contiguous 48 States. </p><p>Exchange must be claimed within 10 calendar days of receiving the product.</p><p>To be valid for an exchange, the product must be returned in original condition including manufacturer packaging, tags and documentation. Exchanges will be refused if items arrive used or damaged due to improper packaging. Please ensure your product is carefully packaged. <br/><br/><a href=\"/pages/returns\" title=\"Returns & Exchanges\">Learn More</a></p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "description_39tPxq",
+        "collapsible_row_gpLfKW",
+        "collapsible_row_TnAiEi",
+        "collapsible_row_eV7GJr"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": true,
+        "container_size": "medium",
+        "style": "collapsible-rows",
+        "expand_first_collapsible_row": false,
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 40
+      }
+    },
+    "sizing_specifications_6YTth6": {
+      "type": "sizing-specifications",
+      "blocks": {
+        "slide_dA4fWn": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/COL_30_IN_c1ecfbea-4e73-4004-9669-e356ef45d470.png",
+            "title": "SIZING INFORMATION",
+            "subtitle": "30\" (Medium)",
+            "weight": "Weight",
+            "weight_text": "28.5 LBS",
+            "dimension": "Dimensions",
+            "dimension_text": "30.5\"L x 20.5\"W x 26\"H\n22.5\"W (With Airline Rails)",
+            "more_dimensions": "Ventilation Holes",
+            "more_dimension_text": "0.817\"",
+            "material": "",
+            "material_text": "",
+            "origin": "",
+            "origin_text": "",
+            "breeds": "Recommended Breeds",
+            "breeds_text": "Mini-Doodles, American Eskimo Dog, Brittany, German Pinscher, Keeshond"
+          }
+        },
+        "slide_cckkRJ": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/COL_34_IN_0bf898c7-f4f9-4a3a-80d5-9ca1b1d8f51c.png",
+            "title": "SIZING INFORMATION",
+            "subtitle": "34\" (Intermediate)",
+            "weight": "Weight",
+            "weight_text": "35 LBS",
+            "dimension": "Dimensions",
+            "dimension_text": "34.5\"L x 23\"W x 29\"H\n25\"W (With Airline Rails)",
+            "more_dimensions": "Ventilation Holes",
+            "more_dimension_text": "0.817\"",
+            "material": "",
+            "material_text": "",
+            "origin": "",
+            "origin_text": "",
+            "breeds": "Recommended Breeds",
+            "breeds_text": "Labrador, Poodle, Pit Bull, Border Collie, Chow Chow, Goldendoodle, Labradoodle, Dalmatian, Golden Retriever"
+          }
+        },
+        "slide_tj8iUn": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/COL_40_IN_07df1c53-a0cc-4ace-b1a5-fc1c1f00e8bf.png",
+            "title": "SIZING INFORMATION",
+            "subtitle": "40\" (Large)",
+            "weight": "Weight",
+            "weight_text": "38 LBS",
+            "dimension": "Dimensions",
+            "dimension_text": "40.5\"L x 23\"W x 29\"H\n25\"W (With Airline Rails)",
+            "more_dimensions": "Ventilation Holes",
+            "more_dimension_text": "0.817\"",
+            "material": "",
+            "material_text": "",
+            "origin": "",
+            "origin_text": "",
+            "breeds": "Recommended Breeds",
+            "breeds_text": "Irish Setter, German Shorthaired Pointer, Weimaraner, Dutch Shepherd, Catahoula Leopard Dog, Boxer"
+          }
+        },
+        "slide_WpXa8C": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/COL_40_W_T_IN_f8c089d0-8504-444a-9f8a-c753b4f92f35.png",
+            "title": "SIZING INFORMATION",
+            "subtitle": "40\"+ (Extra Large)",
+            "weight": "Weight",
+            "weight_text": "45 LBS",
+            "dimension": "Dimensions",
+            "dimension_text": "40.5\"L x 27.5”W x 34\"H\n29.5\"W (With Airline Rails)",
+            "more_dimensions": "Ventilation Holes",
+            "more_dimension_text": "0.817\"",
+            "material": "",
+            "material_text": "",
+            "origin": "",
+            "origin_text": "",
+            "breeds": "Recommended Breeds",
+            "breeds_text": "Bernese Mountain Dog, Cane Corso, Doberman Pinscher, German Shepherd, Giant Schnauzer, Rottweiler"
+          }
+        },
+        "slide_Vewp9P": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/COL_48_IN_c8c881e6-b35b-4855-ac69-1edff96344e4.png",
+            "title": "SIZING INFORMATION",
+            "subtitle": "48\" (Double Extra Large)",
+            "weight": "Weight",
+            "weight_text": "48 LBS",
+            "dimension": "Dimensions",
+            "dimension_text": "48\"L x 27\"W x 33\"H\n29\"W (With Airline Rails)",
+            "more_dimensions": "Ventilation Holes",
+            "more_dimension_text": "0.817\"",
+            "material": "",
+            "material_text": "",
+            "origin": "",
+            "origin_text": "",
+            "breeds": "Recommended Breeds",
+            "breeds_text": "Bernese Mountain Dog, Tibetan Mastiff, St. Bernard, Shiloh Shepherd, Scottish Deerhound, Presa Canario, Newfoundland"
+          }
+        },
+        "slide_VxgDef": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/COL_54_IN_3638b0c5-d9af-4be2-9f63-b08edde0af7d.png",
+            "title": "SIZING INFORMATION",
+            "subtitle": "54\" (Triple Extra Large)",
+            "weight": "Weight",
+            "weight_text": "70 LBS",
+            "dimension": "Dimensions",
+            "dimension_text": "54.5\"L x 35.5\"W x 42\"H\n38\"W (With Airline Rails)",
+            "more_dimensions": "Ventilation Holes",
+            "more_dimension_text": "0.817\"",
+            "material": "",
+            "material_text": "",
+            "origin": "",
+            "origin_text": "",
+            "breeds": "Recommended Breeds",
+            "breeds_text": "Great Dane, Irish Wolfhound"
+          }
+        }
+      },
+      "block_order": [
+        "slide_dA4fWn",
+        "slide_cckkRJ",
+        "slide_tj8iUn",
+        "slide_WpXa8C",
+        "slide_Vewp9P",
+        "slide_VxgDef"
+      ],
+      "settings": {
+        "background_color": "#23272a",
+        "text_color": "#ffffff",
+        "add_spacing": true
+      }
+    },
+    "multicolumn_t38NcV": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_thGqNt": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_design_ac678144-2883-4acc-b703-96eb57c5e393.jpg",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1.4,
+            "title": "Stress-Free Assembly",
+            "text": "<p>Effortlessly assemble or collapse our crate in under a minute, no tools needed—making setup and storage simpler than ever.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "column_AXKqVj": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Collapsible-30-white-home-life4.jpg",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1.4,
+            "title": "Effortless Portability",
+            "text": "<p>With its strategically placed, military-grade handles, our crate ensures secure, effortless transport for every pet adventure. Designed for seamless travel, it embodies peak reliability and convenience.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "column_t3gpgr": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/smoke-ventilation.jpg",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1.4,
+            "title": "Cool Breeze Design",
+            "text": "<p>With its rounded diamond shaped air holes, it provides plenty of ventilation for your pup, making it comfortable and safe to use.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "column_Lh8xGU": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/DSCF2625_compressed.jpg",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1.4,
+            "title": "Space-Saving Magic",
+            "text": "<p>Our crate folds down swiftly for discreet storage and is ingeniously stackable, allowing you to optimize any space.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_thGqNt",
+        "column_AXKqVj",
+        "column_t3gpgr",
+        "column_Lh8xGU"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "desktop_layout": "grid",
+        "mobile_layout": "carousel",
+        "title": "Features",
+        "heading_size": "h2",
+        "text": "",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "column_heading_size": "h6",
+        "column_body_size": "body4",
+        "column_alignment": "center",
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 24,
+        "desktop_content_spacing": 24,
+        "mobile_space_between_cards": 16,
+        "mobile_content_spacing": 24,
+        "show_column_background": false,
+        "show_navigation_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "video_banner_btQ8WR": {
+      "type": "video-banner",
+      "settings": {
+        "color_scheme": "white",
+        "enable_background_around_container": false,
+        "container_size": "large",
+        "desktop_ratio": 0.6,
+        "mobile_ratio": 1.4,
+        "shopify_video": "shopify://files/videos/CL Aesthetic 16x9 (compressed).mp4",
+        "youtube_or_vimeo_video": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "video_alt_text": "",
+        "enable_autoplay": true,
+        "enable_controls": false,
+        "enable_looping": true,
+        "mute_video": true,
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "subheading": "",
+        "heading": "",
+        "heading_size": "h2",
+        "text": "",
+        "body_size": "body3",
+        "desktop_content_position": "center",
+        "desktop_content_align": "center",
+        "content_width": 528,
+        "content_spacing": 116,
+        "mobile_content_position": "center",
+        "mobile_content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
+      }
+    },
+    "images_with_text_c7ECwn": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_inqUFq": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_design_ac678144-2883-4acc-b703-96eb57c5e393.jpg"
+          }
+        },
+        "image_7YFwcA": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Collapsible-mid-collapse.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_inqUFq",
+        "image_7YFwcA"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_3_blue",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Stress-Free Assembly",
+        "heading_size": "h2",
+        "body": "<p>Effortlessly assemble or collapse our crate in under a minute, no tools needed—making setup and storage simpler than ever.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_ebrp49": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_aypJFi": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/military_grade_handles.jpg"
+          }
+        },
+        "image_M3nDJ3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Collapsible-30-white-home-life4.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_aypJFi",
+        "image_M3nDJ3"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_3_yellow",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Effortless Portability",
+        "heading_size": "h2",
+        "body": "<p>With its strategically placed, military-grade handles, our crate ensures secure, effortless transport for every pet adventure. Designed for seamless travel, it embodies peak reliability and convenience.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_tVgyyx": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_VpjrQR": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/smoke-ventilation.jpg"
+          }
+        },
+        "image_krHY3j": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/White-Collapsible-GSD380.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_VpjrQR",
+        "image_krHY3j"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_3_blue",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Cool Breeze Design",
+        "heading_size": "h2",
+        "body": "<p>With its rounded diamond shaped air holes, it provides plenty of ventilation for your pup, making it comfortable and safe to use.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_cUmrgD": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_dLmJap": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/DSCF2625_compressed.jpg"
+          }
+        },
+        "image_Mtjwcf": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Collapsible-30-white-home-life6.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_dLmJap",
+        "image_Mtjwcf"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_3_yellow",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Space-Saving Magic",
+        "heading_size": "h2",
+        "body": "<p>Our crate folds down swiftly for discreet storage and is ingeniously stackable, allowing you to optimize any space.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_tUzkHn": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_aqgtgt": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/wolf2.jpg"
+          }
+        },
+        "image_iinhDA": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/CyberTruckCollapsible265.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_aqgtgt",
+        "image_iinhDA"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_3_blue",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Unmatched Durability",
+        "heading_size": "h2",
+        "body": "<p>Our aluminum crates redefine durability, combining unmatched strength with a design that withstands the tests of travel and time, ensuring a safe and secure haven for pets.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "faq_TbAp7w": {
+      "type": "faq",
+      "blocks": {
+        "question_z7ekpw": {
+          "type": "question",
+          "settings": {
+            "title": "Do you cover dog damage?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Dog damage isn’t automatically covered on the Collapsible Crate.</p><p>However, you can add <strong>optional Dog Damage Protection</strong> at checkout for 2 years of coverage.</p><p>Every Collapsible Crate still includes a <strong>Lifetime Manufacturer Warranty</strong> against defects in materials or workmanship.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_dPmCEz": {
+          "type": "question",
+          "settings": {
+            "title": "My dog damaged the Collapsible crate. What do I do?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Please reach out to our support team with photos of the damage.</p><p>While dog damage isn’t covered by default, we’ll review your case and do our best to help — especially if you purchased the <strong>Dog Damage Protection Add-On</strong>.</p><p>If that protection wasn’t added, our team can still offer repair parts or replacement options.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_mmRTfr": {
+          "type": "question",
+          "settings": {
+            "title": "Are the airline rails required with a Collapsible Crate?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>The airline rails are indeed structural, meaning the crate literally requires them for assembly and rigidity — they’re not optional.<br/></p><p></p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_F6jgUw": {
+          "type": "question",
+          "settings": {
+            "title": "Does the Collapsible Crate have a warranty?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Yes — the Collapsible Crate is backed by a <strong>Lifetime Manufacturer Warranty</strong> covering defects in materials or workmanship.</p><p>It does <strong>not</strong> include dog damage coverage unless the optional protection plan was added at checkout.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_wNrPwk": {
+          "type": "question",
+          "settings": {
+            "title": "Can you fly with the Collapsible crate?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Some customers have successfully flown with the Collapsible Crate on select airlines, but <strong>we no longer advertise it as airline-approved</strong>.</p><p>If you choose to fly, use the included airline rails and thumb screws to secure all panels, and confirm your airline’s requirements before travel — they can vary widely.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_aDBpPN": {
+          "type": "question",
+          "settings": {
+            "title": "Can my dog destroy or escape the Collapsible Crate?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>The Collapsible Crate is not 100% escape-proof, but it’s far stronger than traditional wire or plastic kennels.</p><p>About 90% of dogs will not be able to escape it under normal use.</p><p>However, if your dog has a history of breaking out of crates or shows signs of severe anxiety or destructive behavior, we don’t recommend the Collapsible model.</p><p>In those cases, our High Anxiety Crate is the best fit — it’s built specifically for escape artists and comes with a Lifetime Dog Damage Guarantee.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_eWKNm7": {
+          "type": "question",
+          "settings": {
+            "title": "Does the Collapsible Crate come with smaller ventilation holes?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>No — the Collapsible Crate uses standard 0.817\" diamond ventilation holes for airflow and visibility.</p><p>Smaller holes like those on the High Anxiety model cannot be added or modified.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_XNC4dK": {
+          "type": "question",
+          "settings": {
+            "title": "Does the Collapsible Crate rattle?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Generally, if your crate is rattling, it’s because the rubber stopper on the inside of the door has fallen off. It’s the same type of bumper you’d find on a cabinet door.</p><p>If this happens, just reach out to us — we’ll send a free replacement stopper.</p><p>In some cases, you might hear a light rattle between the side walls and the front frame. That can be eliminated by installing the Stationary Screws and Rear Airline Rail, which add extra tension and stability.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "question_z7ekpw",
+        "question_dPmCEz",
+        "question_mmRTfr",
+        "question_F6jgUw",
+        "question_wNrPwk",
+        "question_aDBpPN",
+        "question_eWKNm7",
+        "question_XNC4dK"
+      ],
+      "settings": {
+        "color_scheme": "primary",
+        "enable_background_around_container": false,
+        "color_tabs": "content_tabs_separately",
+        "container_size": "medium",
+        "section_layout": "bottom-tabs",
+        "expand_first_tab": false,
+        "title": "FAQ",
+        "heading_size": "h2",
+        "text": "",
+        "body_size": "body3",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 15,
+        "section_spacing_bottom": 15
+      }
+    },
+    "1712078550ebeca199": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_L9CAAg": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "collapsible-dog-crate",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_L9CAAg"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "custom_liquid": "",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "small",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "title": "You may also like",
+        "heading_size": "h2",
+        "alignment": "center",
+        "product_recommendations_type": "manually",
+        "featured_collection": "accessories",
+        "featured_products": [
+          "impact-orthopedic-crate-pad",
+          "the-liner",
+          "impact-collapsible-bracket",
+          "puppy-divider"
+        ],
+        "img_ratio": "square",
+        "product_card_align": "center",
+        "cards_to_show": 7,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 12,
+        "mobile_space_between_cards": 16,
+        "show_navigation_on_hover": true,
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "ff03a7f7-70a4-4aa2-8e65-56be8e7dbefc",
+    "main",
+    "product_details_e7VfwA",
+    "sizing_specifications_6YTth6",
+    "multicolumn_t38NcV",
+    "video_banner_btQ8WR",
+    "images_with_text_c7ECwn",
+    "images_with_text_ebrp49",
+    "images_with_text_tVgyyx",
+    "images_with_text_cUmrgD",
+    "images_with_text_tUzkHn",
+    "faq_TbAp7w",
+    "1712078550ebeca199",
+    "product-recommendations"
+  ]
+}

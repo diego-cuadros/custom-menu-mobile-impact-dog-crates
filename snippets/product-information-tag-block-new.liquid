@@ -1,0 +1,130 @@
+{%- liquid
+  assign options = block.settings
+
+  assign heading = options.heading
+  assign body = options.body
+  assign body_size = options.body_size
+  assign heading_size = options.heading_size
+
+  assign custom_icon_image = options.custom_icon_image
+  assign custom_icon_html = options.custom_icon_html
+  assign enable_drawer = options.enable_drawer
+  assign icon_size = options.icon_size
+  assign bg_color = options.tag_background_color
+  assign text_color = options.tag_text_color
+-%}
+
+{% capture tag_content %}
+  {% if heading or body or custom_icon_image or custom_icon_html %}
+    <div id="block-{{ block.id }}" class="info-tag-new__wrapper">
+      {% if custom_icon_image or custom_icon_html %}
+        <span class="info-tag-new__icon-container" style="--icon-dimension: {{ icon_size }}px;">
+          {% if custom_icon_image %}
+            <img
+              {% render 'image-attributes', image: custom_icon_image, size: 'small', class: 'info-tag-new__icon-image' %}
+              style="width: var(--icon-dimension); height: var(--icon-dimension);"
+            >
+          {% elsif custom_icon_html %}
+            <span class="info-tag-new__icon-custom" style="width: var(--icon-dimension); height: var(--icon-dimension); display: inline-flex; align-items: center; justify-content: center;">
+              {{ custom_icon_html }}
+            </span>
+          {% endif %}
+        </span>
+      {% endif %}
+
+      {% if heading %}
+        <span class="info-tag-new__heading {{ heading_size }}">{{ heading }}</span>
+      {% endif %}
+
+      {% if body %}
+        <div class="info-tag-new__content rte {{ body_size }}">{{ body }}</div>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endcapture %}
+
+<div class="info-tag-new-block block-{{ block.id }}" {{ block.shopify_attributes }}>
+  {% if enable_drawer %}
+    <sidebar-button>
+      <button
+        type="button"
+        class="unstyled-button info-tag-new"
+        data-sidebar-id="product-information-sidebar-{{ block.id }}-{{ product.id }}-{{ sectionId }}"
+        aria-label="{{ heading | default: 'Information tag' | strip_html | escape }}"
+        style="{% if bg_color %}background-color: {{ bg_color }};{% endif %}{% if text_color %}color: {{ text_color }};{% endif %}"
+        data-sidebar-button
+      >
+        {{ tag_content }}
+      </button>
+    </sidebar-button>
+  {% else %}
+    <div
+      class="info-tag-new"
+      style="{% if bg_color %}background-color: {{ bg_color }};{% endif %}{% if text_color %}color: {{ text_color }};{% endif %}"
+    >
+      {{ tag_content }}
+    </div>
+  {% endif %}
+</div>
+
+{% style %}
+  /* Main tag wrapper */
+  .info-tag-new {
+    width: 100%;
+    border: 1px solid #cfcfcf;
+    border-radius: 4px;
+    padding: 14px 16px;
+    text-align: left;
+  }
+
+  /* Content grid layout */
+  .info-tag-new__wrapper {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 16px;
+    row-gap: 2px;
+    align-items: center;
+  }
+
+  /* Icon styling */
+  .info-tag-new__icon-container {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .info-tag-new__icon-image {
+    display: block;
+    width: var(--icon-dimension, 32px);
+    height: var(--icon-dimension, 32px);
+    object-fit: contain;
+  }
+
+  /* Heading styling */
+  .info-tag-new__heading {
+    grid-column: 2;
+    grid-row: 1;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  /* Body content styling */
+  .info-tag-new__content {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+  }
+
+  /* Mobile responsive */
+  @media (max-width: 767px) {
+    .info-tag-new {
+      padding: 12px 14px;
+    }
+    .info-tag-new__wrapper {
+      column-gap: 10px;
+    }
+  }
+{% endstyle %}

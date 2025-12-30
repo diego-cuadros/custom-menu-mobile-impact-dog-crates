@@ -1,0 +1,198 @@
+<style>
+  .tolstoy-carousel-video-container video {
+    aspect-ratio: 1/1 !important;
+}
+.promo-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 48px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+@media (min-width: 1024px) {
+    .promo-container {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+.promo-content {
+    width: 100%;
+    text-align: center;
+    padding: 0 15px;
+}
+@media (min-width: 1024px) {
+    .promo-content {
+        text-align: left;
+    }
+}
+
+.stars {
+    color: {{ section.settings.star_color | default: '#FBAC49' }};
+    margin-bottom: 8px;
+    font-size: 24px;
+}
+.review-text {
+    color: rgb(102, 102, 102);
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+.promo-heading {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 28px;
+    color: {{ section.settings.heading_color | default: '#000000' }};
+}
+@media (min-width: 1024px) {
+    .promo-heading {
+        font-size: 48px;
+    }
+}
+
+.shop-button {
+    background-color: {{ section.settings.button_bg | default: '#23272A' }};
+    color: {{ section.settings.button_text_color | default: '#ffffff' }};
+}
+
+.shop-button:hover {
+    background-color: {{ section.settings.button_hover_bg | default: '#E5A94B' }};
+}
+
+.carousel-wrapper {
+    width: 100%;
+    position: relative;
+    padding: 0 16px;
+    margin: 0 auto;
+}
+._carouselContainer_1ed67_1 {
+  width: 100%;
+}
+
+.tolstoy-carousel-video-container, ._video_1y5mc_49 {
+    max-height: 200px !important;
+}
+
+  @media (min-width: 900px){
+    .carousel-wrapper {
+        max-width: 800px;
+    }
+  }
+
+@media (max-width: 767px) {
+    .promo-heading {
+      font-size: 28px;
+    }
+    .carousel-wrapper {
+        max-width: 100%;
+        padding: 0 7px;
+    }
+    
+    .promo-content {
+        max-width: 100%;
+        padding: 0 15px;
+    }
+}
+</style>
+</style>
+
+<div class="promo-container">
+    <div class="promo-content">
+        <div class="stars">★★★★★</div>
+        <div class="review-text">Over {{ section.settings.review_count | default: '55,000+' }} five-star reviews</div>
+        <h2 class="promo-heading">{{ section.settings.heading | default: 'Join 1 million +' }} <br> {{ section.settings.subheading | default: 'Litter-Robot users' }}</h2>
+        <a href="{{ section.settings.button_url }}" class="btn btn--solid shop-button">{{ section.settings.button_text | default: 'Shop now' }}</a>
+    </div>
+    
+    <div class="carousel-wrapper">
+      
+    <tolstoy-carousel
+      data-tags="{% for tag in product.tags -%}{{ tag }},{%- endfor %}"
+      class="tolstoy-carousel"
+      data-publish-id="{{ section.settings.publishID }}" 
+      data-product-id="{{ product.id }}">
+    </tolstoy-carousel>
+  
+        
+    </div>
+</div>
+
+{% schema %}
+{
+  "name": "Custom Tolstoy Carousel",
+  "settings": [
+    {
+      "type": "text",
+      "id": "review_count",
+      "label": "Review Count",
+      "default": "55,000+"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Join 1 million +"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Litter-Robot users"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop now"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star Color",
+      "default": "#FFA726"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button Background",
+      "default": "#F4B860"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_bg",
+      "label": "Button Hover Background",
+      "default": "#E5A94B"
+    },
+    {
+      "type": "text",
+      "id": "publishID",
+      "label": "Publish ID",
+      "placeholder": "publish ID"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Tolstoy carousel"
+    }
+  ]
+}
+{% endschema %}

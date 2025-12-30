@@ -1,0 +1,8 @@
+{% case screen %}
+  {% when 'sm' %}
+    screen and (min-width: 768px)
+  {% when 'md' %}
+    screen and (min-width: 992px)
+  {% when 'xl' %}
+    screen and (min-width: 1400px)
+{% endcase %}

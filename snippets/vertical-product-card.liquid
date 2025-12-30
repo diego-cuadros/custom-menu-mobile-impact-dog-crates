@@ -1,0 +1,132 @@
+{% liquid
+  assign image = product.featured_image
+  assign price = product.price | default: 0
+  assign variant = product.first_available_variant
+  assign img_ratio = img_ratio | default: 'portrait'
+
+  if settings.show_currency_code
+    assign money_price = price | money_with_currency
+  else
+    assign money_price = price | money
+  endif
+%}
+
+<vertical-product-card
+class='vertical-product-card {% if with_around_spacing %} vertical-product-card--with-around-spacing {% endif %}'
+  data-url='{{ product.url }}'
+  data-id='{{ product.id }}'
+  {{ data }}
+>
+  <div class='vertical-product-card__inner shape shape--{{ img_ratio }} {% if img_ratio contains 'fit' %} shape--fit {% endif %}'>
+    <a
+      {% if product.url != blank %}
+        href='{{ product.url }}'
+      {% endif %}
+      aria-label='{{ product.url | strip_html | escape }}'
+      class='vertical-product-card__link'
+    ></a>
+    <div class='vertical-product-card__image-wrapper {% if settings.enable_product_darken_background %} multiply-mode {% endif %}'>
+      {% if image != blank %}
+        <img
+          {% render 'image-attributes',
+            image: image,
+            size: 'medium',
+            is_multiply_target: settings.enable_product_darken_background,
+            class: 'vertical-product-card__image shape__target-image'
+          %}
+        >
+      {% else %}
+        {{-
+          'product-4'
+          | placeholder_svg_tag: 'vertical-product-card__image vertical-product-card__image--placeholder shape__target-image'
+        -}}
+      {% endif %}
+    </div>
+    {%- if settings.show_quick_view == true or settings.show_add_to_cart == true -%}
+      <div
+        class='vertical-product-card__buttons {% if settings.show_button_on_hover %} vertical-product-card__buttons--visible-on-hover {% endif %}'
+      >
+        {%- if settings.show_add_to_cart == true and product.variants.size == 1 and product.available -%}
+          <product-form>
+            {%- form 'product', product, data-type: 'add-to-cart-form' -%}
+              <input
+                type='hidden'
+                name='id'
+                value='{{ product.selected_or_first_available_variant.id }}'
+                data-product-form-variant
+                id='{{ product_form_id }}-IdInput-{{ form.id }}'
+              >
+              <button
+                type='submit'
+                name='add'
+                class='btn btn--solid btn--md vertical-product-card__button'
+                aria-label='{{- 'cards.vertical_product_card.screen_reader.add_to_cart_button_label' | t -}}'
+              >
+                <span>{%- render 'product-card-icon-plus', class: 'vertical-product-card__button-icon' -%}</span>
+                <div class="loading-spinner btn__loading-spinner"></div>
+              </button>
+            {%- endform -%}
+          </product-form>
+        {%- endif -%}
+        {%- if settings.show_quick_view == true -%}
+          <div
+            id='product-card-quick-view-btn-{{ product.id }}'
+          >
+            <button
+              class='btn btn--solid btn--md vertical-product-card__button'
+              data-quick-view-button
+              data-product-card-quick-view-button
+              data-quick-view-id='Quick-view'
+              aria-label='{{- 'cards.vertical_product_card.screen_reader.quick_view_button_label' | t -}}'
+              type='button'
+            >
+              <span>{%- render 'product-card-icon-eye', class: 'vertical-product-card__button-icon' -%}</span>
+              <div class="loading-spinner btn__loading-spinner"></div>
+            </button>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+  <div class='vertical-product-card__info {% if with_bottom_spacing %} vertical-product-card__info--with-bottom-spacing {% endif %}'>
+    <a
+      class='vertical-product-card__title'
+      {% if product.url != blank %}
+        href='{{ product.url }}'
+      {% endif %}
+      aria-label='{{ product.url | strip_html | escape }}'
+    >
+      {% if product != blank %}
+        {{- product.title -}}
+      {% else %}
+        {{- 'cards.product_card.store_front.default_title' | t -}}
+      {% endif %}
+    </a>
+    <div class='vertical-product-card__price'>
+      <div class='vertical-product-card__price-item {% if settings.product_card_highlight_sale_price and product.compare_at_price > price %} vertical-product-card__price-item--highlight-sale{% endif %}'>
+        {%- if product.price_varies -%}
+          {{ 'cards.vertical_product_card.store_front.from_price_html' | t: price: money_price }}
+        {%- else -%}
+          {{ money_price }}
+        {%- endif -%}
+        {% if variant.unit_price_measurement %}
+          ({{ variant.unit_price | money }}
+
+          <span aria-hidden='true'>/</span>
+
+          {% if variant.unit_price_measurement.reference_value != 1 %}
+            {{- variant.unit_price_measurement.reference_value -}}
+          {% endif %}
+
+          {{ variant.unit_price_measurement.reference_unit }})
+        {% endif %}
+      </div>
+
+      {%- if product.compare_at_price > price -%}
+        <div class='vertical-product-card__old-price-item {% if settings.product_card_highlight_sale_price and product.compare_at_price > price %} vertical-product-card__old-price-item--highlight-sale{% endif %}'>
+          {{- product.compare_at_price | money -}}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</vertical-product-card>

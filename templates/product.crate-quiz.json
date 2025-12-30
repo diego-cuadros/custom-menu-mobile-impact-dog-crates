@@ -1,0 +1,518 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "ff03a7f7-70a4-4aa2-8e65-56be8e7dbefc": {
+      "type": "breadcrumbs",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "show_breadcrumbs_product_title": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 16,
+        "section_spacing_bottom": 0
+      }
+    },
+    "main": {
+      "type": "product",
+      "blocks": {
+        "badges_EpaTa3": {
+          "type": "badges",
+          "disabled": true,
+          "settings": {
+            "show_sold_out_badge": true,
+            "show_sale_badge": true,
+            "show_custom_1_badge": true,
+            "show_custom_2_badge": true,
+            "show_custom_3_badge": true
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h5",
+            "enable_reviews_stars": true
+          }
+        },
+        "price": {
+          "type": "price",
+          "disabled": true,
+          "settings": {
+            "price_size": "sm",
+            "enable_affirm": true,
+            "show_tax_status": false,
+            "show_sale_amount_badge": true,
+            "highlight_sale_price": true
+          }
+        },
+        "price_custom_tfean6": {
+          "type": "price-custom",
+          "settings": {
+            "enable_affirm_custom": true,
+            "show_tax_status_custom": true
+          }
+        },
+        "information_tag_FHgTRR": {
+          "type": "information_tag",
+          "disabled": true,
+          "settings": {
+            "tag_style": "solid",
+            "enable_inline_header": false,
+            "heading": "<p>Please note: Crate not included. This purchase is for the side door only.</p>",
+            "heading_size": "caption3",
+            "body": "",
+            "body_size": "body4",
+            "content_alignment": "left",
+            "icon": "information",
+            "custom_icon_html": "",
+            "icon_size": 24,
+            "icon_position": "inline",
+            "tag_background_color": "#fee7c7",
+            "tag_gradient_background_color": "",
+            "tag_text_color": "#141416",
+            "enable_drawer": false,
+            "drawer_text": "",
+            "drawer_page": "",
+            "drawer_body_size": "body3",
+            "drawer_media_size": 60
+          }
+        },
+        "collapsible_row_m6bc7w": {
+          "type": "collapsible_row",
+          "disabled": true,
+          "settings": {
+            "style": "static",
+            "title": "",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Don't settle for outdated dog crates that hog space in your home. Upgrade to the Impact Collapsible Dog Crate! Its innovative folding design saves room while ensuring top-notch safety and comfort for your pup. Crafted from lightweight yet durable material, it's easy to transport and a must-have for pet travel.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 60
+          }
+        },
+        "inventory_status": {
+          "type": "inventory_status",
+          "disabled": true,
+          "settings": {
+            "show_inventory_status": "always",
+            "inventory_threshhold": 11,
+            "text_when_many_in_stock": "Many in stock",
+            "text_when_few_in_stock": "Act now, few in stock!",
+            "show_inventory_counter": true,
+            "high_level_indicator_color": "#00c853",
+            "low_level_indicator_color": "#ff3d3d",
+            "color_inventory_label": false
+          }
+        },
+        "28586830-d855-4547-8946-94914bac9e85": {
+          "type": "description",
+          "disabled": true,
+          "settings": {
+            "title": "",
+            "heading_size": "caption3",
+            "body_size": "body3",
+            "block_style": "static",
+            "icon": "none"
+          }
+        },
+        "variant_picker_edULKb": {
+          "type": "variant_picker",
+          "settings": {
+            "option_type": "button-outline",
+            "primary_swatch_option_type": "variant-images",
+            "secondary_swatch_option_type": "button-outline",
+            "hide_single_value_options": false,
+            "option_name": "Size",
+            "information_drawer_button_pre_label": "",
+            "information_drawer_button_label": "Sizing Genius",
+            "enable_sizing_genius_button": true,
+            "disable_sidebar_button": true,
+            "custom_icon_html": "<i class=\"fa-kit fa-sizing-genius-fill1-wght400-grad200-opsz24\"></i>",
+            "text": "",
+            "page": "",
+            "sizing_genius_btn_url": "#",
+            "sizing_genius_btn_onClick": "window.dgchat.methods.launchWidget(); return false;",
+            "image_width": 60
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "enable_pickup_availability": false,
+            "enable_gift_card": false,
+            "enable_quantity_selector": true,
+            "add_to_cart_btn_style": "solid",
+            "checkout_btn_style": "outline",
+            "enable_shop_pay": true,
+            "enable_affirm_section": false,
+            "enable_new_pricing_section": false,
+            "enable_custom_sale_tag": false,
+            "enable_pdq_promise": false,
+            "custom_sale_tag_background_color": "#f6d6ad",
+            "custom_sale_tag_text_color": "#23272a",
+            "custom_sale_tag_border_color": "#fbac49",
+            "custom_sale_tag_text": "Save $199"
+          }
+        },
+        "button_qLr9jQ": {
+          "type": "button",
+          "settings": {
+            "text": "Talk to an expert",
+            "url": "",
+            "phone_number_html": "tel:+12089080118",
+            "btn_style": "outline",
+            "icon": "phone",
+            "button_background_color": "#23272a",
+            "button_text_color": "#23272a"
+          }
+        },
+        "description_icons_MiQcLi": {
+          "type": "description-icons",
+          "settings": {
+            "description_icon_text": "",
+            "description_icon": "",
+            "description_icon_text_2": "",
+            "description_icon_2": "",
+            "description_icon_text_3": "",
+            "description_icon_3": "",
+            "description_icon_text_4": "Free Exchanges",
+            "description_icon_4": "<i class=\"fa-kit fa-free-exchanges-fill1-wght400-grad200-opsz24\"></i>",
+            "description_icon_text_5": "Flexible Financing",
+            "description_icon_5": "<i class=\"fa-kit fa-flexible-financing-fill1-wght400-grad200-opsz24\"></i>",
+            "description_icon_text_6": "Built to Last",
+            "description_icon_6": "<i class=\"fa-kit fa-built-to-last-fill1-wght400-grad200-opsz24\"></i>"
+          }
+        },
+        "6d6606d5-ae7e-4306-b3d7-67030f2e4136": {
+          "type": "related_products",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "primary",
+            "show_background": true,
+            "show_in_quick_view": true,
+            "block_layout": "carousel-with-horizontal-cards",
+            "img_ratio": "square",
+            "title": "Popular Add-ons",
+            "heading_size": "h6",
+            "alignment": "left",
+            "product_recommendations_type": "manually",
+            "featured_collection": "",
+            "featured_products": [
+              "impact-crate-training-course",
+              "collapsible-dog-crate",
+              "high-anxiety-crate-xl",
+              "stationary-dog-crate",
+              "the-impact-den",
+              "collapsible-crate-no-bad-dogs"
+            ],
+            "products_to_show": 5,
+            "show_navigation_on_hover": true,
+            "autoplay_mode": "one_at_time",
+            "autoplay_interval": 3
+          }
+        },
+        "collapsible_row_KgWrP3": {
+          "type": "collapsible_row",
+          "disabled": true,
+          "settings": {
+            "style": "collapsible_row_closed",
+            "title": "Shipping",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Pair image with text to tell more about your product: care instructions, country of origin, manufacturer information, matching colors and accessories.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 60
+          }
+        },
+        "collapsible_row_z9RdAF": {
+          "type": "collapsible_row",
+          "disabled": true,
+          "settings": {
+            "style": "collapsible_row_closed",
+            "title": "Returns & Exchanges",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Pair image with text to tell more about your product: care instructions, country of origin, manufacturer information, matching colors and accessories.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 60
+          }
+        },
+        "product_drawer_with_tabs_cjba8V": {
+          "type": "product_drawer_with_tabs",
+          "disabled": true,
+          "settings": {
+            "btn_style": "text",
+            "popup_link_text": "<p>Drawer with tabs</p>",
+            "heading_size": "caption3",
+            "icon": "information",
+            "icon_size": 24,
+            "button_background_color": "#e9ffcd",
+            "button_text_color": "#141416",
+            "tab_1_title": "Tab 1",
+            "tab_1_text": "<p>Tell more about your product, care instructions, country of origin, manufacturer information, matching colors and accessories.</p>",
+            "tab_1_page": "",
+            "tab_1_body_size": "body3",
+            "tab_2_title": "Tab 2",
+            "tab_2_text": "<p>Tell more about your product, care instructions, country of origin, manufacturer information, matching colors and accessories.</p>",
+            "tab_2_page": "",
+            "tab_2_body_size": "body3",
+            "tab_3_title": "Tab 3",
+            "tab_3_text": "<p>Tell more about your product, care instructions, country of origin, manufacturer information, matching colors and accessories.</p>",
+            "tab_3_page": "",
+            "tab_3_body_size": "body3"
+          }
+        }
+      },
+      "block_order": [
+        "badges_EpaTa3",
+        "title",
+        "price",
+        "price_custom_tfean6",
+        "information_tag_FHgTRR",
+        "collapsible_row_m6bc7w",
+        "inventory_status",
+        "28586830-d855-4547-8946-94914bac9e85",
+        "variant_picker_edULKb",
+        "buy_buttons",
+        "button_qLr9jQ",
+        "description_icons_MiQcLi",
+        "6d6606d5-ae7e-4306-b3d7-67030f2e4136",
+        "collapsible_row_KgWrP3",
+        "collapsible_row_z9RdAF",
+        "product_drawer_with_tabs_cjba8V"
+      ],
+      "settings": {
+        "color_scheme": "primary",
+        "container_size": "large",
+        "layout": "121-column",
+        "desktop_space_between_media": 20,
+        "thumbnails_size": 88,
+        "mobile_layout": "carousel-1-5",
+        "img_ratio": "square",
+        "show_only_selected_variants": true,
+        "enable_image_zoom": true,
+        "enable_video_looping": true,
+        "enable_video_autoplay": true,
+        "scale_video": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 15,
+        "section_spacing_bottom": 15
+      }
+    },
+    "product_details_e7VfwA": {
+      "type": "product-details",
+      "blocks": {
+        "description_39tPxq": {
+          "type": "description",
+          "settings": {
+            "title": "Description",
+            "heading_size": "caption3",
+            "body_size": "body3",
+            "icon": "document"
+          }
+        },
+        "collapsible_row_gpLfKW": {
+          "type": "collapsible_row",
+          "settings": {
+            "title": "Shipping",
+            "heading_size": "caption3",
+            "icon": "shipping-box",
+            "text": "<p>Your order will leave the warehouse within <strong>1-3 days </strong>via FedEx or UPS for fast delivery - estimated arrival is 7-10 business days after shipment!</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 45
+          }
+        },
+        "collapsible_row_TnAiEi": {
+          "type": "collapsible_row",
+          "disabled": true,
+          "settings": {
+            "title": "Warranty",
+            "heading_size": "caption3",
+            "icon": "medal",
+            "text": "<p>Lifetime Manufacture warranty</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "collapsible_row_eV7GJr": {
+          "type": "collapsible_row",
+          "settings": {
+            "title": "Returns & Exchanges",
+            "heading_size": "caption3",
+            "icon": "easy-returns",
+            "text": "<h4>Return Policy</h4><p>You have 30 calendar days to return your unused product from the date of delivery.</p><p>If the return is initiated <em>after</em> the first 10 calendar days of receiving your product, you will be charged a minimum 10% restocking fee. (higher if returned damaged or used)</p><p>All items must be returned in original condition, must include manufacturer packaging, tags and documentation. Returns will be refused if items arrive used or damaged due to improper packaging. Please ensure returns are carefully packaged.</p><p></p><h4>Exchange Policy</h4><p>We allow one free product exchange per order for customers located within the contiguous 48 States. </p><p>Exchange must be claimed within 10 calendar days of receiving the product.</p><p>To be valid for an exchange, the product must be returned in original condition including manufacturer packaging, tags and documentation. Exchanges will be refused if items arrive used or damaged due to improper packaging. Please ensure your product is carefully packaged. <br/><br/><a href=\"/pages/returns\" title=\"Returns & Exchanges\">Learn More</a></p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "description_39tPxq",
+        "collapsible_row_gpLfKW",
+        "collapsible_row_TnAiEi",
+        "collapsible_row_eV7GJr"
+      ],
+      "settings": {
+        "color_scheme": "primary",
+        "enable_background_around_container": true,
+        "container_size": "medium",
+        "style": "collapsible-rows",
+        "expand_first_collapsible_row": false,
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 40
+      }
+    },
+    "faq_HF8yDb": {
+      "type": "faq",
+      "blocks": {
+        "category_4EaTKW": {
+          "type": "category",
+          "settings": {
+            "title": "Category",
+            "category_heading_size": "h7",
+            "icon": "none"
+          }
+        },
+        "question_PzGpLE": {
+          "type": "question",
+          "settings": {
+            "title": "Frequently asked question",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Brief and clear answer</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_N8HmCE": {
+          "type": "question",
+          "settings": {
+            "title": "Frequently asked question",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Brief and clear answer</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_nyyz9h": {
+          "type": "question",
+          "settings": {
+            "title": "Frequently asked question",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Brief and clear answer</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "category_4EaTKW",
+        "question_PzGpLE",
+        "question_N8HmCE",
+        "question_nyyz9h"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "primary",
+        "enable_background_around_container": false,
+        "color_tabs": "content_tabs_separately",
+        "container_size": "medium",
+        "section_layout": "bottom-tabs",
+        "expand_first_tab": false,
+        "title": "FAQ",
+        "heading_size": "h2",
+        "text": "",
+        "body_size": "body3",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 15,
+        "section_spacing_bottom": 15
+      }
+    },
+    "17120824054d0ec7a0": {
+      "type": "apps",
+      "blocks": {
+        "okendo_media_grid_qXRxjW": {
+          "type": "shopify://apps/okendo/blocks/media-grid/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_media_grid_qXRxjW"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "custom_liquid": "",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "small",
+        "desktop_layout": "carousel-overflow",
+        "mobile_layout": "carousel",
+        "title": "You may also like",
+        "heading_size": "h2",
+        "alignment": "center",
+        "product_recommendations_type": "manually",
+        "featured_collection": "",
+        "featured_products": [
+          "collapsible-dog-crate",
+          "high-anxiety-crate-xl",
+          "stationary-dog-crate",
+          "the-impact-den"
+        ],
+        "img_ratio": "square",
+        "product_card_align": "center",
+        "cards_to_show": 4,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 12,
+        "mobile_space_between_cards": 16,
+        "show_navigation_on_hover": true,
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "ff03a7f7-70a4-4aa2-8e65-56be8e7dbefc",
+    "main",
+    "product_details_e7VfwA",
+    "faq_HF8yDb",
+    "17120824054d0ec7a0",
+    "product-recommendations"
+  ]
+}

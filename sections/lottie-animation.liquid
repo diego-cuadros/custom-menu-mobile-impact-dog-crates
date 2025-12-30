@@ -1,0 +1,428 @@
+<div id="shopify-section-{{ section.id }}" class="lottie-animation-container">
+    <div class="lottie-animation-content-wrapper {% if section.settings.page_width %}lottie-page-width{% endif %} {% if section.settings.reverse_row %}lottie-animation__row-reverse{% endif%} {%- if section.settings.space_around -%}lottie-space-around{% endif %}">
+        {%- if section.settings.title != blank -%}
+        <div class="lottie-animation__text-content {% if section.settings.mobile_align_text_enabled %} mobile-text-{{ section.settings.mobile_align_text }}{% endif %}">
+            <h2 class="h1 lottie-animation__title">
+                {{ section.settings.title | newline_to_br }}
+            </h2>
+            {%- if section.settings.subtitle != blank -%}
+                <div class="lottie-animation__subtitle">
+                    <p>{{ section.settings.subtitle | newline_to_br }}</p>
+                </div>
+            {%- endif -%}
+        </div>
+        {%- endif -%}
+
+        <div class="lottie-animation__animation-container">
+            <div class="lottie-animation">
+                <script async src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+                <lottie-player src="{{ section.settings.animation_url }}" mode="{{ section.settings.play_mode }}" background="{{ section.settings.lottie_background_color }}"  speed="{{ section.settings.speed }}"  style="width: {{ section.settings.width }}; height: {{ section.settings.height }};" {% if section.settings.hover %}hover{% endif %} {% if section.settings.loop %}loop{% endif %}  {% if section.settings.controls %}controls{% endif %}  {% if section.settings.autoplay %}autoplay{% endif %}></lottie-player>
+            </div>
+        </div>
+    </div>
+</div>
+
+{%- style -%}
+#shopify-section-{{ section.id }}{
+    background: {{ section.settings.gradient_background_color }};
+    color: {{ section.settings.text_color }};
+    margin-right: var(--gsc-container-padding);
+    margin-left: var(--gsc-container-padding);
+    margin-top: 15px;
+    margin-bottom: 15px;
+    border-radius: var(--gsc-base-radii, 0);
+}
+.lottie-animation-container {
+    background-color: {{ section.settings.background_color }} !important;
+}
+.lottie-animation-content-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+{% if section.settings.overlay_opacity > 0 %}
+.lottie-animation-content-wrapper:after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 3;
+    background-color: #000;
+    opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+}
+{% endif %}
+.lottie-page-width {
+    max-width: 1440px;
+    margin: 0 auto;
+}
+.lottie-animation__row-reverse {
+    flex-direction: row-reverse;
+}
+.lottie-space-around {
+    padding: 100px 0;
+}
+.lottie-animation__text-content {
+    max-width: 650px;
+    text-align: {{ section.settings.align_text }};
+    padding: 50px 25px;
+    position: absolute;
+    z-index: 5;
+    left: 5rem;
+    bottom: 0;
+}
+.lottie-animation__title {
+    line-height: 1.2;
+    font-size: {{ section.settings.title_size }}px;
+    font-weight: {{ section.settings.font_weight }};
+    color: {{ section.settings.text_color }};
+    margin-bottom: 10px;
+}
+.lottie-animation__subtitle p {
+    letter-spacing: {{ section.settings.letter_spacing }}px !important;
+    font-size: {{ section.settings.text_size }}px;
+    text-transform: none !important;
+    color: {{ section.settings.text_color }};
+}
+.lottie-animation__animation-container {
+    width: {{ section.settings.animation_width }};
+}
+.lottie-animation {
+    display: flex;
+    justify-content: center;
+}
+/* MEDIA QUERIES */
+
+@media(max-width: 991px) {
+    .lottie-animation-content-wrapper:after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        z-index: 3;
+        background-color: #000;
+        opacity: 0;
+    }
+    .lottie-animation-content-wrapper {
+        flex-direction: column-reverse;
+    }
+    .lottie-animation__text-content {
+        width: 100%;
+        max-width: 75%;
+        text-align: center;
+        padding: 0 15px;
+        position: unset;
+    }
+    .lottie-animation__animation-container {
+        width: 100%;
+    }
+}
+
+@media(max-width: 589px) {
+    .lottie-animation-container {
+        padding-top: 30px;
+    }
+    .lottie-space-around {
+        padding: 34px 0;
+    }
+    .lottie-animation__title {
+        font-size: {{ section.settings.mobile_title_size }}px;
+    }
+    .lottie-animation__text-content {
+        max-width: 100%;
+        padding: 25px 15px;
+    }
+    .lottie-animation__subtitle p {
+        font-size: {{ section.settings.mobile_text_size }}px;
+    }
+    #shopify-section-{{ section.id }} .mobile-text-left {
+        text-align: left !important;
+    }
+    #shopify-section-{{ section.id }} .mobile-text-right {
+        text-align: right !important;
+    }
+    #shopify-section-{{ section.id }} .mobile-text-center {
+        text-align: center !important;
+    }
+}
+{%- endstyle -%}
+
+{% schema %}
+{
+    "name": "Lottie Animations",
+    "settings": [
+        {
+            "type": "color",
+            "id": "background_color",
+            "label": "Background Color"
+        },
+        {
+            "type": "color_background",
+            "id": "gradient_background_color",
+            "label": "Gradient Background Color"
+        },
+        {
+            "type": "color",
+            "id": "text_color",
+            "label": "Text Color"
+        },
+        {
+            "type": "checkbox",
+            "id": "space_around",
+            "label": "Add spacing above and below",
+            "default": true
+        },
+        {
+            "type": "checkbox",
+            "id": "page_width",
+            "label": "Page Width Enabled",
+            "info": "If enabled, page width will be 1440px",
+            "default": false
+        },
+        {
+            "type": "checkbox",
+            "id": "reverse_row",
+            "label": "Change Direction",
+            "default": false
+        },
+        {
+            "type": "header",
+            "content": "Text Settings"
+        },
+        {
+            "type": "checkbox",
+            "id": "mobile_align_text_enabled",
+            "label": "Enable Mobile Text Alignment",
+            "info": "If not enabled, mobile alignment will be the same as on desktop",
+            "default": false
+        },
+        {
+            "type": "select",
+            "id": "mobile_align_text",
+            "label": "Mobile Text Alignment",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                }
+            ]
+        },
+        {
+            "type": "textarea",
+            "id": "title",
+            "label": "Title",
+            "default": "Ventilation For Optimal Airflow"
+        },
+        {
+            "type": "textarea",
+            "id": "subtitle",
+            "label": "Subtitle",
+            "default": "With its rounded diamond shaped air holes, it provides plenty of ventilation for your pup, making it comfortable and safe to use."
+        },
+        {
+            "type": "range",
+            "id": "title_size",
+            "label": "Heading Text Size",
+            "default": 35,
+            "min": 25,
+            "max": 80,
+            "unit": "px"
+        },
+        {
+            "type": "range",
+            "id": "text_size",
+            "label": "Text Size",
+            "default": 20,
+            "min": 12,
+            "max": 30,
+            "unit": "px"
+        },
+        {
+            "type": "range",
+            "id": "mobile_title_size",
+            "label": "Mobile Heading Text Size",
+            "default": 26,
+            "min": 12,
+            "max": 40,
+            "unit": "px"
+        },
+        {
+            "type": "range",
+            "id": "mobile_text_size",
+            "label": "Mobile Text Size",
+            "default": 16,
+            "min": 12,
+            "max": 30,
+            "unit": "px"
+        },
+        {
+            "type": "select",
+            "id": "font_weight",
+            "label": "Font Weight",
+            "default": "500",
+            "options": [
+                {
+                    "value": "400",
+                    "label": "400"
+                },
+                {
+                    "value": "500",
+                    "label": "500"
+                },
+                {
+                    "value": "600",
+                    "label": "600"
+                },
+                {
+                    "value": "700",
+                    "label": "700"
+                }
+            ]
+        },
+        {
+            "type": "select",
+            "id": "align_text",
+            "label": "Text Alignment",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                }
+            ]
+        },
+        {
+            "type": "number",
+            "id": "letter_spacing",
+            "label": "Letter Spacing (px)",
+            "default": 0
+        },
+        {
+            "type": "header",
+            "content": "Animation Settings"
+        },
+        {
+            "type": "color",
+            "id": "lottie_background_color",
+            "label": "Lottie Background Color"
+        },
+        {
+            "type": "range",
+            "id": "overlay_opacity",
+            "label": "Text protection",
+            "info": "Darkens your image to ensure your text is readable",
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "step": 2,
+            "unit": "%"
+        },
+        {
+            "type": "text",
+            "id": "animation_width",
+            "label": "Width",
+            "info": "Enter percentage of width (If full size enter 100%)",
+            "default": "60%"
+        },
+        {
+            "type": "url",
+            "id": "animation_url",
+            "label": "Animation URL",
+            "info": "Enter Hosted Animation URL (ie. https://cdn.shopify.com/s/files/1/1164/4236/files/dog-ventilation.json?v=1687288257 )"
+        },
+        {
+            "type": "text",
+            "id": "width",
+            "label": "Width",
+            "info": "Enter percentage or pixel (ie. 100%, 1000px)",
+            "default": "100%"
+        },
+        {
+            "type": "text",
+            "id": "height",
+            "label": "Height",
+            "info": "Enter percentage or pixel (ie. 100%, 1000px)",
+            "default": "100%"
+        },
+        {
+            "type": "number",
+            "id": "speed",
+            "label": "Animation Speed",
+            "default": 1
+        },
+        {
+            "type": "select",
+            "id": "play_mode",
+            "label": "Play Mode",
+            "info": "If Bounce is selected, Animation will loop from forward to reverse.",
+            "default": "normal",
+            "options": [
+                {
+                    "value": "normal",
+                    "label": "Normal"
+                },
+                {
+                    "value": "bounce",
+                    "label": "Bounce"
+                }
+            ]
+        },
+        {
+            "type": "checkbox",
+            "id": "hover",
+            "label": "Hover",
+            "info": "Play animaton on hover",
+            "default": false
+        },
+        {
+            "type": "checkbox",
+            "id": "loop",
+            "label": "Loop",
+            "info": "Set to repeat animation",
+            "default": true
+        },
+        {
+            "type": "checkbox",
+            "id": "controls",
+            "label": "Controls Enabled",
+            "info": "Display Animation Controls (Play, Pause, & Slider)",
+            "default": false
+        },
+        {
+            "type": "checkbox",
+            "id": "autoplay",
+            "label": "Autoplay Enabled",
+            "info": "Play animation on load",
+            "default": true
+        }
+    ],
+    "presets": [
+        {
+            "name": "Lottie Animations"
+        }
+    ]
+}
+{% endschema %}

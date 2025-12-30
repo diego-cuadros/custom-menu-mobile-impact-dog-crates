@@ -1,0 +1,120 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "Footer Group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "footer-1": {
+          "type": "logo_with_text",
+          "settings": {
+            "logo_img": "shopify://shop_images/primary-logo_titan-white.svg",
+            "logo_width": 210,
+            "title": "",
+            "heading_size": "caption2",
+            "text": "",
+            "body_size": "body4"
+          }
+        },
+        "footer-2": {
+          "type": "menu",
+          "settings": {
+            "menu": "support",
+            "body_size": "body4",
+            "title": "Support",
+            "heading_size": "caption2"
+          }
+        },
+        "menu_CgLbXh": {
+          "type": "menu",
+          "settings": {
+            "menu": "product",
+            "body_size": "body4",
+            "title": "Product",
+            "heading_size": "caption2"
+          }
+        },
+        "menu_fhNt7V": {
+          "type": "menu",
+          "settings": {
+            "menu": "learn-1",
+            "body_size": "body4",
+            "title": "Learn",
+            "heading_size": "caption2"
+          }
+        },
+        "menu_FeXWLL": {
+          "type": "menu",
+          "settings": {
+            "menu": "policies",
+            "body_size": "body4",
+            "title": "Policies",
+            "heading_size": "caption2"
+          }
+        },
+        "ai_summary_7rXLLT": {
+          "type": "ai_summary",
+          "settings": {
+            "title": "Ask AI for a summary of Impact",
+            "heading_size": "caption2",
+            "ai_message": "I'm interested in buying a dog crate and want to understand what makes Impact Dog Crates unique in the market. Please explain their construction quality, safety features, and key benefits. Why would someone choose Impact over other crate brands, and what makes them worth the investment? Summarize from: impactdogcrates.com",
+            "chatgpt_icon": "shopify://shop_images/chatGPT.png",
+            "claude_icon": "shopify://shop_images/claude.webp",
+            "perplexity_icon": "shopify://shop_images/perplexity.webp",
+            "gemini_icon": "shopify://shop_images/gemini.webp",
+            "grok_icon": "shopify://shop_images/grokAI.webp"
+          }
+        },
+        "footer-4": {
+          "type": "subscribe",
+          "disabled": true,
+          "settings": {
+            "title": "Join the Impact Community",
+            "heading_size": "caption2",
+            "text": "<p>Don't miss out on valuable insights, exclusive discounts, updates, and more. Join the pack today!</p>",
+            "body_size": "body4",
+            "input_style": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "footer-1",
+        "footer-2",
+        "menu_CgLbXh",
+        "menu_fhNt7V",
+        "menu_FeXWLL",
+        "ai_summary_7rXLLT",
+        "footer-4"
+      ],
+      "settings": {
+        "color_scheme": "custom-1",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_column_count": "5",
+        "enable_border": false,
+        "bottom_bar": "",
+        "show_payment_icons": false,
+        "copyright_text": "© 2025 Impact Dog Crates",
+        "enable_follow_on_shop": false,
+        "show_language_selector": false,
+        "show_currency_selector": false,
+        "show_policy_links": false,
+        "add_side_paddings": false,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

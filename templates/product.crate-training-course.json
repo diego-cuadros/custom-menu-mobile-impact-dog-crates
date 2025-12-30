@@ -1,0 +1,298 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "ff03a7f7-70a4-4aa2-8e65-56be8e7dbefc": {
+      "type": "breadcrumbs",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "show_breadcrumbs_product_title": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 16,
+        "section_spacing_bottom": 0
+      }
+    },
+    "main": {
+      "type": "product",
+      "blocks": {
+        "new_title_PQGbxx": {
+          "type": "new-title",
+          "settings": {
+            "new_heading_size": "h5",
+            "enable_rating": true,
+            "enable_description": true,
+            "brief_description": ""
+          }
+        },
+        "information_tag_new_NVdwRd": {
+          "type": "information_tag_new",
+          "settings": {
+            "heading": "",
+            "heading_size": "caption3",
+            "body": "<p><strong>Please read the 'Access the Course' section below on how to gain access after purchasing.</strong></p>",
+            "body_size": "body4",
+            "custom_icon_image": "shopify://shop_images/triangle-exclamation-sharp-solid-full.svg",
+            "custom_icon_html": "",
+            "icon_size": 32,
+            "tag_background_color": "",
+            "tag_text_color": "#23272a",
+            "enable_drawer": false,
+            "drawer_text": ""
+          }
+        },
+        "buy_buttons_M66wpi": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "enable_pickup_availability": false,
+            "enable_shipping_info": false,
+            "enable_gift_card": false,
+            "enable_quantity_selector": false,
+            "add_to_cart_btn_style": "solid",
+            "checkout_btn_style": "outline",
+            "enable_shop_pay": false,
+            "enable_affirm_section": false,
+            "enable_new_pricing_section": false,
+            "enable_custom_sale_tag": false,
+            "enable_pdq_promise": false,
+            "custom_sale_tag_background_color": "#f6d6ad",
+            "custom_sale_tag_text_color": "#23272a",
+            "custom_sale_tag_border_color": "#fbac49",
+            "custom_sale_tag_text": "Save $199"
+          }
+        },
+        "collapsible_row_ByHgTe": {
+          "type": "collapsible_row",
+          "settings": {
+            "style": "collapsible_row_closed",
+            "title": "Runtime",
+            "heading_size": "caption2",
+            "icon": "document",
+            "custom_icon_image": "shopify://shop_images/file-sharp-solid.svg",
+            "text": "<p><em><strong>1 hour, 34 minutes, and 48 seconds</strong></em></p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 60
+          }
+        },
+        "collapsible_row_cjDHVU": {
+          "type": "collapsible_row",
+          "settings": {
+            "style": "collapsible_row_closed",
+            "title": "Access to course",
+            "heading_size": "caption2",
+            "icon": "user",
+            "text": "<p>1. Once You have purchased the course, you will be prompted to create a login on the order status page, as well as the thank you page.</p><p>2. After you have created your login, you can sign in to your account by clicking <a href=\"https://www.impactdogcrates.com/account/login\" target=\"_blank\" title=\"https://www.impactdogcrates.com/a/members\"><strong>'Members Login'</strong></a> here, as well as the very bottom of the screen in the 'Support' tab.<br/><br/>3. Additionally you can also access the course on the <strong>'</strong><a href=\"https://www.impactdogcrates.com/account/login\" target=\"_blank\" title=\"https://www.impactdogcrates.com/account/login\"><strong>My Account</strong></a><strong>' </strong>page. You can sign in to your account by clicking the user icon in the menu bar located at the top.<br/><br/>4. Once you've signed in to your account you will see the course at the very top of your account page.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 60
+          }
+        }
+      },
+      "block_order": [
+        "new_title_PQGbxx",
+        "information_tag_new_NVdwRd",
+        "buy_buttons_M66wpi",
+        "collapsible_row_ByHgTe",
+        "collapsible_row_cjDHVU"
+      ],
+      "settings": {
+        "color_scheme": "primary",
+        "container_size": "large",
+        "layout": "121-column",
+        "desktop_space_between_media": 20,
+        "thumbnails_size": 88,
+        "mobile_layout": "carousel-1-5",
+        "img_ratio": "square",
+        "show_only_selected_variants": true,
+        "enable_image_zoom": true,
+        "enable_video_looping": true,
+        "enable_video_autoplay": true,
+        "scale_video": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 15,
+        "section_spacing_bottom": 15
+      }
+    },
+    "product_details_e7VfwA": {
+      "type": "product-details",
+      "blocks": {
+        "description_39tPxq": {
+          "type": "description",
+          "settings": {
+            "title": "Description",
+            "heading_size": "caption3",
+            "body_size": "body3",
+            "icon": "document"
+          }
+        },
+        "collapsible_row_6mGMDC": {
+          "type": "collapsible_row",
+          "settings": {
+            "title": "Access the Course",
+            "heading_size": "caption3",
+            "icon": "user",
+            "text": "<p>1. Once You have purchased the course, you will be prompted to create a login on the order status page, as well as the thank you page.</p><p>2. After you have created your login, you can sign in to your account by clicking <a href=\"https://www.impactdogcrates.com/account/login\" target=\"_blank\" title=\"https://www.impactdogcrates.com/a/members\"><strong>'Members Login'</strong></a> here, as well as the very bottom of the screen in the 'Support' tab.<br/><br/>3. Additionally you can also access the course on the <strong>'</strong><a href=\"https://www.impactdogcrates.com/account/login\" target=\"_blank\" title=\"https://www.impactdogcrates.com/account/login\"><strong>My Account</strong></a><strong>' </strong>page. You can sign in to your account by clicking the user icon in the menu bar located at the top.<br/><br/>4. Once you've signed in to your account you will see the course at the very top of your account page.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "collapsible_row_gpLfKW": {
+          "type": "collapsible_row",
+          "disabled": true,
+          "settings": {
+            "title": "Shipping",
+            "heading_size": "caption3",
+            "icon": "shipping-box",
+            "text": "<p>Your order will leave the warehouse within <strong>1-3 days </strong>via FedEx or UPS for fast delivery - estimated arrival is 7-10 business days after shipment!</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 45
+          }
+        },
+        "collapsible_row_TnAiEi": {
+          "type": "collapsible_row",
+          "disabled": true,
+          "settings": {
+            "title": "Warranty",
+            "heading_size": "caption3",
+            "icon": "medal",
+            "text": "<p>Lifetime Manufacture warranty</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "collapsible_row_eV7GJr": {
+          "type": "collapsible_row",
+          "disabled": true,
+          "settings": {
+            "title": "Returns & Exchanges",
+            "heading_size": "caption3",
+            "icon": "easy-returns",
+            "text": "<h4>Return Policy</h4><p>You have 30 calendar days to return your unused product from the date of delivery.</p><p>If the return is initiated <em>after</em> the first 10 calendar days of receiving your product, you will be charged a minimum 10% restocking fee. (higher if returned damaged or used)</p><p>All items must be returned in original condition, must include manufacturer packaging, tags and documentation. Returns will be refused if items arrive used or damaged due to improper packaging. Please ensure returns are carefully packaged.</p><p></p><h4>Exchange Policy</h4><p>We allow one free product exchange per order for customers located within the contiguous 48 States. </p><p>Exchange must be claimed within 10 calendar days of receiving the product.</p><p>To be valid for an exchange, the product must be returned in original condition including manufacturer packaging, tags and documentation. Exchanges will be refused if items arrive used or damaged due to improper packaging. Please ensure your product is carefully packaged. <br/><br/><a href=\"/pages/returns\" title=\"Returns & Exchanges\">Learn More</a></p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "description_39tPxq",
+        "collapsible_row_6mGMDC",
+        "collapsible_row_gpLfKW",
+        "collapsible_row_TnAiEi",
+        "collapsible_row_eV7GJr"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "primary",
+        "enable_background_around_container": true,
+        "container_size": "medium",
+        "style": "tabs",
+        "expand_first_collapsible_row": false,
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 40
+      }
+    },
+    "spacer_334bMG": {
+      "type": "spacer",
+      "name": "t:sections.spacer.name",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "full-screen",
+        "desktop_height": 200,
+        "mobile_height": 40,
+        "show_separator": false
+      }
+    },
+    "video_banner_8KcKXc": {
+      "type": "video-banner",
+      "settings": {
+        "color_scheme": "custom-1",
+        "enable_background_around_container": false,
+        "container_size": "medium",
+        "desktop_ratio": 0.6,
+        "mobile_ratio": 0.6,
+        "shopify_video": "shopify://files/videos/IMPACT CRATE SHORT LANDING PAGE SUBS.mp4",
+        "youtube_or_vimeo_video": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "video_alt_text": "",
+        "enable_autoplay": false,
+        "enable_controls": true,
+        "enable_looping": false,
+        "mute_video": true,
+        "cover_image": "shopify://shop_images/CleanShot_2024-09-12_at_12.04.27_2x_a1e9a5fd-86f6-487b-9d93-b17d3a799080.png",
+        "desktop_overlay_opacity": 50,
+        "mobile_overlay_opacity": 50,
+        "subheading": "",
+        "heading": "Course Overview",
+        "heading_size": "display3",
+        "text": "",
+        "body_size": "body3",
+        "desktop_content_position": "center",
+        "desktop_content_align": "center",
+        "content_width": 1304,
+        "content_spacing": 116,
+        "mobile_content_position": "center",
+        "mobile_content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
+      }
+    },
+    "spacer_qjfgBm": {
+      "type": "spacer",
+      "name": "t:sections.spacer.name",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "full-screen",
+        "desktop_height": 200,
+        "mobile_height": 40,
+        "show_separator": false
+      }
+    },
+    "1746724785b5c10c8a": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_qpRBwb": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_qpRBwb"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "custom_liquid": "",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "ff03a7f7-70a4-4aa2-8e65-56be8e7dbefc",
+    "main",
+    "product_details_e7VfwA",
+    "spacer_334bMG",
+    "video_banner_8KcKXc",
+    "spacer_qjfgBm",
+    "1746724785b5c10c8a"
+  ]
+}

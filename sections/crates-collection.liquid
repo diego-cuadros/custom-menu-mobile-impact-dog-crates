@@ -1,0 +1,168 @@
+<div id="shopify-section-{{ section.id }}">
+    <div class="crates-section__container {% if section.settings.add_padding %}add-padding{% endif %}">
+    {% for block in section.blocks %}
+        <div class="crates-main__container">
+            <a href="{{ block.settings.product_url }}" class="crates-link">
+                <div class="crates-image__container">
+                    <img 
+                        width="100%" 
+                        height="100%" 
+                        src="{{ block.settings.image | img_url: 'master' }}"
+                        alt="{{ block.settings.image.alt }}" 
+                    />
+                </div>
+                <h3>{{ block.settings.title }}</h3>
+                <span>{{ block.settings.sale_tag }}</span>
+            </a>
+        </div>
+    {% endfor %}
+    </div>
+</div>
+
+<style>
+    #shopify-section-{{ section.id }}{
+        background-color: {{ section.settings.background_color }};
+        color: {{ section.settings.text_color }};
+    }
+    .crates-section__container {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+    }
+    .crates-section__container.add-padding {
+        padding: 48px 0;
+    }
+    .crates-main__container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 0 16px;
+    }
+    .crates-main__container h3 {
+        font-size: 14px;
+        font-weight: 700;
+    }
+    .crates-main__container span {
+        font-size: 12px;
+        text-align: center;
+        background-color: {{ section.settings.sale_tag_color }};
+        color: {{ section.settings.sale_tag_text_color }};
+        border: 1px solid {{ section.settings.sale_tag_border_color }};
+        border-radius: 4px;
+        padding: 4px 8px;
+        margin-top: 4px;
+    }
+    .crates-image__container {}
+    .crates-image__container img {
+        width: 200px;
+        border-radius: 16px;
+    }
+    .crates-image__container img:hover {
+        transform: scale(1.1);
+    }
+    @media(max-width: 767px) {
+        .crates-main__container {
+            padding: 0 8px;
+        }
+        .crates-image__container img {
+            width: 110px;
+        }
+        .crates-main__container h3 {
+            font-size: 12px;
+        }
+        .crates-main__container span {
+            font-size: 10px;
+        }
+    }
+</style>
+
+{% schema %}
+  {
+    "name": "Crates Section",
+    "settings": [
+      {
+        "type": "color",
+        "id": "background_color",
+        "label": "Background Color",
+        "default": "#FCFCFF"
+      }, 
+      {
+        "type": "color",
+        "id": "text_color",
+        "label": "Text Color",
+        "default": "#23272A"
+      },
+      {
+        "type": "color",
+        "id": "sale_tag_color",
+        "label": "Sale Tag Color",
+        "default": "#FEE7C7"
+      },
+      {
+        "type": "color",
+        "id": "sale_tag_border_color",
+        "label": "Sale Tag Border Color",
+        "default": "#FBAC49"
+      },
+      {
+        "type": "color",
+        "id": "sale_tag_text_color",
+        "label": "Sale Tag Text Color",
+        "default": "#23272A"
+      },
+      {
+        "type": "checkbox",
+        "id": "add_padding",
+        "label": "Add Padding",
+        "default": true
+      }
+    ],
+    "blocks": [
+      {
+        "type": "crate",
+        "name": "Crates",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "image"
+          },
+          {
+            "type": "url",
+            "id": "product_url",
+            "label": "Product URL"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title",
+            "default": "Collapsible Dog Crate"
+          },
+          {
+            "type": "text",
+            "id": "sale_tag",
+            "label": "Sale Tag",
+            "default": "30% Off"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Crates Section",
+        "blocks": [
+          {
+            "type": "crate"
+          },
+          {
+            "type": "crate"
+          },
+          {
+            "type": "crate"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

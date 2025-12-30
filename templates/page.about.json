@@ -1,0 +1,574 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "image_banner_yc9czD": {
+      "type": "image-banner",
+      "settings": {
+        "color_scheme": "custom-1",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_ratio": 0.3,
+        "mobile_ratio": 1,
+        "video": "shopify://files/videos/HowItsMade.mp4",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "enable_gradient_overlay": false,
+        "mobile_gradient_enable": false,
+        "mobile_gradient_top_opacity": 90,
+        "mobile_gradient_mid_opacity": 70,
+        "mobile_gradient_bottom_opacity": 100,
+        "mobile_gradient_angle": "180deg",
+        "caption": "",
+        "pre_header_text_size": 24,
+        "mobile_pre_header_text_size": 16,
+        "letter_spacing": 0,
+        "sale_tag": "",
+        "sale_tag_align": "center",
+        "mobile_sale_tag_align": "mobile-center",
+        "sale_tag_solid": false,
+        "sale_tag_bg_color": "#000000",
+        "sale_tag_text_color": "#ffffff",
+        "title": "<p>About Us</p>",
+        "title_html": "",
+        "heading_size": "display3",
+        "enable_manual_mobile_header_size": false,
+        "mobile_heading_size": 28,
+        "text": "",
+        "mobile_text": "<p>The crate of choice for canine pros and serious dog lovers.</p>",
+        "letter_spacing_body": 0,
+        "body_size": "body3",
+        "stars_html": "",
+        "quote": "",
+        "mobile_quote": "",
+        "desktop_content_position": "align-items:center;justify-content:center;",
+        "desktop_content_align": "center",
+        "content_max_width": 1304,
+        "content_spacing": 116,
+        "mobile_content_position": "align-items:center;justify-content:center;",
+        "enable_mobile_header_separate": false,
+        "enable_mobile_heading_text_separate": false,
+        "mobile_content_align": "center",
+        "desktop_content_background": "shadow",
+        "mobile_content_background": "shadow",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_onClick": "window.dgchat.methods.launchWidget(); return false;",
+        "extra_btn_style": "solid",
+        "show_button_reviews": false,
+        "button_reviews_html": "<i class=\"fa-sharp fa-solid fa-star\"></i><i class=\"fa-sharp fa-solid fa-star\"></i><i class=\"fa-sharp fa-solid fa-star\"></i><i class=\"fa-sharp fa-solid fa-star\"></i><i class=\"fa-sharp fa-solid fa-star\"></i>",
+        "button_reviews_text": "2,300+ Happy Customers",
+        "one_long_btn_text": "",
+        "one_long_btn_url": "",
+        "add_side_paddings": false,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "enable_icon_section": false,
+        "background_color": "#23272a",
+        "text_color": "#ffffff",
+        "icon_color": "#ffffff",
+        "custom_icon_1": "",
+        "title_1": "",
+        "custom_icon_2": "",
+        "title_2": "",
+        "custom_icon_3": "",
+        "title_3": "",
+        "custom_icon_4": "",
+        "title_4": "",
+        "enable_promo_banner": false,
+        "promo_banner_position": "-121px",
+        "promo_background_color": "#a30e1f",
+        "promo_sale_text_color": "#fcfcff",
+        "promo_text_color": "#e6d394",
+        "promo_background_img": "",
+        "promo_img_position": "center",
+        "enable_promo_ribbon": true,
+        "promo_ribbon_color": "#0ea392",
+        "promo_ribbon_text_color": "#fcfcff",
+        "promo_ribbon_icon": "",
+        "promo_ribbon_title": "Black Friday Sale",
+        "enable_promo_ribbon_2": false,
+        "promo_ribbon_color_2": "#0ea392",
+        "promo_ribbon_text_color_2": "#fcfcff",
+        "promo_ribbon_title_2": "Anniversary Deal",
+        "promo_sale_prefix": "up to",
+        "promo_sale_offer": "30% off",
+        "promo_sale_subject": "All Crates",
+        "promo_sale_prefix_position_left": "168px",
+        "promo_sale_prefix_position_left_mobile": "114px",
+        "promo_sale_prefix_position_top": "-4px",
+        "promo_sale_prefix_position_top_mobile": "-2px",
+        "promo_text_align": "left",
+        "promo_sale_prefix_text_size": "27px",
+        "promo_sale_prefix_text_size_mobile": "18px",
+        "promo_sale_offer_text_size": "80px",
+        "promo_sale_offer_text_size_mobile": "54px",
+        "promo_sale_subject_text_size": "33px",
+        "promo_sale_subject_text_size_mobile": "21px",
+        "promo_btn_text": "Shop Now",
+        "promo_btn_url": "",
+        "promo_button_color": "#fcfcff",
+        "promo_button_text_color": "#a30e1f",
+        "promo_button_border_color": "#ead283",
+        "promo_button_hover_color": "#ead283",
+        "promo_button_hover_text_color": "#23272a",
+        "promo_button_hover_border_color": "#ead283",
+        "countdown_text_color": "#fcfcff",
+        "countdown_numbers_color": "#e6d394",
+        "countdown_timer_enabled": false,
+        "countdown_text": "<p>Free Shipping & Returns!</p>",
+        "countdown_alignment": "center",
+        "countdown_title_text_size": 45,
+        "mobile_countdown_title_text_size": 26,
+        "countdown_title_font_weight": "700",
+        "countdown_text_size": 36,
+        "mobile_countdown_text_size": 32,
+        "year": "2024",
+        "month": "01",
+        "day": "1",
+        "hour": "12",
+        "minute": "00",
+        "hide_timer": false,
+        "hide_timer_message": "Sale has ended, thank you!",
+        "enable_promo_banner_new": false,
+        "promo_title": "<h4>30% OFF</h4>",
+        "promo_banner_new_text_align": "left",
+        "promo_btn_text_new": "Shop Now",
+        "promo_btn_url_new": ""
+      }
+    },
+    "images_with_text_xeRyEp": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_bN4hCi": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/welder_manufacturing_impact_dog_crates_b8331d33-174d-49c7-9db7-058c13cdf331.png"
+          }
+        },
+        "image_E9tExB": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/MMWLF-569_compressed.jpg"
+          }
+        },
+        "image_jdHpk4": {
+          "type": "image",
+          "disabled": true,
+          "settings": {}
+        },
+        "image_BHmYGT": {
+          "type": "image",
+          "disabled": true,
+          "settings": {}
+        },
+        "image_k4UXYR": {
+          "type": "image",
+          "disabled": true,
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "image_bN4hCi",
+        "image_E9tExB",
+        "image_jdHpk4",
+        "image_BHmYGT",
+        "image_k4UXYR"
+      ],
+      "name": "t:sections.images_with_text.name",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": 0.9,
+        "rotate_images": false,
+        "box_shadow_enabled": false,
+        "blob_enabled": false,
+        "blob_shape": "blob_1_blue",
+        "icon": "none",
+        "subheading": "",
+        "heading": "From military engineering to the ultimate dog crate",
+        "heading_size": "h3",
+        "body": "<p>Impact Dog Crates, established in 2012 in Northern Idaho, is a mission-driven company focused on manufacturing and selling high-quality aluminum dog crates and accessories. </p><p>Founder Michael Bailey aimed to create durable crates that prioritize the safety and security of pets while providing peace of mind to owners. With years of product innovation and a dedicated team, Impact Dog Crates has become a trusted brand for crates suitable for dogs of all breeds, sizes, and temperaments. </p><p>Our crates are modeled after military-grade aluminum cases, instilling confidence in pet owners by offering the same level of protection used for safeguarding missiles and satellite equipment. </p><p>As a family-owned company, Impact Dog Crates oversees all production and distribution processes at their headquarters, working closely with small business suppliers to ensure quality and performance.</p>",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "desktop_content_width": 360,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 80
+      }
+    },
+    "rich_text_YjJmwt": {
+      "type": "rich-text",
+      "blocks": {
+        "text_MAxHrq": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Impact Dog Crates, established in 2012 in Northern Idaho, is a mission-driven company focused on manufacturing and selling high-quality aluminum dog crates and accessories. </p><p>Founder Michael Bailey aimed to create durable crates that prioritize the safety and security of pets while providing peace of mind to owners. With years of product innovation and a dedicated team, Impact Dog Crates has become a trusted brand for crates suitable for dogs of all breeds, sizes, and temperaments. </p><p>Our crates are modeled after military-grade aluminum cases, instilling confidence in pet owners by offering the same level of protection used for safeguarding missiles and satellite equipment. </p><p>As a family-owned company, Impact Dog Crates oversees all production and distribution processes at their headquarters, working closely with small business suppliers to ensure quality and performance.</p>",
+            "text_2": "",
+            "text_3": "",
+            "body_size": "body3"
+          }
+        }
+      },
+      "block_order": [
+        "text_MAxHrq"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "small",
+        "content_align": "left",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_QpQDBk": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_itg489": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/golden-stacked.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_itg489"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": 0.7,
+        "rotate_images": false,
+        "box_shadow_enabled": false,
+        "blob_enabled": false,
+        "blob_shape": "blob_1_blue",
+        "icon": "none",
+        "subheading": "",
+        "heading": "",
+        "heading_size": "h2",
+        "body": "<p><em>“Impact is committed to consistently working to provide the highest quality aluminum dog crates and accessories most trusted by dog owners to protect their beloved pets.” <br/></em><br/><strong>- Hunter Bailey, CEO</strong></p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_yYJE63": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_zLtqRT": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/pexels-impact-dog-crates-1789722873-28468175_1_1.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_zLtqRT"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "grid",
+        "img_ratio": 0.7,
+        "rotate_images": false,
+        "box_shadow_enabled": false,
+        "blob_enabled": false,
+        "blob_shape": "blob_1_blue",
+        "icon": "none",
+        "subheading": "MAKING AN IMPACT",
+        "heading": "Giving Back",
+        "heading_size": "h2",
+        "body": "<p>Impact Dog Crates is a proud supporter of animal welfare organizations nationwide, donating over 10,000 heavy-duty dog crates and accessories since 2012. With the aim to ensure the happiness and well-being of every dog, Impact Dog Crates has partnered with hundreds of shelters, rescues, search and rescue organizations, and police K-9 units through philanthropic initiatives to support and provide resources for the pups that need it most. </p><p><em><strong>With a commitment to giving back to communities nationwide, Impact has provided and will continue to provide essential products to dogs in need.</strong></em></p>",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "image_slider_bV8fa9": {
+      "type": "image-slider",
+      "blocks": {
+        "slide_QHCecT": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/hunter-resized.jpg",
+            "subheading": "",
+            "heading": "Hunter Bailey, CEO",
+            "heading_size": "h2",
+            "body": "<p>Hunter Bailey is the Chief Executive Officer of Impact Dog Crates, directing the product development and overseeing the business operations of the company. Hunter joined the Impact team in early 2014 and is largely responsible for Impact Dog Crates’ global growth in the premium pet products industry. His knack for cutting-edge innovation and product design has been instrumental in allowing Impact to become the industry leader in pet safety products. Under Hunter’s guidance, Impact Dog Crates will continue to redefine the future of dog protection.</p>",
+            "body_size": "body3",
+            "button_text": "",
+            "button_link": "",
+            "button_style": "solid"
+          }
+        },
+        "slide_t3FXGL": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/jake-resized.jpg",
+            "subheading": "",
+            "heading": "Jake Pereira, COO",
+            "heading_size": "h2",
+            "body": "<p>Jake Pereira is the COO of Impact Dog Crates. He brings over 10 years of experience in operations and management. Before joining Impact in 2021, he led partner operations at Microsoft and advised executives at start-ups and Fortune 500 companies. Jake’s leadership and problem-solving have helped make Impact Dog Crates the top choice for premium dog crates.</p>",
+            "body_size": "body3",
+            "button_text": "",
+            "button_link": "",
+            "button_style": "solid"
+          }
+        },
+        "slide_VLBRRD": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/hermes-compressed.jpg",
+            "subheading": "",
+            "heading": "Hermes, CEP",
+            "heading_size": "h2",
+            "body": "<p>Meet Hunters Pup, Hermes! Chief Executive Pawficer of Impact Dog Crates. Mischievous, tiny, and very mighty, Hermes is a one-year-old Yorkshire Terrier and the powerhouse behind our brand (along with his human counterpart, Hunter). Joining our team in 2021, Hermes’s industry-specific expertise and experience have played a pivotal role in our success. As part of his daily duties, Hermes performs regular sleep-quality checks of our dog beds and provides much-appreciated hugs and kisses for every employee.</p>",
+            "body_size": "body3",
+            "button_text": "",
+            "button_link": "",
+            "button_style": "solid"
+          }
+        },
+        "slide_Fa39dE": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/cali-compressed.jpg",
+            "subheading": "",
+            "heading": "Cali, CBO",
+            "heading_size": "h2",
+            "body": "<p>Meet Jakes pup, Cali! Impact Dog Crates Chief Bark-eting Officer. Cali, is a 7-year-old Bernese Mountain Dog. Assisting her dad, Jake, Cali oversees all product testing and development, ensuring every prototype meets her standards for comfort and quality. In addition to leading important company meetings, Cali is responsible for greeting office visitors and inspecting the kitchen counters.<br/><br/>What is Cali’s favorite Impact Dog Crates product? The Orthopedic Dog Bed.</p>",
+            "body_size": "body3",
+            "button_text": "",
+            "button_link": "",
+            "button_style": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "slide_QHCecT",
+        "slide_t3FXGL",
+        "slide_VLBRRD",
+        "slide_Fa39dE"
+      ],
+      "settings": {
+        "color_scheme": "custom-1",
+        "container_size": "large",
+        "slider_type": "vertical-text",
+        "content_alignment": "center",
+        "content_max_width": 528,
+        "image_position": "left",
+        "desktop_img_ratio": 1,
+        "mobile_img_ratio": 1,
+        "rotate_images": false,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "blog_posts_EQtgjU": {
+      "type": "blog-posts",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "title": "Puppy News",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "blog": "puppy-news",
+        "img_ratio": 0.6,
+        "show_author": true,
+        "show_date": true,
+        "show_comment_count": false,
+        "show_subheading": true,
+        "show_read_more": true,
+        "color_post_background": true,
+        "posts_to_show": 3,
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "show_tags": "all",
+        "selected_tags": "",
+        "tags_position": "under_image",
+        "collapse_extra_tags": false,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "multicolumn_cgJJDE": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_with_icon_3Y6nTi": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-sharp fa-solid fa-phone\"></i>",
+            "icon_size": 40,
+            "title": "Call Us",
+            "text": "<p><strong>OPEN MONDAY - FRIDAY 7:30AM - 4PM (PST)</strong></p><p>Call us with any questions, we're here to help!</p>",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": "<a href=\"tel:208-908-0118\"> (208) 908-0118</a>"
+          }
+        },
+        "column_with_icon_t3JpGc": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-sharp fa-solid fa-comment-dots\"></i>",
+            "icon_size": 40,
+            "title": "Text Us",
+            "text": "<p><strong>OPEN MONDAY - FRIDAY 9AM - 4PM (PST)</strong></p><p></p><p>Text the experts!</p>",
+            "link_text": "Send a Text",
+            "link_url": "https://impactdogcrates.attn.tv/p/qkP/landing-page",
+            "custom_cta_html": ""
+          }
+        },
+        "column_with_icon_9mFLXV": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-sharp fa-solid fa-comments\"></i>",
+            "icon_size": 40,
+            "title": "Start a Chat",
+            "text": "<p><strong>OPEN 24/7</strong></p><p>Our Experts are available to chat at all times!</p>",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": "<a href=\"#\" onclick=\"window.dgchat.methods.launchWidget(); return false;\">Start a Chat\n</a>"
+          }
+        },
+        "column_with_icon_xHdk7R": {
+          "type": "column_with_icon",
+          "disabled": true,
+          "settings": {
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-solid fa-headset\"></i>",
+            "icon_size": 40,
+            "title": "Crate Concierge",
+            "text": "<p><strong>FIND A TIME THATS AVAILABLE</strong><br/><br/>Book a call with our team of experts!</p>",
+            "link_text": "Schedule Now",
+            "link_url": "https://calendly.com/sierra-impactdogcrates/crate-concierge?month=2024-09",
+            "custom_cta_html": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_with_icon_3Y6nTi",
+        "column_with_icon_t3JpGc",
+        "column_with_icon_9mFLXV",
+        "column_with_icon_xHdk7R"
+      ],
+      "settings": {
+        "color_scheme": "secondary",
+        "container_size": "large",
+        "desktop_layout": "grid",
+        "mobile_layout": "one-column-grid",
+        "title": "Need help finding the perfect crate? Our Experts are here for you!",
+        "heading_size": "h2",
+        "text": "",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "column_heading_size": "h6",
+        "column_body_size": "body4",
+        "column_alignment": "center",
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 24,
+        "desktop_content_spacing": 24,
+        "mobile_space_between_cards": 16,
+        "mobile_content_spacing": 24,
+        "show_column_background": true,
+        "show_navigation_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 81,
+        "section_spacing_bottom": 48
+      }
+    },
+    "spacer_aAxitz": {
+      "type": "spacer",
+      "disabled": true,
+      "name": "t:sections.spacer.name",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "full-screen",
+        "desktop_height": 200,
+        "mobile_height": 40,
+        "show_separator": false
+      }
+    }
+  },
+  "order": [
+    "page",
+    "image_banner_yc9czD",
+    "images_with_text_xeRyEp",
+    "rich_text_YjJmwt",
+    "images_with_text_QpQDBk",
+    "images_with_text_yYJE63",
+    "image_slider_bV8fa9",
+    "blog_posts_EQtgjU",
+    "multicolumn_cgJJDE",
+    "spacer_aAxitz"
+  ]
+}

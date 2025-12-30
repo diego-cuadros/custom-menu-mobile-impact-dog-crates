@@ -1,0 +1,854 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "image_banner_d7YqCK": {
+      "type": "image-banner",
+      "settings": {
+        "color_scheme": "custom-1",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_ratio": 0.3,
+        "mobile_ratio": 1,
+        "desktop_img": "shopify://shop_images/DSCF2272.jpg",
+        "mobile_img": "shopify://shop_images/DSCF2272.jpg",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "caption": "",
+        "pre_header_text_size": 24,
+        "mobile_pre_header_text_size": 16,
+        "letter_spacing": 0,
+        "sale_tag": "",
+        "sale_tag_align": "center",
+        "mobile_sale_tag_align": "mobile-center",
+        "stars_html": "",
+        "title": "<p>Financing</p>",
+        "title_html": "",
+        "heading_size": "display3",
+        "enable_manual_mobile_header_size": false,
+        "mobile_heading_size": 28,
+        "text": "",
+        "letter_spacing_body": 0,
+        "body_size": "body3",
+        "desktop_content_position": "align-items:center;justify-content:center;",
+        "desktop_content_align": "center",
+        "content_max_width": 1304,
+        "content_spacing": 116,
+        "mobile_content_position": "align-items:center;justify-content:center;",
+        "enable_mobile_header_separate": false,
+        "mobile_content_align": "center",
+        "desktop_content_background": "shadow",
+        "mobile_content_background": "shadow",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_onClick": "window.dgchat.methods.launchWidget(); return false;",
+        "extra_btn_style": "solid",
+        "add_side_paddings": false,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "enable_icon_section": false,
+        "background_color": "#23272a",
+        "text_color": "#ffffff",
+        "icon_color": "#ffffff",
+        "custom_icon_1": "",
+        "title_1": "",
+        "custom_icon_2": "",
+        "title_2": "",
+        "custom_icon_3": "",
+        "title_3": "",
+        "custom_icon_4": "",
+        "title_4": "",
+        "enable_promo_banner": false,
+        "promo_banner_position": "-121px",
+        "promo_background_color": "#a30e1f",
+        "promo_sale_text_color": "#fcfcff",
+        "promo_text_color": "#e6d394",
+        "promo_background_img": "",
+        "enable_promo_ribbon": true,
+        "promo_ribbon_color": "#0ea392",
+        "promo_ribbon_text_color": "#fcfcff",
+        "promo_ribbon_icon": "",
+        "promo_ribbon_title": "Black Friday Sale",
+        "promo_sale_prefix": "up to",
+        "promo_sale_offer": "30% off",
+        "promo_sale_subject": "All Crates",
+        "promo_sale_prefix_position_left": "168px",
+        "promo_sale_prefix_position_left_mobile": "114px",
+        "promo_sale_prefix_position_top": "-4px",
+        "promo_sale_prefix_position_top_mobile": "-2px",
+        "promo_text_align": "left",
+        "promo_sale_prefix_text_size": "27px",
+        "promo_sale_prefix_text_size_mobile": "18px",
+        "promo_sale_offer_text_size": "80px",
+        "promo_sale_offer_text_size_mobile": "54px",
+        "promo_sale_subject_text_size": "33px",
+        "promo_sale_subject_text_size_mobile": "21px",
+        "promo_btn_text": "Shop Now",
+        "promo_btn_url": "",
+        "promo_button_color": "#fcfcff",
+        "promo_button_text_color": "#a30e1f",
+        "promo_button_border_color": "#ead283",
+        "promo_button_hover_color": "#ead283",
+        "promo_button_hover_text_color": "#23272a",
+        "promo_button_hover_border_color": "#ead283",
+        "countdown_text_color": "#fcfcff",
+        "countdown_numbers_color": "#e6d394",
+        "countdown_timer_enabled": false,
+        "countdown_text": "<p>Free Shipping & Returns!</p>",
+        "countdown_alignment": "center",
+        "countdown_title_text_size": 45,
+        "mobile_countdown_title_text_size": 26,
+        "countdown_title_font_weight": "700",
+        "countdown_text_size": 36,
+        "mobile_countdown_text_size": 32,
+        "year": "2024",
+        "month": "01",
+        "day": "1",
+        "hour": "12",
+        "minute": "00",
+        "hide_timer": false,
+        "hide_timer_message": "Sale has ended, thank you!",
+        "enable_promo_banner_new": false,
+        "promo_title": "<h4>30% OFF</h4>",
+        "promo_banner_new_text_align": "left",
+        "promo_btn_text_new": "Shop Now",
+        "promo_btn_url_new": ""
+      }
+    },
+    "product_comparison_new_yFKxVm": {
+      "type": "product-comparison-new",
+      "blocks": {
+        "product_LjUNaN": {
+          "type": "product",
+          "settings": {
+            "main_product": "",
+            "image": "shopify://shop_images/affirm_232ad405-72c5-4bf8-ad3e-17d50f90e3e7.png",
+            "sale_text": "",
+            "product_link": "",
+            "product_title": "",
+            "product_desc": "Best for longer terms",
+            "product_security": "",
+            "security_score": 4,
+            "product_mobility": "",
+            "mobility_score": 3,
+            "product_trait_3_greyed_out": false,
+            "product_trait_3": "Credit Check",
+            "product_trait_3_answer": "Soft Check, until loan is taken out",
+            "product_trait_4_greyed_out": false,
+            "product_trait_4": "Tied to Credit Rating",
+            "product_trait_4_answer": "Yes",
+            "product_trait_5_greyed_out": false,
+            "product_trait_5": "Interest Charges",
+            "product_trait_5_answer": "0%  - 36% APR",
+            "product_trait_6_greyed_out": false,
+            "product_trait_6": "Payment Flexibility",
+            "product_trait_6_answer": "Early repayment allowed",
+            "product_trait_7_greyed_out": false,
+            "product_trait_7": "Number of Installments",
+            "product_trait_7_answer": "3, 6, 12, 18 and 36 months*",
+            "product_trait_8_greyed_out": false,
+            "product_trait_8": "Fees",
+            "product_trait_8_answer": "No hidden or surprise fees",
+            "product_trait_9_greyed_out": false,
+            "product_trait_9": "Spending Limit",
+            "product_trait_9_answer": "$50 - $20,000",
+            "product_trait_10_greyed_out": false,
+            "product_trait_10": "Approval Process",
+            "product_trait_10_answer": "Real-time",
+            "product_trait_11_greyed_out": false,
+            "product_trait_11": "Customer Service",
+            "product_trait_11_answer": "24/7",
+            "product_trait_12_greyed_out": false,
+            "product_trait_12": "",
+            "product_trait_12_answer": "<p>#808080, #23272A, #FCFCFF</p>",
+            "product_trait_13_greyed_out": false,
+            "product_trait_13": "",
+            "product_trait_13_answer": "<p>#5989F5, #FFCA22, #8A67FD, #E86060, #87C95E, #FF9F51, #FF9F51/#23272A, #23272A/#FFCA22</p>",
+            "discount_text": "Buy Now, Pay Over Time",
+            "disclaimer_text": "<p><em>*Rates from 0–36% APR. For example, a $800 purchase might cost $72.21/mo over 12 months at 15% APR. Payment options through Affirm are subject to an eligibility check, may not be available everywhere, and are provided by these lending partners: </em><a href=\"http://affirm.com/lenders\" title=\"http://affirm.com/lenders\"><em>affirm.com/lenders</em></a><em>.<br/><br/>Options depend on your purchase amount, and a down payment may be required. Estimated payment amount may exclude taxes and shipping. For licenses and disclosures, see </em><a href=\"http://affirm.com/licenses\" title=\"http://affirm.com/licenses\"><em>affirm.com/licenses</em></a><em>.</em></p>",
+            "custom_cta_text": "Learn More",
+            "custom_cta_url": "https://www.affirm.com/how-it-works",
+            "dimensions_header": ""
+          }
+        },
+        "product_MYrL9h": {
+          "type": "product",
+          "settings": {
+            "main_product": "",
+            "image": "shopify://shop_images/shop_pay_b4b772eb-caa1-44f7-818d-d06f9144d1c7.png",
+            "sale_text": "",
+            "product_link": "",
+            "product_title": "",
+            "product_desc": "Best for 1-6 month terms",
+            "product_security": "",
+            "security_score": 4,
+            "product_mobility": "",
+            "mobility_score": 3,
+            "product_trait_3_greyed_out": false,
+            "product_trait_3": "Credit Check",
+            "product_trait_3_answer": "No check",
+            "product_trait_4_greyed_out": false,
+            "product_trait_4": "Tied to Credit Rating",
+            "product_trait_4_answer": "Not if your purchase is split into 4 bi-weekly payments.",
+            "product_trait_5_greyed_out": false,
+            "product_trait_5": "Interest Charges",
+            "product_trait_5_answer": "0% APR",
+            "product_trait_6_greyed_out": false,
+            "product_trait_6": "Payment Flexibility",
+            "product_trait_6_answer": "Early repayment allowed",
+            "product_trait_7_greyed_out": false,
+            "product_trait_7": "Number of Installments",
+            "product_trait_7_answer": "Flexible, up to 6 months interest free",
+            "product_trait_8_greyed_out": false,
+            "product_trait_8": "Fees",
+            "product_trait_8_answer": "No hidden or surprise fees",
+            "product_trait_9_greyed_out": false,
+            "product_trait_9": "Spending Limit",
+            "product_trait_9_answer": "$50 - $20,000",
+            "product_trait_10_greyed_out": false,
+            "product_trait_10": "Approval Process",
+            "product_trait_10_answer": "Real-time",
+            "product_trait_11_greyed_out": false,
+            "product_trait_11": "Customer Service",
+            "product_trait_11_answer": "Business hours",
+            "product_trait_12_greyed_out": false,
+            "product_trait_12": "",
+            "product_trait_12_answer": "<p>#808080, #23272A, #FCFCFF</p>",
+            "product_trait_13_greyed_out": false,
+            "product_trait_13": "",
+            "product_trait_13_answer": "<p>#5989F5, #FFCA22, #8A67FD, #E86060, #87C95E, #FF9F51, #FF9F51/#23272A, #23272A/#FFCA22</p>",
+            "discount_text": "BUY NOW, PAY LATER WITH SHOP PAY",
+            "disclaimer_text": "<p><em>Rates from 0%-36% APR. Payment options through Shop Pay Installments, are subject to an eligibility check and are provided by these lending partners: </em><a href=\"http://affirm.com/lenders\" title=\"http://affirm.com/lenders\"><em>affirm.com/lenders</em></a><em>.<br/><br/>Options depend on your purchase amount, and a down payment may be required. For licenses and disclosures, see </em><a href=\"http://affirm.com/licenses\" title=\"http://affirm.com/licenses\"><em>affirm.com/licenses</em></a><em>.</em></p>",
+            "custom_cta_text": "Learn More",
+            "custom_cta_url": "https://shoppay.affirm.com/s/article/about-sp?noTrack=true",
+            "dimensions_header": ""
+          }
+        },
+        "product_QGwPFR": {
+          "type": "product",
+          "settings": {
+            "main_product": "",
+            "image": "shopify://shop_images/splitit_d235f693-a18e-4158-9889-ef85fd2ef179.png",
+            "sale_text": "",
+            "product_link": "",
+            "product_title": "",
+            "product_desc": "Best for Credit Cards",
+            "product_security": "",
+            "security_score": 4,
+            "product_mobility": "",
+            "mobility_score": 3,
+            "product_trait_3_greyed_out": false,
+            "product_trait_3": "Credit Check",
+            "product_trait_3_answer": "No check",
+            "product_trait_4_greyed_out": false,
+            "product_trait_4": "Tied to Credit Rating",
+            "product_trait_4_answer": "No",
+            "product_trait_5_greyed_out": false,
+            "product_trait_5": "Interest Charges",
+            "product_trait_5_answer": "Interest from Credit Card",
+            "product_trait_6_greyed_out": false,
+            "product_trait_6": "Payment Flexibility",
+            "product_trait_6_answer": "Early repayment allowed",
+            "product_trait_7_greyed_out": false,
+            "product_trait_7": "Number of Installments",
+            "product_trait_7_answer": "Flexible, 2 - 12 months",
+            "product_trait_8_greyed_out": false,
+            "product_trait_8": "Fees",
+            "product_trait_8_answer": "No hidden or surprise fees",
+            "product_trait_9_greyed_out": false,
+            "product_trait_9": "Spending Limit",
+            "product_trait_9_answer": "Credit Card Limit & Availability",
+            "product_trait_10_greyed_out": false,
+            "product_trait_10": "Approval Process",
+            "product_trait_10_answer": "Real-time",
+            "product_trait_11_greyed_out": false,
+            "product_trait_11": "Customer Service",
+            "product_trait_11_answer": "24/7",
+            "product_trait_12_greyed_out": false,
+            "product_trait_12": "",
+            "product_trait_12_answer": "<p>#808080, #23272A, #FCFCFF</p>",
+            "product_trait_13_greyed_out": false,
+            "product_trait_13": "",
+            "product_trait_13_answer": "<p>#5989F5, #FFCA22, #8A67FD, #E86060, #87C95E, #FF9F51, #FF9F51/#23272A, #23272A/#FFCA22</p>",
+            "discount_text": "Split Payments, Not Your Budget",
+            "disclaimer_text": "<p><em>*Splitit will not charge you interest or fees. Other charges may apply from your credit card issuer. Credit card T&Cs apply</em></p>",
+            "custom_cta_text": "Learn More",
+            "custom_cta_url": "https://www.splitit.com/shopper/",
+            "dimensions_header": ""
+          }
+        }
+      },
+      "block_order": [
+        "product_LjUNaN",
+        "product_MYrL9h",
+        "product_QGwPFR"
+      ],
+      "name": "Product Compare - New",
+      "settings": {
+        "background_color": "",
+        "text_color": "",
+        "pre_header_color": "#1b73ff",
+        "image_background_color": "",
+        "traits_background_color": "#f3f3f4",
+        "bar_filled_color": "#1b73ff",
+        "sale_tag_color": "#fbac49",
+        "sale_tag_text_color": "#262626",
+        "discount_text_color": "#1b73ff",
+        "desc_background_color": "#23272a",
+        "desc_text_color": "#fcfcff",
+        "sticky_background_color": "#fcfcff",
+        "enable_reviews": false,
+        "enable_pricing": false,
+        "enable_affirm": false,
+        "page_width_enabled": true,
+        "space_around": true,
+        "enable_explore_now": false,
+        "sticky_title_enabled": false,
+        "pre_header": "FINANCING MADE EASY",
+        "header": "GET YOUR CRATE TODAY!",
+        "header_text_size": 45,
+        "mobile_header_text_size": 32,
+        "header_weight": "800",
+        "pre_header_text_size": 24,
+        "mobile_pre_header_text_size": 16,
+        "pre_header_text_weight": "500",
+        "title_size": 34,
+        "mobile_title_size": 26,
+        "align_text": "center",
+        "text_size": 16,
+        "mobile_text_size": 12
+      }
+    },
+    "images_with_text_pBzmrE": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_nA6mG9": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/practice_crate_training_tips.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_nA6mG9"
+      ],
+      "settings": {
+        "color_scheme": "secondary",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": false,
+        "blob_enabled": false,
+        "blob_shape": "blob_1_blue",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Financing made easy",
+        "heading_size": "h2",
+        "body": "<h5>No hidden fees. No surprises.</h5><p>Impact’s financing options are as low as 0% APR, and all without hidden fees or markups.</p><h5>Another way to pay</h5><p>Get the best crate for your pup now, and relax knowing you can pay later.</p><h5>Easy on your wallet</h5><p>With flexible financing options, you can stick to your budget and still get the best crate around</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 600,
+        "first_button_text": "Shop now",
+        "first_button_link": "shopify://collections/dog-crates",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_aiUBJ9": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_NgVDUJ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/new-white-desktop.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_NgVDUJ"
+      ],
+      "settings": {
+        "color_scheme": "primary",
+        "container_size": "large",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": false,
+        "blob_enabled": false,
+        "blob_shape": "blob_1_blue",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Start financing today!",
+        "heading_size": "h2",
+        "body": "<h5>1. Start checking out</h5><p>Select checkout on your cart once you are ready.</p><h5>2. Enter shipping info</h5><p>Complete the shipping section and advance to payment.<br/></p><h5>3. Select payment plan</h5><p>Select a payment provider on the payment screen.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 600,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "multicolumn_kkh4kw": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_with_icon_xtDdtJ": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-sharp fa-solid fa-phone\"></i>",
+            "icon_size": 40,
+            "title": "Call Us",
+            "text": "<p><strong>OPEN MONDAY - FRIDAY 9AM - 4PM (PST)</strong></p><p>Call us with any questions, we're here to help!</p>",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": "<a href=\"tel:208-908-0118\"> (208) 908-0118</a>"
+          }
+        },
+        "column_with_icon_tcNVPF": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-sharp fa-solid fa-comment-dots\"></i>",
+            "icon_size": 40,
+            "title": "Text Us",
+            "text": "<p><strong>OPEN MONDAY - FRIDAY 9AM - 4PM (PST)</strong></p><p>Text the experts!</p>",
+            "link_text": "Send a Text",
+            "link_url": "https://impactdogcrates.attn.tv/p/qkP/landing-page",
+            "custom_cta_html": ""
+          }
+        },
+        "column_with_icon_eaf7dq": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-sharp fa-solid fa-comments\"></i>",
+            "icon_size": 40,
+            "title": "Start a Chat",
+            "text": "<p><strong>OPEN 24/7</strong></p><p>Our Experts are available to chat at all times!</p>",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": "<a href=\"#\" onclick=\"window.dgchat.methods.launchWidget(); return false;\">Start a Chat\n</a>"
+          }
+        }
+      },
+      "block_order": [
+        "column_with_icon_xtDdtJ",
+        "column_with_icon_tcNVPF",
+        "column_with_icon_eaf7dq"
+      ],
+      "settings": {
+        "color_scheme": "primary",
+        "container_size": "large",
+        "desktop_layout": "grid",
+        "mobile_layout": "one-column-grid",
+        "title": "Learn More About Financing",
+        "heading_size": "h5",
+        "text": "",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "column_heading_size": "h7",
+        "column_body_size": "body4",
+        "column_alignment": "center",
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 24,
+        "desktop_content_spacing": 24,
+        "mobile_space_between_cards": 16,
+        "mobile_content_spacing": 24,
+        "show_column_background": true,
+        "show_navigation_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "faq_gefwBt": {
+      "type": "faq",
+      "blocks": {
+        "category_cViagM": {
+          "type": "category",
+          "settings": {
+            "title": "Affirm",
+            "category_heading_size": "h4",
+            "icon": "none"
+          }
+        },
+        "question_hPjJKj": {
+          "type": "question",
+          "settings": {
+            "title": "What is Affirm?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Affirm is a financing alternative to credit cards and other credit payment products. Affirm offers real-time financing for purchases online. With Affirm, you can buy and receive your purchase now, and pay for it in fixed monthly installments from 3, 6, 12, 18, and 36 months. Terms will vary based upon approval (0-36% APR). A down payment may be required.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_94aNqf": {
+          "type": "question",
+          "settings": {
+            "title": "Why buy with Affirm?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Here is what Affirm offers:</p><ul><li>Buy and receive your purchase now, and pay for it over time. This allows you to split up the price of your purchase into fixed payment amounts that fit your monthly budget.</li><li>If Affirm approves you for a loan, Affirm discloses your loan terms before you make your purchase. You'll know exactly how much you'll owe each month, the number of payments you must make, and the total amount of interest you'll be paying over the course of the loan. Affirm does not charge hidden fees.</li><li>The application process is secure and in real-time. Affirm asks you for a few pieces of information. After you provide this information, Affirm will notify you of the loan amount you're approved for, the interest rate, and the number of months you will have to pay off your loan, all within seconds.</li><li>You don't need to have a credit card to make a purchase. Affirm lends to its partners directly on your behalf.</li><li>Affirm bases its loan decision not only on your credit score, but also on several other data points about you. You may be eligible for Affirm financing even if you don't have an extensive credit history.</li><li>Affirm will send you email and SMS reminders in advance of your upcoming payment. You can also enable \"Autopay\" to schedule automatic monthly payments on your loan.</li></ul>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_wDG8Nt": {
+          "type": "question",
+          "settings": {
+            "title": "Are there any interest or fees associated with Affirm loans (late fees)?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Affirm loans vary between 0-36% APR simple interest. The corresponding finance charge is the only fee associated with an Affirm loan. Affirm does not charge late fees, service fees, prepayment fees, APR penalties or any other hidden fees for a late payment. They strive to always be more transparent and fair than any other form of financing.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_UzHhMy": {
+          "type": "question",
+          "settings": {
+            "title": "How do I make my (Affirm) payments?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Before each payment is due, Affirm will send you reminders via email and SMS that will include the installment amount that is coming due and the due date. You can also sign up for autopay so you don't risk missing a payment. Please follow these steps to make a payment:</p><p>1. Go to www.affirm.com/account</p><p>2 .You will be prompted to enter in your mobile number where you will be sent a personalized security pin.</p><p>3 .Enter this security pin into the form on the next page and click \"Sign In.\"</p><p>4 .You'll now see a list of your loans and payments coming due. Click on the loan payment you would like to make.</p><p>5 .You can make a payment utilizing a debit card or ACH bank transfer.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_BbjzRK": {
+          "type": "question",
+          "settings": {
+            "title": "Why was I denied financing by Affirm?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Please contact Affirm by <a href=\"https://helpcenter.affirm.com/us/s/contact-us\" target=\"_blank\" title=\"https://helpcenter.affirm.com/us/s/contact-us\">clicking here</a>, Affirm will notify you of the reason(s) for the decision via email.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_6aW7iR": {
+          "type": "question",
+          "settings": {
+            "title": "Does Affirm perform a credit check?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Yes, when you first create an Affirm account, Affirm performs a 'soft' credit check to help verify your identity and determine your eligibility for financing. This 'soft' credit check will not affect your credit score.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_BdyCx3": {
+          "type": "question",
+          "settings": {
+            "title": "How does Affirm approve borrowers for loans?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Affirm will ask you for a few pieces of personal information – your name, email, mobile phone number, date of birth, and the last four digits of your social security number. Affirm uses this information to verify your identity, and to make an instant loan decision. Affirm will base its loan decision not only on your credit score, but also on several other data points about you. This means you may be able to obtain financing from Affirm even if don't have an extensive credit history.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_fE9iLM": {
+          "type": "question",
+          "settings": {
+            "title": "How does Affirm work?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Here are the steps in the Affirm loan application process: Select to pay with Affirm at checkout. Affirm will prompt you to enter a few pieces of information – your name, email, mobile phone number, date of birth, and the last four digits of your social security number. Please ensure that all of this information is your own and is consistent information otherwise you may experience difficulty with your checkout. To ensure that you're the person making the purchase, Affirm will send a text message to your cell phone with a unique authorization code. Enter the authorization code into the application form. Within a few seconds, Affirm will notify you of the loan amount you're approved for, the interest rate, and the number of months you will have to pay off your loan. You will have the option to choose to pay off your loan over time. Affirm will also state the amount of your fixed, monthly payments and the total amount of interest you'll pay over the course of the loan. If you would like to accept Affirm's financing offer, click \"Confirm Loan\" and you're done. Going forward, you'll get monthly email and SMS reminders about your upcoming payments. You can also set up autopay to avoid missing a payment. Your first monthly payment will be due 30 days from the date we the merchant completes processing your order.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "category_jdnqHF": {
+          "type": "category",
+          "settings": {
+            "title": "ShopPay",
+            "category_heading_size": "h4",
+            "icon": "none"
+          }
+        },
+        "question_PCtBTq": {
+          "type": "question",
+          "settings": {
+            "title": "Which payment methods are accepted if I use the option to pay in installments on Shop Pay?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>For non-interest bearing orders, debit and credit cards are accepted through Shop Pay. For interest bearing orders, you can only pay using a debit card.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_tqVU3C": {
+          "type": "question",
+          "settings": {
+            "title": "Can I use Shop Pay Installments if I'm an international customer?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Shop Pay Installments is only available to customers with a United States billing address and a United States mobile phone number. Customers with international billing addresses or phone numbers can't use Shop Pay Installments.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_4x3XDk": {
+          "type": "question",
+          "settings": {
+            "title": "Is there a limit to how much I can spend on a single Shop Pay Installments order?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Yes, 20,000 USD is the order value limit that applies to purchases using Shop Pay Installments, including discounts, shipping, and taxes.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_PRmf9j": {
+          "type": "question",
+          "settings": {
+            "title": "Are there late fees?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>No, there are no late fees if you miss a scheduled payment.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_KY3heP": {
+          "type": "question",
+          "settings": {
+            "title": "What if I miss an installment payment?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>There are no late fees for customers who miss a scheduled payment. However, partial payments or late payments might impact your credit score, or your eligibility to use Shop Pay Installments in the future. If you have questions about a missed installment payment, then you can <a href=\"https://shoppay.affirm.com/help/s/contact-us\" target=\"_blank\">contact Affirm support </a>for assistance.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_gFnx4N": {
+          "type": "question",
+          "settings": {
+            "title": "What if I make a return on a purchase made through installments with Shop Pay?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>To request a refund, contact the store where you purchased your item. Using their return policy, the store will advise if a return is possible. If a return is possible, then the store will advise how much the refunded amount will be. After your refund is processed, the refund amount will be applied to your original payment method within 3-10 business days and your balance will be updated.</p><p>If your refund is less than your total purchase balance, then it might not lower your next payment. Instead, you can expect fewer payments, a smaller final payment, or both.</p><p>If your refund is more than your purchase balance, then the difference is returned to your original payment method within 3-10 business days.</p><p>If your order is made with interest payments, then the paid interest isn't refunded. When you make payments, the funds are first applied to the accrued unpaid interest and then to the principal. Interest is the cost of borrowing, and isn't refundable.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_THLizn": {
+          "type": "question",
+          "settings": {
+            "title": "Have more questions?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>For questions about installment payments on Shop Pay, visit <a href=\"https://shoppay.affirm.com/\" target=\"_blank\">https://shoppay.affirm.com/</a>.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "category_A6cBJR": {
+          "type": "category",
+          "settings": {
+            "title": "SplitIt",
+            "category_heading_size": "h4",
+            "icon": "none"
+          }
+        },
+        "question_neaGDG": {
+          "type": "question",
+          "settings": {
+            "title": "How can I contact Splitit?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Please visit their <a href=\"https://support.splitit.com/hc/en-us\">support centre</a>.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_mQ8rM8": {
+          "type": "question",
+          "settings": {
+            "title": "Can I pay with a debit card?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>No, unfortunately not. We are only able to accept credit cards at the present time.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_bAFwgA": {
+          "type": "question",
+          "settings": {
+            "title": "Which credit cards are supported by Splitit?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Splitit is supported by Visa, Mastercard, and depending on the merchant, American Express, Discover and UnionPay.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_FUycMK": {
+          "type": "question",
+          "settings": {
+            "title": "Where can I find Splitit Terms and Conditions?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>You can find all our terms and conditions<a href=\"https://www.splitit.com/legals/splitit-shopper-terms-conditions/united-states/\">here</a>.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_GMq8mn": {
+          "type": "question",
+          "settings": {
+            "title": "Do I use a card I already have?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Yes.</p><p>Splitit helps consumers use their existing credit card to turn purchases into smaller, monthly payments.</p><p>The full amount of your purchase is authorized (held) on your credit card to guarantee future payments so you need to have at least that amount in available credit on your card.</p><p>The authorization amount reduces with each monthly payment you make until the balance is cleared and we renew these authorizations periodically. The previous authorization is removed as soon as we receive a new one.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_LhyVGb": {
+          "type": "question",
+          "settings": {
+            "title": "What's the difference between a payment and an authorization?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Payments are the regular installments that are charged to your credit card. Authorizations for the full outstanding amount are taken in addition to your regular installments, to guarantee your future payments.</p><p>When you buy using Splitit, the retailer takes your first installment straight away, this may be later if your goods are being shipped at a later date. The rest of your monthly installments are automatically taken on the same date as your first one. This date cannot be changed. Monthly installments show as ‘charged’ or ‘posted’ on your account.</p><p>In addition to your monthly installment payments, the full outstanding amount is authorized (held) on your card to guarantee future payments. Authorizations are usually renewed every 17-21 days until your plan is paid off. Authorizations get smaller with each installment paid. The previous authorization is released once a new one is obtained. Authorizations show as ‘pending’ or ‘reserved’ on your account. If your plan is kept on track, these authorizations are not charged.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_JqMUGa": {
+          "type": "question",
+          "settings": {
+            "title": "How long are authorizations held for?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>In addition to your monthly installment payments, the full outstanding amount is authorized (held) on your card to guarantee future payments. Authorizations are usually renewed every 17-21 days until your plan is paid off. Authorizations get smaller with each installment paid. The previous authorization is released once a new one is obtained. Authorizations show as ‘pending’ or ‘reserved’ on your account. If your plan is kept on track, these authorizations are not charged.</p><p>You can check your monthly payments as well as whether a re-authorization is due (when and for how much), in the Splitit <a href=\"https://consumer.splitit.com/\">shopper portal</a>.</p><p>There are some variations to the above, depending on your retailer and the payment processor they use.</p><p>To see exactly how your plan works, log in to the <a href=\"https://consumer.splitit.com/\">shopper portal</a> and under ‘Plan Details’ click on ‘How Splitit Works?’. This will take you to a detailed explanation of your particular plan.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "category_cViagM",
+        "question_hPjJKj",
+        "question_94aNqf",
+        "question_wDG8Nt",
+        "question_UzHhMy",
+        "question_BbjzRK",
+        "question_6aW7iR",
+        "question_BdyCx3",
+        "question_fE9iLM",
+        "category_jdnqHF",
+        "question_PCtBTq",
+        "question_tqVU3C",
+        "question_4x3XDk",
+        "question_PRmf9j",
+        "question_KY3heP",
+        "question_gFnx4N",
+        "question_THLizn",
+        "category_A6cBJR",
+        "question_neaGDG",
+        "question_mQ8rM8",
+        "question_bAFwgA",
+        "question_FUycMK",
+        "question_GMq8mn",
+        "question_LhyVGb",
+        "question_JqMUGa"
+      ],
+      "settings": {
+        "color_scheme": "secondary",
+        "enable_background_around_container": false,
+        "color_tabs": "content_tabs_separately",
+        "container_size": "xsmall",
+        "section_layout": "bottom-tabs",
+        "expand_first_tab": false,
+        "title": "Financing FAQs",
+        "heading_size": "h2",
+        "text": "For additional information on financing <a href=\"https://info.impactdogcrates.com/en-US/articles/financing-96568\" title=\"https://info.impactdogcrates.com/en-US/articles/financing-96568\">click here.</a>",
+        "body_size": "body3",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "page",
+    "image_banner_d7YqCK",
+    "product_comparison_new_yFKxVm",
+    "images_with_text_pBzmrE",
+    "images_with_text_aiUBJ9",
+    "multicolumn_kkh4kw",
+    "faq_gefwBt"
+  ]
+}

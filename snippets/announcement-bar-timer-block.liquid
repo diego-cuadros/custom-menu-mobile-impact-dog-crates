@@ -1,0 +1,176 @@
+{% liquid
+  assign options = block.settings
+  assign text = options.text
+  assign content_align = options.content_alignment
+  assign width = options.timer_desktop_width
+  assign button_text = options.button_text
+  assign button_url = options.button_url
+%}
+
+{% capture css %}
+  {% style %}
+    .block-{{block.id}} {
+        --gsc-content-align: {{ content_align }};
+        --gsc-timer-in-block-width: {{ width }}%;
+    }
+    .announcement-bar__timer-block>*+* {
+      margin: 0;
+    }
+    .block-{{block.id}} .timer__unit-value,
+    .block-{{block.id}} .timer__unit-label,
+    .block-{{block.id}} .timer__separator {
+      color: inherit !important;
+    }
+    .block-{{block.id}} .announcement-bar__timer-block {
+      display: flex;
+      align-items: center;
+      flex-direction: row;
+      gap: 1.5rem;
+      width: 100%;
+    }
+    .block-{{block.id}} .timer-block__content {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .block-{{block.id}} .announcement-timer-text {
+      margin: 0;
+      white-space: nowrap;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1;
+    }
+    .block-{{block.id}} .timer__container {
+      max-height: 40px;
+      overflow: visible;
+      justify-content: center;
+      align-items: center;
+    }
+    .block-{{block.id}} .timer__svg {
+      max-height: 50px;
+      height: auto;
+    }
+    .block-{{block.id}} .timer__wrapper {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 1rem;
+      padding: 0;
+      color: inherit !important;
+    }
+    .block-{{block.id}} .timer__unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      color: inherit !important;
+      font-size: 45px;
+      background: var(--gsc-foreground-color-100);
+      /* background-color: #757575; */
+    }
+    .block-{{block.id}} .timer__unit-value {
+      font-weight: 700;
+      line-height: 1;
+    }
+    .block-{{block.id}} .timer__unit-label {
+      text-transform: capitalize;
+      line-height: 1;
+    }
+    .block-{{block.id}} .timer__separator {
+      font-weight: 700;
+      line-height: 1;
+    }
+    .block-{{block.id}} .announcement-timer-button {
+        color: {{ block.settings.cta_text_color }};
+        background-color: {{ block.settings.cta_background_color }};
+        padding: 9px 18px;
+        border-radius: var(--gsc-button-radii, 0);
+        border: none;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.2s ease;
+    }
+    .block-{{block.id}} .announcement-timer-button:hover,
+    .block-{{block.id}} .announcement-timer-button:active,
+    .block-{{block.id}} .announcement-timer-button:focus {
+        background-color: {{ block.settings.hover_cta_background_color }};
+        color: {{ block.settings.hover_cta_text_color }};
+    }
+
+    @media (max-width: 991px) {
+        .block-{{block.id}} .announcement-bar__timer-block {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            grid-template-rows: auto auto;
+            row-gap: .5rem;
+            column-gap: 2rem;
+            align-items: center;
+        }
+        .block-{{block.id}} .timer-block__content {
+            grid-column: 1;
+            grid-row: 1;
+            gap: 0.25rem;
+        }
+        .block-{{block.id}} .announcement-timer-wrapper {
+            grid-column: 1;
+            grid-row: 2;
+        }
+        .block-{{block.id}} .announcement-timer-button {
+            grid-column: 2;
+            grid-row: 1 / span 2;
+            align-self: center;
+        }
+        .block-{{block.id}} .timer__container {
+            max-height: 30px;
+        }
+        .block-{{block.id}} .timer__svg {
+            max-height: 30px;
+        }
+        .block-{{block.id}} .timer__wrapper {
+            gap: 0.5rem;
+            justify-content: flex-start;
+        }
+        .block-{{block.id}} .timer__unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 50px;
+        }
+    }
+    @media (max-width: 767px) {
+        .block-{{block.id}} .announcement-timer-button {
+            padding: 7px 14px;
+            font-size: 11px;
+        }
+    }
+  {% endstyle %}
+{% endcapture %}
+
+{% render 'inline-css-minifier', css: css %}
+
+<div class='timer-block announcement-bar__timer-block announcement-timer-block'>
+  <div class='timer-block__content announcement-timer-content'>
+    {% if text != blank %}
+      <div class='rte announcement-bar__rte announcement-timer-text'>
+        {{ text }}
+      </div>
+    {% endif %}
+  </div>
+  <div class='announcement-timer-wrapper'>
+    {% render 'timer', block: block, section_id: section_id, ensure_width: false %}
+  </div>
+  {% if button_text != blank %}
+    <a 
+        href='{{ button_url | default: "#" }}' 
+        class='announcement-timer-button'
+        aria-label='{{ button_text | strip_html | escape }}'
+    >
+        {{ button_text }}
+    </a>
+  {% endif %}
+</div>

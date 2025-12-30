@@ -1,0 +1,55 @@
+{%- comment -%}
+  Renders a single video tile for the product video widget carousel.
+
+  Accepts:
+  - video: {Object} Shopify video object
+  - index: {Number} Video index (1-6)
+  - widget_id: {String} Parent widget ID for unique selectors
+
+  Usage:
+  {%- render 'product-video-widget-tile', video: video, index: 1, widget_id: widget_id -%}
+{%- endcomment -%}
+
+{%- if video != blank -%}
+  {%- liquid
+    assign video_sources = video.sources
+    assign poster_image = video.preview_image
+    assign video_src = ''
+
+    for source in video_sources
+      if source.mime_type == 'video/mp4'
+        assign video_src = source.url
+        break
+      endif
+    endfor
+
+    if video_src == blank and video_sources.size > 0
+      assign video_src = video_sources[0].url
+    endif
+  -%}
+
+  <button
+    class='product-video-widget__tile'
+    type='button'
+    aria-label='Play video {{ index }}'
+    data-video-src='{{ video_src }}'
+    data-poster-src='{{ poster_image | image_url: width: 400 }}'
+  >
+    <div class='product-video-widget__tile-inner'>
+      <video
+        class='product-video-widget__tile-video'
+        src='{{ video_src }}'
+        poster='{{ poster_image | image_url: width: 300 }}'
+        muted
+        playsinline
+        preload='metadata'
+        aria-hidden='true'
+      ></video>
+      <div class='product-video-widget__tile-play'>
+        <svg viewBox='0 0 24 24' fill='currentColor' xmlns='http://www.w3.org/2000/svg'>
+          <path d='M8 5v14l11-7z'/>
+        </svg>
+      </div>
+    </div>
+  </button>
+{%- endif -%}

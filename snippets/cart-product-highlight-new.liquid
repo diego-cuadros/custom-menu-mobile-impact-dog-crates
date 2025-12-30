@@ -1,0 +1,529 @@
+{% liquid
+  assign background_color = block.settings.background_color
+  assign text_color       = block.settings.text_color
+  assign hide_for_empty   = block.settings.hide_for_empty_cart
+
+  assign pad_product      = block.settings.upsell_pad_product
+  assign course_product   = block.settings.upsell_course_product
+%}
+
+<div
+  data-upsell-root="cart-highlight-{{ section.id }}-{{ block.id }}"
+  data-pad-id="{{ block.settings.upsell_pad_product.id }}"
+  data-course-id="{{ block.settings.upsell_course_product.id }}"
+>
+  {%- comment -%} Collapsible crate upsell (e.g., Ortho Pad) {%- endcomment -%}
+  {%- if block.settings.upsell_pad_product -%}
+    <horizontal-product-card
+      data-la-dn-product-handle="{{ pad_product.handle }}" 
+data-la-dn-product-id="{{ pad_product.id }}" 
+data-la-dn-product-collection-handles="{{ pad_product.collections | map: 'handle' | join: ',' | default: '[[--NONE--]]' }}" 
+data-la-dn-product-collection-ids="{{ pad_product.collections | map: 'id' | join: ',' | default: '[[--NONE--]]' }}" 
+data-la-dn-product-available="{{ pad_product.available}}" 
+data-la-dn-product-price="{{ pad_product.first_available_variant.price | default: pad_product.price }}"
+data-la-dn-product-compare-at-price="{{ pad_product.first_available_variant.compare_at_price | default: pad_product.first_available_variant.price | default: pad_product.compare_at_price | default: pad_product.price }}" 
+data-la-dn-product-price-varies="{{ pad_product.price_varies }}" 
+data-la-dn-product-compare-at-price-varies="{{ pad_product.compare_at_price_varies }}"
+data-la-dn-product-price-min="{{ pad_product.price_min }}"
+data-la-dn-product-tags="{{ pad_product.tags | join: ',' | escape | default: '[[--NONE--]]' }}"
+  
+      class="cart-product-highlight__container is-hidden"
+      data-upsell="pad"
+      data-url="{{ block.settings.upsell_pad_product.url }}"
+      data-id="{{ block.settings.upsell_pad_product.id }}"
+      data-variants='{{ pad_product.variants | json }}'
+      {% if block != blank %}data-block-id="{{ block.id }}"{% endif %}
+    >
+      <div class="cart-product-highlight__img-container">
+        <img src="{{ pad_product.featured_image | img_url: 'medium' }}" alt="{{ pad_product.title }}">
+      </div>
+      <div class="cart-product-highlight__info">
+        <div class="cart-product-highlight__product-title">
+          <span style="color: {{ text_color }};">{{ pad_product.title }}</span>
+        </div>
+        <div class="cart-product-highlight__price">
+          {% render 'product-price-block-custom', product: pad_product, section: section, block: block, sectionId: sectionId %}
+        </div>
+        <div class='horizontal-product-card__buttons cart-product-highlight__buttons'>
+          {%- if pad_product.available -%}
+            {% assign product_form_id = 'product-form-' | append: pad_product.id | append: '-cart-highlight' %}
+            <product-form class='horizontal-product-card__button-wrapper'>
+              {%- form 'product', pad_product, data-type: 'add-to-cart-form' -%}
+                <input type="hidden" name="id" value="{{ pad_product.selected_or_first_available_variant.id }}" data-product-form-variant id="{{ product_form_id }}-IdInput-{{ form.id }}">
+                <button type="submit" name="add" class="cart-product-highlight-atc btn product-form__btn">
+                  <span class="cart-product-highlight-atc__label">ADD</span>
+                  <div class="loading-spinner btn__loading-spinner horizontal-product-card__btn-loading-spinner"></div>
+                </button>
+              {%- endform -%}
+            </product-form>
+          {%- endif -%}
+          {%- if block.settings.show_quick_view -%}
+            <div class='horizontal-product-card__button-wrapper'>
+              <button type="button" class="cart-product-highlight__quick-view-link" data-quick-view-button data-product-card-quick-view-button data-quick-view-id="Quick-view">
+                <span class="quick-view__mobile-text">{{ 'cards.product_card.store_front.quick_view_button_label' | t }}</span>
+              </button>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </horizontal-product-card>
+  {% endif %}
+
+  {%- comment -%} High-anxiety crate upsell (e.g., Training Course) {%- endcomment -%}
+  {%- if block.settings.upsell_course_product -%}
+      <horizontal-product-card class="cart-product-highlight__container is-hidden"
+        data-upsell="course"
+        data-url="{{ block.settings.upsell_course_product.url }}"
+        data-id="{{ block.settings.upsell_course_product.id }}"
+        {% if block != blank %}data-block-id="{{ block.id }}"{% endif %}
+      >
+      <div class="cart-product-highlight__img-container">
+        <img src="{{ course_product.featured_image | img_url: 'medium' }}" alt="{{ course_product.title }}">
+      </div>
+      <div class="cart-product-highlight__info">
+        <div class="cart-product-highlight__product-title">
+          <span style="color: {{ text_color }};">{{ course_product.title }}</span>
+        </div>
+        <div class="cart-product-highlight__price">
+          {% render 'product-price-block-custom', product: course_product, section: section, block: block, sectionId: sectionId %}
+        </div>
+        <div class='horizontal-product-card__buttons cart-product-highlight__buttons'>
+          {%- if course_product.available -%}
+            {% assign product_form_id2 = 'product-form-' | append: course_product.id | append: '-cart-highlight' %}
+            <product-form class='horizontal-product-card__button-wrapper'>
+              {%- form 'product', course_product, data-type: 'add-to-cart-form' -%}
+                <input type="hidden" name="id" value="{{ course_product.selected_or_first_available_variant.id }}" data-product-form-variant id="{{ product_form_id2 }}-IdInput-{{ form.id }}">
+                <button type="submit" name="add" class="cart-product-highlight-atc btn product-form__btn">
+                  <span class="cart-product-highlight-atc__label">ADD</span>
+                  <div class="loading-spinner btn__loading-spinner horizontal-product-card__btn-loading-spinner"></div>
+                </button>
+              {%- endform -%}
+            </product-form>
+          {%- endif -%}
+          {%- if block.settings.show_quick_view -%}
+            <div class='horizontal-product-card__button-wrapper'>
+              <button type="button" class="cart-product-highlight__quick-view-link" data-quick-view-button data-product-card-quick-view-button data-quick-view-id="Quick-view">
+                <span class="quick-view__mobile-text">{{ 'cards.product_card.store_front.quick_view_button_label' | t }}</span>
+              </button>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </horizontal-product-card>
+  {% endif %}
+</div>
+
+{% style %}
+.is-hidden { display: none !important; }
+.cart-drawer__block--product {
+  padding: 2.4rem;
+}
+.cart-product-highlight__container {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  flex-direction: row;
+  background-color: {{ background_color }};
+  border-radius: var(--gsc-base-radii);
+  padding: 12px 8px;
+  gap: 1.2rem;
+}
+.cart-product-highlight__img-container {
+  flex: 0 0 30%;
+  display: block;
+  overflow: hidden;
+  border-radius: 0.2rem;
+}
+.cart-product-highlight__img-container img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cart-product-highlight__info {
+  flex: 1 1 70%;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  min-width: 0;
+}
+.cart-product-highlight__product-title span {
+  color: {{ text_color }};
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.cart-product-highlight__price span {
+  color: #ff0831;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.cart-product-highlight__buttons {
+  display: flex !important;
+  width: 100% !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+}
+.horizontal-product-card__button-wrapper {
+  display: flex !important;
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+.horizontal-product-card__button-wrapper form {
+  display: flex !important;
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+.cart-product-highlight-atc,
+.horizontal-product-card__button-wrapper {
+  display: flex !important;
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+  text-align: center;
+  justify-content: flex-end;
+}
+.cart-product-highlight-atc {
+  background-color: #fff;
+  color: #23272a;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.8rem;
+  padding: 1.2rem 3.2rem;
+  margin: 8px 0 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  font-family: var(--gsc-button-font-family);
+  font-style: var(--gsc-button-font-style);
+  font-size: var(--gsc-button-font-size);
+  line-height: var(--gsc-button-line-height);
+  font-weight: var(--gsc-button-font-weight);
+  letter-spacing: var(--gsc-button-letter-spacing);
+  text-transform: var(--gsc-button-text-transform);
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--gsc-button-radii, 0);
+  cursor: pointer;
+}
+.cart-product-highlight-atc:hover {
+  background-color: #f3f4f6;
+}
+.cart-product-highlight-atc:focus-visible {
+  outline: 2px solid #1b73ff;
+  outline-offset: 2px;
+}
+.cart-product-highlight__quick-view-link {
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.cart-product-highlight__quick-view-link:hover {
+  color: #1b73ff;
+  text-decoration: underline;
+}
+.cart-product-highlight__container .product-price__old-price span.original-price {
+  font-size: 1.2rem;
+}
+.cart-product-highlight__container .product-price__current-price--highlight-sale span.discounted-price {
+  font-size: 1.2rem;
+}
+.cart-product-highlight__container .sale-tag {
+  display: none;
+}
+.cart-product-highlight-atc.btn {
+  min-height: 4.8rem;
+}
+.cart-product-highlight-atc.btn .btn__loading-spinner {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+}
+.cart-product-highlight-atc.btn.loading,
+.cart-product-highlight-atc.btn[disabled] {
+  opacity: .85;
+  cursor: progress;
+  pointer-events: none;
+}
+.cart-product-highlight-atc__label {
+  transition: opacity .15s ease;
+}
+.cart-product-highlight-atc.btn.loading .cart-product-highlight-atc__label {
+  opacity: 0;
+}
+
+@media (max-width: 767px) {
+  .cart-drawer__block--product {
+    padding: 0;
+  }
+  .cart-product-highlight__container {
+    border-radius: 0;
+  }
+  .cart-product-highlight__img-container {
+    max-width: 100px;
+    max-height: 110px;
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .cart-product-highlight__img-container img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .cart-product-highlight__product-title span {
+    font-size: 14px;
+  }
+}
+{% endstyle %}
+
+<script>
+(function () {
+  // namespaced guard per block
+  const GUARD_KEY = "__upsellRefreshBoundV2_{{ block.id }}";
+  if (window[GUARD_KEY]) return;
+  window[GUARD_KEY] = true;
+
+  const root = document.querySelector('[data-upsell-root="cart-highlight-{{ section.id }}-{{ block.id }}"]');
+  if (!root) return;
+
+  const PAD_ID    = Number(root.getAttribute('data-pad-id') || 0);
+  const COURSE_ID = Number(root.getAttribute('data-course-id') || 0);
+
+  function showCard(key) {
+    const pad    = root.querySelector('[data-upsell="pad"]');
+    const course = root.querySelector('[data-upsell="course"]');
+    if (pad)    pad.classList.add('is-hidden');
+    if (course) course.classList.add('is-hidden');
+
+    if (key === 'pad' && pad)       pad.classList.remove('is-hidden');
+    if (key === 'course' && course) course.classList.remove('is-hidden');
+    // 'none' => show neither
+  }
+
+  function decideUpsell(cart) {
+    if (!cart || !Array.isArray(cart.items) || cart.items.length === 0) return 'none';
+    const items = cart.items.filter(it => !(it.properties && it.properties._isGift === 'true'));
+
+    const has = (needle) => items.some(it => {
+      const handle = String(it.product_handle || it.handle || '').toLowerCase();
+      return handle.includes(needle);
+    });
+
+    const hasCollapsible = has('collapsible-dog-crate');
+    const hasAnxiety     = has('high-anxiety');
+
+    const hasPadInCart    = PAD_ID    ? items.some(it => Number(it.product_id) === PAD_ID)    : false;
+    const hasCourseInCart = COURSE_ID ? items.some(it => Number(it.product_id) === COURSE_ID) : false;
+
+    let intent = 'pad';
+    if (hasAnxiety) intent = 'course';
+    else if (hasCollapsible) intent = 'pad';
+
+    // Flip if the intended item is already in the cart
+    if (intent === 'pad' && hasPadInCart) {
+      if (!hasCourseInCart && COURSE_ID) intent = 'course';
+      else return 'none';
+    }
+    if (intent === 'course' && hasCourseInCart) {
+      if (!hasPadInCart && PAD_ID) intent = 'pad';
+      else return 'none';
+    }
+    return intent;
+  }
+
+  async function getCart() {
+    const res = await fetch('/cart.js', { credentials: 'same-origin' });
+    if (!res.ok) throw new Error('cart fetch failed');
+    return res.json();
+  }
+
+  async function updateUpsell() {
+    try {
+      const cart = await getCart();
+      showCard(decideUpsell(cart));
+    } catch (e) {
+      console.warn('Upsell decide error', e);
+    }
+  }
+
+  // initial + reactive hooks
+  updateUpsell();
+
+  const cartDrawer = document.querySelector('cart-drawer');
+  const refreshOn = () => updateUpsell();
+
+  document.addEventListener('cart:updated', refreshOn);
+  document.addEventListener('product:added', refreshOn);
+
+  document.addEventListener('submit', function (e) {
+    const form = e.target;
+    if (form.matches('[data-type="add-to-cart-form"], form[action="/cart/add"]')) {
+      const onSuccess = () => setTimeout(updateUpsell, 50);
+      form.addEventListener('ajax:success', onSuccess, { once: true });
+      form.addEventListener('shopify:added', onSuccess, { once: true });
+      setTimeout(updateUpsell, 350);
+    }
+  });
+
+  if (cartDrawer) {
+    const mo = new MutationObserver(muts => {
+      if (muts.some(m => m.addedNodes.length || m.removedNodes.length)) {
+        updateUpsell();
+      }
+    });
+    mo.observe(cartDrawer, { childList: true, subtree: true });
+  }
+})();
+</script>
+
+<script>
+(function () {
+  const GUARD_KEY = "__padAddInterceptBound_{{ block.id }}";
+  if (window[GUARD_KEY]) return;
+  window[GUARD_KEY] = true;
+
+  const root = document.querySelector('[data-upsell-root="cart-highlight-{{ section.id }}-{{ block.id }}"]');
+  if (!root) return;
+
+  const padCard = root.querySelector('[data-upsell="pad"]');
+  if (!padCard) return;
+
+  let PAD_VARIANTS = [];
+  try { PAD_VARIANTS = JSON.parse(padCard.getAttribute('data-variants') || '[]'); } catch(e){}
+
+  const padForm = padCard.querySelector('form[action="/cart/add"], form');
+  const padBtn = padCard.querySelector('.cart-product-highlight-atc.btn') || padCard.querySelector('.cart-product-highlight-atc');
+  if (!padForm || !padBtn) return;
+
+  const CRATE_HANDLE_HINTS = ['collapsible-dog-crate', 'high-anxiety'];
+
+  // Extract size with + support
+  function extractSize(label) {
+    if (!label) return null;
+    const str = String(label).toLowerCase();
+    const m = str.match(/\b(20|24|30|34|36|40|42|48)\s*(?:"|(?:\s*inch))?\s*\+?/i);
+    if (!m) return null;
+    const after = str.slice(m.index + m[0].length - 1, m.index + m[0].length + 2);
+    const hasPlus = /\+/.test(m[0]) || /\+/.test(after);
+    return (hasPlus && m[1] === '40') ? '40+' : m[1];
+  }
+
+  function isHA(text) {
+    const t = String(text || '').toLowerCase();
+    return /high anxiety|stationary|\bha\b/.test(t);
+  }
+
+  async function getCrateContext() {
+    try {
+      const res = await fetch('/cart.js', { credentials: 'same-origin' });
+      if (!res.ok) return { size: null, isHA: false };
+      const cart = await res.json();
+      
+      const item = (cart.items || []).find(li => {
+        if (li?.properties?._isGift === 'true') return false;
+        const handle = String(li.product_handle || li.handle || '').toLowerCase();
+        const title = String(li.product_title || '').toLowerCase();
+        
+        // Skip training/course products
+        if (handle.includes('training') || handle.includes('course') || 
+            title.includes('training') || title.includes('course')) {
+          return false;
+        }
+        
+        return CRATE_HANDLE_HINTS.some(h => handle.includes(h)) ||
+               handle.includes('crate') || title.includes('crate');
+      });
+      
+      if (!item) return { size: null, isHA: false };
+      
+      const size = extractSize(item.variant_title || item.title || '');
+      const titleBlob = `${item.product_title || ''} ${item.variant_title || ''}`;
+      const crateIsHA = isHA(titleBlob);
+      
+      return { size, isHA: crateIsHA };
+    } catch { 
+      return { size: null, isHA: false }; 
+    }
+  }
+
+  function findPadVariant(crateSize, crateIsHA) {
+    if (!PAD_VARIANTS.length) return null;
+    
+    const matches = PAD_VARIANTS.filter(v => {
+      const vSize = extractSize(v.title || '');
+      return vSize === crateSize;
+    });
+    
+    if (!matches.length) {
+      // No size match, return first available
+      return PAD_VARIANTS.find(v => v.available) || PAD_VARIANTS[0];
+    }
+    
+    // If crate is HA, prefer HA pad
+    if (crateIsHA) {
+      const haPad = matches.find(v => isHA(v.title));
+      if (haPad) return haPad;
+    } else {
+      // Otherwise prefer non-HA pad
+      const nonHA = matches.find(v => !isHA(v.title));
+      if (nonHA) return nonHA;
+    }
+    
+    return matches[0];
+  }
+
+  async function doAddCorrectPad(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+
+    padBtn.classList.add('loading');
+    padBtn.setAttribute('disabled', 'disabled');
+    padBtn.setAttribute('aria-busy', 'true');
+
+    try {
+      const { size, isHA } = await getCrateContext();
+      const targetVariant = findPadVariant(size, isHA);
+      
+      if (!targetVariant) throw new Error('No matching pad variant');
+
+      const addRes = await fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({ id: targetVariant.id, quantity: 1 })
+      });
+      
+      if (!addRes.ok) throw new Error('Add to cart failed');
+
+      const cartDrawer = document.querySelector('cart-drawer');
+      if (cartDrawer && typeof cartDrawer.update === 'function') {
+        await cartDrawer.update();
+      }
+      document.dispatchEvent(new CustomEvent('product:added'));
+      document.dispatchEvent(new CustomEvent('cart:updated'));
+    } catch (err) {
+      console.warn('Pad upsell add error:', err);
+    } finally {
+      padBtn.classList.remove('loading');
+      padBtn.removeAttribute('disabled');
+      padBtn.removeAttribute('aria-busy');
+    }
+  }
+
+  padForm.addEventListener('submit', doAddCorrectPad, true);
+  padBtn.addEventListener('click', doAddCorrectPad, true);
+})();
+</script>

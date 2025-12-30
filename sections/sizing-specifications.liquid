@@ -1,0 +1,451 @@
+<div id="sizing-section"></div>
+<div id="shopify-section-{{ section.id }}" class="sizing-section__container swiper">
+  <div class="swiper-wrapper">
+    {% for block in section.blocks %}
+      <div
+        class="swiper-slide sizing-section__carousel-wrapper" data-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+        <div class="sizing-section__text-container">
+          <div class="sizing-section__title-container">
+            <h2>{{ block.settings.title }}</h2>
+            <h3>{{ block.settings.subtitle }}</h3>
+          </div>
+          {% if block.settings.weight != blank %}
+            <div class="sizing-section__spec-wrapper">
+              <div class="sizing-section__spec-title">
+                <h6>{{ block.settings.weight }}</h6>
+                <div class="sizing-section__spec-text">
+                  <p>{{ block.settings.weight_text | newline_to_br }}</p>
+                </div>
+              </div>
+            {% if block.settings.dimension != blank %}
+              <div class="sizing-section__spec-title">
+                <h6>{{ block.settings.dimension }}</h6>
+                <div class="sizing-section__spec-text">
+                  <p>{{ block.settings.dimension_text | newline_to_br }}</p>
+                </div>
+              </div>
+            {% endif %}
+            {% if block.settings.more_dimensions != blank %}
+              <div class="sizing-section__spec-title">
+                <h6>{{ block.settings.more_dimensions }}</h6>
+                <div class="sizing-section__spec-text">
+                  <p>{{ block.settings.more_dimension_text | newline_to_br }}</p>
+                </div>
+              </div>
+            {% endif %}
+            {% if block.settings.material != blank %}
+              <div class="sizing-section__spec-title">
+                <h6>{{ block.settings.material }}</h6>
+                <div class="sizing-section__spec-text">
+                  <p>{{ block.settings.material_text | newline_to_br }}</p>
+                </div>
+              </div>
+            {% endif %}
+            {% if block.settings.origin != blank %}
+              <div class="sizing-section__spec-title">
+                <h6>{{ block.settings.origin }}</h6>
+                <div class="sizing-section__spec-text">
+                  <p>{{ block.settings.origin_text | newline_to_br }}</p>
+                </div>
+              </div>
+            {% endif %}
+            {% if block.settings.breeds != blank %}
+              <div class="sizing-section__spec-title">
+                <h6>{{ block.settings.breeds }}</h6>
+                <div class="sizing-section__spec-text">
+                  <p>{{ block.settings.breeds_text | newline_to_br }}</p>
+                </div>
+              </div>
+            {% endif %}
+          </div>
+      {% endif %}
+        </div>
+        <div class="sizing-section__image-wrapper">
+          <div class="sizing-section__image">
+            <img
+              width="100%"
+              height="100%"
+              src="{{ block.settings.image | image_url: width: 600, height: 600 }}"
+              alt="{{ block.settings.image.alt }}" />
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  <div class="sizing__navigation">
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div> 
+  </div>
+
+  <div class="swiper-pagination"></div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const swiperElement = document.querySelector("#shopify-section-{{ section.id }} .swiper");
+
+    if (swiperElement) {
+      const swiper = new Swiper(swiperElement, {
+        loop: false,
+        slidesPerView: 1,
+        pagination: {
+          el: ".swiper-pagination",
+          clickable: true,
+        },
+        navigation: {
+          nextEl: ".swiper-button-next",
+          prevEl: ".swiper-button-prev",
+        },
+        breakpoints: {
+          768: { 
+            slidesPerView: 1,
+          },
+          992: { 
+            slidesPerView: 1,
+          },
+        },
+      });
+    }
+  });
+</script>
+    
+{% style %}
+  #shopify-section-{{ section.id }}{
+    background-color: {{ section.settings.background_color }};
+    color: {{ section.settings.text_color }};
+  }
+
+  {% if section.settings.add_spacing %}
+    #shopify-section-{{ section.id }} {
+      width: calc(100% - 30px);
+      border-radius: var(--gsc-base-radii, 0);
+      margin: 0 auto;
+    }
+  {% endif %}
+
+  .sizing-section__container {
+    max-width: 1440px;
+    margin: 0 auto;
+    height: auto;
+    padding: 48px 0;
+  }
+  #shopify-section-{{ section.id }} .swiper-wrapper {
+    display: flex;
+    align-items: center;
+  }
+  #shopify-section-{{ section.id }} .sizing-section__carousel-wrapper,
+  #shopify-section-{{ section.id }} .swiper-slide {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  .sizing-section__text-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    width: 45%;
+  }
+  .sizing-section__title-container {
+    display: flex;
+    flex-direction: column;
+  }
+  .sizing-section__title-container h2 {
+    margin-bottom: 12px;
+    font-weight: 800;
+    color: {{ section.settings.text_color }};
+  }
+  .sizing-section__title-container h3 {
+    letter-spacing: 0.2em;
+    font-size: 24px;
+    color: {{ section.settings.text_color }};
+  }
+  .sizing-section__spec-wrapper {
+    display: grid;
+    grid-template-rows: repeat(2, 1fr);
+    row-gap: 2em;
+    padding-bottom: 24px;
+  }
+  .sizing-section__spec-title {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    border-bottom: 1px solid;
+  }
+  .sizing-section__spec-title h6 {
+    font-size: 17px;
+    font-weight: 600;
+    color: {{ section.settings.text_color }};
+  }
+  .sizing-section__spec-title:first-child {
+    align-items: center;
+  }
+  .sizing-section__spec-title:last-child {
+    border-bottom: none;
+  }
+  .sizing-section__spec-text {
+    width: 50%;
+  }
+  .sizing-section__spec-text p {
+    font-size: 16px;
+  }
+  .sizing-section__image-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50%;
+  }
+  #shopify-section-{{ section.id }} .sizing__navigation {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: 25px;
+    bottom: 55px;
+    right: 0;
+    z-index: 11;
+    gap: 5px;
+  }
+  #shopify-section-{{ section.id }} .swiper-button-prev,
+  #shopify-section-{{ section.id }} .swiper-button-next {
+    position: relative;
+    width: 15px;
+    height: 25px;
+    color: #FFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    right: 0;
+    left: 0;
+    z-index: 15;
+  }
+  #shopify-section-{{ section.id }} .swiper-button-next::after, 
+  #shopify-section-{{ section.id }} .swiper-button-prev::after {
+    font-size: 20px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  #shopify-section-{{ section.id }} .swiper-pagination {
+    position: relative;
+    margin-top: 16px;
+    text-align: left;
+    display: block;
+  }
+  #shopify-section-{{ section.id }} .swiper-pagination-bullet {
+    width: 12px;
+    height: 12px;
+    background: #767676;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+  }
+  #shopify-section-{{ section.id }} .swiper-pagination-bullet-active {
+    width: 48px;
+    border-radius: 18px;
+    background: #FFF;
+    opacity: 1;
+  }
+
+  /* MEDIA QUERIES */
+  @media(max-width: 991px) {
+    #shopify-section-{{ section.id }} .sizing-section__carousel-wrapper {
+      flex-direction: column-reverse;
+      justify-content: center;
+    }
+    #shopify-section-{{ section.id }} .swiper-slide {
+      height: 100%;
+    }
+    .sizing-section__text-container {
+      width: 100%;
+    }
+    .sizing-section__title-container {
+      padding-top: 12px;
+    }
+    .sizing-section__image-wrapper {
+      width: 70%;
+      margin: 0 auto;
+    }
+  }
+  @media(max-width: 589px) {
+    .sizing-section__container {
+      padding: 24px 0;
+    }
+    #shopify-section-{{ section.id }} .sizing-section__carousel-wrapper {
+      padding: 0;
+      height: auto;
+    }
+    #shopify-section-{{ section.id }} .sizing-section__carousel-wrapper,
+    #shopify-section-{{ section.id }} .swiper-slide {
+      height: 100%;
+    }
+    .sizing-section__spec-wrapper {
+      row-gap: 1em;
+      padding: 8px 16px 20px;
+    }
+    .sizing-section__title-container {
+      padding: 8px 12px 0;
+    }
+    .sizing-section__title-container h2 {
+      font-size: 24px;
+      margin-bottom: 0;
+    }
+    .sizing-section__title-container h3 {
+      letter-spacing: 0.2em;
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+    .sizing-section__spec-title h6 {
+      font-size: 14px;
+      font-weight: 600;
+      width: 40%;
+    }
+    .sizing-section__spec-text p {
+      font-size: 13px;
+    }
+    .sizing-section__image-wrapper {
+      padding: 4px;
+      width: 100%;
+      margin: 0;
+    }
+    #shopify-section-{{ section.id }} .sizing__navigation {
+      bottom: 33px;
+    }
+  }
+{% endstyle %}
+
+{% schema %}
+  {
+    "name": "Sizing Specifications",
+    "settings": [
+      {
+        "type": "color",
+        "id": "background_color",
+        "label": "Background Color",
+        "default": "#5A72DC"
+      }, 
+      {
+        "type": "color",
+        "id": "text_color",
+        "label": "Text Color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "checkbox",
+        "id": "add_spacing",
+        "label": "Add Spacing",
+        "info": "This will add spacing around the section so it looks like its floating",
+        "default": true
+      }
+    ],
+    "blocks": [
+      {
+        "type": "slide",
+        "name": "Crate Specifications",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "image"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title",
+            "default": "SIZING INFORMATION"
+          },
+          {
+            "type": "text",
+            "id": "subtitle",
+            "label": "subtitle",
+            "default": "30 Inch Length"
+          },
+          {
+            "type": "text",
+            "id": "weight",
+            "label": "Weight",
+            "default": "Weight"
+          }, 
+          {
+            "type": "textarea",
+            "id": "weight_text",
+            "label": "Weight Text",
+            "default": "30 LBS"
+          }, 
+          {
+            "type": "text",
+            "id": "dimension",
+            "label": "Dimensions",
+            "default": "Dimensions"
+          }, 
+          {
+            "type": "textarea",
+            "id": "dimension_text",
+            "label": "Dimension Text",
+            "default": "34.5L x 23W x 28.97H"
+          }, 
+          {
+            "type": "text",
+            "id": "more_dimensions",
+            "label": "More Dimensions",
+            "default": "Collapsed Dimensions"
+          }, 
+          {
+            "type": "textarea",
+            "id": "more_dimension_text",
+            "label": "More Dimension Text",
+            "default": "34.5L x 23W x 28.97H"
+          }, 
+          {
+            "type": "text",
+            "id": "material",
+            "label": "Material or Extra dimensions",
+            "default": "Material"
+          }, 
+          {
+            "type": "textarea",
+            "id": "material_text",
+            "label": "Material Text",
+            "default": "100% Aluminum"
+          }, 
+          {
+            "type": "text",
+            "id": "origin",
+            "label": "Origin",
+            "default": "Origin"
+          }, 
+          {
+            "type": "textarea",
+            "id": "origin_text",
+            "label": "Origin Text",
+            "default": "Made in the USA"
+          }, 
+          {
+            "type": "text",
+            "id": "breeds",
+            "label": "Recommended Breeds",
+            "default": "Recommended Breeds"
+          }, 
+          {
+            "type": "textarea",
+            "id": "breeds_text",
+            "label": "Dog Breeds",
+            "default": "Labrador, Poodle, PitBull, Border Collie, Chow Chow, German Shepherd, Goldendoodle, Labradoodle"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Sizing Specifications",
+        "blocks": [
+          {
+            "type": "slide"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

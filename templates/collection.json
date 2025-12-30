@@ -1,0 +1,207 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "17747dee-1d32-4494-a1c5-1d87501432dc": {
+      "type": "image-banner",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "white",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_ratio": 0.4,
+        "mobile_ratio": 1.6,
+        "mobile_img": "shopify:\/\/shop_images\/german_shepherd_laying_on_black_collapsible_dog_crate.jpg",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "caption": "",
+        "title": "<p>Crates</p>",
+        "heading_size": "h0",
+        "text": "",
+        "body_size": "body3",
+        "desktop_content_position": "align-items:flex-start;justify-content:flex-start;",
+        "desktop_content_align": "center",
+        "content_max_width": 528,
+        "content_spacing": 116,
+        "mobile_content_position": "align-items:flex-end;justify-content:center;",
+        "mobile_content_align": "center",
+        "desktop_content_background": "none",
+        "mobile_content_background": "none",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 20,
+        "section_spacing_bottom": 20
+      }
+    },
+    "products": {
+      "type": "products",
+      "settings": {
+        "color_scheme": "primary",
+        "container_size": "full-screen",
+        "enable_sorting": true,
+        "show_product_count": true,
+        "show_column_count_switcher": true,
+        "enable_filtering": false,
+        "filters_position": "left",
+        "filter_style": "closed-embed",
+        "categories_style": "static",
+        "option_style": "checkbox-solid",
+        "show_color_swatches": true,
+        "show_divider": true,
+        "enable_uppercase_title": true,
+        "img_ratio": "landscape",
+        "product_card_align": "center",
+        "product_per_page": 12,
+        "desktop_columns": "3",
+        "desktop_space_between_cards": 12,
+        "mobile_columns": "1",
+        "mobile_space_between_cards": 8,
+        "pagination_type": "load-button-pagination",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "e7caca37-68f5-434f-bb60-2c4a29f9f380": {
+      "type": "featured-product",
+      "blocks": {
+        "template--15548757901357__e7caca37-68f5-434f-bb60-2c4a29f9f380-16834465058962f6da-1": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h6"
+          }
+        },
+        "template--15548757901357__e7caca37-68f5-434f-bb60-2c4a29f9f380-16834465058962f6da-2": {
+          "type": "price",
+          "settings": {
+            "price_size": "md",
+            "show_tax_status": false,
+            "show_sale_amount_badge": true,
+            "highlight_sale_price": true
+          }
+        },
+        "template--15548757901357__e7caca37-68f5-434f-bb60-2c4a29f9f380-16834465058962f6da-4": {
+          "type": "variant_picker",
+          "settings": {
+            "option_type": "button-solid",
+            "primary_swatch_option_type": "variant-images",
+            "secondary_swatch_option_type": "swatches",
+            "hide_single_value_options": false,
+            "option_name": "",
+            "information_drawer_button_label": "",
+            "text": "",
+            "page": "",
+            "image_width": 60
+          }
+        },
+        "template--15548757901357__e7caca37-68f5-434f-bb60-2c4a29f9f380-16834465058962f6da-7": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "enable_pickup_availability": false,
+            "enable_gift_card": false,
+            "add_to_cart_btn_style": "outline",
+            "checkout_btn_style": "solid"
+          }
+        },
+        "template--15548757901357__e7caca37-68f5-434f-bb60-2c4a29f9f380-16834465058962f6da-5": {
+          "type": "inventory_status",
+          "disabled": true,
+          "settings": {
+            "show_inventory_status": "always",
+            "inventory_threshhold": 5,
+            "text_when_many_in_stock": "Many in stock",
+            "text_when_few_in_stock": "Act now, few in stock!",
+            "show_inventory_counter": false,
+            "high_level_indicator_color": "#008a00",
+            "low_level_indicator_color": "#ff0000",
+            "color_inventory_label": false
+          }
+        },
+        "template--15548757901357__e7caca37-68f5-434f-bb60-2c4a29f9f380-16834465058962f6da-0": {
+          "type": "vendor",
+          "disabled": true,
+          "settings": {
+          }
+        },
+        "template--15548757901357__e7caca37-68f5-434f-bb60-2c4a29f9f380-16834465058962f6da-3": {
+          "type": "sku",
+          "disabled": true,
+          "settings": {
+          }
+        },
+        "template--15548757901357__e7caca37-68f5-434f-bb60-2c4a29f9f380-16834465058962f6da-6": {
+          "type": "quantity_selector",
+          "disabled": true,
+          "settings": {
+          }
+        },
+        "template--15548757901357__e7caca37-68f5-434f-bb60-2c4a29f9f380-16834465058962f6da-8": {
+          "type": "description",
+          "disabled": true,
+          "settings": {
+            "title": "Description",
+            "heading_size": "caption3",
+            "body_size": "body3",
+            "block_style": "static",
+            "icon": "none"
+          }
+        },
+        "template--15548757901357__e7caca37-68f5-434f-bb60-2c4a29f9f380-16834465058962f6da-9": {
+          "type": "share",
+          "disabled": true,
+          "settings": {
+          }
+        }
+      },
+      "block_order": [
+        "template--15548757901357__e7caca37-68f5-434f-bb60-2c4a29f9f380-16834465058962f6da-1",
+        "template--15548757901357__e7caca37-68f5-434f-bb60-2c4a29f9f380-16834465058962f6da-2",
+        "template--15548757901357__e7caca37-68f5-434f-bb60-2c4a29f9f380-16834465058962f6da-4",
+        "template--15548757901357__e7caca37-68f5-434f-bb60-2c4a29f9f380-16834465058962f6da-7",
+        "template--15548757901357__e7caca37-68f5-434f-bb60-2c4a29f9f380-16834465058962f6da-5",
+        "template--15548757901357__e7caca37-68f5-434f-bb60-2c4a29f9f380-16834465058962f6da-0",
+        "template--15548757901357__e7caca37-68f5-434f-bb60-2c4a29f9f380-16834465058962f6da-3",
+        "template--15548757901357__e7caca37-68f5-434f-bb60-2c4a29f9f380-16834465058962f6da-6",
+        "template--15548757901357__e7caca37-68f5-434f-bb60-2c4a29f9f380-16834465058962f6da-8",
+        "template--15548757901357__e7caca37-68f5-434f-bb60-2c4a29f9f380-16834465058962f6da-9"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "primary",
+        "container_size": "page-width",
+        "product": "collapsible-dog-crate",
+        "layout": "thumbnails-bottom",
+        "desktop_space_between_media": 20,
+        "thumbnails_size": 88,
+        "mobile_layout": "thumbnails-right",
+        "img_ratio": "landscape",
+        "show_only_selected_variants": false,
+        "enable_image_zoom": true,
+        "enable_video_looping": true,
+        "enable_video_autoplay": true,
+        "scale_video": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 20,
+        "section_spacing_bottom": 20
+      }
+    }
+  },
+  "order": [
+    "17747dee-1d32-4494-a1c5-1d87501432dc",
+    "products",
+    "e7caca37-68f5-434f-bb60-2c4a29f9f380"
+  ]
+}

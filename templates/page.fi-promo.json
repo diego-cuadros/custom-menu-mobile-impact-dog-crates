@@ -1,0 +1,894 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "image_banner_NjwKGT": {
+      "type": "image-banner",
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_ratio": 0.3,
+        "mobile_ratio": 1.1,
+        "desktop_img": "shopify://shop_images/Fi-Promo-Yellow-BG.jpg",
+        "mobile_img": "shopify://shop_images/Fi-Promo-Yellow-BG-Mobile.jpg",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "enable_gradient_overlay": false,
+        "mobile_gradient_enable": false,
+        "mobile_gradient_top_opacity": 90,
+        "mobile_gradient_mid_opacity": 70,
+        "mobile_gradient_bottom_opacity": 100,
+        "mobile_gradient_angle": "180deg",
+        "caption": "FREE GIFT ON US",
+        "pre_header_text_size": 24,
+        "mobile_pre_header_text_size": 16,
+        "letter_spacing": 1.2,
+        "sale_tag": "",
+        "sale_tag_align": "center",
+        "mobile_sale_tag_align": "mobile-center",
+        "sale_tag_solid": false,
+        "sale_tag_bg_color": "#000000",
+        "sale_tag_text_color": "#ffffff",
+        "title": "<p>20% OFF sitewide <br/>+ Free Fi Collar Series 3+</p>",
+        "title_html": "",
+        "heading_size": "h1",
+        "enable_manual_mobile_header_size": false,
+        "mobile_heading_size": 28,
+        "text": "<p>*WITH CRATE PURCHASE</p>",
+        "mobile_text": "<p>The crate of choice for canine pros and serious dog lovers.</p>",
+        "letter_spacing_body": 1,
+        "body_size": "body3",
+        "stars_html": "",
+        "quote": "",
+        "mobile_quote": "",
+        "desktop_content_position": "align-items:center;justify-content:center;",
+        "desktop_content_align": "center",
+        "content_max_width": 1000,
+        "content_spacing": 116,
+        "mobile_content_position": "align-items:center;justify-content:center;",
+        "enable_mobile_header_separate": false,
+        "enable_mobile_heading_text_separate": false,
+        "mobile_content_align": "center",
+        "desktop_content_background": "none",
+        "mobile_content_background": "none",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_onClick": "window.dgchat.methods.launchWidget(); return false;",
+        "extra_btn_style": "solid",
+        "show_button_reviews": false,
+        "button_reviews_html": "<i class=\"fa-sharp fa-solid fa-star\"></i><i class=\"fa-sharp fa-solid fa-star\"></i><i class=\"fa-sharp fa-solid fa-star\"></i><i class=\"fa-sharp fa-solid fa-star\"></i><i class=\"fa-sharp fa-solid fa-star\"></i>",
+        "button_reviews_text": "2,300+ Happy Customers",
+        "one_long_btn_text": "",
+        "one_long_btn_url": "",
+        "add_side_paddings": false,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "enable_icon_section": false,
+        "background_color": "#23272a",
+        "text_color": "#ffffff",
+        "icon_color": "#ffffff",
+        "custom_icon_1": "",
+        "title_1": "",
+        "custom_icon_2": "",
+        "title_2": "",
+        "custom_icon_3": "",
+        "title_3": "",
+        "custom_icon_4": "",
+        "title_4": "",
+        "enable_promo_banner": false,
+        "promo_banner_position": "-121px",
+        "promo_background_color": "#a30e1f",
+        "promo_sale_text_color": "#fcfcff",
+        "promo_text_color": "#e6d394",
+        "promo_background_img": "",
+        "promo_img_position": "center",
+        "enable_promo_ribbon": true,
+        "promo_ribbon_color": "#0ea392",
+        "promo_ribbon_text_color": "#fcfcff",
+        "promo_ribbon_icon": "",
+        "promo_ribbon_title": "Black Friday Sale",
+        "enable_promo_ribbon_2": false,
+        "promo_ribbon_color_2": "#0ea392",
+        "promo_ribbon_text_color_2": "#fcfcff",
+        "promo_ribbon_title_2": "Anniversary Deal",
+        "promo_sale_prefix": "up to",
+        "promo_sale_offer": "30% off",
+        "promo_sale_subject": "All Crates",
+        "promo_sale_prefix_position_left": "168px",
+        "promo_sale_prefix_position_left_mobile": "114px",
+        "promo_sale_prefix_position_top": "-4px",
+        "promo_sale_prefix_position_top_mobile": "-2px",
+        "promo_text_align": "left",
+        "promo_sale_prefix_text_size": "27px",
+        "promo_sale_prefix_text_size_mobile": "18px",
+        "promo_sale_offer_text_size": "80px",
+        "promo_sale_offer_text_size_mobile": "54px",
+        "promo_sale_subject_text_size": "33px",
+        "promo_sale_subject_text_size_mobile": "21px",
+        "promo_btn_text": "Shop Now",
+        "promo_btn_url": "",
+        "promo_button_color": "#fcfcff",
+        "promo_button_text_color": "#a30e1f",
+        "promo_button_border_color": "#ead283",
+        "promo_button_hover_color": "#ead283",
+        "promo_button_hover_text_color": "#23272a",
+        "promo_button_hover_border_color": "#ead283",
+        "countdown_text_color": "#fcfcff",
+        "countdown_numbers_color": "#e6d394",
+        "countdown_timer_enabled": false,
+        "countdown_text": "<p>Free Shipping & Returns!</p>",
+        "countdown_alignment": "center",
+        "countdown_title_text_size": 45,
+        "mobile_countdown_title_text_size": 26,
+        "countdown_title_font_weight": "700",
+        "countdown_text_size": 36,
+        "mobile_countdown_text_size": 32,
+        "year": "2024",
+        "month": "01",
+        "day": "1",
+        "hour": "12",
+        "minute": "00",
+        "hide_timer": false,
+        "hide_timer_message": "Sale has ended, thank you!",
+        "enable_promo_banner_new": false,
+        "promo_title": "<h4>30% OFF</h4>",
+        "promo_banner_new_text_align": "left",
+        "promo_btn_text_new": "Shop Now",
+        "promo_btn_url_new": ""
+      }
+    },
+    "images_with_text_HfHxtV": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_Leb9pK": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/elite_dog_gear_dog_2_1.jpg"
+          }
+        },
+        "image_xK7N8e": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/18_2_10.png"
+          }
+        }
+      },
+      "block_order": [
+        "image_Leb9pK",
+        "image_xK7N8e"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": false,
+        "blob_enabled": false,
+        "blob_shape": "blob_1_blue",
+        "icon": "none",
+        "subheading": "",
+        "heading": "The Ultimate Gift for You and Your Pup!",
+        "heading_size": "h2",
+        "body": "<p>There’s nothing better than treating yourself and your pup! So, for a limited time, we’ve partnered with our friends at FiDogs to bring you an exclusive gift with every crate purchase from our site. Don’t miss out on this special offer—shop now and enjoy a little extra for you and your furry friend!</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 600,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "multicolumn_zgGCyh": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_jd4bYm": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Fi-collar1.png",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1.2,
+            "title": "📍 24/7 Location Tracking",
+            "text": "<p>Instant escape alerts and live GPS.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "column_XnRNVx": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Fi-collar2.png",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1.2,
+            "title": "🐕‍🦺 Activity Monitoring",
+            "text": "<p>Step goals, sleep tracking, and health insights.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "column_39qpX4": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Fi-collar3.png",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1.2,
+            "title": "🧑‍⚕️ Health Integration",
+            "text": "<p>Share progress with your veterinarian.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "column_yA7WDk": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Fi-collar4.png",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1.2,
+            "title": "🏆 Fi Community",
+            "text": "<p>Celebrate milestones and share adventures with dog lovers nationwide.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_jd4bYm",
+        "column_XnRNVx",
+        "column_39qpX4",
+        "column_yA7WDk"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "desktop_layout": "grid",
+        "mobile_layout": "carousel",
+        "title": "The All-New Fi Series 3 Smart Collar",
+        "heading_size": "h2",
+        "text": "The Ultimate Collar for the Modern Dog Parent",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "column_heading_size": "h6",
+        "column_body_size": "body4",
+        "column_alignment": "center",
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 24,
+        "desktop_content_spacing": 24,
+        "mobile_space_between_cards": 16,
+        "mobile_content_spacing": 24,
+        "show_column_background": false,
+        "show_navigation_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "product_comparison_new_QVGhBM": {
+      "type": "product-comparison-new",
+      "blocks": {
+        "product_ib3aWY": {
+          "type": "product",
+          "settings": {
+            "main_product": "collapsible-dog-crate",
+            "image": "shopify://shop_images/collapsible-prod-compare.png",
+            "video": "shopify://files/videos/COLL.mp4",
+            "sale_text": "20% OFF",
+            "product_link": "shopify://products/collapsible-dog-crate",
+            "product_title": "Collapsible",
+            "product_desc": "Best for Travel",
+            "product_security": "Security",
+            "security_score": 4,
+            "product_mobility": "Mobility",
+            "mobility_score": 5,
+            "product_trait_3_greyed_out": true,
+            "product_trait_3": "Escape Proof",
+            "product_trait_3_answer": "",
+            "product_trait_4_greyed_out": false,
+            "product_trait_4": "Airline Compliant",
+            "product_trait_4_answer": "",
+            "product_trait_5_greyed_out": true,
+            "product_trait_5": "Lifetime Dog Damage Guarantee",
+            "product_trait_5_answer": "",
+            "product_trait_6_greyed_out": false,
+            "product_trait_6": "60 Second Setup",
+            "product_trait_6_answer": "",
+            "product_trait_7_greyed_out": false,
+            "product_trait_7": "No Tools Required",
+            "product_trait_7_answer": "",
+            "product_trait_8_greyed_out": false,
+            "product_trait_8": "",
+            "product_trait_8_answer": "",
+            "product_trait_9_greyed_out": false,
+            "product_trait_9": "",
+            "product_trait_9_answer": "",
+            "product_trait_10_greyed_out": false,
+            "product_trait_10": "Crate Weight (lbs)",
+            "product_trait_10_answer": "28.5 - 70",
+            "product_trait_11_greyed_out": false,
+            "product_trait_11": "Breed Sizes",
+            "product_trait_11_answer": "M - 3XL",
+            "product_trait_12_greyed_out": false,
+            "product_trait_12": "Colors",
+            "product_trait_12_answer": "<p>#808080, #23272A, #FCFCFF, #D2B48C, #809e44, #80c4cf, #5989F5, #FFCA22,  #E86060</p>",
+            "product_trait_13_greyed_out": false,
+            "product_trait_13": "",
+            "product_trait_13_answer": "",
+            "discount_text": "Winter Sale",
+            "disclaimer_text": "",
+            "custom_cta_text": "",
+            "custom_cta_url": "",
+            "dimensions_header": "Crate Dimensions"
+          }
+        },
+        "product_Yw8C7x": {
+          "type": "product",
+          "settings": {
+            "main_product": "high-anxiety-crate-xl",
+            "image": "shopify://shop_images/highanxiety-prod-compare.png",
+            "video": "shopify://files/videos/HA.mp4",
+            "sale_text": "20% OFF",
+            "product_link": "shopify://products/high-anxiety-crate-xl",
+            "product_title": "High Anxiety",
+            "product_desc": "Best for Security",
+            "product_security": "Security",
+            "security_score": 5,
+            "product_mobility": "Mobility",
+            "mobility_score": 3,
+            "product_trait_3_greyed_out": false,
+            "product_trait_3": "Escape Proof",
+            "product_trait_3_answer": "",
+            "product_trait_4_greyed_out": true,
+            "product_trait_4": "Airline Compliant",
+            "product_trait_4_answer": "",
+            "product_trait_5_greyed_out": false,
+            "product_trait_5": "Lifetime Dog Damage Guarantee",
+            "product_trait_5_answer": "",
+            "product_trait_6_greyed_out": true,
+            "product_trait_6": "60 Second Setup",
+            "product_trait_6_answer": "",
+            "product_trait_7_greyed_out": true,
+            "product_trait_7": "No Tools Required",
+            "product_trait_7_answer": "",
+            "product_trait_8_greyed_out": false,
+            "product_trait_8": "",
+            "product_trait_8_answer": "",
+            "product_trait_9_greyed_out": false,
+            "product_trait_9": "",
+            "product_trait_9_answer": "",
+            "product_trait_10_greyed_out": false,
+            "product_trait_10": "Crate Weight (lbs)",
+            "product_trait_10_answer": "45 - 79",
+            "product_trait_11_greyed_out": false,
+            "product_trait_11": "Breed Sizes",
+            "product_trait_11_answer": "M - 2XL",
+            "product_trait_12_greyed_out": false,
+            "product_trait_12": "Colors",
+            "product_trait_12_answer": "<p>#808080, #23272A, #FCFCFF</p>",
+            "product_trait_13_greyed_out": true,
+            "product_trait_13": "",
+            "product_trait_13_answer": "",
+            "discount_text": "Winter Sale",
+            "disclaimer_text": "",
+            "custom_cta_text": "",
+            "custom_cta_url": "",
+            "dimensions_header": "Crate Dimensions"
+          }
+        },
+        "product_FGkbfc": {
+          "type": "product",
+          "disabled": true,
+          "settings": {
+            "main_product": "stationary-dog-crate",
+            "image": "shopify://shop_images/stationary-prod-compare.png",
+            "video": "shopify://files/videos/STA.mp4",
+            "sale_text": "30% OFF",
+            "product_link": "shopify://products/stationary-dog-crate",
+            "product_title": "Stationary",
+            "product_desc": "Best Entry Crate",
+            "product_security": "Security",
+            "security_score": 4,
+            "product_mobility": "Mobility",
+            "mobility_score": 4,
+            "product_trait_3_greyed_out": true,
+            "product_trait_3": "Escape Proof",
+            "product_trait_3_answer": "",
+            "product_trait_4_greyed_out": true,
+            "product_trait_4": "Airline Compliant",
+            "product_trait_4_answer": "",
+            "product_trait_5_greyed_out": true,
+            "product_trait_5": "Lifetime Dog Damage Guarantee",
+            "product_trait_5_answer": "",
+            "product_trait_6_greyed_out": true,
+            "product_trait_6": "60 Second Setup",
+            "product_trait_6_answer": "",
+            "product_trait_7_greyed_out": true,
+            "product_trait_7": "No Tools Required",
+            "product_trait_7_answer": "",
+            "product_trait_8_greyed_out": false,
+            "product_trait_8": "",
+            "product_trait_8_answer": "",
+            "product_trait_9_greyed_out": false,
+            "product_trait_9": "",
+            "product_trait_9_answer": "",
+            "product_trait_10_greyed_out": false,
+            "product_trait_10": "Crate Weight (lbs)",
+            "product_trait_10_answer": "15 - 54",
+            "product_trait_11_greyed_out": false,
+            "product_trait_11": "Breed Sizes",
+            "product_trait_11_answer": "XS - 2XL",
+            "product_trait_12_greyed_out": false,
+            "product_trait_12": "Colors",
+            "product_trait_12_answer": "<p>#808080, #23272A, #FCFCFF</p>",
+            "product_trait_13_greyed_out": true,
+            "product_trait_13": "Limited Editions",
+            "product_trait_13_answer": "",
+            "discount_text": "SPRING SALE",
+            "disclaimer_text": "",
+            "custom_cta_text": "",
+            "custom_cta_url": "",
+            "dimensions_header": "Crate Dimensions"
+          }
+        }
+      },
+      "block_order": [
+        "product_ib3aWY",
+        "product_Yw8C7x",
+        "product_FGkbfc"
+      ],
+      "settings": {
+        "background_color": "",
+        "text_color": "",
+        "pre_header_color": "#1b73ff",
+        "image_background_color": "",
+        "traits_background_color": "#f2f2f2",
+        "bar_filled_color": "#1b73ff",
+        "sale_tag_color": "#ff0831",
+        "sale_tag_text_color": "#ffffff",
+        "discount_text_color": "#1b73ff",
+        "desc_background_color": "#23272a",
+        "desc_text_color": "#fcfcff",
+        "sticky_background_color": "#ffffff",
+        "enable_reviews": false,
+        "enable_pricing": false,
+        "enable_affirm": true,
+        "page_width_enabled": true,
+        "space_around": true,
+        "enable_explore_now": true,
+        "sticky_title_enabled": false,
+        "pre_header": "Winter Sale",
+        "header": "Compare Our Crates",
+        "header_text_size": 45,
+        "mobile_header_text_size": 32,
+        "header_weight": "800",
+        "pre_header_text_size": 24,
+        "mobile_pre_header_text_size": 16,
+        "pre_header_text_weight": "600",
+        "title_size": 34,
+        "mobile_title_size": 24,
+        "align_text": "center",
+        "text_size": 16,
+        "mobile_text_size": 12
+      }
+    },
+    "multicolumn_Nj6KMt": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_with_icon_mnGxbz": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-solid fa-cart-shopping\"></i>",
+            "icon_size": 64,
+            "title": "Step 1",
+            "text": "<p>Purchase any Impact Dog Crate During December.</p>",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": ""
+          }
+        },
+        "column_with_icon_VR4NJK": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-solid fa-envelope\"></i>",
+            "icon_size": 64,
+            "title": "Step 2",
+            "text": "<p>Check your post purchase email, you'll receive a unique code.</p>",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": ""
+          }
+        },
+        "column_with_icon_Y7c8Hg": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-solid fa-globe\"></i>",
+            "icon_size": 64,
+            "title": "Step 3",
+            "text": "<p>Visit <a href=\"https://tryfi.com/\" target=\"_blank\" title=\"https://tryfi.com/\"><strong>Fi Dogs Website</strong></a> and select your collar size and color.</p>",
+            "link_text": "Fi Dogs Website",
+            "link_url": "https://tryfi.com/",
+            "custom_cta_html": ""
+          }
+        },
+        "column_with_icon_YLnATw": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-solid fa-credit-card\"></i>",
+            "icon_size": 64,
+            "title": "Step 4",
+            "text": "<p>Enter your code at checkout to unlock your discount.</p>",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_with_icon_mnGxbz",
+        "column_with_icon_VR4NJK",
+        "column_with_icon_Y7c8Hg",
+        "column_with_icon_YLnATw"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "desktop_layout": "grid",
+        "mobile_layout": "one-column-grid",
+        "title": "How to Claim Your Free Gift",
+        "heading_size": "h2",
+        "text": "",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "column_heading_size": "h6",
+        "column_body_size": "body4",
+        "column_alignment": "center",
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 24,
+        "desktop_content_spacing": 24,
+        "mobile_space_between_cards": 16,
+        "mobile_content_spacing": 24,
+        "show_column_background": false,
+        "show_navigation_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "rich_text_zYxV9V": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_FRcr94": {
+          "type": "heading",
+          "settings": {
+            "title": "Don’t Miss Out on This Exclusive Holiday Offer!",
+            "heading_size": "h2"
+          }
+        },
+        "text_ydLFDG": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Your dog deserves the best. Get the ultimate combination of safety, comfort, and technology today!</p>",
+            "text_2": "",
+            "text_3": "",
+            "body_size": "body3"
+          }
+        },
+        "buttons_gzCMD9": {
+          "type": "buttons",
+          "disabled": true,
+          "settings": {
+            "btn_text": "Button label",
+            "btn_url": "",
+            "custom_cta_url": "",
+            "custom_cta_onClick": "window.dgchat.methods.launchWidget(); return false;",
+            "custom_cta_text": "Take the Quiz",
+            "btn_style": "link",
+            "extra_btn_text": "",
+            "extra_btn_url": "",
+            "extra_btn_style": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "heading_FRcr94",
+        "text_ydLFDG",
+        "buttons_gzCMD9"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "small",
+        "content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 10
+      }
+    },
+    "featured_collection_Wjcenb": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "title": "",
+        "heading_size": "h5",
+        "alignment": "center",
+        "collection": "",
+        "featured_products": [
+          "collapsible-dog-crate",
+          "high-anxiety-crate-xl",
+          "stationary-dog-crate",
+          "collapsible-crate-no-bad-dogs",
+          "limited-edition-desert-tan-stationary-dog-crate",
+          "limited-edition-od-green-stationary-dog-crate",
+          "limited-edition-pink-stationary-dog-crate",
+          "limited-edition-teal-stationary-dog-crate",
+          "collapsible-dog-crate-v1"
+        ],
+        "img_ratio": "default",
+        "product_card_align": "left",
+        "cards_to_show": 16,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "show_navigation_on_hover": true,
+        "collection_card_position": "after-all-items",
+        "collection_card_content_position": "on-image-bottom",
+        "collection_card_content_align": "left",
+        "collection_card_heading_size": "h6",
+        "collection_card_show_product_count": true,
+        "collection_card_overlay_opacity": 15,
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 48
+      }
+    },
+    "faq_irM9TM": {
+      "type": "faq",
+      "blocks": {
+        "question_YnQr9U": {
+          "type": "question",
+          "settings": {
+            "title": "Do I have to pay for the Fi collar?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>The collar and 6-month membership are free; you only pay a one-time $20 activation fee.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_MyTEFw": {
+          "type": "question",
+          "settings": {
+            "title": "What happens after I purchase my crate?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>You’ll receive an email with your unique code and instructions to redeem your Fi collar.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_bdTmrU": {
+          "type": "question",
+          "settings": {
+            "title": "What if I don’t redeem my code right away?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Please reach out to <a href=\"/pages/contact\" target=\"_blank\" title=\"Contact Us\">Customer Support</a></p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "question_YnQr9U",
+        "question_MyTEFw",
+        "question_bdTmrU"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "color_tabs": "content_tabs_separately",
+        "container_size": "xsmall",
+        "section_layout": "bottom-tabs",
+        "expand_first_tab": false,
+        "title": "FAQ",
+        "heading_size": "h5",
+        "text": "Have Questions? We’ve Got Answers!",
+        "body_size": "body3",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 96
+      }
+    },
+    "rich_text_EPTLBG": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_qN8JDy": {
+          "type": "heading",
+          "settings": {
+            "title": "Find the perfect dog crate - take the crate quiz today!",
+            "heading_size": "h2"
+          }
+        },
+        "buttons_NCfWMy": {
+          "type": "buttons",
+          "settings": {
+            "btn_text": "CRATE QUIZ",
+            "btn_url": "https://www.impactdogcrates.com/tools/perfect-product-finder/crate-model-quiz#/",
+            "custom_cta_url": "",
+            "custom_cta_onClick": "return window.handleCrateQuizClick();",
+            "custom_cta_text": "Take the Quiz",
+            "btn_style": "solid",
+            "extra_btn_text": "",
+            "extra_btn_url": "",
+            "extra_btn_style": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "heading_qN8JDy",
+        "buttons_NCfWMy"
+      ],
+      "settings": {
+        "color_scheme": "custom-1",
+        "enable_background_around_container": false,
+        "container_size": "page-width",
+        "content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
+      }
+    },
+    "multicolumn_VfRWfq": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_with_icon_gMziRU": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-sharp fa-solid fa-phone\"></i>",
+            "icon_size": 64,
+            "title": "Call Us!",
+            "text": "<p><strong>OPEN MONDAY - FRIDAY 7:30AM - 4PM (PST)</strong></p><p>Call us with any questions, we're here to help!</p>",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": "<a href=\"tel:208-908-0118\"> (208) 908-0118</a>"
+          }
+        },
+        "column_with_icon_DRgqCn": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-sharp fa-solid fa-comment-dots\"></i>",
+            "icon_size": 64,
+            "title": "Text Us",
+            "text": "<p><strong>OPEN MONDAY - FRIDAY 9AM - 4PM (PST)</strong></p><p>Text the experts!</p>",
+            "link_text": "Send a Text",
+            "link_url": "https://impactdogcrates.attn.tv/p/qkP/landing-page",
+            "custom_cta_html": ""
+          }
+        },
+        "column_with_icon_MzVGY6": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-sharp fa-solid fa-comments\"></i>",
+            "icon_size": 64,
+            "title": "Start a Chat",
+            "text": "<p><strong>OPEN 24/7</strong></p><p>Our Experts are available to chat at all times!</p>",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": "<a href=\"#\" onclick=\"window.dgchat.methods.launchWidget(); return false;\">Start a Chat\n</a>"
+          }
+        }
+      },
+      "block_order": [
+        "column_with_icon_gMziRU",
+        "column_with_icon_DRgqCn",
+        "column_with_icon_MzVGY6"
+      ],
+      "settings": {
+        "color_scheme": "primary",
+        "container_size": "large",
+        "desktop_layout": "grid",
+        "mobile_layout": "one-column-grid",
+        "title": "Need help finding the perfect dog crate?",
+        "heading_size": "h2",
+        "text": "",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "column_heading_size": "caption1",
+        "column_body_size": "body4",
+        "column_alignment": "center",
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 24,
+        "desktop_content_spacing": 24,
+        "mobile_space_between_cards": 16,
+        "mobile_content_spacing": 24,
+        "show_column_background": true,
+        "show_navigation_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "page",
+    "image_banner_NjwKGT",
+    "images_with_text_HfHxtV",
+    "multicolumn_zgGCyh",
+    "product_comparison_new_QVGhBM",
+    "multicolumn_Nj6KMt",
+    "rich_text_zYxV9V",
+    "featured_collection_Wjcenb",
+    "faq_irM9TM",
+    "rich_text_EPTLBG",
+    "multicolumn_VfRWfq"
+  ]
+}

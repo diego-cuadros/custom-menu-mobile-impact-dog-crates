@@ -1,0 +1,205 @@
+{%- liquid
+  assign options = block.settings
+
+  assign tag_style = options.tag_style
+  assign content_alignment = options.content_alignment
+
+  assign heading = options.heading
+  assign body = options.body
+  assign body_size = options.body_size
+  assign heading_size = options.heading_size
+
+  assign icon_position = options.icon_position
+  assign icon = options.icon
+  assign custom_icon_image = options.custom_icon_image
+  assign custom_icon_html = options.custom_icon_html
+  assign enable_drawer = options.enable_drawer
+  assign tag_background_color = options.tag_background_color
+  assign tag_text_color = options.tag_text_color
+
+  assign enable_quantity_break_grid = block.settings.enable_quantity_break_grid
+  assign column_heading_1 = block.settings.column_heading_1
+  assign column_item_1 = block.settings.column_item_1
+  assign column_item_2 = block.settings.column_item_2
+  assign column_item_3 = block.settings.column_item_3
+  assign column_item_4 = block.settings.column_item_4
+  assign column_heading_2 = block.settings.column_heading_2
+  assign second_column_item_1 = block.settings.second_column_item_1
+  assign second_column_item_2 = block.settings.second_column_item_2
+  assign second_column_item_3 = block.settings.second_column_item_3
+  assign second_column_item_4 = block.settings.second_column_item_4
+  assign disclaimer_text = block.settings.disclaimer_text
+-%}
+
+{% capture tag_content %}
+  {% if heading != blank or body != blank or custom_icon_image != blank or icon != 'none' %}
+    <div class="product-information-tag__content-wrapper {% if content_alignment == 'left' %} product-information-tag__content-wrapper--left-alignment {% elsif content_alignment == 'center' %} product-information-tag__content-wrapper--center-alignment {% endif %}">
+      {% if heading != blank or custom_icon_image != blank or icon != 'none' %}
+        <div class="product-information-tag__heading {{ heading_size }} {% if icon_position == 'inline' %} product-information-tag__heading--inline {% elsif icon_position == 'top' %} product-information-tag__heading--column {% endif %}">
+          {% if custom_icon_image != blank or custom_icon_html != blank or icon != 'none' %}
+            <span class="product-information-tag__heading-icon-wrap {{ heading_size }}">
+              {%- if custom_icon_image != blank -%}
+                <img
+                  {% render 'image-attributes', image: custom_icon_image, size: 'small', class: 'product-information-tag__heading-icon' %}
+                >
+
+              {%- elsif custom_icon_html != blank -%}
+                <div class="custom-icon-html">
+                  {{ block.settings.custom_icon_html }}
+                </div>  
+
+              {%- elsif icon != 'none' -%}
+                {% render 'icon-pack', icon: icon, class: 'product-information-tag__heading-icon' %}
+              {%- endif -%}
+            </span>
+          {% endif %}  
+          {% if heading != blank %}        
+            <span class="product-information-tag__heading-title {% if enable_drawer == true %} underline-animation-parent rte {% endif %}">
+              {{ heading }}
+            </span>
+          {% endif %}
+        </div>
+      {% endif %}
+      {% if enable_quantity_break_grid %}
+        <div class="quantity-break-grid">
+          <table>
+            {% if column_heading_1 != blank %}
+              <thead>
+                <tr>
+                  <th class="column-1-heading">{{ column_heading_1 }}</th>
+                  <th class="column-2-heading">{{ column_heading_2 }}</th>
+                </tr>
+              </thead>
+            {% endif %}
+            <tbody>
+              {% if column_item_2 != blank %}
+                <tr>
+                  <td class="column-1-item-1">{{ column_item_1 }}</td>
+                  <td class="column-2-item-1">{{ second_column_item_1 }}</td>
+                </tr>
+              {% endif %}
+              {% if column_item_2 != blank %}
+                <tr>
+                  <td class="column-1-item-2">{{ column_item_2 }}</td>
+                  <td class="column-2-item-2">{{ second_column_item_2 }}</td>
+                </tr>
+              {% endif %}
+              {% if column_item_3 != blank %}
+                <tr>
+                  <td class="column-1-item-3">{{ column_item_3 }}</td>
+                  <td class="column-2-item-3">{{ second_column_item_3 }}</td>
+                </tr>
+              {% endif %}
+              {% if column_item_4 != blank %}
+                <tr>
+                  <td class="column-1-item-4">{{ column_item_4 }}</td>
+                  <td class="column-2-item-4">{{ second_column_item_4 }}</td>
+                </tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+        <span class="disclaimer-text">{{ disclaimer_text }}</span>
+      {% elsif body != blank %}
+        <div class="product-information-tag__body rte {{ body_size }} {% if heading == blank and enable_drawer == true %} underline-animation-parent {% endif %}">
+          {{ body }}
+        </div>
+      {% endif %}
+      {% comment %} {% if body != blank %}
+        <div class="product-information-tag__body rte {{ body_size }} {% if heading == blank and enable_drawer == true %} underline-animation-parent {% endif %}">{{ body }}</div>
+      {% endif %} {% endcomment %}
+    </div>
+  {% endif %}
+{% endcapture %}
+
+<div class='block-{{ block.id }} product-information-tag-block' {{ block.shopify_attributes }}>
+  {% if enable_drawer %}
+    <sidebar-button>
+      <button
+        class='unstyled-button product-information-tag {% if enable_drawer == true %} link-parent-for-hover {% endif %} {% if content_alignment == 'center' and icon_position == 'top' %} product-information-tag--icon-centered {% endif %} {% if content_alignment == 'left' %} product-information-tag--left-alignment {% elsif content_alignment == 'center' %} product-information-tag--center-alignment {% endif %} {% if tag_style == 'solid' %} product-information-tag--solid {% elsif tag_style == 'outline' %} product-information-tag--outline {% endif %}'
+        data-sidebar-id='product-information-sidebar-{{ block.id }}-{{ product.id }}-{{ sectionId }}'
+        aria-label='{{ btn_text | strip_html | escape }}'
+        data-sidebar-button
+        type='button'
+      >
+        {{ tag_content }}
+      </button>
+    </sidebar-button>
+  {% else %}
+    <div class='product-information-tag {% if content_alignment == 'center' and icon_position == 'top' %} product-information-tag--icon-centered {% endif %} {% if content_alignment == 'left' %} product-information-tag--left-alignment {% elsif content_alignment == 'center' %} product-information-tag--center-alignment {% endif %} {% if tag_style == 'solid' %} product-information-tag--solid {% elsif tag_style == 'outline' %} product-information-tag--outline {% endif %}'>
+      {{ tag_content }}
+    </div>
+  {% endif %}
+</div>
+
+{% style %}
+.quantity-break-grid {
+    width: 100%;
+    border-top: 1px solid #23272A;
+    border-bottom: 1px solid #23272A;
+}
+.quantity-break-grid table {
+    width: 100%;
+    border-collapse: collapse;
+    border-left: 1px solid #23272A;
+    border-right: 1px solid #23272A;
+    background-color: {{ tag_background_color }};
+    color: {{ tag_text_color }};
+}
+.quantity-break-grid th,
+.quantity-break-grid td {
+    padding: 12px;
+    border-bottom: 1px solid #23272A;
+    text-align: center;
+}
+.quantity-break-grid th {
+    border-bottom: 1px solid #23272A;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+.quantity-break-grid td {
+    font-size: 14px;
+}
+
+/* Ensure all rows except the last one have horizontal borders */
+.quantity-break-grid tr:not(:last-child) td {
+    border-bottom: 1px solid #23272A;
+}
+
+/* Left column borders */
+.quantity-break-grid th.column-1-heading,
+.quantity-break-grid td.column-1-item-1,
+.quantity-break-grid td.column-1-item-2,
+.quantity-break-grid td.column-1-item-3,
+.quantity-break-grid td.column-1-item-4 {
+    border-left: 1px solid #23272A;
+    border-right: none;
+}
+
+/* Right column borders */
+.quantity-break-grid th.column-2-heading,
+.quantity-break-grid td.column-2-item-1,
+.quantity-break-grid td.column-2-item-2,
+.quantity-break-grid td.column-2-item-3,
+.quantity-break-grid td.column-2-item-4 {
+    border-right: 1px solid #23272A;
+    border-left: none;
+}
+.quantity-break-grid td.column-2-item-1,
+.quantity-break-grid td.column-2-item-2,
+.quantity-break-grid td.column-2-item-3,
+.quantity-break-grid td.column-2-item-4 {
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.disclaimer-text {
+    font-size: 12px;
+    font-style: italic;
+}
+
+@media (max-width: 767px) {
+    .quantity-break-grid th, .quantity-break-grid td {
+        font-size: 12px;
+    }
+}
+{% endstyle %}

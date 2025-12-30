@@ -1,0 +1,454 @@
+{%- liquid
+    assign options = block.settings
+    assign header_text = options.header_text
+    assign header_background_color = options.header_background_color
+    
+    # Free Gift 1 settings
+    assign gift1_title = options.gift1_title
+    assign gift1_price = options.gift1_price
+    assign gift1_sale_tag = options.gift1_sale_tag
+    
+    # Free Gift 2 settings
+    assign gift2_title = options.gift2_title
+    assign gift2_price = options.gift2_price
+    assign gift2_sale_tag = options.gift2_sale_tag
+    
+    # Bundle settings
+    assign bundle_text = options.bundle_text
+    assign free_gift_tooltip_text = options.free_gift_tooltip_text
+    
+    # Get current variant or first available variant
+    if product.selected_or_first_available_variant
+        assign current_variant = product.selected_or_first_available_variant
+    else
+        assign current_variant = product.variants.first
+    endif
+    
+    # Calculate discount from metafield
+    assign discount_percent = current_variant.metafields.custom.discount_percent_off | default: product.metafields.custom.discount_percent_off
+    assign price = current_variant.price | default: 0
+    assign discounted_price = price
+    
+    if discount_percent != blank and discount_percent > 0
+        assign discount_value = price | times: discount_percent | divided_by: 100
+        assign discounted_price = price | minus: discount_value
+    endif
+    
+    # Calculate savings from main product
+    assign main_product_savings = price | minus: discounted_price
+    
+    # Calculate total bundle savings (main product savings + both free gifts)
+    assign gift1_price_cents = gift1_price | times: 100
+    assign gift2_price_cents = gift2_price | times: 100
+    assign total_savings = main_product_savings | plus: gift1_price_cents | plus: gift2_price_cents
+    
+    # Calculate bundle total price (both free gifts + current variant original price)
+    assign bundle_total = gift1_price_cents | plus: gift2_price_cents | plus: price
+-%}
+
+<div class="free-gift-banner-v3__container" {{ block.shopify_attributes }} data-block-id="{{ block.id }}">
+    
+    {%- comment -%} Header Section {%- endcomment -%}
+    <div class="free-gift-banner-v3__header" style="background-color: {{ header_background_color }};">
+        {{ header_text }}
+    </div>
+    
+    {%- comment -%} Main Product Line {%- endcomment -%}
+    <div class="free-gift-banner-v3__line free-gift-banner-v3__line--main-product" data-gift1-price="{{ gift1_price }}" data-gift2-price="{{ gift2_price }}">
+        <i class="fa-sharp fa-solid fa-check checkmark-icon"></i>
+        <span class="free-gift-banner-v3__product-title">{{ product.title }}:</span>
+        <div class="free-gift-banner-v3__main-product-pricing">
+            <div class="product-price" data-free-gift-price></div>
+        </div>
+    </div>
+    
+    {%- comment -%} Free Gift 1 Line {%- endcomment -%}
+    <div class="free-gift-banner-v3__line">
+        <i class="fa-sharp fa-solid fa-check checkmark-icon"></i>
+        <span class="free-gift-banner-v3__product-title">{{ gift1_title }}</span>
+        <span class="free-gift-banner-v3__old-price">${{ gift1_price }}</span>
+        <span class="free-gift-banner-v3__sale-tag free-gift-banner-v3__sale-tag--free">{{ gift1_sale_tag }}</span>
+    </div>
+    
+    {%- comment -%} Free Gift 2 Line {%- endcomment -%}
+    {% if gift2_title != blank %}
+        <div class="free-gift-banner-v3__line">
+            <i class="fa-sharp fa-solid fa-check checkmark-icon"></i>
+            <span class="free-gift-banner-v3__product-title">{{ gift2_title }}</span>
+            <span class="free-gift-banner-v3__old-price">${{ gift2_price }}</span>
+            <span class="free-gift-banner-v3__sale-tag free-gift-banner-v3__sale-tag--free">{{ gift2_sale_tag }}</span>
+        </div>
+    {% endif %}
+    
+    {%- comment -%} Bundle Total Line {%- endcomment -%}
+    <div class="free-gift-banner-v3__line free-gift-banner-v3__line--bundle">
+        <span class="free-gift-banner-v3__bundle-text">{{ bundle_text }}</span>
+        <span class="free-gift-banner-v3__bundle-pricing">
+            <span class="free-gift-banner-v3__old-price">${{ bundle_total | divided_by: 100.0 | money_without_currency | remove: ',' }}</span>
+            <span class="free-gift-banner-v3__current-price">{{ discounted_price | money }}</span>
+            <span class="free-gift-banner-v3__sale-tag free-gift-banner-v3__sale-tag--savings">SAVE ${{ total_savings | divided_by: 100.0 | money_without_currency | remove: ',' }}</span>
+        </span>
+        {% if free_gift_tooltip_text != blank %}
+            <span class="new-tooltip" tabindex="0">
+                <i class="fa-kit fa-info-bubbler-icon"></i>
+                <span class="new-tooltip__bubble">{{ free_gift_tooltip_text | newline_to_br }}</span>
+            </span>
+        {% endif %}
+    </div>
+    
+</div>
+
+<script>
+  (function () {
+    function initFreeGiftBannerV3() {
+      const bannerContainers = document.querySelectorAll('.free-gift-banner-v3__container');
+
+      if (!bannerContainers.length) return;
+
+      bannerContainers.forEach((bannerContainer) => {
+        const bannerPriceBlock = bannerContainer.querySelector('[data-free-gift-price]');
+
+        if (!bannerPriceBlock) return;
+
+        // Scope to the product area closest to this banner
+        const productRoot =
+          bannerContainer.closest('product-content') || document;
+
+        let observer;
+
+        function parseMoney(moneyString) {
+          return Math.round(parseFloat(moneyString.replace(/[$,]/g, '')) * 100);
+        }
+
+        function formatMoney(cents) {
+          return '$' + (cents / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+
+        function getMainProductPriceElement() {
+          const candidates = Array.from(
+            productRoot.querySelectorAll('.product-price')
+          );
+
+          // Ignore our own price block in the banner
+          const mainProductPrice = candidates.find((el) => {
+            return !el.closest('.free-gift-banner-v3__container');
+          });
+
+          return mainProductPrice || null;
+        }
+
+        function updateBundlePricing(mainProductPrice) {
+          const gift1Price = parseInt(bannerContainer.querySelector('.free-gift-banner-v3__line--main-product').dataset.gift1Price) || 0;
+          const gift2Price = parseInt(bannerContainer.querySelector('.free-gift-banner-v3__line--main-product').dataset.gift2Price) || 0;
+
+          // Extract prices from the main product price element
+          const originalPriceEl = mainProductPrice.querySelector('.original-price');
+          const discountedPriceEl = mainProductPrice.querySelector('.discounted-price');
+
+          if (!discountedPriceEl) return;
+
+          // Parse prices (remove $ and commas, convert to cents)
+          const discountedPrice = parseMoney(discountedPriceEl.textContent);
+          const originalPrice = originalPriceEl ? parseMoney(originalPriceEl.textContent) : discountedPrice;
+
+          // Calculate bundle values
+          const bundleOldPrice = originalPrice + (gift1Price * 100) + (gift2Price * 100);
+          const mainProductSavings = originalPrice - discountedPrice;
+          const totalSavings = mainProductSavings + (gift1Price * 100) + (gift2Price * 100);
+
+          // Update bundle pricing in DOM
+          const bundleLine = bannerContainer.querySelector('.free-gift-banner-v3__line--bundle');
+          const bundleOldPriceEl = bundleLine.querySelector('.free-gift-banner-v3__old-price');
+          const bundleCurrentPriceEl = bundleLine.querySelector('.free-gift-banner-v3__current-price');
+          const bundleSavingsEl = bundleLine.querySelector('.free-gift-banner-v3__sale-tag--savings');
+
+          if (bundleOldPriceEl) bundleOldPriceEl.textContent = formatMoney(bundleOldPrice);
+          if (bundleCurrentPriceEl) bundleCurrentPriceEl.textContent = formatMoney(discountedPrice);
+          if (bundleSavingsEl) bundleSavingsEl.textContent = 'SAVE ' + formatMoney(totalSavings);
+        }
+
+        function syncBannerPrice() {
+          const mainProductPrice = getMainProductPriceElement();
+
+          if (!mainProductPrice) return;
+
+          // Disconnect observer before updating to prevent infinite loop
+          if (observer) observer.disconnect();
+
+          bannerPriceBlock.innerHTML = mainProductPrice.innerHTML;
+
+          // Update bundle pricing dynamically
+          updateBundlePricing(mainProductPrice);
+
+          // Reconnect observer after updating
+          if (observer) {
+            observer.observe(productRoot, {
+              childList: true,
+              characterData: true,
+              subtree: true,
+            });
+          }
+        }
+
+        // Initial sync on load
+        syncBannerPrice();
+
+        // --- MutationObserver: watch for any DOM changes to the product area ---
+        observer = new MutationObserver(() => {
+          // debounce a little so we don't spam updates
+          clearTimeout(syncBannerPrice._t);
+          syncBannerPrice._t = setTimeout(syncBannerPrice, 50);
+        });
+
+        observer.observe(productRoot, {
+          childList: true,
+          characterData: true,
+          subtree: true,
+        });
+
+        // Optional: keep the old variant:change hook as a bonus, in case it exists
+        document.addEventListener('variant:change', function (event) {
+          setTimeout(syncBannerPrice, 200);
+        });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initFreeGiftBannerV3);
+    } else {
+      initFreeGiftBannerV3();
+    }
+  })();
+</script>
+
+{% style %}
+.free-gift-banner-v3__container {
+    border: 1px solid #CFCFCF;
+    border-radius: 8px;
+    overflow: visible;
+}
+
+.free-gift-banner-v3__header {
+    padding: 12px 16px;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #23272A;
+    text-transform: uppercase;
+}
+
+.free-gift-banner-v3__line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px 0;
+    /* border-top: 1px solid #CFCFCF; */
+    white-space: nowrap;
+    flex-wrap: nowrap;
+}
+
+.free-gift-banner-v3__line:nth-last-child(2) {
+    padding: 12px 16px;
+}
+
+.free-gift-banner-v3__line--bundle {
+    background-color: #f5f5f5;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    white-space: nowrap;
+    flex-wrap: nowrap;
+}
+
+.checkmark-icon {
+    color: #23272A;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.free-gift-banner-v3__product-title {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #23272A;
+    flex-shrink: 0;
+}
+
+.free-gift-banner-v3__bundle-text {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #23272A;
+    flex-shrink: 0;
+}
+
+.free-gift-banner-v3__main-product-pricing {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.free-gift-banner-v3__main-product-pricing .product-general-info-block {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+}
+
+.free-gift-banner-v3__main-product-pricing .product-price-wrapper {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+}
+
+.free-gift-banner-v3__main-product-pricing .product-price {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    margin: 0 !important;
+}
+
+.free-gift-banner-v3__main-product-pricing .product-price__content {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+}
+
+.free-gift-banner-v3__main-product-pricing .product-price__cost {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+}
+
+.free-gift-banner-v3__main-product-pricing .product-price__old-price {
+    display: inline !important;
+}
+
+.free-gift-banner-v3__main-product-pricing .product-price__current-price {
+    display: inline !important;
+}
+
+.free-gift-banner-v3__main-product-pricing .discounted-price {
+    font-size: 1.2rem !important;
+}
+
+.free-gift-banner-v3__main-product-pricing .original-price {
+    font-size: 1.2rem !important;
+}
+.free-gift-banner-v3__main-product-pricing .sale-tag {
+    background-color: #FFE6EA !important;
+    color: #FF0831 !important;
+    font-size: 1rem !important;
+    margin-left: 0 !important;
+    border-radius: 2px !important;
+}
+
+.free-gift-banner-v3__bundle-pricing {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.free-gift-banner-v3__old-price {
+    text-decoration: line-through;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #757575;
+    flex-shrink: 0;
+}
+
+.free-gift-banner-v3__current-price {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #23272A;
+    flex-shrink: 0;
+}
+
+.free-gift-banner-v3__sale-tag {
+    padding: 4px 8px;
+    border-radius: 2px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+.free-gift-banner-v3__sale-tag--free {
+    background-color: #FFE6EA;
+    color: #FF0831;
+}
+
+.free-gift-banner-v3__sale-tag--savings {
+    background-color: #FF0831;
+    color: #FFFFFF;
+}
+
+.new-tooltip {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    outline: none;
+    font-size: 14px;
+    margin-left: auto;
+}
+.new-tooltip__bubble {
+    display: none;
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #23272a;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 1.2rem;
+    white-space: nowrap;
+    z-index: 10;
+}
+.new-tooltip__bubble::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 6px;
+    border-style: solid;
+    border-color: #23272a transparent transparent transparent;
+}
+.new-tooltip:focus-within .new-tooltip__bubble,
+.new-tooltip:focus .new-tooltip__bubble {
+    display: block;
+}
+@media (max-width: 991px) {
+    .new-tooltip__bubble {
+        transform: translateX(-90%);
+    }
+}
+
+@media (max-width: 767px) {
+    .free-gift-banner-v3__header {
+        font-size: 1.4rem;
+        padding: 10px;
+    }
+    
+    .free-gift-banner-v3__line {
+        padding: 10px 10px 0;
+        gap: 6px;
+        letter-spacing: -.2px;
+    }
+
+    .free-gift-banner-v3__line:nth-last-child(2) {
+        padding: 10px;
+    }
+
+    .free-gift-banner-v3__line--bundle {
+        gap: 6px;
+        padding: 10px;
+    }
+    
+    .free-gift-banner-v3__bundle-text {
+        font-size: 1.2rem;
+    }
+
+    .free-gift-banner-v3__main-product-pricing .product-price__cost {
+        gap: 4px;
+    }
+}
+{% endstyle %}

@@ -1,0 +1,41 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "index.json",
+  "context": {
+    "market": "all-b2b"
+  },
+  "sections": {
+    "collection_overview_WhKRLw": {
+      "settings": {
+        "sale_text1": "",
+        "discount_text1": "",
+        "sale_text2": "",
+        "discount_text2": "",
+        "sale_text3": "",
+        "discount_text3": ""
+      },
+      "blocks": {}
+    },
+    "35abde66-b33a-4178-b3ef-5bba319784ba": {
+      "settings": {
+        "enable_promo_banner": false
+      },
+      "blocks": {
+        "template--16729789989105__35abde66-b33a-4178-b3ef-5bba319784ba-1681818289a64f7335-0": {
+          "settings": {
+            "title": "<p>Owning a dog can be tough.<br/>It doesn't need to be.</p>",
+            "text": ""
+          }
+        }
+      }
+    }
+  }
+}

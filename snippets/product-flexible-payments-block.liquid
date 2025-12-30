@@ -1,0 +1,62 @@
+<div class="product-general-info-block flexible-payment-options" {{ block.shopify_attributes }}>
+  <div class="flexible-payments">
+    {% if block.settings.title != blank %}
+      <h3 class="flexible-payments__title">{{ block.settings.title }}</h3>
+    {% endif %}
+
+    <div class="flexible-payments__row">
+
+      {% if block.settings.hsa_fsa_code != blank %}
+        <div class="flexible-payments__hsa-fsa rte">
+          {{ block.settings.hsa_fsa_code }}
+        </div>
+      {% endif %}
+
+        {% if block.settings.enable_shop_pay %}
+            {% assign fp_form_id = 'flexible-payments-' | append: block.id %}
+            {% form 'product', product, id: fp_form_id %}
+                <div class="shop-pay-terms">
+                {{ form | payment_terms }}
+                </div>
+            {% endform %}
+        {% endif %}
+    </div>
+  </div>
+</div>
+
+<style>
+  .flexible-payment-options {
+    border: 1px solid #CFCFCF;
+    border-radius: 4px;
+    padding: 12px;
+    margin-top: 16px;
+  }
+  .flexible-payments__title {
+    margin: 0 0 8px 0;
+    text-transform: uppercase;
+    text-decoration: underline;
+    letter-spacing: .04em;
+    font-weight: 800;
+    font-size: 14px;
+    text-align: left;
+  }
+  .flexible-payments__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .flexible-payments__hsa-fsa.rte p {
+    margin: 0;
+  }
+  @media (max-width: 767px) {
+    .flexible-payments__title {
+        text-align: center;
+    }
+    .flexible-payments__row {
+            justify-content: center;
+            text-align: center;
+        }
+    }
+</style>

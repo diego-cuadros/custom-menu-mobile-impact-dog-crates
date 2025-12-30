@@ -1,0 +1,594 @@
+<div class="split-hero-showcase" style="padding-top: {{ section.settings.section_padding_top }}px; padding-bottom: {{ section.settings.section_padding_bottom }}px; background-color: {{ section.settings.background_color }};">
+  <div class="split-hero-wrapper" style="max-width: 1440px;">
+    <div class="split-hero-grid">
+      {%- for block in section.blocks -%}
+        <div class="split-hero-item" {{ block.shopify_attributes }}>
+          <div class="split-hero-inner">
+            
+            {%- comment -%} Header Section {%- endcomment -%}
+            <div class="split-hero-header">
+              {%- if block.settings.title != blank -%}
+                <h2 class="split-hero-title" style="color: {{ block.settings.title_color }};">
+                  {{ block.settings.title }}
+                </h2>
+              {%- endif -%}
+              {%- if block.settings.subtitle != blank -%}
+                <p class="split-hero-subtitle" style="color: {{ block.settings.subtitle_color }};">
+                  {{ block.settings.subtitle }}
+                </p>
+              {%- endif -%}
+            </div>
+
+            {%- comment -%} Main Content Area {%- endcomment -%}
+            <div class="split-hero-main">
+              
+              {%- comment -%} Background/Lifestyle Image {%- endcomment -%}
+              {%- if block.settings.background_image -%}
+                <a class="split-hero-image" href="{{ block.settings.button_link | default: '#' }}">
+                  <img 
+                    class="split-hero-picture"
+                    src="{{ block.settings.background_image | image_url: width: 800 }}"
+                    srcset="{{ block.settings.background_image | image_url: width: 400 }} 400w,
+                            {{ block.settings.background_image | image_url: width: 711 }} 711w,
+                            {{ block.settings.background_image | image_url: width: 1422 }} 1422w"
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    alt="{{ block.settings.title }}"
+                    loading="lazy"
+                    width="{{ block.settings.background_image.width }}"
+                    height="{{ block.settings.background_image.height }}"
+                  >
+                </a>
+              {%- endif -%}
+
+              {%- comment -%} Product Image (Overlapping) {%- endcomment -%}
+              {%- if block.settings.product_image -%}
+                <div 
+                  class="split-hero-product" 
+                  style="
+                    --product-bottom: {{ block.settings.product_bottom_offset }}px;
+                    --product-bottom-tablet: {{ block.settings.product_bottom_offset_tablet }}px;
+                    --product-bottom-mobile: {{ block.settings.product_bottom_offset_mobile }}px;
+                    --product-width: {{ block.settings.product_width }}%;
+                  "
+                >
+                  <img 
+                    class="split-hero-product-picture"
+                    src="{{ block.settings.product_image | image_url: width: 600 }}"
+                    srcset="{{ block.settings.product_image | image_url: width: 500 }} 500w,
+                            {{ block.settings.product_image | image_url: width: 1000 }} 1000w"
+                    sizes="(min-width: 1024px) 400px, 300px"
+                    alt="{{ block.settings.title }} product"
+                    loading="lazy"
+                    width="{{ block.settings.product_image.width }}"
+                    height="{{ block.settings.product_image.height }}"
+                  >
+                </div>
+              {%- endif -%}
+
+            </div>
+
+            {%- comment -%} CTA Buttons {%- endcomment -%}
+            <div class="split-hero-cta">
+            {%- if block.settings.button_text != blank and block.settings.button_link != blank -%}
+                <a 
+                href="{{ block.settings.button_link }}" 
+                class="split-hero-button split-hero-button--primary"
+                style="background-color: {{ block.settings.button_bg_color }}; color: {{ block.settings.button_text_color }}; border-color: {{ block.settings.button_bg_color }};"
+                >
+                    {{ block.settings.button_text }}
+                </a>
+            {%- endif -%}
+            
+            {%- if block.settings.button_text_secondary != blank and block.settings.button_link_secondary != blank -%}
+                <a 
+                href="{{ block.settings.button_link_secondary }}" 
+                class="split-hero-button split-hero-button--outline"
+                style="color: {{ block.settings.button_outline_color }}; border-color: {{ block.settings.button_outline_color }};"
+                >
+                    {{ block.settings.button_text_secondary }}
+                </a>
+            {%- endif -%}
+            </div>
+
+            {%- comment -%} Sale Tag or Discount Text (Below CTA) {%- endcomment -%}
+            {%- if block.settings.sale_tag != blank -%}
+              <div class="split-hero-sale-tag" style="color: {{ block.settings.sale_tag_text_color }}; background-color: {{ block.settings.sale_tag_background_color }};">
+                {{ block.settings.sale_tag }}
+              </div>
+            {%- elsif block.settings.discount_text != blank -%}
+              <div class="split-hero-discount-text" role="alert" style="color: {{ block.settings.discount_text_color }};">
+                {{ block.settings.discount_text }}
+              </div>
+            {%- endif -%}
+
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% style %}
+/* ===================================
+   BASE STYLES (Mobile First)
+   =================================== */
+
+/* Split Hero Showcase - Main Container */
+.split-hero-showcase {
+  position: relative;
+  width: 100%;
+}
+
+.split-hero-wrapper {
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.split-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+/* Individual Showcase Item */
+.split-hero-item {
+  position: relative;
+}
+
+.split-hero-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Header Section */
+.split-hero-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.split-hero-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  margin: 0 0 8px 0;
+}
+
+.split-hero-subtitle {
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.75rem;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* Main Content Area */
+.split-hero-main {
+  position: relative;
+  padding: 0 10px;
+}
+
+/* Background/Lifestyle Image */
+.split-hero-image {
+  display: block;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 16px;
+  /* border-radius: 4px; */
+  -webkit-mask-image: -webkit-radial-gradient(#fff, #fff);
+}
+
+.split-hero-picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.4s cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+/* Product Image (Overlapping) */
+.split-hero-product {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  text-align: center;
+  bottom: var(--product-bottom-mobile, -85px);
+}
+
+.split-hero-product-picture {
+  display: inline-block;
+  width: var(--product-width, 65%);
+  max-width: 420px;
+  height: auto;
+  transition: transform 0.4s cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+/* CTA Button */
+.split-hero-cta {
+  text-align: center;
+  margin-top: 48px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.split-hero-button {
+  display: inline-block;
+  width: 222px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Primary Button (Solid) */
+.split-hero-button--primary:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.split-hero-button--primary:active {
+  transform: translateY(0);
+}
+
+/* Outline Button */
+.split-hero-button--outline {
+  background-color: transparent;
+  border: 2px solid;
+}
+
+.split-hero-button--outline:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px);
+}
+
+.split-hero-button--outline:active {
+  transform: translateY(0);
+}
+
+/* Sale Tag (Badge Style) - Below CTA */
+.split-hero-sale-tag {
+  display: inline-block;
+  padding: 8px 16px;
+  margin-top: 8px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border-radius: 4px;
+  text-align: center;
+  width: auto; /* Allow it to size to content */
+  min-width: 100px; /* Minimum width like your other section */
+  align-self: center; /* Center it within the flex container */
+}
+
+/* Discount Text (Plain Text Style) - Below CTA */
+.split-hero-discount-text {
+  margin-top: 8px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* ===================================
+   TABLET STYLES (768px+)
+   =================================== */
+@media (min-width: 768px) {
+  .split-hero-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+
+  .split-hero-product {
+    bottom: var(--product-bottom-tablet, -100px);
+  }
+  .split-hero-button--primary {
+    margin-top: 15px;
+  }
+}
+
+/* ===================================
+   DESKTOP STYLES (1024px+)
+   =================================== */
+@media (min-width: 1024px) {
+  .split-hero-grid {
+    gap: 40px;
+  }
+
+  .split-hero-item {
+    height: 100%;
+  }
+
+  .split-hero-inner {
+    height: 100%;
+  }
+
+  .split-hero-header {
+    margin-bottom: 40px;
+    flex: 1 0 auto;
+  }
+
+  .split-hero-title {
+    font-size: 3.5rem;
+    margin-bottom: 12px;
+  }
+
+  .split-hero-subtitle {
+    font-size: 1.25rem;
+    letter-spacing: 1.3px;
+  }
+
+  .split-hero-main {
+    padding: 0;
+  }
+
+  /* Hover Effects */
+  .split-hero-image:hover .split-hero-picture {
+    transform: scale(1.05);
+  }
+
+  .split-hero-image:hover + .split-hero-product .split-hero-product-picture {
+    transform: translateY(-5px) scale(1.02);
+  }
+
+  .split-hero-product {
+    bottom: var(--product-bottom, -140px);
+  }
+
+  .split-hero-cta {
+    margin-top: 90px;
+    flex-direction: row;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .split-hero-button--primary {
+    margin-top: 0;
+  }
+
+  .split-hero-sale-tag {
+    padding: 8px 20px;
+    font-size: 1.4rem;
+    margin-top: 12px;
+  }
+
+  .split-hero-discount-text {
+    font-size: 1.4rem;
+    margin-top: 12px;
+  }
+}
+
+/* ===================================
+   LARGE DESKTOP STYLES (1280px+)
+   =================================== */
+@media (min-width: 1280px) {
+  .split-hero-title {
+    font-size: 4.25rem;
+  }
+
+  .split-hero-subtitle {
+    font-size: 1.625rem;
+  }
+}
+{% endstyle %}
+
+
+{% schema %}
+{
+  "name": "Product Showcase",
+  "settings": [
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 48,
+      "label": "Section Padding Top"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 60,
+      "label": "Section Padding Bottom",
+      "info": "Extra padding to accommodate overlapping product images"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section Background Color",
+      "default": "#f1f1f1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "showcase_item",
+      "name": "Showcase Item",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Collapsible"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Folds down in seconds. Adventure Approved."
+        },
+        {
+          "type": "image_picker",
+          "id": "background_image",
+          "label": "Background Image (Lifestyle)",
+          "info": "Recommended: 711x500px or similar ratio"
+        },
+        {
+          "type": "image_picker",
+          "id": "product_image",
+          "label": "Product Image",
+          "info": "Use a PNG with transparent background for best results"
+        },
+        {
+          "type": "range",
+          "id": "product_bottom_offset",
+          "min": -200,
+          "max": 0,
+          "step": 5,
+          "default": -140,
+          "label": "Product Bottom Offset (Desktop)",
+          "info": "Negative value makes product extend below background"
+        },
+        {
+          "type": "range",
+          "id": "product_bottom_offset_tablet",
+          "min": -150,
+          "max": 0,
+          "step": 5,
+          "default": -100,
+          "label": "Product Bottom Offset (Tablet)"
+        },
+        {
+          "type": "range",
+          "id": "product_bottom_offset_mobile",
+          "min": -120,
+          "max": 0,
+          "step": 5,
+          "default": -85,
+          "label": "Product Bottom Offset (Mobile)"
+        },
+        {
+          "type": "range",
+          "id": "product_width",
+          "min": 40,
+          "max": 100,
+          "step": 5,
+          "default": 65,
+          "label": "Product Width (%)",
+          "info": "Percentage of container width"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Shop Collapsible"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "text",
+          "id": "sale_tag",
+          "label": "Sale Tag",
+          "default": "20% Off",
+          "info": "Displays as a badge below button. If empty, discount text will show instead."
+        },
+        {
+          "type": "color",
+          "id": "sale_tag_text_color",
+          "label": "Sale Tag Text Color",
+          "default": "#FF0831"
+        },
+        {
+          "type": "color",
+          "id": "sale_tag_background_color",
+          "label": "Sale Tag Background Color",
+          "default": "#FFE6EA"
+        },
+        {
+          "type": "text",
+          "id": "discount_text",
+          "label": "Discount Text",
+          "default": "Black Friday Sale",
+          "info": "Only displays if Sale Tag is empty. Shows as plain text below button."
+        },
+        {
+          "type": "color",
+          "id": "discount_text_color",
+          "label": "Discount Text Color",
+          "default": "#FF0831"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "Title Color",
+          "default": "#23272A"
+        },
+        {
+          "type": "color",
+          "id": "subtitle_color",
+          "label": "Subtitle Color",
+          "default": "#616161"
+        },
+        {
+          "type": "color",
+          "id": "button_bg_color",
+          "label": "Button Background Color",
+          "default": "#23272A"
+        },
+        {
+          "type": "color",
+          "id": "button_text_color",
+          "label": "Button Text Color",
+          "default": "#ffffff"
+        },
+        {
+            "type": "text",
+            "id": "button_text_secondary",
+            "label": "Secondary Button Text",
+            "default": "Compare Crates",
+            "info": "Optional second button (outline style)"
+        },
+        {
+            "type": "url",
+            "id": "button_link_secondary",
+            "label": "Secondary Button Link"
+        },
+        {
+            "type": "color",
+            "id": "button_outline_color",
+            "label": "Secondary Button Color",
+            "default": "#23272A",
+            "info": "Color for text and border of outline button"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Showcase",
+      "blocks": [
+        {
+          "type": "showcase_item"
+        },
+        {
+          "type": "showcase_item"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,1164 @@
+{%- if section.settings.space_around -%}
+    <div class="index-section__collection-overview">
+{%- endif -%}
+
+<div id="shopify-section-{{ section.id }}" class="collection-overview-section overview-page-width">
+    <h2>{{ section.settings.title }}</h2>
+    <div class="collection-overview-wrapper">
+        
+        <div class="collection-overview__collection-wrapper">
+            <a href="{{ section.settings.collection_link1 }}">
+
+                <div class="collection-overview-image-wrapper">
+                    {%- if section.settings.sale_text1 != blank -%}
+                        <div class="collection-overview__sale-tag sale-tag-1">{{ section.settings.sale_text1 }}</div>
+                    {%- endif -%}
+                    <div class="collection-overview-image {% if section.settings.video1 == blank %}no-video{% endif %}">
+                        <img 
+                            class="collection-image" 
+                            loading="lazy" 
+                            width="auto" 
+                            height="auto" 
+                            src="{{ section.settings.image1 | image_url: width: '450px', height: '650px'}}" 
+                            alt="{{ section.settings.image1.alt }}" 
+                        />
+
+                        {% if section.settings.video1 %}
+                            {% render 'video-with-alt',
+                            video: section.settings.video1,
+                            class: 'collection-video',
+                            autoplay: true,
+                            loop: true,
+                            muted: true,
+                            controls: false,
+                            loading: 'lazy' %}
+                        {% endif %}
+                    </div>            
+                </div>
+            
+
+                <div class="collection-overview-content-wrapper">
+                    <div class="collection-row__content">
+                        <span>
+                            <h3>{{ section.settings.collection_title1 }}</h3>
+                            <i class="fa-regular fa-arrow-right"></i>
+                        </span>
+
+                        {% if section.settings.enable_reviews %}
+                            {% render 'okendo-reviews-product-rating-summary', product:section.settings.product1 %}
+                        {% endif %}
+
+                        <div class="collection-value-props-container">
+                            {%- if section.settings.value_prop1 != blank -%}
+                            <div class="collection-value-prop">
+                                {% if section.settings.value_prop_image1 != blank %}
+                                    <img loading="lazy" width="auto" height="auto" src="{{ section.settings.value_prop_image1 | img_url: 'master' }}" alt="{{ section.settings.value_prop_image1.alt }}"/>
+                                {% else %}
+                                    {{ section.settings.value_prop_icon1 }}
+                                {% endif %}
+                                <p>{{ section.settings.value_prop1 }}</p>
+                            </div>
+                            {%- endif -%}
+                            {%- if section.settings.value_prop2 != blank -%}
+                                <div class="collection-value-prop">
+                                    {% if section.settings.value_prop_image2 != blank %}
+                                        <img loading="lazy" width="auto" height="auto" src="{{ section.settings.value_prop_image2 | img_url: 'master' }}" alt="{{ section.settings.value_prop_image2.alt }}"/>
+                                    {% else %}
+                                        {{ section.settings.value_prop_icon2 }}
+                                    {% endif %}
+                                        <p>{{ section.settings.value_prop2 }}</p>
+                                </div>
+                            {%- endif -%}
+                            {%- if section.settings.value_prop3 != blank -%}
+                                <div class="collection-value-prop">
+                                    {% if section.settings.value_prop_image3 != blank %}
+                                        <img loading="lazy" width="auto" height="auto" src="{{ section.settings.value_prop_image3 | img_url: 'master' }}" alt="{{ section.settings.value_prop_image3.alt }}"/>
+                                    {% else %}
+                                        {{ section.settings.value_prop_icon3 }}
+                                    {% endif %}
+                                        <p>{{ section.settings.value_prop3 }}</p>
+                                </div>
+                            {%- endif -%}
+                            {%- if section.settings.value_prop4 != blank -%}
+                                <div class="collection-value-prop">
+                                    {% if section.settings.value_prop_image4 != blank %}
+                                        <img loading="lazy" width="auto" height="auto" src="{{ section.settings.value_prop_image4 | img_url: 'master' }}" alt="{{ section.settings.value_prop_image4.alt }}"/>
+                                    {% else %}
+                                        {{ section.settings.value_prop_icon4 }}
+                                    {% endif %}
+                                        <p>{{ section.settings.value_prop4 }}</p>
+                                </div>
+                            {%- endif -%}
+                        </div>
+                        {%- if section.settings.discount_text1 != blank -%}
+                            <div class="collection-overview__discount-text">
+                                {{ section.settings.discount_text1 }}
+                            </div>
+                        {%- endif -%}
+                    </div>
+                </div>
+            </a>    
+        </div>
+
+        <div class="collection-overview__collection-wrapper carousel-slide">
+            <a href="{{ section.settings.collection_link2 }}">
+
+                <div class="collection-overview-image-wrapper">
+                    {%- if section.settings.sale_text2 != blank -%}
+                        <div class="collection-overview__sale-tag sale-tag-2">{{ section.settings.sale_text2 }}</div>
+                    {%- endif -%}
+                    <div class="collection-overview-image {% if section.settings.video2 == blank %}no-video{% endif %}">
+                        <img 
+                            class="collection-image" 
+                            loading="lazy" 
+                            width="auto" 
+                            height="auto" 
+                            src="{{ section.settings.image2 | image_url: width: '450px', height: '650px' }}" 
+                            alt="{{ section.settings.image2.alt }}" 
+                        />
+
+                        {% if section.settings.video2 %}
+                            {% render 'video-with-alt',
+                            video: section.settings.video2,
+                            class: 'collection-video',
+                            autoplay: true,
+                            loop: true,
+                            muted: true,
+                            controls: false,
+                            loading: 'lazy' %}
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="collection-overview-content-wrapper">
+                    <div class="collection-row__content">
+                        <span>
+                            <h3>{{ section.settings.collection_title2 }}</h3>
+                            <i class="fa-regular fa-arrow-right"></i>
+                        </span>
+
+                        {% if section.settings.enable_reviews %}
+                            {% render 'okendo-reviews-product-rating-summary', product:section.settings.product2 %}
+                        {% endif %}
+
+                        <div class="collection-value-props-container">
+                            {%- if section.settings.value_prop2_1 != blank -%}
+                            <div class="collection-value-prop">
+                                {% if section.settings.value_prop_image2_1 != blank %}
+                                    <img loading="lazy" width="auto" height="auto" src="{{ section.settings.value_prop_image2_1 | img_url: 'master' }}" alt="{{ section.settings.value_prop_image2_1.alt }}"/>
+                                {% else %}
+                                    {{ section.settings.value_prop_icon2_1 }}
+                                {% endif %}
+                                    <p>{{ section.settings.value_prop2_1 }}</p>
+                            </div>
+                            {%- endif -%}
+                            {%- if section.settings.value_prop2_2 != blank -%}
+                            <div class="collection-value-prop">
+                                {% if section.settings.value_prop_image2_2 != blank %}
+                                    <img loading="lazy" width="auto" height="auto" src="{{ section.settings.value_prop_image2_2 | img_url: 'master' }}" alt="{{ section.settings.value_prop_image2_2.alt }}"/>
+                                {% else %}
+                                    {{ section.settings.value_prop_icon2_2 }}
+                                {% endif %}
+                                <p>{{ section.settings.value_prop2_2 }}</p>
+                            </div>
+                            {%- endif -%}
+                            {%- if section.settings.value_prop2_3 != blank -%}
+                                <div class="collection-value-prop">
+                                    {% if section.settings.value_prop_image2_3 != blank %}
+                                        <img loading="lazy" width="auto" height="auto" src="{{ section.settings.value_prop_image2_3 | img_url: 'master' }}" alt="{{ section.settings.value_prop_image2_3.alt }}"/>
+                                    {% else %}
+                                        {{ section.settings.value_prop_icon2_3 }}
+                                    {% endif %}
+                                    <p>{{ section.settings.value_prop2_3 }}</p>
+                                </div>
+                            {%- endif -%}
+                            {%- if section.settings.value_prop2_4 != blank -%}
+                                <div class="collection-value-prop">
+                                    {% if section.settings.value_prop_image2_4 != blank %}
+                                        <img loading="lazy" width="auto" height="auto" src="{{ section.settings.value_prop_image2_4 | img_url: 'master' }}" alt="{{ section.settings.value_prop_image2_4.alt }}"/>
+                                    {% else %}
+                                        {{ section.settings.value_prop_icon2_4 }}
+                                    {% endif %}
+                                    <p>{{ section.settings.value_prop2_4 }}</p>
+                                </div>
+                            {%- endif -%}
+                        </div>
+                        {%- if section.settings.discount_text2 != blank -%}
+                            <div class="collection-overview__discount-text">
+                                {{ section.settings.discount_text2 }}
+                            </div>
+                        {%- endif -%}
+                    </div>
+                </div>
+            </a>    
+        </div>
+
+        <div class="collection-overview__collection-wrapper carousel-slide">
+            <a href="{{ section.settings.collection_link3 }}">
+
+                <div class="collection-overview-image-wrapper">
+                    {%- if section.settings.sale_text3 != blank -%}
+                        <div class="collection-overview__sale-tag sale-tag-3">{{ section.settings.sale_text3 }}</div>
+                    {%- endif -%}    
+                    <div class="collection-overview-image {% if section.settings.video3 == blank %}no-video{% endif %}">
+                        <img 
+                            class="collection-image" 
+                            loading="lazy" 
+                            width="auto" 
+                            height="auto" 
+                            src="{{ section.settings.image3 | image_url: width: '450px', height: '650px' }}" 
+                            alt="{{ section.settings.image3.alt }}" 
+                        />
+
+                        {% if section.settings.video3 %}
+                            {% render 'video-with-alt',
+                            video: section.settings.video3,
+                            class: 'collection-video',
+                            autoplay: true,
+                            loop: true,
+                            muted: true,
+                            controls: false,
+                            loading: 'lazy' %}
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="collection-overview-content-wrapper">
+                    <div class="collection-row__content">
+                        <span>
+                            <h3>{{ section.settings.collection_title3 }}</h3>
+                            <i class="fa-regular fa-arrow-right"></i>
+                        </span>
+
+                        {% if section.settings.enable_reviews %}
+                            {% render 'okendo-reviews-product-rating-summary', product:section.settings.product3 %}
+                        {% endif %}
+
+                        <div class="collection-value-props-container">
+                            {%- if section.settings.value_prop3_1 != blank -%}
+                            <div class="collection-value-prop">
+                                {% if section.settings.value_prop_image3_1 != blank %}
+                                    <img loading="lazy" width="auto" height="auto" src="{{ section.settings.value_prop_image3_1 | img_url: 'master' }}" alt="{{ section.settings.value_prop_image3_1.alt }}"/>
+                                {% else %}
+                                    {{ section.settings.value_prop_icon3_1 }}
+                                {% endif %}
+                                <p>{{ section.settings.value_prop3_1 }}</p>
+                            </div>
+                            {%- endif -%}
+                            {%- if section.settings.value_prop3_2 != blank -%}
+                            <div class="collection-value-prop">
+                                {% if section.settings.value_prop_image3_2 != blank %}
+                                <img loading="lazy" width="auto" height="auto" src="{{ section.settings.value_prop_image3_2 | img_url: 'master' }}" alt="{{ section.settings.value_prop_image3_2.alt }}"/>
+                                {% else %}
+                                    {{ section.settings.value_prop_icon3_2 }}
+                                {% endif %}
+                                <p>{{ section.settings.value_prop3_2 }}</p>
+                            </div>
+                            {%- endif -%}
+                            {%- if section.settings.value_prop3_3 != blank -%}
+                                <div class="collection-value-prop">
+                                    {% if section.settings.value_prop_image3_3 != blank %}
+                                    <img loading="lazy" width="auto" height="auto" src="{{ section.settings.value_prop_image3_3 | img_url: 'master' }}" alt="{{ section.settings.value_prop_image3_3.alt }}"/>
+                                    {% else %}
+                                        {{ section.settings.value_prop_icon3_3 }}
+                                    {% endif %}
+                                    <p>{{ section.settings.value_prop3_3 }}</p>
+                                </div>
+                            {%- endif -%}
+                            {%- if section.settings.value_prop3_4 != blank -%}
+                                <div class="collection-value-prop">
+                                    {% if section.settings.value_prop_image3_4 != blank %}
+                                    <img loading="lazy" width="auto" height="auto" src="{{ section.settings.value_prop_image3_4 | img_url: 'master' }}" alt="{{ section.settings.value_prop_image3_4.alt }}"/>
+                                    {% else %}
+                                        {{ section.settings.value_prop_icon3_4 }}
+                                    {% endif %}
+                                    <p>{{ section.settings.value_prop3_4 }}</p>
+                                </div>
+                            {%- endif -%}
+                        </div>
+                        {%- if section.settings.discount_text3 != blank -%}
+                            <div class="collection-overview__discount-text">
+                                {{ section.settings.discount_text3 }}
+                            </div>
+                        {%- endif -%}
+                    </div>
+                </div>
+            </a>    
+        </div>
+
+    </div>
+</div>
+
+{%- if section.settings.space_around -%}
+</div>
+{%- endif -%}
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const collectionImages = document.querySelectorAll('.collection-overview-image');
+
+        collectionImages.forEach(imageContainer => {
+            const lazyVideoWrapper = imageContainer.querySelector('lazy-video');
+            const video = lazyVideoWrapper ? lazyVideoWrapper.querySelector('video') : null;
+
+            if (video) {
+                imageContainer.addEventListener('mouseenter', () => {
+                    video.play();
+                });
+
+                imageContainer.addEventListener('mouseleave', () => {
+                    video.pause();
+                    video.currentTime = 0; // Reset video
+                });
+            }
+        });
+    });
+</script>
+
+<script>
+    $(window).on('load resize orientationchange', function () {
+        $('.collection-overview-wrapper').each(function () {
+            var $carousel = $(this);
+            var mobileSlideIndex = {{ section.settings.mobile_slide_index | default: 0
+        }};
+
+    /* Initializes a slick carousel only on mobile screens */
+    // slick on mobile
+    if ($(window).width() > 991) {
+        if ($carousel.hasClass('slick-initialized')) {
+            $carousel.slick('unslick');
+        }
+    }
+    else {
+        if (!$carousel.hasClass('slick-initialized')) {
+            $carousel.slick({
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                initialSlide: mobileSlideIndex,
+                mobileFirst: true,
+                infinite: true,
+                centerMode: true,
+                centerPadding: '40px'
+            });
+        }
+    }
+        });
+    });
+</script>
+
+<style>
+    .index-section__collection-overview {
+        padding: 96px 0;
+        background-color: {{ section.settings.padding_background_color }};
+    }
+    #shopify-section-{{ section.id }}{
+        background-color: {{ section.settings.background_color }};
+        color: {{ section.settings.text_color }};
+        overflow: hidden;
+    }
+    .overview-page-width {
+        max-width: 1440px;
+        margin: 0 auto;
+    }
+    #shopify-section-{{ section.id }} .collection-overview-section h2 {
+        margin: 20px 0 24px;
+        padding-left: 16px;
+        padding-right: 16px;
+        text-align: {{ section.settings.align_text }};
+    }
+    .collection-overview-wrapper {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        width: auto;
+    }
+    .collection-overview__collection-wrapper {
+        max-width: 33%;
+        width: auto;
+        padding: 16px;
+    }
+    .collection-overview-image-wrapper {}
+    #shopify-section-{{ section.id }} .collection-overview__sale-tag {
+        position: absolute;
+        z-index: 3;
+        background-color: {{ section.settings.sale_tag_color }};
+        color: {{ section.settings.sale_tag_text_color }};
+        font-size: 14px;
+        padding: 8px 12px;
+        margin: 16px;
+        width: auto;
+        min-width: 100px;
+        display: flex;
+        justify-content: center;
+        font-weight: 600;
+        border-radius: 0.2rem;
+        box-shadow: 0 8px 16px #0b0b0b33;
+    }
+    .sale-tag-1 {
+        background-color: {{ section.settings.sale_tag_color_1 }};
+        color: {{ section.settings.sale_tag_text_color_1 }};
+    }
+    .sale-tag-2 {
+        background-color: {{ section.settings.sale_tag_color_2 }};
+        color: {{ section.settings.sale_tag_text_color_2 }};
+    }
+    .sale-tag-3 {
+        background-color: {{ section.settings.sale_tag_color_3 }};
+        color: {{ section.settings.sale_tag_text_color_3 }};
+    }
+    /* #shopify-section-{{ section.id }} .collection-overview-image {
+        height: 650px;
+        max-width: 425px;
+        width: auto;
+        background-color: {{ section.settings.image_background_color }};
+        overflow: hidden;
+        border-radius: var(--gsc-base-radii, 0);
+        box-shadow: 0 8px 16px #0b0b0b33;
+    }
+    .collection-overview-image img {
+        position: relative;
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.4s ease;
+    }
+    .collection-overview-image img:hover {
+        transform: scale(1.1);
+    } */
+    #shopify-section-{{ section.id }} .collection-overview-image {
+        height: 650px;
+        max-width: 425px;
+        width: auto;
+        background-color: {{ section.settings.image_background_color }};
+        overflow: hidden;
+        border-radius: var(--gsc-base-radii, 0);
+        box-shadow: 0 8px 16px #0b0b0b33;
+        position: relative;
+    }
+    .collection-overview-image img {
+        position: relative;
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.4s ease, opacity 0.3s ease;
+        z-index: 2;
+    }
+    .collection-overview-image img:hover {
+        transform: scale(1.1);
+    }
+
+    /* Video Styling */
+    .collection-overview-image .collection-video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 1;
+        transition: opacity 0.3s ease;
+    }
+
+    /* Hover effect when video is present */
+    .collection-overview-image:not(.no-video):hover img {
+        opacity: 0;
+    }
+    .collection-overview-image:not(.no-video):hover .collection-video {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    .collection-overview-content-wrapper {}
+    #shopify-section-{{ section.id }} .collection-row__content .fa-regular {
+        font-size: 25px;
+        color: {{ section.settings.text_color }};
+    }
+    
+    /* Arrow animation on Collection Title */
+    #shopify-section-{{ section.id }} .collection-row__content h3 {
+        margin: 16px 0 0;
+        padding-right: 12px;
+        cursor: pointer;
+        display: inline-block;
+        position: relative;
+        transition: 0.5s;
+        font-size: 34px;
+        color: {{ section.settings.collection_title_color }};
+        font-weight: {{ section.settings.font_weight }};
+    }
+    .collection-row__content h3:after {
+        position: absolute;
+        opacity: 0;  
+        top: 5px;
+        right: -25px;
+        transition: 0.5s;
+    }
+    .collection-overview__collection-wrapper:hover .collection-row__content h3{
+        padding-right: 24px;
+        padding-left: 0;
+        text-decoration: underline;
+    }
+    .collection-overview__collection-wrapper:hover:after .collection-row__content h3 {
+        opacity: 1;
+        right: 5px;
+    }
+    /* End Arrow animation on Collection Title */
+
+    .collection-value-props-container {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding: 12px 0 20px;
+    }
+    #shopify-section-{{ section.id }} .collection-value-prop {
+        background-color: {{ section.settings.value_prop_color }};
+        color: {{ section.settings.value_prop_text_color }};
+        display: flex;
+        align-items: center;
+        padding: 8px 12px;
+        margin: 4px 12px 4px 0;
+        border-radius: var(--gsc-base-radii);
+    }
+    .collection-value-prop img {
+        width: 25px;
+    }
+    .collection-value-prop i {
+        display: flex;
+        justify-content: center;
+        font-size: 20px;
+    }
+    #shopify-section-{{ section.id }} .collection-value-prop p {
+        margin: 0;
+        padding-left: 4px;
+        font-size: 14px;
+        font-weight: {{ section.settings.value_prop_font_weight }};
+    }
+    #shopify-section-{{ section.id }} .collection-overview__discount-text {
+        font-size: 14px;
+        font-weight: 600;
+        color: {{ section.settings.discount_text_color }};
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    @media(max-width: 991px) {
+        #shopify-section-{{ section.id }} .collection-overview-section h2 {
+            text-align: {{ section.settings.mobile_align_text }};
+        }
+        .collection-overview__collection-wrapper {
+            max-width: 100%;
+            padding: 16px;
+        }
+        .collection-overview-image {
+            height: 800px;
+            max-width: 800px;
+        }
+        #shopify-section-{{ section.id }} .collection-overview-image {
+            height: 650px;
+            max-width: 100%;
+            width: auto;
+        }
+        .collection-overview-image img {
+            position: relative;
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+        .collection-overview-image .collection-video {
+            display: none; /* Hide video on mobile */
+        }
+        .collection-overview-image img {
+            opacity: 1 !important; /* Ensure image remains visible */
+            transform: scale(1); /* Reset scale */
+        }
+        .collection-overview-image img:hover {
+            transform: scale(1.1); /* Maintain scale effect on hover */
+        }
+    }
+    @media(max-width: 589px) {
+        .index-section__collection-overview {
+            padding: 48px 0;
+        }
+        .collection-overview__collection-wrapper {
+            padding: 12px;
+        }
+        .collection-overview__sale-tag {
+            font-size: 12px;
+            margin: 12px;
+        }
+        .collection-overview-image {
+            max-height: 450px;
+        }
+        #shopify-section-{{ section.id }} .collection-row__content h3 {
+            font-size: 24px;
+        }
+        .collection-value-prop img {
+            width: 20px;
+        }
+        #shopify-section-{{ section.id }} .collection-row__content .fa-regular {
+            font-size: 20px;
+        }
+        .collection-value-props-container {
+            padding: 12px 0 16px;
+        }
+        #shopify-section-{{ section.id }} .collection-value-prop {
+            margin: 4px 12px 4px 0;
+        }
+        #shopify-section-{{ section.id }} .collection-value-prop p {
+            font-size: 12px;
+        }
+        .collection-value-prop i {
+            width: 20px;
+        }
+        #shopify-section-{{ section.id }} .collection-overview__discount-text {
+            font-size: 12px;
+        }
+    }
+  </style>
+
+{% schema %}
+  {
+    "name": "Collection Overview",
+    "settings": [
+        {
+            "type": "color",
+            "id": "background_color",
+            "label": "Background Color"
+        },
+        {
+            "type": "color",
+            "id": "image_background_color",
+            "label": "Image Background Color",
+            "default": "#F0F5F7"
+        },
+        {
+            "type": "color",
+            "id": "text_color",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "collection_title_color",
+            "label": "Collection Title Color"
+        },
+        {
+            "type": "color",
+            "id": "value_prop_color",
+            "label": "Value Prop Color",
+            "default": "#EDF5F8"
+        },
+        {
+            "type": "color",
+            "id": "value_prop_text_color",
+            "label": "Value Prop Color"
+        },
+        {
+            "type": "color",
+            "id": "sale_tag_color",
+            "label": "Sale Tag Color",
+            "default": "#FBAC49"
+        },
+        {
+            "type": "color",
+            "id": "sale_tag_text_color",
+            "label": "Sale Tag Text Color"
+        },
+        {
+            "type": "color",
+            "id": "discount_text_color",
+            "label": "Discount Text Color",
+            "default": "#ED6A5A"
+        },
+        {
+            "type": "number",
+            "id": "mobile_slide_index",
+            "label": "Mobile Slide Index",
+            "info": "Choosing a number will decide what Slide to show first on mobile. Just rembember slide 1, is an index of 0, slide 2 is an index of 1, etc."
+        },
+        {
+            "type": "checkbox",
+            "id": "enable_reviews",
+            "label": "Enable Reviews",
+            "default": true
+        },
+        {
+            "type": "checkbox",
+            "id": "space_around",
+            "label": "Add spacing above and below",
+            "default": false
+        },
+        {
+            "type": "color",
+            "id": "padding_background_color",
+            "label": "Padding Background Color"
+        },
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Heading",
+            "default": "Experience Our Premium Products"
+        },
+        {
+            "type": "select",
+            "id": "align_text",
+            "label": "Text Alignment",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                }
+            ]
+        },
+        {
+            "type": "select",
+            "id": "mobile_align_text",
+            "label": "Mobile Text Alignment",
+            "default": "left",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                }
+            ]
+        },
+        {
+            "type": "select",
+            "id": "font_weight",
+            "label": "Collection Title Font Weight",
+            "default": "500",
+            "options": [
+                {
+                    "value": "300",
+                    "label": "300"
+                },
+                {
+                    "value": "400",
+                    "label": "400"
+                },
+                {
+                    "value": "500",
+                    "label": "500"
+                },
+                {
+                    "value": "600",
+                    "label": "600"
+                },
+                {
+                    "value": "700",
+                    "label": "700"
+                }
+            ]
+        },
+        {
+            "type": "select",
+            "id": "value_prop_font_weight",
+            "label": "Value Prop Font Weight",
+            "default": "500",
+            "options": [
+              {
+                "value": "400",
+                "label": "400"
+              },
+              {
+                "value": "500",
+                "label": "500"
+              },
+              {
+                "value": "600",
+                "label": "600"
+              },
+              {
+                "value": "700",
+                "label": "700"
+              }
+            ]
+          },
+        {
+            "type": "header",
+            "content": "Collection 1"
+        },
+        {
+            "type": "image_picker",
+            "id": "image1",
+            "label": "Main image"
+        },
+        {
+            "type": "video",
+            "id": "video1",
+            "label": "Choose a Video (Hover)"
+        },
+        {
+            "type": "url",
+            "id": "collection_link1",
+            "label": "Collection Link"
+        },
+        {
+            "type": "product",
+            "id": "product1",
+            "label": "Product 1 (Used for Reviews)"
+        },
+        {
+            "type": "text",
+            "id": "collection_title1",
+            "label": "Collection Title",
+            "default": "Shop Crates"
+        },
+        {
+            "type": "image_picker",
+            "id": "value_prop_image1",
+            "label": "Value Prop Icon"
+        },
+        {
+            "type": "html",
+            "id": "value_prop_icon1",
+            "label": "Value Prop Icon (HTML)",
+            "info": "ie. <i class=fa-light fa-phone></i> (Add Quoations inside class property)"
+        },
+        {
+            "type": "text",
+            "id": "value_prop1",
+            "label": "Value Prop Text",
+            "default": "100% USA Made"
+        },
+        {
+            "type": "image_picker",
+            "id": "value_prop_image2",
+            "label": "Value Prop Icon"
+        },
+        {
+            "type": "html",
+            "id": "value_prop_icon2",
+            "label": "Value Prop Icon (HTML)",
+            "info": "ie. <i class=fa-light fa-phone></i> (Add Quoations inside class property)"
+        },
+        {
+            "type": "text",
+            "id": "value_prop2",
+            "label": "Value Prop Text",
+            "default": "Lifetime Guarantee"
+        },
+        {
+            "type": "image_picker",
+            "id": "value_prop_image3",
+            "label": "Value Prop Icon"
+        },
+        {
+            "type": "html",
+            "id": "value_prop_icon3",
+            "label": "Value Prop Icon (HTML)",
+            "info": "ie. <i class=fa-light fa-phone></i> (Add Quoations inside class property)"
+        },
+        {
+            "type": "text",
+            "id": "value_prop3",
+            "label": "Value Prop Text"
+        },
+        {
+            "type": "image_picker",
+            "id": "value_prop_image4",
+            "label": "Value Prop Icon"
+        },
+        {
+            "type": "html",
+            "id": "value_prop_icon4",
+            "label": "Value Prop Icon (HTML)",
+            "info": "ie. <i class=fa-light fa-phone></i> (Add Quoations inside class property)"
+        },
+        {
+            "type": "text",
+            "id": "value_prop4",
+            "label": "Value Prop Text"
+        },
+        {
+            "type": "text",
+            "id": "sale_text1",
+            "label": "Sale Tag Text",
+            "default": "On Sale",
+            "info": "If Collection features any sale, type in the text you would like to appear over collection image"
+        },
+        {
+            "type": "color",
+            "id": "sale_tag_color_1",
+            "label": "Sale Tag Color",
+            "default": "#ED6A5A"
+        },
+        {
+            "type": "color",
+            "id": "sale_tag_text_color_1",
+            "label": "Sale Tag Text Color"
+        },
+        {
+            "type": "text",
+            "id": "discount_text1",
+            "label": "Discount Text",
+            "default": "25% Off Black Crates",
+            "info": "If Collection features any sale, type in the discount text that the sale features"
+        },
+        {
+            "type": "header",
+            "content": "Collection 2"
+        },
+        {
+            "type": "image_picker",
+            "id": "image2",
+            "label": "Main image"
+        },
+        {
+            "type": "video",
+            "id": "video2",
+            "label": "Choose a Video (Hover)"
+        },
+        {
+            "type": "url",
+            "id": "collection_link2",
+            "label": "Collection Link"
+        },
+        {
+            "type": "product",
+            "id": "product2",
+            "label": "Product 2 (Used for Reviews)"
+        },
+        {
+            "type": "text",
+            "id": "collection_title2",
+            "label": "Collection Title",
+            "default": "Shop Accessories"
+        },
+        {
+            "type": "image_picker",
+            "id": "value_prop_image2_1",
+            "label": "Value Prop Icon"
+        },
+        {
+            "type": "html",
+            "id": "value_prop_icon2_1",
+            "label": "Value Prop Icon (HTML)",
+            "info": "ie. <i class=fa-light fa-phone></i> (Add Quoations inside class property)"
+        },
+        {
+            "type": "text",
+            "id": "value_prop2_1",
+            "label": "Value Prop Text",
+            "default": "100% USA Made"
+        },
+        {
+            "type": "image_picker",
+            "id": "value_prop_image2_2",
+            "label": "Value Prop Icon"
+        },
+        {
+            "type": "html",
+            "id": "value_prop_icon2_2",
+            "label": "Value Prop Icon (HTML)",
+            "info": "ie. <i class=fa-light fa-phone></i> (Add Quoations inside class property)"
+        },
+        {
+            "type": "text",
+            "id": "value_prop2_2",
+            "label": "Value Prop Text",
+            "default": "Lifetime Guarantee"
+        },
+        {
+            "type": "image_picker",
+            "id": "value_prop_image2_3",
+            "label": "Value Prop Icon"
+        },
+        {
+            "type": "html",
+            "id": "value_prop_icon2_3",
+            "label": "Value Prop Icon (HTML)",
+            "info": "ie. <i class=fa-light fa-phone></i> (Add Quoations inside class property)"
+        },
+        {
+            "type": "text",
+            "id": "value_prop2_3",
+            "label": "Value Prop Text"
+        },
+        {
+            "type": "image_picker",
+            "id": "value_prop_image2_4",
+            "label": "Value Prop Icon"
+        },
+        {
+            "type": "html",
+            "id": "value_prop_icon2_4",
+            "label": "Value Prop Icon (HTML)",
+            "info": "ie. <i class=fa-light fa-phone></i> (Add Quoations inside class property)"
+        },
+        {
+            "type": "text",
+            "id": "value_prop2_4",
+            "label": "Value Prop Text"
+        },
+        {
+            "type": "text",
+            "id": "sale_text2",
+            "label": "Sale Tag Text",
+            "default": "On Sale",
+            "info": "If Collection features any sale, type in the text you would like to appear over collection image"
+        },
+        {
+            "type": "color",
+            "id": "sale_tag_color_2",
+            "label": "Sale Tag Color",
+            "default": "#ED6A5A"
+        },
+        {
+            "type": "color",
+            "id": "sale_tag_text_color_2",
+            "label": "Sale Tag Text Color"
+        },
+        {
+            "type": "text",
+            "id": "discount_text2",
+            "label": "Discount Text",
+            "default": "25% Off Black Crates",
+            "info": "If Collection features any sale, type in the discount text that the sale features"
+        },
+        {
+            "type": "header",
+            "content": "Collection 3"
+        },
+        {
+            "type": "image_picker",
+            "id": "image3",
+            "label": "Main image"
+        },
+        {
+            "type": "video",
+            "id": "video3",
+            "label": "Choose a Video (Hover)"
+        },
+        {
+            "type": "url",
+            "id": "collection_link3",
+            "label": "Collection Link"
+        },
+        {
+            "type": "product",
+            "id": "product3",
+            "label": "Product 3 (Used for Reviews)"
+        },
+        {
+            "type": "text",
+            "id": "collection_title3",
+            "label": "Collection Title",
+            "default": "Shop Gear"
+        },
+        {
+            "type": "image_picker",
+            "id": "value_prop_image3_1",
+            "label": "Value Prop Icon"
+        },
+        {
+            "type": "html",
+            "id": "value_prop_icon3_1",
+            "label": "Value Prop Icon (HTML)",
+            "info": "ie. <i class=fa-light fa-phone></i> (Add Quoations inside class property)"
+        },
+        {
+            "type": "text",
+            "id": "value_prop3_1",
+            "label": "Value Prop Text",
+            "default": "100% USA Made"
+        },
+        {
+            "type": "image_picker",
+            "id": "value_prop_image3_2",
+            "label": "Value Prop Icon"
+        },
+        {
+            "type": "html",
+            "id": "value_prop_icon3_2",
+            "label": "Value Prop Icon (HTML)",
+            "info": "ie. <i class=fa-light fa-phone></i> (Add Quoations inside class property)"
+        },
+        {
+            "type": "text",
+            "id": "value_prop3_2",
+            "label": "Value Prop Text",
+            "default": "Lifetime Guarantee"
+        },
+        {
+            "type": "image_picker",
+            "id": "value_prop_image3_3",
+            "label": "Value Prop Icon"
+        },
+        {
+            "type": "html",
+            "id": "value_prop_icon3_3",
+            "label": "Value Prop Icon (HTML)",
+            "info": "ie. <i class=fa-light fa-phone></i> (Add Quoations inside class property)"
+        },
+        {
+            "type": "text",
+            "id": "value_prop3_3",
+            "label": "Value Prop Text"
+        },
+        {
+            "type": "image_picker",
+            "id": "value_prop_image3_4",
+            "label": "Value Prop Icon"
+        },
+        {
+            "type": "html",
+            "id": "value_prop_icon3_4",
+            "label": "Value Prop Icon (HTML)",
+            "info": "ie. <i class=fa-light fa-phone></i> (Add Quoations inside class property)"
+        },
+        {
+            "type": "text",
+            "id": "value_prop3_4",
+            "label": "Value Prop Text"
+        },
+        {
+            "type": "text",
+            "id": "sale_text3",
+            "label": "Sale Tag Text",
+            "default": "On Sale",
+            "info": "If Collection features any sale, type in the text you would like to appear over collection image"
+        },
+        {
+            "type": "color",
+            "id": "sale_tag_color_3",
+            "label": "Sale Tag Color",
+            "default": "#ED6A5A"
+        },
+        {
+            "type": "color",
+            "id": "sale_tag_text_color_3",
+            "label": "Sale Tag Text Color"
+        },
+        {
+            "type": "text",
+            "id": "discount_text3",
+            "label": "Discount Text",
+            "default": "25% Off Black Crates",
+            "info": "If Collection features any sale, type in the discount text that the sale features"
+        }
+    ],
+    "presets": [
+        {
+            "name": "Collection Overview"
+        }
+    ]
+  }
+{% endschema %}

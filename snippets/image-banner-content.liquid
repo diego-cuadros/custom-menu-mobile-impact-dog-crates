@@ -1,0 +1,584 @@
+{%- liquid
+  assign with_only_links = true
+  assign is_first_link = true
+  assign is_second_link = true
+
+  if btn_text != blank and btn_style != 'link'
+    assign with_only_links = false
+    assign is_first_link = false
+  endif
+
+  if extra_btn_text != blank and extra_btn_style != 'link'
+    assign with_only_links = false
+    assign is_second_link = false
+  endif
+
+  if text != blank
+    assign with_only_links = false
+  endif
+-%}
+
+{%- if caption != blank or title != blank or text != blank or btn_text != blank or extra_btn_text != blank -%}
+  <div class='image-banner__content-wrap'>
+    <div class='image-banner__content image-banner__content--desktop image-banner__content--with-{{ desktop_content_background }}-background'>
+      {%- if caption != blank -%}
+        <div class='caption image-banner__caption {% if desktop_content_background == 'solid' %} desktop-body-color {% endif %}'>{{ caption }}</div>
+      {%- endif -%}
+      {%- if sale_tag != blank -%}
+        {%- if sale_tag_solid -%}
+          <div class='image-banner__sale-tag image-banner__sale-tag--solid image-banner__sale-tag--{{ sale_tag_align }} image-banner__sale-tag--{{ mobile_sale_tag_align }}'>{{ sale_tag }}</div>
+        {%- else -%}
+          <div class='image-banner__sale-tag image-banner__sale-tag--{{ sale_tag_align }} image-banner__sale-tag--{{ mobile_sale_tag_align }}'>{{ sale_tag }}</div>
+        {%- endif -%}
+      {%- endif -%}
+      {%- if stars_html_above_title != blank -%}
+        <div class="image-banner__stars-metrics image-banner__stars-metrics--above-title">
+          {{ stars_html_above_title }}
+          <span class="stars-metrics__text">
+            2,500+ <span class="dot">•</span> 100K+ SOLD
+          </span>
+        </div>
+      {%- endif -%}
+      {%- if title != blank -%}
+        <h1 class='image-banner__title {{ heading_size }}'>{{ title | newline_to_br }}</h1>
+      {%- endif -%}
+      {%- if title_html != blank -%}
+        <h1 class='image-banner__title {{ heading_size }} image-banner__title-html'>{{ title_html }}</h1>
+      {%- endif -%}
+      {%- if text != blank -%}
+        <div class='rte {{ body_size }} {% if desktop_content_background == 'solid' and title != blank %} desktop-body-color {% endif %} image-banner__text body-font-weight-from-global-settings'>
+          {{ text | newline_to_br }}
+        </div>
+      {%- endif -%}
+      {%- if stars_html != blank -%}
+        <div class="image-banner__stars-metrics">
+          {{ stars_html }}
+          <span class="stars-metrics__text">
+            2,500+ Reviews
+          </span>
+        </div>
+      {%- endif -%}
+      {%- if quote != blank -%}
+        <div class='image-banner__quote'>{{ quote }}</div>
+      {%- endif -%}
+      {%- if one_long_btn_text != blank -%}
+        <div class="image-banner__btns image-banner__btns--single">
+          <a
+            class="btn btn--solid image-banner__btn image-banner__btn--wide"
+            href="{{ one_long_btn_url }}"
+            aria-label="{{ one_long_btn_text | strip_html | escape }}"
+          >
+            {{ one_long_btn_text }}
+          </a>
+        </div>
+      {%- elsif btn_text != blank or extra_btn_text != blank -%}
+        <div class='image-banner__btns 
+          {% if is_first_link %} image-banner__btns--with-first-button-link {% endif %} 
+          {% if is_second_link %} image-banner__btns--with-second-button-link {% endif %} 
+          {% if with_only_links %} image-banner__btns--with-only-links {% endif %}
+          {% if show_button_reviews %} image-banner__btns--with-reviews {% endif %}'>
+          
+          {%- if btn_text != blank -%}
+            {%- if btn_style == 'link' -%}
+              <a
+                class='link image-banner__btn-link'
+                {% if btn_url != blank %}
+                  href='{{ btn_url }}'
+                {% endif %}
+                aria-label='{{ btn_text | strip_html | escape }}'
+              >
+                <span class="link-parent-for-hover">
+                  <span class='link__text'>{{ btn_text }}</span>
+                </span>
+                {%- render 'icon', icon_name: 'link-chevron', class: 'link__chevron' -%}
+              </a>
+            {%- else -%}
+              <a
+                class='btn btn--{{ btn_style }} image-banner__btn'
+                {% if btn_url != blank %}
+                  href='{{ btn_url }}'
+                {% endif %}
+                aria-label='{{ btn_text | strip_html | escape }}'
+              >
+                {{ btn_text }}
+              </a>
+            {%- endif -%}
+          {%- endif -%}
+
+          {%- if extra_btn_text != blank -%}
+            {%- if extra_btn_style == 'link' -%}
+              <a
+                class='link image-banner__btn-link'
+                {% if extra_btn_url != blank %}
+                  href='{{ extra_btn_url }}'
+                {% endif %}
+                aria-label='{{ extra_btn_text | strip_html | escape }}'
+                {% if extra_btn_onClick != blank %}
+                  onclick="{{ extra_btn_onClick | strip_newlines | escape }}"
+                {% endif %}
+              >
+                <span class="link-parent-for-hover">
+                  <span class='link__text'>{{ extra_btn_text }}</span>
+                </span>
+                {%- render 'icon', icon_name: 'link-chevron', class: 'link__chevron' -%}
+              </a>
+            {%- else -%}
+              <a
+                class='btn btn--{{ extra_btn_style }} image-banner__btn'
+                {% if extra_btn_url != blank %}
+                  href='{{ extra_btn_url }}'
+                {% endif %}
+                aria-label='{{ extra_btn_text | strip_html | escape }}'
+                {% if extra_btn_onClick != blank %}
+                  onclick="{{ extra_btn_onClick | strip_newlines | escape }}"
+                {% endif %}
+              >
+                {{ extra_btn_text }}
+              </a>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if show_button_reviews -%}
+        <div class="image-banner__button-reviews">
+          <div class="button-reviews__stars">
+            {{ button_reviews_html }}
+          </div>
+          <span class="button-reviews__text">{{ button_reviews_text }}</span>
+        </div>
+      {%- endif -%}
+    </div>
+    <div class='image-banner__content image-banner__content--mobile image-banner__content--with-{{ mobile_content_background }}-background'>
+      {% if enable_mobile_header_separate or enable_mobile_heading_text_separate %}
+        <div class="image-banner__mobile-header-text-group"> <!-- open mobile-header-text-group -->
+      {% endif %}
+      {%- if caption != blank -%}
+        <div class='caption image-banner__caption {% if mobile_content_background == 'solid' %} mobile-body-color {% endif %}'>{{ caption }}</div>
+      {%- endif -%}
+      {%- if sale_tag != blank -%}
+        {%- if sale_tag_solid -%}
+          <div class='image-banner__sale-tag image-banner__sale-tag--solid image-banner__sale-tag--{{ sale_tag_align }} image-banner__sale-tag--{{ mobile_sale_tag_align }}'>{{ sale_tag }}</div>
+        {%- else -%}
+          <div class='image-banner__sale-tag image-banner__sale-tag--{{ sale_tag_align }} image-banner__sale-tag--{{ mobile_sale_tag_align }}'>{{ sale_tag }}</div>
+        {%- endif -%}
+      {%- endif -%}
+      {%- if stars_html_above_title != blank -%}
+        <div class="image-banner__stars-metrics image-banner__stars-metrics--above-title">
+          {{ stars_html_above_title }}
+          <span class="stars-metrics__text">
+            2,500+ Reviews
+          </span>
+        </div>
+      {%- endif -%}
+      {%- if title != blank -%}
+        <h1 class='image-banner__title {{ heading_size }}'>{{ title }}</h1>
+      {%- endif -%}
+      {%- if title_html != blank -%}
+        <h1 class='image-banner__title {{ heading_size }} image-banner__title-html'>{{ title_html }}</h1>
+      {%- endif -%}
+      {%- if mobile_text != blank -%}
+        <div class='rte {{ body_size }} image-banner__text body-font-weight-from-global-settings {% if mobile_content_background == 'solid' and title != blank %} mobile-body-color {% endif %}'>
+          {{ mobile_text | newline_to_br }}
+        </div>
+      {%- elsif text != blank -%}
+        <div class='rte {{ body_size }} image-banner__text body-font-weight-from-global-settings {% if mobile_content_background == 'solid' and title != blank %} mobile-body-color {% endif %}'>
+          {{ text | newline_to_br }}
+        </div>
+      {%- endif -%}
+      {% if enable_mobile_header_separate or enable_mobile_heading_text_separate %}
+        </div> <!-- close mobile-header-text-group -->
+        <div class="image-banner__mobile-bottom-group">
+      {% endif %}
+      {%- if stars_html != blank -%}
+        <div class="image-banner__stars-metrics">
+          {{ stars_html }}
+          <span class="stars-metrics__text">
+            2,500+ <span class="dot">•</span> 100K+ SOLD
+          </span>
+        </div>
+      {%- endif -%}
+      {%- if mobile_quote != blank -%}
+        <div class='image-banner__quote'>{{ mobile_quote }}</div>
+      {%- elsif quote != blank -%}
+        <div class='image-banner__quote'>{{ quote }}</div>
+      {%- endif -%}
+      {%- if btn_text != blank or extra_btn_text != blank -%}
+        <div class='image-banner__btns {% if is_first_link %} image-banner__btns--with-first-button-link {% endif %} {% if is_second_link %} image-banner__btns--with-second-button-link {% endif %} {% if with_only_links %} image-banner__btns--with-only-links {% endif %} {% if show_button_reviews %} image-banner__btns--with-reviews {% endif %}'>
+          {%- if btn_text != blank -%}
+            {%- if btn_style == 'link' -%}
+              <a
+                class='link image-banner__btn-link'
+                {% if btn_url != blank %}
+                  href='{{ btn_url }}'
+                {% endif %}
+                aria-label='{{ btn_text | strip_html | escape }}'
+              >
+                <span class="link-parent-for-hover">
+                  <span class='link__text'>{{ btn_text }}</span>
+                </span>
+                {%- render 'icon', icon_name: 'link-chevron', class: 'link__chevron' -%}
+              </a>
+            {%- else -%}
+              <a
+                class='btn btn--{{ btn_style }} image-banner__btn'
+                {% if btn_url != blank %}
+                  href='{{ btn_url }}'
+                {% endif %}
+                aria-label='{{- btn_text | strip_html | escape -}}'
+              >
+                {{- btn_text -}}
+              </a>
+            {%- endif -%}
+          {%- endif -%}
+          {%- if extra_btn_text != blank -%}
+            {% if extra_btn_style == 'link' -%}
+              <a
+                class='link image-banner__btn-link'
+                {% if extra_btn_url != blank %}
+                  href='{{ extra_btn_url }}'
+                {% endif %}
+                aria-label='{{ extra_btn_text | strip_html | escape }}'
+                onclick='{{ extra_btn_onClick }}'
+              >
+                <span class="link-parent-for-hover">
+                  <span class='link__text'>{{ extra_btn_text }}</span>
+                </span>
+                {%- render 'icon', icon_name: 'link-chevron', class: 'link__chevron' -%}
+              </a>
+            {%- else -%}
+              <a
+                class='btn btn--{{ extra_btn_style }} image-banner__btn'
+                {% if extra_btn_url != blank %}
+                  href='{{ extra_btn_url }}'
+                {% endif %}
+                aria-label='{{- extra_btn_text | strip_html | escape -}}'
+                onclick='{{ extra_btn_onClick }}'
+              >
+                {{- extra_btn_text -}}
+              </a>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      {% if enable_mobile_header_separate or enable_mobile_heading_text_separate %}
+        </div> <!-- close mobile-bottom-group -->
+      {% endif %}
+      {%- if show_button_reviews -%}
+        <div class="image-banner__button-reviews">
+          <div class="button-reviews__stars">
+            {{ button_reviews_html }}
+          </div>
+          <span class="button-reviews__text">{{ button_reviews_text }}</span>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% style %}
+  .section-{{section.id}} .image-banner__sale-tag {
+    border: 1px solid #FFFFFF;
+    min-width: 100px; /* Ensures it never goes below 100px */
+    max-width: 140px; /* Ensures it never exceeds 140px */
+    width: fit-content;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin: 1.6rem 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1.2px;
+    text-align: center;
+    line-height: 1;
+  }
+  .section-{{section.id}} .image-banner__sale-tag--solid {
+    background-color: {{ sale_tag_bg_color }};
+    color: {{ sale_tag_text_color }};
+    border: none;
+  }
+  .section-{{section.id}} .image-banner__sale-tag--center {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .section-{{section.id}} .image-banner__sale-tag--left {
+    margin-left: 0;
+    margin-right: auto;
+  }
+  .section-{{ section.id }} .image-banner__title {
+    margin: 0;
+  }
+  .section-{{ section.id }} .image-banner__text {
+    margin: 0.8rem 0 3.2rem;
+  }
+  .section-{{ section.id }} .image-banner__stars-metrics {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    flex-wrap: wrap;
+    margin-bottom: 1.6rem;
+    text-align: left;
+  }
+  .section-{{ section.id }} .image-banner__stars-metrics i {
+    color: #fff;
+    font-size: 14px;
+    margin-right: 1px;
+  }
+  .section-{{ section.id }} .stars-metrics__text {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 14px;
+    letter-spacing: 0.4px;
+  }
+  .section-{{ section.id }} .stars-metrics__text .dot {
+    margin: 0 4px;
+    font-weight: bold;
+  }
+  .section-{{ section.id }} .image-banner__quote {
+    display: block;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.5;
+    color: white;
+    border-left: 2px solid white;
+    padding-left: 2.4rem;
+    margin-top: 1rem;
+    margin-bottom: 3.2rem;
+    max-width: 100%;
+    text-align: left;
+  }
+  .section-{{ section.id }} .image-banner__btn--wide {
+    width: 100%;
+    display: inline-flex;
+    justify-content: center;
+    text-align: center;
+    padding: 1.2rem 2rem;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .section-{{section.id}} .image-banner__text {
+    letter-spacing: {{ letter_spacing_body }}px;
+  }
+  .section-{{ section.id }} .image-banner__btns--with-reviews {
+    margin: 3.2rem 0 1.6rem;
+  }
+  .section-{{ section.id }} .image-banner__button-reviews {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 0;
+    color: white;
+    font-size: 14px;
+  }
+  .section-{{ section.id }} .button-reviews__stars {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .section-{{ section.id }} .button-reviews__stars i {
+    color: #FFF;
+    font-size: 14px;
+  }
+  .section-{{ section.id }} .button-reviews__text {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  @media (max-width: 767px) {
+    .section-{{ section.id }} .image-banner__button-reviews {
+      justify-content: center;
+    }
+    
+    .section-{{section.id}} .image-banner__sale-tag--mobile-center {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+  .image-banner__title.image-banner__title-html {
+      position: relative;
+      z-index: 2;
+    }
+  
+    span.underline-yellow, 
+    span.underline-red, 
+    span.underline-blue {
+      position: relative;
+      display: inline-block;
+      text-decoration: none;
+    }
+  
+    .underline-yellow:after,
+    .underline-red:after,
+    .underline-blue:after {
+      content: '';
+      position: absolute;
+      width: 235px;
+      height: 12px;
+      left: 50%;
+      transform: translateX(-41%);
+      bottom: 10px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center bottom;
+      z-index: -1;
+    }
+  
+    .underline-yellow:after {
+      background-image: url('{{ 'underline_yellow.svg' | asset_url }}');
+    }
+  
+    .underline-red:after {
+      background-image: url('{{ 'underline_red.svg' | asset_url }}');
+    }
+  
+    .underline-blue:after {
+      background-image: url('{{ 'underline_blue.svg' | asset_url }}');
+    }
+
+    /* this is used to resize the content with the promo banner - this will need to be adjusted if we make changes to the content on the banner */
+    .section-{{ section.id }} .image-banner__content--desktop {
+      transition: transform 0.3s ease;
+    }
+
+    @media (max-width: 1690px) and (min-width: 1496px) {
+      .section-{{ section.id }} .image-banner__content--desktop {
+        transform: scale(0.95) translateY(-5px);
+        transform-origin: top center;
+      }
+    }
+
+    @media (max-width: 1495px) and (min-width: 1281px) {
+      .section-{{ section.id }} .image-banner__content--desktop {
+        transform: scale(0.90) translateY(-10px);
+        transform-origin: top center;
+      }
+    }
+
+    @media (max-width: 1280px) and (min-width: 1101px) {
+      .section-{{ section.id }} .image-banner__content--desktop {
+        transform: scale(0.85) translateY(-20px);
+        transform-origin: top center;
+      }
+    }
+
+    @media (max-width: 1100px) and (min-width: 992px) {
+      .section-{{ section.id }} .image-banner__content--desktop {
+        transform: scale(0.80) translateY(-25px);
+        transform-origin: top center;
+      }
+    }
+    /* this is used to resize the content with the promo banner - this will need to be adjusted if we make changes to the content on the banner */
+  
+    @media (max-width: 1399px) and (min-width: 1200px) {
+      .underline-yellow:after,
+      .underline-red:after,
+      .underline-blue:after {
+        width: 225px;
+        bottom: 11px;
+        transform: translateX(-42%);
+      }
+    }
+  
+    @media (max-width: 1199px) and (min-width: 992px) {
+      .underline-yellow:after,
+      .underline-red:after,
+      .underline-blue:after {
+        width: 205px;
+        bottom: 10px;
+        transform: translateX(-42%);
+      }
+    }
+  
+    @media (max-width: 991px) and (min-width: 768px) {
+      .underline-yellow:after,
+      .underline-red:after,
+      .underline-blue:after {
+        width: 185px;
+        bottom: 10px;
+        transform: translateX(-42%);
+      }
+    }
+  
+    @media (max-width: 767px) {
+      .section-{{section.id}} .image-banner__sale-tag--mobile-center {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .section-{{section.id}} .image-banner__sale-tag--mobile-left {
+        margin-left: 0;
+        margin-right: auto;
+      }
+      .section-{{ section.id }} .image-banner__title {
+        margin: 0;
+      }
+      .section-{{ section.id }} .image-banner__text {
+        /* margin: 0rem 0 7.2rem; */
+      }
+      .section-{{ section.id }} .image-banner__stars-metrics {
+        gap: 0.6rem;
+        margin-bottom: 0rem;
+      }
+      .section-{{ section.id }} .image-banner__quote {
+        margin-top: 0rem;
+        margin-bottom: 0rem;
+      }
+      .underline-yellow:after,
+      .underline-red:after,
+      .underline-blue:after {
+        width: 170px;
+        bottom: 8px;
+        transform: translateX(-41%);
+      }
+      .section-{{ section.id }} .image-banner__stars-metrics--above-title {
+        justify-content: center;
+      }
+
+      {% if enable_manual_mobile_header_size %}
+        .image-banner__title, .image-banner__title.image-banner__title-html {
+          font-size: {{ mobile_heading_size }}px;
+        }
+        .section-{{ section.id }} h1.image-banner__title {
+          font-size: {{ mobile_heading_size }}px;
+          font-family: 'TT Norms Pro Compact', sans-serif;
+        }
+      {% endif %}
+
+      {% if enable_mobile_header_separate or enable_mobile_heading_text_separate %}
+        .section-{{ section.id }} .image-banner__content--mobile {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          height: 100%;
+        }
+        .section-{{ section.id }} .image-banner {
+          height: 100%;
+        }
+      {% endif %}
+
+      {% if enable_mobile_heading_text_separate %}
+        .section-{{ section.id }} .image-banner__mobile-header-text-group {
+          display: flex;
+          flex-direction: column;
+          gap: 0.8rem;
+          flex-grow: 1;
+        }
+
+        .section-{{ section.id }} .image-banner__mobile-bottom-group {
+          display: flex;
+          flex-direction: column;
+          gap: 0.8rem;
+          margin-top: auto;
+        }
+        .image-banner__btns {
+          margin: 2.4rem 0 0;
+        }
+      {% endif %}
+    }
+  {% endstyle %}

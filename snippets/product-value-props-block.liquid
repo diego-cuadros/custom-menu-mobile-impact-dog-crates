@@ -1,0 +1,70 @@
+<div class='product-value-props-container block-{{ block.id }}' {{ block.shopify_attributes }}>
+    {% if block.settings.value_prop_sale_tag != blank %}
+        <div class="product-value-props-sale-tag-wrapper">
+            <span class="product-value-sale-tag">{{ block.settings.value_prop_sale_tag }}</span>
+        </div>
+    {% endif %}
+    {% if block.settings.product_value_prop_1 != blank %}
+        <div class="product-value-props-wrapper">
+            <span class="product-value-prop-icon">{{ block.settings.product_value_prop_icon_1 }}</span>
+            <span class="product-value-prop-text">{{ block.settings.product_value_prop_1 }}</span>
+        </div>
+    {% endif %}
+
+    {% if block.settings.product_value_prop_2 != blank %}
+        <div class="product-value-props-wrapper">
+            <span class="product-value-prop-icon">{{ block.settings.product_value_prop_icon_2 }}</span>
+            <span class="product-value-prop-text">{{ block.settings.product_value_prop_2 }}</span>
+        </div>
+    {% endif %}
+</div>
+
+{% style %}
+    .product-value-props-container {
+        color: {{ block.settings.value_prop_text_color }};
+        background-color: {{ block.settings.value_prop_section_background_color }};
+        width: 100%;
+        margin-top: {{ block.settings.value_prop_margin_top }}px;
+        margin-bottom: {{ block.settings.value_prop_margin_bottom }}px;
+        margin-left: {{ block.settings.value_prop_margin_left }}px;
+        margin-right: {{ block.settings.value_prop_margin_right }}px;
+        display: flex;
+        /* justify-content: center; */
+        justify-content: space-evenly;
+        flex-wrap: wrap;
+        border-radius: 8px;
+        gap: 1.2rem;
+    }
+    .product-value-props-sale-tag-wrapper {
+        background-color: {{ block.settings.value_prop_sale_tag_background_color }};
+        border-radius: {{ block.settings.value_prop_border_radius }}px;
+        padding: 4px 12px;
+    }
+    .product-value-sale-tag {
+        color: {{ block.settings.value_prop_sale_tag_text_color }};
+        font-size: {{ block.settings.text_size }}px;
+        font-weight: 600;
+        text-align: center;
+        line-height: normal;
+    }
+    .product-value-props-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: row;
+        border: 1px solid {{ block.settings.value_prop_border_color }};
+        background-color: {{ block.settings.value_prop_background_color }};
+        border-radius: {{ block.settings.value_prop_border_radius }}px;
+        padding: 4px 12px;
+    }
+    .product-value-prop-icon {
+        font-size: {{ block.settings.icon_size }}px;
+        margin-right: 4px;
+    }
+    .product-value-prop-text {
+        text-align: center;
+        line-height: normal;
+        font-size: {{ block.settings.text_size }}px;
+        font-weight: 600;
+    }
+{% endstyle %}

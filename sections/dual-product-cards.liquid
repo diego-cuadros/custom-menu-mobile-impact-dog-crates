@@ -1,0 +1,370 @@
+<section id="shopify-section-{{ section.id }}"
+  class="dual-product-wrapper section-{{ section.id }}">
+  <div class="dual-product-container">
+    <div class="dual-product-title-row">
+      {% if section.settings.section_title != blank %}
+        <h2 class="dual-product-title {{ section.settings.heading_size }}">{{ section.settings.section_title }}</h2>
+      {% endif %}
+
+      {% if section.settings.show_sale_tag and section.settings.sale_tag != blank %}
+        <span class="sale-tag">{{ section.settings.sale_tag }}</span>
+      {% endif %}
+    </div>
+
+    <div class="dual-product-grid">
+      {% for block in section.blocks %}
+        {% style %}
+            #ProductCard-{{ block.id }}::before {
+              content: "";
+              position: absolute;
+              inset: 0;
+              background-color: rgba(0, 0, 0, {{ block.settings.image_overlay_opacity | divided_by: 100.0 }});
+              z-index: 1;
+              pointer-events: none;
+            }
+        {% endstyle %}
+        {% if block.type == 'product_card' %}
+          <div id="ProductCard-{{ block.id }}" 
+          class="dual-product-card" 
+          style="background-image: url({{ block.settings.background_image | img_url: 'master' }}); background-position: {{ block.settings.image_position }};">
+            <div class="dual-product-card-content">
+              <div class="dual-product-card-text">
+                {% if block.settings.stars_html != blank %}
+                  <div class="stars" aria-hidden="true">{{ block.settings.stars_html }}</div>
+                {% endif %}
+                {% if block.settings.product_title != blank %}
+                  <h3 class="product-title">{{ block.settings.product_title }}</h3>
+                {% endif %}
+                {% if block.settings.product_blurb != blank %}
+                  <p class="product-blurb">{{ block.settings.product_blurb }}</p>
+                {% endif %}
+              </div>
+              <div class="product-buttons">
+                {% if block.settings.shop_button_url %}
+                  <a href="{{ block.settings.shop_button_url }}" aria-label="{{ block.settings.shop_button_txt | strip_html | escape }}" class="btn btn--solid shop-btn">
+                    <span>{{ block.settings.shop_button_txt }}</span>
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% style %}
+.dual-product-wrapper {
+  width: 100%;
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+  background-color: #fff;
+}
+.dual-product-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+.dual-product-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.dual-product-title {
+  margin: 0;
+}
+.sale-tag {
+  /* background-color: #ff0831; */
+  /* background-color: #3a86ff; */
+  /* border-radius: 24px; */
+  background-color: {{ section.settings.sale_tag_background_color }};
+  color: {{ section.settings.sale_tag_text_color }};
+  padding: 4px 12px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  border-radius: 4px;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.dual-product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+.dual-product-card {
+  position: relative;
+  flex: 1 1 calc(50% - 10px);
+  min-height: 500px;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+.dual-product-card:hover {
+  transform: scale(1.02);
+}
+.dual-product-card-content {
+  position: relative;
+  z-index: 2;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 100%;
+  padding: 20px;
+}
+.dual-product-card-text {
+  max-width: 60%;
+}
+.stars {
+  margin-bottom: 1.2rem;
+  font-size: 1.6rem;
+  color: #FFF;
+}
+.product-title {
+  font-size: 4.0rem;
+  font-weight: bold;
+  color: #FFFFFF;
+  margin: 0;
+}
+.product-blurb {
+  font-size: 1.8rem;
+  max-width: 300px;
+  margin: 0;
+}
+.product-buttons a {
+  display: flex;
+}
+.shop-btn {
+  background-color: #FFFFFF;
+  color: #23272A;
+  border: none;
+  cursor: pointer;
+}
+.shop-btn:hover {
+  color: #FFFFFF;
+}
+@media (max-width: 991px) {
+  .dual-product-grid {
+    flex-direction: column;
+  }
+  .dual-product-title-row {
+    gap: 0;
+    margin-bottom: 20px;
+  }
+  .dual-product-card {
+    flex: 1 1 100%;
+  }
+  .dual-product-card-content {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    gap: 20px;
+  }
+  .dual-product-card-text {
+    max-width: 100%;
+    text-align: left;
+  }
+  .product-buttons {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .product-blurb {
+    max-width: 100%;
+  }
+}
+@media (max-width: 767px) {
+    .dual-product-title {
+        margin-bottom: 20px;
+    }
+    .dual-product-card {
+        background-position: center !important;
+    }
+    .product-title {
+        font-size: 2.8rem;
+    }
+    .product-blurb {
+        font-size: 1.6rem;
+    }
+}
+{% endstyle %}
+
+{% schema %}
+    {
+      "name": "Dual Product Section",
+      "tag": "section",
+      "class": "dual-product-section",
+      "settings": [
+        {
+          "type": "text",
+          "id": "section_title",
+          "label": "Section Title",
+          "default": "Choose Your Dog Crate"
+        },
+        {
+        "type": "select",
+        "id": "heading_size",
+        "label": "t:sections.general_section_settings.label_for_heading_size_setting",
+        "options": [
+            {
+            "value": "h1",
+            "label": "t:sections.general_section_settings.heading_size_1_option"
+            },
+            {
+            "value": "h2",
+            "label": "t:sections.general_section_settings.heading_size_2_option"
+            },
+            {
+            "value": "h3",
+            "label": "t:sections.general_section_settings.heading_size_3_option"
+            },
+            {
+            "value": "h4",
+            "label": "t:sections.general_section_settings.heading_size_4_option"
+            },
+            {
+            "value": "h5",
+            "label": "t:sections.general_section_settings.heading_size_5_option"
+            },
+            {
+            "value": "h6",
+            "label": "t:sections.general_section_settings.heading_size_6_option"
+            }
+        ],
+        "default": "h2"
+        },
+        {
+            "type": "checkbox",
+            "id": "show_sale_tag",
+            "label": "Show Sale Tag",
+            "default": true
+        },
+        {
+            "type": "text",
+            "id": "sale_tag",
+            "label": "Sale Tag Text",
+            "default": "On Sale"
+        },
+        {
+          "type": "color",
+          "id": "sale_tag_background_color",
+          "label": "Background Color",
+          "default": "#D8E7FF"
+        }, 
+        {
+          "type": "color",
+          "id": "sale_tag_text_color",
+          "label": "Text Color",
+          "default": "#1B73FF"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "label": "Top Padding",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "default": 48
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "label": "Bottom Padding",
+            "min": 0,
+            "max": 120,
+            "step": 4,
+            "unit": "px",
+            "default": 48
+        }
+      ],
+      "blocks": [
+        {
+          "type": "product_card",
+          "name": "Product Card",
+          "settings": [
+            {
+              "type": "image_picker",
+              "id": "background_image",
+              "label": "Background Image"
+            },
+            {
+                "type": "range",
+                "id": "image_overlay_opacity",
+                "min": 0,
+                "max": 100,
+                "step": 1,
+                "unit": "%",
+                "label": "Image Overlay Opacity",
+                "default": 0
+            },
+            {
+            "type": "select",
+            "id": "image_position",
+            "label": "Background Image Position",
+            "options": [
+                { "value": "center", "label": "Center" },
+                { "value": "top", "label": "Top" },
+                { "value": "bottom", "label": "Bottom" },
+                { "value": "left", "label": "Left" },
+                { "value": "right", "label": "Right" },
+                { "value": "top left", "label": "Top Left" },
+                { "value": "top right", "label": "Top Right" },
+                { "value": "bottom left", "label": "Bottom Left" },
+                { "value": "bottom right", "label": "Bottom Right" }
+            ],
+                "default": "center"
+            },
+            {
+              "type": "text",
+              "id": "stars_html",
+              "label": "Stars",
+              "info": "<i class='fa-sharp fa-solid fa-star'><i class='fas fa-star-half-alt'></i>"
+            },
+            {
+              "type": "text",
+              "id": "product_title",
+              "label": "Product Title",
+              "default": "Collapsible"
+            },
+            {
+              "type": "textarea",
+              "id": "product_blurb",
+              "label": "Product Blurb",
+              "default": "Folds down in seconds. Travel Ready. IATA Compliant."
+            },
+            {
+              "type": "text",
+              "id": "shop_button_txt",
+              "label": "Shop Button Text"
+            },
+            {
+              "type": "url",
+              "id": "shop_button_url",
+              "label": "Shop Button Link"
+            }
+          ]
+        }
+      ],
+      "max_blocks": 2,
+      "presets": [
+        {
+          "name": "Dual Product Cards",
+          "blocks": [
+            { "type": "product_card" },
+            { "type": "product_card" }
+          ]
+        }
+      ]
+    }
+    {% endschema %}

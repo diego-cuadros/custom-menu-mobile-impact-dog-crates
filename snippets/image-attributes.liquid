@@ -1,0 +1,141 @@
+{%- liquid
+  if size == 'hero-mobile'
+    assign res_list = '240,380,540,720,800' | split: ','
+  elsif size == 'hero-desktop'
+    assign res_list = '920,1080,1440,1600' | split: ','
+  elsif size == 'medium'
+    assign res_list = '128,240,380,480,540,640,720,920,1080' | split: ','
+  elsif size == 'small'
+    assign res_list = '64,128,240,380,480,540' | split: ','
+  elsif size == 'xsmall'
+    assign res_list = '64,128,240,380' | split: ','
+  elsif size == 'xxsmall'
+    assign res_list = '32,64,96,128' | split: ','
+  elsif size == 'thumbnail'
+    assign res_list = '32,48,64,96,128,160' | split: ','
+  elsif size == 'product-card-image'
+    assign res_list = '128,240,380,540,720' | split: ','
+  elsif size == 'carousel-image'
+    assign res_list = '240,320,380,480,540' | split: ','
+  else
+    assign res_list = '128,240,380,540,720,920,1080,1440,1600,1920' | split: ','
+  endif
+
+  assign loading = 'lazy'
+  if is_eager_loading
+    assign loading = 'eager'
+  endif
+-%}
+
+class='{% if loading == "lazy" %}lazyload{% endif %} {{ class }} {{ class_from_parent }}{% if is_multiply_target %} multiply-mode__target{% endif %}'
+src='{% if loading == "eager" %}{{ image | image_url: width: 1600, format: "webp", quality: 85 }}{% else %}{{ image | image_url: width: 64, format: "webp", quality: 50 }}{% endif %}'
+{% if loading == "lazy" %}
+  data-srcset='
+    {%- for res in res_list -%}
+      {{ image | image_url: width: res, format: "webp", quality: 85 }} {{ res }}w,
+    {%- endfor -%}
+  '
+  data-sizes='{% if class contains "logo" %}120px{% elsif class contains "icon" %}80px{% elsif class contains "avatar" or class contains "profile" %}32px{% elsif class contains "carousel" %}350px{% else %}100vw{% endif %}'
+{% else %}
+  srcset='
+    {%- for res in res_list -%}
+      {{ image | image_url: width: res, format: "webp", quality: 85 }} {{ res }}w,
+    {%- endfor -%}
+  '
+  sizes='{% if class contains "logo" %}120px{% elsif class contains "icon" %}80px{% elsif class contains "avatar" or class contains "profile" %}32px{% elsif class contains "carousel" %}350px{% else %}100vw{% endif %}'
+{% endif %}
+alt='{{ image.alt | escape }}'
+loading='{{ loading }}'
+fetchpriority='{% if loading == "eager" %}high{% else %}auto{% endif %}'
+width='{{ image.width }}'
+height='{{ image.height }}'
+style='object-position: {{ image.presentation.focal_point }};'
+{% if parent_fit == blank %}
+  data-parent-fit='cover' data-aspectratio='{{ image.aspect_ratio }}'
+{% endif %} 
+
+
+ {% comment %} OLD WORKING VERSION - COMMENTED OUT JUST IN CASE I NEED TO USE THIS ONE AGAIN
+{%- liquid
+  if size == 'medium'
+    assign res_list = '128,240,380,480,540,640,720,920,1080' | split: ','
+  elsif size == 'small'
+    assign res_list = '64,128,240,380,480,540' | split: ','
+  elsif size == 'xsmall'
+    assign res_list = '64,128,240,380' | split: ','
+  elsif size == 'product-card-image'
+    assign res_list = '128,240,380,540,720' | split: ','
+  else
+    assign res_list = '128,240,380,540,720,920,1080,1440,1600,1920' | split: ','
+  endif
+
+  assign loading = 'lazy'
+  if is_eager_loading
+    assign loading = 'eager'
+  endif
+-%}
+
+class='{% if loading == "lazy" %}lazyload{% endif %} {{ class }} {{ class_from_parent }}{% if is_multiply_target %} multiply-mode__target{% endif %}'
+src='{{ image | image_url: width: 1080 }}'
+{% if loading == "lazy" %}
+  data-srcset='
+    {%- for res in res_list -%}
+      {{ image | image_url: width: res }} {{ res }}w,
+    {%- endfor -%}
+  '
+  data-sizes='{% if class contains "logo" %}120px{% elsif class contains "icon" %}80px{% else %}100vw{% endif %}'
+{% else %}
+  srcset='
+    {%- for res in res_list -%}
+      {{ image | image_url: width: res }} {{ res }}w,
+    {%- endfor -%}
+  '
+  sizes='{% if class contains "logo" %}120px{% elsif class contains "icon" %}80px{% else %}100vw{% endif %}'
+{% endif %}
+alt='{{ image.alt | escape }}'
+loading='{{ loading }}'
+fetchpriority='{% if loading == "eager" %}high{% else %}auto{% endif %}'
+width='{{ image.width }}'
+height='{{ image.height }}'
+style='object-position: {{ image.presentation.focal_point }};'
+{% if parent_fit == blank %}
+  data-parent-fit='cover' data-aspectratio='{{ image.aspect_ratio }}'
+{% endif %} {% endcomment %}
+
+{% comment %} OLD VERSION OF THIS FILE BEFORE CORE WEB VITALS FIX
+{%- liquid
+  if size == 'medium'
+    assign res_list = '128,240,380,480,540,640,720,920,1080' | split: ','
+  elsif size == 'small'
+    assign res_list = '64,128,240,380,480,540,640' | split: ','
+  elsif size == 'xsmall'
+    assign res_list = '64,128,240,380' | split: ','
+  elsif size == 'product-card-image'
+    assign res_list = '128,240,380,540,720' | split: ','
+  else
+    assign res_list = '128,240,380,540,720,920,1080,1440,1920' | split: ','
+  endif
+
+  assign loading = 'lazy'
+  if is_eager_loading
+    assign loading = 'eager'
+  endif
+-%}
+
+class='lazyload {{ class }}
+{{ class_from_parent }}
+{% if is_multiply_target %} multiply-mode__target {% endif %}' src='
+{{- image | image_url: width: 160 -}}
+' data-srcset='
+{%- for res in res_list -%}
+  {{ image | image_url: width: res }}
+  {{ res }}w,
+{%- endfor -%}
+' data-sizes='auto' alt='{{ image.alt | escape }}' loading='{{ loading }}' width='1' height='1' style='object-position:
+{{ image.presentation.focal_point }};'
+{% if parent_fit == blank %}
+  data-parent-fit='cover' data-aspectratio='
+  {{- image.aspect_ratio -}}
+  '
+{% endif %} 
+{% endcomment %}

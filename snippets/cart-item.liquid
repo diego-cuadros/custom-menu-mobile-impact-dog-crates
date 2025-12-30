@@ -1,0 +1,370 @@
+{%- liquid
+  assign enable_multiply = settings.enable_product_darken_background
+  assign is_free_gift = false
+  assign free_gift_parent = null
+
+  if item.properties['_isGift'] == 'true'
+    assign is_free_gift = true
+  endif
+
+  if item.properties['_freeGiftParent'] and item.properties['_freeGiftParent'] != "none"
+    assign free_gift_parent = item.properties['_freeGiftParent']
+  endif
+-%}
+
+{% assign gift_map_json = '[]' %}
+
+{% if item.variant.metafields.custom.cart_free_gift_products != blank %}
+  {% assign refs = item.variant.metafields.custom.cart_free_gift_products.value %}
+  {% assign json_pairs = '' %}
+
+  {%- comment -%} Handle single reference or a list of references {%- endcomment -%}
+  {% if refs.product %}
+    {% assign json_pairs = '{"product_id": ' | append: refs.product.id | append: ', "variant_id": ' | append: refs.id | append: '}' %}
+  {% else %}
+    {% for ref in refs %}
+      {% assign pair = '{"product_id": ' | append: ref.product.id | append: ', "variant_id": ' | append: ref.id | append: '}' %}
+      {% if forloop.first %}
+        {% assign json_pairs = pair %}
+      {% else %}
+        {% assign json_pairs = json_pairs | append: ',' | append: pair %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+
+  {% assign gift_map_json = '[' | append: json_pairs | append: ']' %}
+{% endif %}
+<cart-item
+  class='cart-item {% if is_free_gift %}cart-item--free-gift{% endif %}'
+  id='CartItem-{{ item.index }}'
+  data-index='{{ item.index }}'
+  data-variant-id='{{ item.variant.id }}'
+  data-inventory-quantity='{{ item.variant.inventory_quantity }}'
+  data-quantity='{{ item.quantity }}'
+  data-line-item-key='{{ item.key }}'
+  {% unless is_free_gift %}data-gift-variant-map='{{ gift_map_json | strip_newlines | escape }}'{% endunless %}
+  {% if is_free_gift %}data-free-gift-parent='{{ free_gift_parent }}'{% endif %}
+>
+  <div class='cart-item__body' data-cart-item-body>
+    <div class='cart-item__grid'>
+      <cart-remove-button 
+        class="cart-item__remove-button {% if is_free_gift %}cart-item__remove-button--disabled{% endif %}" 
+        data-index="{{ item.index }}" 
+        tabindex="0"
+      >
+        {% render 'icon', icon_name: 'trash', class: 'cart-item__remove-button-icon' %}
+      </cart-remove-button>
+
+      <div class='cart-item__details'>
+        {% if item.image %}
+          {% assign image = item.image %}
+          <div class='cart-item__link'>
+            <a
+              href='{{ item.url }}'
+              class='cart-item__image-wrapper shape shape--{{ img_ratio }} {% if img_ratio contains 'fit' %} shape--fit {% endif %} {% if enable_multiply %} multiply-mode {% endif %}'
+              aria-hidden='true'
+              tabindex='-1'
+              aria-label='{{ item.product.title | strip_html | escape }}'
+            >
+              <img
+                {% render 'image-attributes',
+                  image: image,
+                  size: 'medium',
+                  is_multiply_target: enable_multiply,
+                  class: 'cart-item__image shape__target-image'
+                %}
+              >
+            </a>
+            <div class='checkmark-with-chevron cart-item__checkmark-with-chevron hidden' data-cart-item-checkmark>
+              <svg class='checkmark-with-chevron__icon' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'>
+                <circle class="checkmark-with-chevron__circle" cx="26" cy="26" r="25" fill="none"/>
+                <path class="checkmark-with-chevron__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+              </svg>
+            </div>
+          </div>
+        {% endif %}
+
+        <div class='cart-item__info cart-item__info--hide-mobile'>
+          <a href='{{ item.url }}' class='cart-item__name' aria-label='{{ item.product.title | strip_html | escape }}'>
+            <span class='cart-item__name-label'>{{ item.product.title | escape }}</span>
+          </a>
+
+          {%- if item.product.has_only_default_variant == false
+            or item.properties.size != 0
+            or item.selling_plan_allocation != null
+          -%}
+            {%- if item.product.has_only_default_variant == false -%}
+              {%- for option in item.options_with_values -%}
+                <div class='cart-item__option'>{{ option.name }} - {{ option.value }}</div>
+              {%- endfor -%}
+            {%- endif -%}
+            {%- for property in item.properties -%}
+              {%- assign property_first_char = property.first | slice: 0 -%}
+              {%- if property.last != blank and property_first_char != '_' -%}
+                <div class='cart-item__option'>
+                  <div>{{ property.first }}:</div>
+                  <div>
+                    {%- if property.last contains '/uploads/' -%}
+                      <a href='{{ property.last }}'>
+                        {{ property.last | split: '/' | last }}
+                      </a>
+                    {%- else -%}
+                      {{ property.last }}
+                    {%- endif -%}
+                  </div>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+            <div class='cart-item__option'>{{ item.selling_plan_allocation.selling_plan.name }}</div>
+          {%- endif -%}
+          {%- if item.discounts.size > 0 -%}
+            <div class='cart-item__discounts'>
+              {%- for discount in item.discounts -%}
+                <div class='discount'>
+                  {%- render 'icon', icon_name: 'discount', class: 'discount__icon' -%}
+                  {{ discount.title }}
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+          <div class='cart-item__price-wrap'>
+            <div class='cart-item__price'>
+              <div class='cart-item__price-item'>
+                {{ item.final_price | money }}
+              </div>
+              {% if item.variant.compare_at_price > item.variant.price %}
+                {%- if item.final_price != item.variant.compare_at_price -%}
+                  <div class='cart-item__price-item--small cart-item__price-item--old'>
+                    {{ item.variant.compare_at_price | money }}
+                  </div>
+                  {% render 'badges', name: 'sale_amount', product: item.variant %}
+                {%- endif -%}
+              {% else %}
+                {%- if item.original_price != item.final_price -%}
+                  <div class='cart-item__price-item--small cart-item__price-item--old'>
+                    {{ item.original_price | money }}
+                  </div>
+                {%- endif -%}
+              {% endif %}
+              {%- if item.variant.available and item.unit_price_measurement -%}
+                <div class='cart-item__price-item--small'>
+                  ({{ item.variant.unit_price | money }}
+                  <span aria-hidden='true'>/</span>
+                  {%- if item.variant.unit_price_measurement.reference_value != 1 -%}
+                    {{- item.variant.unit_price_measurement.reference_value -}}
+                  {%- endif -%}
+                  {{ item.variant.unit_price_measurement.reference_unit }})
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class='cart-item__pay-info'>
+        <div class='cart-item__info cart-item__info--desktop-hide'>
+          <a href='{{ item.url }}' class='cart-item__name' aria-label='{{ item.product.title | strip_html | escape }}'>
+            <span class='cart-item__name-label'>{{ item.product.title | escape }}</span>
+          </a>
+          {%- if item.product.has_only_default_variant == false
+            or item.properties.size != 0
+            or item.selling_plan_allocation != null
+          -%}
+            {%- if item.product.has_only_default_variant == false -%}
+              {%- for option in item.options_with_values -%}
+                <div class='cart-item__option'>{{ option.name }}: {{ option.value }}</div>
+              {%- endfor -%}
+            {%- endif -%}
+            {%- for property in item.properties -%}
+              {%- assign property_first_char = property.first | slice: 0 -%}
+              {%- if property.last != blank and property_first_char != '_' -%}
+                <div class='cart-item__option'>
+                  <div>{{ property.first }}:</div>
+                  <div>
+                    {%- if property.last contains '/uploads/' -%}
+                      <a href='{{ property.last }}'>
+                        {{ property.last | split: '/' | last }}
+                      </a>
+                    {%- else -%}
+                      {{ property.last }}
+                    {%- endif -%}
+                  </div>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+            <div class='cart-item__option'>{{ item.selling_plan_allocation.selling_plan.name }}</div>
+          {%- endif -%}
+          {%- if item.discounts.size > 0 -%}
+            <div class='cart-item__discounts'>
+              {%- for discount in item.discounts -%}
+                <div class='discount'>
+                  {%- render 'icon', icon_name: 'discount', class: 'discount__icon' -%}
+                  {{ discount.title }}
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+          <div class='cart-item__price-wrap'>
+            <div class='loading-spinner cart-item__price-loading-spinner'></div>
+            <div class='cart-item__price'>
+              <div class='cart-item__price-item'>
+                {{ item.final_line_price | money }}
+              </div>
+              {% if item.variant.compare_at_price > item.variant.price %}
+                {%- if item.final_line_price != item.variant.compare_at_price -%}
+                  {% assign initial_price = item.variant.compare_at_price | default: item.original_price %}
+                  {% assign total_line_price = initial_price | times: item.quantity %}
+                  <div class='cart-item__price-item--small cart-item__price-item--old'>
+                    {{ total_line_price | money }}
+                  </div>
+                  {% render 'badges', name: 'sale_amount', product: item.variant %}
+                {%- endif -%}
+              {% else %}
+                {%- if item.original_line_price != item.final_line_price -%}
+                  <div class='cart-item__price-item--small cart-item__price-item--old'>
+                    {{ item.original_line_price | money }}
+                  </div>
+                {%- endif -%}
+              {% endif %}
+              {%- if item.variant.available and item.unit_price_measurement -%}
+                <div class='cart-item__price-item--small'>
+                  ({{ item.variant.unit_price | money }}
+                  <span aria-hidden='true'>/</span>
+                  {%- if item.variant.unit_price_measurement.reference_value != 1 -%}
+                    {{- item.variant.unit_price_measurement.reference_value -}}
+                  {%- endif -%}
+                  {{ item.variant.unit_price_measurement.reference_unit }})
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        <div class='cart-item__cost-wrap'>
+          <div class='cart-item__price-wrap'>
+            <div class='cart-item__price'>
+              <div class='cart-item__price-item'>
+                {{ item.final_price | money }}
+              </div>
+              {% if item.variant.compare_at_price > item.variant.price %}
+                {%- if item.final_price != item.variant.compare_at_price -%}
+                  <div class='cart-item__price-item--small cart-item__price-item--old'>
+                    {{ item.variant.compare_at_price | money }}
+                  </div>
+                  {% render 'badges', name: 'sale_amount', product: item.variant %}
+                {%- endif -%}
+              {% else %}
+                {%- if item.original_line_price != item.final_price -%}
+                  <div class='cart-item__price-item--small cart-item__price-item--old'>
+                    {{ item.original_line_price | money }}
+                  </div>
+                {%- endif -%}
+              {% endif %}
+              {%- if item.variant.available and item.unit_price_measurement -%}
+                <div class='cart-item__price-item--small'>
+                  ({{ item.variant.unit_price | money }}
+                  <span aria-hidden='true'>/</span>
+                  {%- if item.variant.unit_price_measurement.reference_value != 1 -%}
+                    {{- item.variant.unit_price_measurement.reference_value -}}
+                  {%- endif -%}
+                  {{ item.variant.unit_price_measurement.reference_unit }})
+                </div>
+              {% endif %}
+            </div>
+          </div>
+
+          <quantity-component
+            class='cart-item-quantity {% if settings.round_level != "0" %} cart-item-quantity--with-rounded-buttons{% endif %} {% if is_free_gift %}cart-item-quantity--disabled{% endif %}'
+            data-stock='{% if item.variant.quantity_rule.max != null %}{{ item.variant.quantity_rule.max }}{% else %}9999{% endif %}'
+            data-cart-item-quantity 
+          >
+            <label class='visually-hidden' for='QuantityInput-CartItem-{{ item.index }}'>
+              {{- 'general.cart_items.screen_reader.quantity_label' | t -}}
+            </label>
+
+            <quantity-btn
+              class='cart-item-quantity__button-wrapper'
+              name='minus'
+              data-action='minus'
+              type='button'
+              tabindex='0'
+              {% if is_free_gift %}disabled{% endif %}
+            >
+              <button class='cart-item-quantity__button' type='button' {% if is_free_gift %}disabled{% endif %}>
+                {% render 'icon', icon_name: 'minus', class: 'cart-item-quantity__button-icon' %}
+              </button>
+            </quantity-btn>
+            <input
+              class='cart-item-quantity__input'
+              data-index='{{ item.index }}'
+              min='{{ item.variant.quantity_rule.min }}'
+              {% if item.variant.quantity_rule.max != null %}
+                max='{{ item.variant.quantity_rule.max }}'
+              {% else %}
+                max='9999'
+              {% endif %}
+              name='updates[]'
+              type='number'
+              value='{{ item.quantity }}'
+              data-quantity-input
+              id='QuantityInput-CartItem-{{ item.index }}'
+              {% if is_free_gift %}disabled{% endif %}
+            >
+            <quantity-btn
+              class='cart-item-quantity__button-wrapper'
+              name='plus'
+              data-action='plus'
+              type='button'
+              tabindex='0'
+              {% if is_free_gift %}disabled{% endif %}
+            >
+              <button class='cart-item-quantity__button' type='button' {% if is_free_gift %}disabled{% endif %}>
+                {% render 'icon', icon_name: 'plus', class: 'cart-item-quantity__button-icon' %}
+              </button>
+            </quantity-btn>
+          </quantity-component>
+
+          <div class='cart-item__totals'>
+            <div class='cart-item__totals-price'>
+              <div class='loading-spinner cart-item__price-loading-spinner'></div>
+              <div class='cart-item__price'>
+                <div class='cart-item__price-item'>
+                  {{ item.final_line_price | money }}
+                </div>
+                {% if item.variant.compare_at_price > item.variant.price %}
+                  {% assign initial_price = item.variant.compare_at_price %}
+                {% else %}
+                  {% assign initial_price = item.original_price %}
+                {% endif %}
+                {% if initial_price != item.final_price %}
+                  {% assign total_line_price = initial_price | times: item.quantity %}
+                  <div class='cart-item__price-item--small cart-item__price-item--old'>
+                    {{ total_line_price | money }}
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</cart-item>
+
+{% style %}
+.cart-item__remove-button--disabled {
+    pointer-events: none;
+    opacity: 0.5 !important;
+    cursor: not-allowed;
+}
+.cart-item-quantity--disabled {
+    pointer-events: none;
+    opacity: 0.5 !important;
+}
+.cart-item-quantity__input[disabled] {
+    background-color: #f3f3f3;
+    color: #a0a0a0;
+    border-color: #d1d1d1;
+    pointer-events: none;
+}
+{% endstyle %}

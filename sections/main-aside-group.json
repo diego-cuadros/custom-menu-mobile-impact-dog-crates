@@ -1,0 +1,165 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "aside",
+  "name": "Aside Group",
+  "sections": {
+    "cart-drawer": {
+      "type": "cart-drawer",
+      "blocks": {
+        "in_cart_banner_fcC4AA": {
+          "type": "in_cart_banner",
+          "disabled": true,
+          "settings": {
+            "hide_for_empty_cart": true,
+            "color_scheme": "custom-1",
+            "subheading": "",
+            "heading": "FALL DISCOUNT UNLOCKED 🔓",
+            "heading_size": "h6",
+            "text": "<p>15% OFF SITEWIDE</p>",
+            "body_size": "body3",
+            "content_align": "center",
+            "btn_text": "",
+            "btn_url": "shopify://pages/returns",
+            "btn_style": "link"
+          }
+        },
+        "countdown_fYzmqV": {
+          "type": "countdown",
+          "settings": {
+            "hide_for_empty_cart": false,
+            "color_scheme": "custom-1",
+            "show_background": true,
+            "heading": "Christmas Sale 🎅🏻🎄",
+            "heading_size": "h6",
+            "body": "20% Off Sitewide + Free Gift",
+            "body_size": "body3",
+            "content_alignment": "left",
+            "background_type": "separate",
+            "background_style": "solid",
+            "enable_separators": true,
+            "captitalize_unit_labels": true,
+            "timer_desktop_width": 100,
+            "mode": "fixed",
+            "year": "2025",
+            "month": "december",
+            "day": "31",
+            "hour": "23",
+            "minute": "59",
+            "hide_on_complete": true,
+            "evergreen_unit": "day",
+            "evergreen_value": 1,
+            "evergreen_on_complete": "restart"
+          }
+        },
+        "items": {
+          "type": "items",
+          "settings": {}
+        },
+        "product_highlight_mta79B": {
+          "type": "product_highlight",
+          "settings": {
+            "hide_for_empty_cart": true,
+            "background_color": "#23272a",
+            "text_color": "#ffffff",
+            "upsell_pad_product": "impact-orthopedic-crate-pad",
+            "upsell_course_product": "impact-orthopedic-crate-pad",
+            "show_quick_view": true
+          }
+        },
+        "product_bqKhkM": {
+          "type": "product",
+          "disabled": true,
+          "settings": {
+            "hide_for_empty_cart": false,
+            "background_color": "#23272a",
+            "text_color": "#fcfcff",
+            "title": "Comfort your dog deserves.",
+            "featured_product": "impact-orthopedic-crate-pad"
+          }
+        },
+        "dual_product_ifHxTF": {
+          "type": "dual_product",
+          "disabled": true,
+          "settings": {
+            "hide_for_empty_cart": false,
+            "background_color": "#f2f2f2",
+            "text_color": "#23272a",
+            "title_1": "Summer Sale.",
+            "title_2": "Get 15% Off Add-ons.",
+            "featured_products": [
+              "impact-crate-training-course",
+              "impact-orthopedic-dog-bed"
+            ]
+          }
+        },
+        "in_cart_related_bGz9Bz": {
+          "type": "in_cart_related",
+          "disabled": true,
+          "settings": {
+            "hide_for_empty_cart": false,
+            "color_scheme": "primary",
+            "enable_color_background": true,
+            "in_cart_related_layout": "grid-with-horizontal-cards",
+            "img_ratio": "inherited",
+            "heading": "Accessories",
+            "heading_2": "15% Off Sitewide",
+            "heading_size": "h7",
+            "heading_alignment": "left",
+            "recommendations_type": "manually",
+            "featured_collection": "accessories",
+            "featured_products": [
+              "the-liner",
+              "impact-dog-collar-2",
+              "impact-dog-leash-1",
+              "biothane-dog-collar",
+              "impact-dog-collar",
+              "kennectpet-pad-stationary-100",
+              "impact-stain-odor-remover",
+              "stationary-rear-airline-rail"
+            ],
+            "cards_to_show": 10
+          }
+        }
+      },
+      "block_order": [
+        "in_cart_banner_fcC4AA",
+        "countdown_fYzmqV",
+        "items",
+        "product_highlight_mta79B",
+        "product_bqKhkM",
+        "dual_product_ifHxTF",
+        "in_cart_related_bGz9Bz"
+      ],
+      "settings": {
+        "color_scheme": "secondary",
+        "img_ratio": "square",
+        "show_cart_note": false,
+        "show_taxes_and_shipping_costs": true,
+        "show_currency_code": true
+      }
+    },
+    "search-sidebar": {
+      "type": "search-sidebar",
+      "settings": {
+        "color_scheme": "default",
+        "img_ratio": "default",
+        "results_per_category": 10,
+        "enable_extended_search": false,
+        "recommendations_title": "Most searched",
+        "recommendations_queries": "Collapsible\nHigh Anxiety\nOrthopedic Crate Pad\nFan\nWheel Cart\nPuppy Divider"
+      }
+    }
+  },
+  "order": [
+    "cart-drawer",
+    "search-sidebar"
+  ]
+}

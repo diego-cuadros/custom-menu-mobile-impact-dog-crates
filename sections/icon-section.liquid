@@ -1,0 +1,223 @@
+{%- if section.settings.space_around -%}
+    <div class="index-section__custom">
+{%- endif -%}
+<div class="icon-section__box">
+    <div
+    id="shopify-section-{{ section.id }}"
+    class="icon-section__container {% if section.settings.enable_max_width %} container-max-width {% endif %}"
+    data-aos="logo__animation"
+    >
+        {%- if section.settings.title != blank -%}
+            <div class="icon-section-header">
+                <h2 class="icon-section-header__title">{{ section.settings.title | escape }}</h2>
+            </div>
+        {% endif %}
+    
+        {% if section.blocks.size > 0 %}
+            <div class="icon-bar icon-bar--{{ section.id }}">
+                {%- for block in section.blocks -%}
+                    <div class="icon-bar__item" {{ block.shopify_attributes }}>
+                        {% if block.settings.image != blank %}
+                            <img class="icon-bar__image" width="35" height="35" src="{{ block.settings.image | img_url: 'master' }}" alt="{{ block.settings.image.alt }}"/>
+                        {% else %}
+                            <div class="icon-bar__icon">
+                                {{ block.settings.custom_icon }}
+                            </div>
+                        {% endif %}
+                            <div class="icon-title">
+                                <span>{{ block.settings.title }}</span>
+                            </div>
+                    </div>
+                {%- endfor -%}
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+{%- if section.settings.space_around -%}
+    </div>
+{%- endif -%}
+
+{%- style -%}
+    .index-section__custom {
+        padding: 48px 0;
+    }
+    #shopify-section-{{ section.id }}.icon-section__container {
+        background-color: {{ section.settings.background_color }};
+        height: auto;
+        padding: 48px 0;
+    }
+    #shopify-section-{{ section.id }}.icon-section__container.container-max-width {
+        max-width: 1440px;
+        margin: 0 auto;
+    }
+    .icon-section-header {
+        display: flex;
+        justify-content: center;
+        padding-bottom: 24px;
+    }
+    h2.icon-section-header__title {
+        color: {{ section.settings.text_color }};
+        text-align: center;
+        padding: 16px;
+    }
+    .icon-bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .icon-bar__item {
+        height: 100%;
+        align-items: center;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        margin: 0 24px;
+    }
+    img.icon-bar__image {
+        display: block;
+        max-width: 100%;
+        border-radius: 0;
+    }
+    .icon-bar__icon {
+        display: flex;
+        font-size: 35px;
+        width: 35px;
+        justify-content: center;
+        align-items: center;
+        color: {{ section.settings.icon_color }};
+    }
+    i.fa-solid.fa-house-heart.fa-fw {
+        font-size: 34px;
+    }
+    .icon-title {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 8px;
+    }
+    .icon-title span {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.5;
+        font-weight: 500;
+        color: {{ section.settings.text_color }};
+    }
+
+    @media(max-width: 991px) {
+        .icon-bar {
+            align-items: flex-start;
+        }
+        .icon-bar__item {
+            flex-direction: column;
+            text-align: center;
+        }
+        .icon-title span {
+            font-size: 16px;
+        }
+        img.icon-bar__image, .icon-bar__icon {
+            width: auto;
+        }
+    }
+    @media(max-width: 589px) {
+        #shopify-section-{{ section.id }}.icon-section__container {
+            height: auto;
+            padding: 24px 0 0;
+        }
+        h2.icon-section-header__title {
+            font-size: 28px;
+        }
+        .icon-bar__item {
+            margin: 0;
+            width: 90%;
+            height: 100%;
+        }
+        .icon-title span {
+            font-size: 12px;
+        }
+    }
+{%- endstyle -%}
+
+{% schema %}
+{
+    "name": "Icon Section",
+    "class": "icon-index-section",
+    "max_blocks": 10,
+    "settings": [
+        {
+            "type": "color",
+            "id": "background_color",
+            "label": "Background Color"
+        },
+        {
+            "type": "color",
+            "id": "text_color",
+            "label": "Text Color"
+        },
+        {
+            "type": "color",
+            "id": "icon_color",
+            "label": "Icon Color"
+        },
+        {
+            "type": "checkbox",
+            "id": "space_around",
+            "label": "Add spacing above and below",
+            "default": false
+        },
+        {
+            "type": "checkbox",
+            "id": "enable_max_width",
+            "label": "Enable Max Width",
+            "default": false
+        },
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Heading"
+        }
+    ],
+    "blocks": [
+        {
+            "type": "logo_image",
+            "name": "Icon",
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "Icon"
+                },
+                {
+                    "type": "html",
+                    "id": "custom_icon",
+                    "label": "Custom Icon (HTML)"
+                },
+                {
+                    "type": "text",
+                    "id": "title",
+                    "label": "Icon Title"
+                }
+            ]
+        }
+    ],
+        "presets": [
+        {
+            "name": "Icon Section",
+            "blocks": [
+                {
+                    "type": "logo_image"
+                }, 
+                {
+                    "type": "logo_image"
+                }, 
+                {
+                    "type": "logo_image"
+                }, 
+                {
+                    "type": "logo_image"
+                }
+            ]
+        }
+    ]
+}
+  {% endschema %}

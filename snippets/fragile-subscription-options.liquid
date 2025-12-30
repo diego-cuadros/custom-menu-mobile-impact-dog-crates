@@ -1,0 +1,1261 @@
+{% comment %}
+  This snippet is used to display the subscription options and should be placed in the template where the product variant picker is displayed.
+{% endcomment %}
+<div class="fragile-sub_widget" id="fragile-subscription_widget0">
+  <div class="fragile-subscription-header">
+    <h3 class="heading-font-family fragile-subscription-title product-variant-picker__option-label">
+      CHOOSE YOUR WAY TO PAY
+    </h3>
+
+    <!-- Text link trigger that mirrors the Information Tag "Learn more" behavior -->
+    <sidebar-button>
+      <button
+        type="button"
+        class="unstyled-button fragile-learn-more-link"
+        data-sidebar-button
+        data-sidebar-id="product-information-sidebar-fragile-{{ product.id }}"
+        aria-haspopup="dialog"
+        aria-controls="product-information-sidebar-fragile-{{ product.id }}"
+      >
+        Learn more
+      </button>
+    </sidebar-button>
+  </div>
+
+  <div class="fragile-subscription_wrapper">
+    <div class="fragile-subscription_option" data-option="onetime">
+      <div class="fragile-radio_wrapper">
+        <input type="radio" id="fragile-onetime" name="selling_plan" value="onetime" checked="checked">
+        <label for="fragile-onetime" class="fragile-radio_label">
+          <span class="fragile-option_text">Buy now</span>
+          <span class="fragile-price_wrapper">
+            <div class="product-price__old-price">
+              <span class="original-price" id="fragile-purchase-price-original">
+                {% comment %} Original price goes here {% endcomment %}
+              </span>
+            </div>
+            <span class="fragile-price" id="fragile-purchase-price">
+              {% comment %}
+                Discounted price goes here
+              {% endcomment %}
+            </span>
+            <span class="fragile-price-sr-only sr-only">
+              {%- if product.price != blank -%}Sale price {{ product.price | money }}{%- endif -%}
+            </span>
+            <span class="fragile-compare_price-sr-only sr-only">
+              {%- if product.compare_at_price != blank -%}
+                Original price {{ product.compare_at_price | money }}
+              {%- endif -%}
+            </span>
+          </span>
+        </label>
+      </div>
+
+      <div class="one-time-short-explainer">
+        <p>Get the most durable crate on the market.</p>
+      </div>
+
+      <div class="one-time-features">
+        <div class="one-time-features-list">
+          {% if product.handle == 'seconds-collapsible-dog-crate' %}
+          <div class="one-time-feature-item">
+            <svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10.9999 5.37494H4.99992L2.33325 8.7083L7.99992 14.7083L13.6666 8.7083L10.9999 5.37494Z" stroke="black" stroke-width="1.5"/>
+              <path d="M2.66675 8.70831H13.3334" stroke="black" stroke-width="1.5" stroke-linecap="square"/>
+              <path d="M8 2.04156V3.3749" stroke="black" stroke-width="1.5" stroke-linecap="square"/>
+              <path d="M14 3.04156L13 4.04156" stroke="black" stroke-width="1.5" stroke-linecap="square"/>
+              <path d="M2 3.04156L3 4.04156" stroke="black" stroke-width="1.5" stroke-linecap="square"/>
+            </svg>
+            <span>Exceptional Quality & Durability</span>
+          </div>
+          <div class="one-time-feature-item">
+            <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6.05556 9.23208H8.94444M2.2381 9.23208H1V4.94637L2.44444 2.80351H5.33333M5.33333 2.80351V7.80351M5.33333 2.80351V1.37494H14V9.23208H12.6869M6.05556 9.58922C6.05556 10.5754 5.24718 11.3749 4.25 11.3749C3.25282 11.3749 2.44444 10.5754 2.44444 9.58922C2.44444 8.603 3.25282 7.80351 4.25 7.80351C5.24718 7.80351 6.05556 8.603 6.05556 9.58922ZM12.5556 9.58922C12.5556 10.5754 11.7472 11.3749 10.75 11.3749C9.75282 11.3749 8.94444 10.5754 8.94444 9.58922C8.94444 8.603 9.75282 7.80351 10.75 7.80351C11.7472 7.80351 12.5556 8.603 12.5556 9.58922Z" stroke="black" stroke-width="1.5"/>
+            </svg>
+            <span>Fast Shipping</span>
+          </div>
+          <div class="one-time-feature-item">
+            <svg width="16" height="14" viewBox="0 0 16 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4.33342 6.3749H1.66675V13.0416H4.33342M4.33342 6.3749L7.36568 1.04156H7.77377C8.59285 1.04156 9.21821 1.77314 9.09085 2.58224L8.67749 5.20824H12.2976C13.5362 5.20824 14.477 6.32272 14.2692 7.54384L13.6167 11.3772C13.4531 12.3384 12.6201 13.0416 11.6451 13.0416H4.33342M4.33342 6.3749V13.0416" stroke="black" stroke-width="1.5"/>
+            </svg>
+            <span>Minimal Wear</span>
+          </div>
+          {% else %}
+          <div class="one-time-feature-item">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1.5 5.88493H12.5M4.16667 2.5516V1.21826M9.83333 2.5516V1.21826M1.5 2.5516H12.5V12.8849H1.5V2.5516Z" stroke="black" stroke-width="1.5" stroke-linecap="square"/>
+            </svg>
+            <span>30-Day Risk-Free Trial</span>
+          </div>
+          <div class="one-time-feature-item">
+            <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6.05556 9.23208H8.94444M2.2381 9.23208H1V4.94637L2.44444 2.80351H5.33333M5.33333 2.80351V7.80351M5.33333 2.80351V1.37494H14V9.23208H12.6869M6.05556 9.58922C6.05556 10.5754 5.24718 11.3749 4.25 11.3749C3.25282 11.3749 2.44444 10.5754 2.44444 9.58922C2.44444 8.603 3.25282 7.80351 4.25 7.80351C5.24718 7.80351 6.05556 8.603 6.05556 9.58922ZM12.5556 9.58922C12.5556 10.5754 11.7472 11.3749 10.75 11.3749C9.75282 11.3749 8.94444 10.5754 8.94444 9.58922C8.94444 8.603 9.75282 7.80351 10.75 7.80351C11.7472 7.80351 12.5556 8.603 12.5556 9.58922Z" stroke="black" stroke-width="1.5"/>
+            </svg>
+            <span>Fast Shipping</span>
+          </div>
+          <div class="one-time-feature-item">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7.83333 11.8849H1.5V0.884949H4.83333M4.83333 0.884949H9.16667M4.83333 0.884949V4.55162H9.16667V0.884949M9.16667 0.884949H12.5V5.21828M11.1667 12.0516L9.75245 10.636C8.9714 9.85412 8.9714 8.58651 9.75245 7.80466C10.5335 7.02282 11.7998 7.02282 12.5809 7.80466C13.3619 8.58651 13.3619 9.85412 12.5809 10.636L11.1667 12.0516Z" stroke="black" stroke-width="1.5" stroke-linecap="square"/>
+            </svg>
+            <span>Free returns & exchanges</span>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="fragile-subscription_option" data-option="subscription">
+      <div class="fragile-radio_wrapper">
+        <input type="radio" id="fragile-subscribe" name="selling_plan" value="subscription">
+        <label for="fragile-subscribe" class="fragile-radio_label">
+          <span class="fragile-option_text">Rent monthly</span>
+          <span class="fragile-price_wrapper">
+            <span class="fragile-price" id="fragile-subscription-price">$49 / month</span>
+            <span class="fragile-price-sr-only sr-only">Sale price loading...</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="fragile-short-explainer">
+        <p>Pay monthly with no commitment, cancel anytime</p>
+      </div>
+
+      <div class="fragile-features">
+        <div class="fragile-features-list">
+          <div class="fragile-feature-item">
+            <svg width="16" height="14" viewBox="0 0 16 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4.33342 6.3749H1.66675V13.0416H4.33342M4.33342 6.3749L7.36568 1.04156H7.77377C8.59285 1.04156 9.21821 1.77314 9.09085 2.58224L8.67749 5.20824H12.2976C13.5362 5.20824 14.477 6.32272 14.2692 7.54384L13.6167 11.3772C13.4531 12.3384 12.6201 13.0416 11.6451 13.0416H4.33342M4.33342 6.3749V13.0416" stroke="black" stroke-width="1.5"/>
+            </svg>
+            <span>No commitment; cancel anytime</span>
+          </div>
+          <div class="fragile-feature-item">
+            <svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10.9999 5.37494H4.99992L2.33325 8.7083L7.99992 14.7083L13.6666 8.7083L10.9999 5.37494Z" stroke="black" stroke-width="1.5"/>
+              <path d="M2.66675 8.70831H13.3334" stroke="black" stroke-width="1.5" stroke-linecap="square"/>
+              <path d="M8 2.04156V3.3749" stroke="black" stroke-width="1.5" stroke-linecap="square"/>
+              <path d="M14 3.04156L13 4.04156" stroke="black" stroke-width="1.5" stroke-linecap="square"/>
+              <path d="M2 3.04156L3 4.04156" stroke="black" stroke-width="1.5" stroke-linecap="square"/>
+            </svg>
+
+            <span>Lifetime warranty</span>
+          </div>
+          <div class="fragile-feature-item">
+            <svg width="15" height="13" viewBox="0 0 15 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6.05556 9.23208H8.94444M2.2381 9.23208H1V4.94637L2.44444 2.80351H5.33333M5.33333 2.80351V7.80351M5.33333 2.80351V1.37494H14V9.23208H12.6869M6.05556 9.58922C6.05556 10.5754 5.24718 11.3749 4.25 11.3749C3.25282 11.3749 2.44444 10.5754 2.44444 9.58922C2.44444 8.603 3.25282 7.80351 4.25 7.80351C5.24718 7.80351 6.05556 8.603 6.05556 9.58922ZM12.5556 9.58922C12.5556 10.5754 11.7472 11.3749 10.75 11.3749C9.75282 11.3749 8.94444 10.5754 8.94444 9.58922C8.94444 8.603 9.75282 7.80351 10.75 7.80351C11.7472 7.80351 12.5556 8.603 12.5556 9.58922Z" stroke="black" stroke-width="1.5"/>
+            </svg>
+            <span>Free shipping both ways</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Array of elements to hide when subscription is selected
+    const elementsToHideForSubscription = [
+      '.quantity-selector',
+      '.product-payment-security',
+      '.dynamic-checkout',
+      '.product-countdown',
+      '.els-cup-box',
+      '.product-information-tag-block',
+      '.new-free-gift__container',
+      '.product-add-to-cart',
+      '#upsell-slider',
+      '.truemed-instructions',
+      '.warranty-upsell-block',
+      '.flexible-payment-options',
+      '.fragile-short-explainer',
+      '.block-information_tag_risk_free_trial',
+      '.block-collapsible_row_returns_exchanges',
+      '.block-collapsible_row_fast_shipping',
+      '.one-time-features',
+    ];
+
+    const elementsToHideForOnetime = [
+      '.fragile-features',
+      '.block-collapsible_row_rental_no_commitment',
+      '.block-collapsible_row_rental_warranty',
+      '.block-collapsible_row_rental_free_returns_and_exchanges',
+    ];
+
+    // Product mapping based on size and color
+    const productMapping = {
+      medium: {
+        black: 'COLLV2-300-BK',
+        white: 'COLLV2-300-W',
+        gray: 'COLLV2-300-G',
+      },
+      intermediate: {
+        black: 'COLLV2-400-BK',
+        white: 'COLLV2-400-W',
+        gray: 'COLLV2-400-G',
+      },
+      large: {
+        black: 'COLLV2-450-BK',
+        white: 'COLLV2-450-W',
+        gray: 'COLLV2-450-G',
+      },
+      xl: {
+        black: 'COLLV2-500-BK',
+        white: 'COLLV2-500-W',
+        gray: 'COLLV2-500-G',
+      },
+      xxl: {
+        black: 'COLLV2-700-BK',
+        white: 'COLLV2-700-W',
+        gray: 'COLLV2-700-G',
+      },
+      xxxl: {
+        black: 'unavailable',
+        white: 'unavailable',
+        gray: 'unavailable',
+      },
+    };
+
+    // Helper function to map size values to product mapping keys
+    function mapSizeToKey(size) {
+      if (size.includes('30')) return 'medium';
+      else if (size.includes('34')) return 'intermediate';
+      else if (size.includes('40') && !size.includes('+')) return 'large';
+      else if (size.includes('40') && size.includes('+')) return 'xl';
+      else if (size.includes('48')) return 'xxl';
+      else if (size.includes('54')) return 'xxxl';
+      else return 'intermediate'; // default
+    }
+
+    // Helper function to map color to lowercase for consistency
+    function mapColorToKey(color) {
+      return color.toLowerCase();
+    }
+
+    // Helper function to extract and map variant options
+    function extractAndMapVariant(variant) {
+      if (!variant) return null;
+
+      const size = variant.option1 || '';
+      const color = variant.option2 || '';
+
+      return {
+        size: size,
+        color: color,
+        mappedSize: mapSizeToKey(size),
+        mappedColor: mapColorToKey(color),
+      };
+    }
+
+    // Helper function to get product name from mapped variant
+    function getProductNameFromMappedVariant(mappedVariant) {
+      if (!mappedVariant) return productMapping['intermediate']['white'];
+
+      // Check if the size and color combination exists in productMapping
+      if (
+        productMapping[mappedVariant.mappedSize] &&
+        productMapping[mappedVariant.mappedSize][mappedVariant.mappedColor]
+      ) {
+        return productMapping[mappedVariant.mappedSize][mappedVariant.mappedColor];
+      }
+
+      // Return null if the color doesn't exist for this size
+      return null;
+    }
+
+    // Function to build checkout URL based on selected variants
+    function buildCheckoutUrl() {
+      const currentVariant = getCurrentVariant();
+
+      if (!currentVariant) {
+        console.log('No current variant found for checkout URL, trying fallback...');
+
+        // Try to get the first available variant as fallback
+        if (window.currentProduct && window.currentProduct.variants && window.currentProduct.variants.length > 0) {
+          const firstVariant = window.currentProduct.variants[0];
+          console.log('Using first available variant as fallback:', firstVariant);
+
+          const mappedVariant = extractAndMapVariant(firstVariant);
+          const productName = getProductNameFromMappedVariant(mappedVariant);
+
+          // If no valid product mapping found, use default
+          const finalProductName = productName || 'COLLV2-300-G';
+
+          // Build URL using the product mapping name directly
+          const url = `https://flex.impactdogcrates.com/impact/checkout?products=${finalProductName}`;
+          console.log('Built fallback checkout URL:', url);
+          return url;
+        }
+
+        console.log('No variants available, using default URL');
+        return 'https://flex.impactdogcrates.com/impact/checkout?products=COLLV2-300-G'; // Default URL
+      }
+
+      const mappedVariant = extractAndMapVariant(currentVariant);
+      const productName = getProductNameFromMappedVariant(mappedVariant);
+
+      // If no valid product mapping found, use default
+      const finalProductName = productName || 'COLLV2-300-G';
+
+      // Build URL using the product mapping name directly
+      const url = `https://flex.impactdogcrates.com/impact/checkout?products=${finalProductName}`;
+      console.log('Built checkout URL:', url);
+      return url;
+    }
+
+    // Function to wait for fragile-static-impact.js to load
+    function waitForFragilePriceData(callback, maxAttempts = 50) {
+      let attempts = 0;
+
+      function checkForData() {
+        attempts++;
+
+        if (window.fragilePriceData && window.fragilePriceData.getPriceByProductName) {
+          callback();
+        } else if (attempts < maxAttempts) {
+          setTimeout(checkForData, 100);
+        } else {
+          console.warn('fragile-static-impact.js not loaded after maximum attempts');
+          callback(); // Still call callback to update UI
+        }
+      }
+
+      checkForData();
+    }
+
+    // Function to update subscription price based on selected variants
+    function updateSubscriptionPrice() {
+      // Get current variant from window.currentProduct
+      const currentVariant = getCurrentVariant();
+
+      if (!currentVariant) {
+        console.log('No current variant found');
+        return null;
+      }
+
+      const mappedVariant = extractAndMapVariant(currentVariant);
+      const productName = getProductNameFromMappedVariant(mappedVariant);
+
+      const priceElement = document.getElementById('fragile-subscription-price');
+      const srOnlyElement = document.querySelector('#fragile-subscription-price').nextElementSibling;
+
+      if (priceElement) {
+        let newPriceText;
+        let srOnlyText;
+
+        if (productName === null || productName === 'unavailable') {
+          newPriceText = 'unavailable';
+          srOnlyText = 'Price unavailable';
+        } else {
+          // Use fragile-static-impact.js to get the actual price
+          if (window.fragilePriceData && window.fragilePriceData.getPriceByProductName) {
+            const priceData = window.fragilePriceData.getPriceByProductName(productName);
+            if (priceData) {
+              const roundedPrice = Math.round(priceData.amount / 100);
+              newPriceText = `$${roundedPrice} / month`;
+              srOnlyText = `Sale price $${roundedPrice}`;
+            } else {
+              newPriceText = 'unavailable';
+              srOnlyText = 'Price unavailable';
+            }
+          } else {
+            // Fallback if fragile-static-impact.js is not loaded
+            newPriceText = 'Loading...';
+            srOnlyText = 'Price loading...';
+          }
+        }
+
+        priceElement.textContent = newPriceText;
+        if (srOnlyElement) {
+          srOnlyElement.textContent = srOnlyText;
+        }
+      } else {
+        console.warn('Price element not found');
+      }
+
+      return productName;
+    }
+
+    // Function to update purchase price from discounted price
+    function updatePurchasePrice() {
+      // Target the discounted price within the pay-now-container
+      let discountedPriceElement = document.querySelector('#pay-now-container .discounted-price');
+
+      if (!discountedPriceElement) {
+        discountedPriceElement = document.querySelector(
+          '#pay-now-container .product-price__current-price--highlight-sale .discounted-price'
+        );
+      }
+
+      if (!discountedPriceElement) {
+        discountedPriceElement = document.querySelector('#pay-now-container .product-price .price');
+      }
+
+      if (!discountedPriceElement) {
+        discountedPriceElement = document.querySelector(
+          '#pay-now-container .price .price__regular .price-item--regular'
+        );
+      }
+
+      if (!discountedPriceElement) {
+        discountedPriceElement = document.querySelector('#pay-now-container [data-product-price]');
+      }
+
+      if (!discountedPriceElement) {
+        discountedPriceElement = document.querySelector('#pay-now-container .product__price .price');
+      }
+
+      // Fallback to more general selectors if pay-now-container doesn't exist
+      if (!discountedPriceElement) {
+        discountedPriceElement = document.querySelector('.discounted-price');
+      }
+
+      if (!discountedPriceElement) {
+        discountedPriceElement = document.querySelector('.product-price .price');
+      }
+
+      if (!discountedPriceElement) {
+        discountedPriceElement = document.querySelector('.price .price__regular .price-item--regular');
+      }
+
+      if (!discountedPriceElement) {
+        discountedPriceElement = document.querySelector('[data-product-price]');
+      }
+
+      if (!discountedPriceElement) {
+        discountedPriceElement = document.querySelector('.product__price .price');
+      }
+
+      if (discountedPriceElement) {
+        const discountedPrice = discountedPriceElement.textContent.trim();
+        const purchasePriceElement = document.getElementById('fragile-purchase-price');
+
+        if (purchasePriceElement && discountedPrice !== '') {
+          purchasePriceElement.textContent = discountedPrice;
+        } else {
+          console.warn('Purchase price element not found or empty discounted price');
+        }
+      } else {
+        console.warn('No discounted price element found');
+      }
+
+      // Update original price from within the pay-now-container
+      let originalPriceElement = document.querySelector(
+        '#pay-now-container .product-price__old-price > span.original-price'
+      );
+
+      // Fallback to more general selectors if pay-now-container doesn't exist
+      if (!originalPriceElement) {
+        originalPriceElement = document.querySelector(
+          '.product-form__price .product-price__old-price > span.original-price'
+        );
+      }
+
+      if (!originalPriceElement) {
+        originalPriceElement = document.querySelector('.product-price__old-price > span.original-price');
+      }
+
+      if (originalPriceElement) {
+        const originalPrice = originalPriceElement.textContent.trim();
+        const fragileOriginalPriceElement = document.getElementById('fragile-purchase-price-original');
+
+        if (fragileOriginalPriceElement && originalPrice !== '') {
+          fragileOriginalPriceElement.textContent = originalPrice;
+        } else {
+          console.warn('Fragile original price element not found or empty original price');
+        }
+      } else {
+        console.warn('No original price element found');
+      }
+    }
+
+    // Function to update subscribe button URL
+    function updateSubscribeButtonUrl() {
+      const subscribeButton = document.getElementById('fragile-subscribe-now');
+      if (subscribeButton) {
+        const url = buildCheckoutUrl();
+        subscribeButton.href = url;
+      }
+    }
+
+    // Function to check if current variant is available for subscription
+    function isSubscriptionAvailable() {
+      const currentVariant = getCurrentVariant();
+
+      if (!currentVariant) {
+        return true; // Default to available if no variant found
+      }
+
+      const mappedVariant = extractAndMapVariant(currentVariant);
+      const productName = getProductNameFromMappedVariant(mappedVariant);
+
+      // Check if product exists and is not 'unavailable'
+      const isAvailable = productName !== null && productName !== 'unavailable';
+
+      // Debug logging
+      console.log('Subscription availability check:', {
+        size: mappedVariant.size,
+        color: mappedVariant.color,
+        mappedSize: mappedVariant.mappedSize,
+        mappedColor: mappedVariant.mappedColor,
+        productName: productName,
+        isAvailable: isAvailable,
+      });
+
+      return isAvailable;
+    }
+
+    // Function to update subscription option availability
+    function updateSubscriptionAvailability() {
+      const subscribeRadio = document.getElementById('fragile-subscribe');
+      const onetimeRadio = document.getElementById('fragile-onetime');
+      const subscriptionOption = document.querySelector('.fragile-subscription_option[data-option="subscription"]');
+
+      if (!subscribeRadio || !onetimeRadio || !subscriptionOption) {
+        console.log('Missing elements for subscription availability update');
+        return;
+      }
+
+      const isAvailable = isSubscriptionAvailable();
+      console.log('Updating subscription availability:', isAvailable);
+
+      if (!isAvailable) {
+        // Disable subscription option
+        subscribeRadio.disabled = true;
+        subscriptionOption.classList.add('disabled');
+
+        // Force one-time purchase selection
+        onetimeRadio.checked = true;
+        subscribeRadio.checked = false;
+        console.log('Subscription disabled, forced one-time purchase');
+      } else {
+        // Enable subscription option
+        subscribeRadio.disabled = false;
+        subscriptionOption.classList.remove('disabled');
+        console.log('Subscription enabled');
+      }
+
+      // Update visual state
+      toggleElementsVisibility();
+    }
+
+    // Function to toggle visibility based on selection
+    function toggleElementsVisibility() {
+      const isSubscriptionSelected = document.getElementById('fragile-subscribe').checked;
+      const subscribeButton = document.getElementById('fragile-subscribe-now');
+
+      // Update visual selection state
+      document.querySelectorAll('.fragile-subscription_option').forEach((option) => {
+        option.classList.remove('selected');
+      });
+
+      if (isSubscriptionSelected) {
+        document.querySelector('.fragile-subscription_option[data-option="subscription"]').classList.add('selected');
+      } else {
+        document.querySelector('.fragile-subscription_option[data-option="onetime"]').classList.add('selected');
+      }
+
+      // Toggle elements that should be hidden for subscription
+      elementsToHideForSubscription.forEach((selector) => {
+        const elements = document.querySelectorAll(selector);
+        elements.forEach((element) => {
+          if (isSubscriptionSelected) {
+            element.style.display = 'none';
+          } else {
+            element.style.display = '';
+          }
+        });
+      });
+
+      elementsToHideForOnetime.forEach((selector) => {
+        const elements = document.querySelectorAll(selector);
+        elements.forEach((element) => {
+          if (isSubscriptionSelected) {
+            element.style.display = 'block';
+          } else {
+            element.style.display = 'none';
+          }
+        });
+      });
+
+      // Toggle subscribe button visibility and ensure URL is set
+      if (subscribeButton) {
+        if (isSubscriptionSelected) {
+          subscribeButton.style.display = '';
+          waitForFragilePriceData(() => {
+            updateSubscriptionPrice();
+            updatePurchasePrice();
+          });
+          updateSubscribeButtonUrl(); // Always update URL when subscription is selected
+        } else {
+          subscribeButton.style.display = 'none';
+        }
+      }
+    }
+
+    // Function to check URL parameters and set subscription
+    function checkUrlParams() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const shouldSubscribe =
+        urlParams.get('subscribe') === '1' || urlParams.get('rental') === 'true' || urlParams.get('rental') === '1';
+
+      if (shouldSubscribe) {
+        const subscribeRadio = document.getElementById('fragile-subscribe');
+        const onetimeRadio = document.getElementById('fragile-onetime');
+
+        if (subscribeRadio && onetimeRadio) {
+          // Check if subscription is available for current variant
+          if (!isSubscriptionAvailable()) {
+            // Force one-time purchase if subscription not available
+            onetimeRadio.checked = true;
+            subscribeRadio.checked = false;
+            toggleElementsVisibility();
+            return;
+          }
+
+          subscribeRadio.checked = true;
+          onetimeRadio.checked = false;
+          toggleElementsVisibility();
+        }
+      }
+    }
+
+    // Add event listeners to radio buttons
+    const subscribeRadio = document.getElementById('fragile-subscribe');
+    const onetimeRadio = document.getElementById('fragile-onetime');
+
+    if (subscribeRadio) {
+      subscribeRadio.addEventListener('change', function () {
+        // Check if subscription is disabled
+        if (this.disabled) {
+          // Prevent selection and force one-time purchase
+          const onetimeRadio = document.getElementById('fragile-onetime');
+          if (onetimeRadio) {
+            onetimeRadio.checked = true;
+            this.checked = false;
+          }
+          return;
+        }
+
+        // Check if subscription is available for current variant
+        if (!isSubscriptionAvailable()) {
+          // Force one-time purchase if subscription not available
+          const onetimeRadio = document.getElementById('fragile-onetime');
+          if (onetimeRadio) {
+            onetimeRadio.checked = true;
+            this.checked = false;
+          }
+          return;
+        }
+
+        toggleElementsVisibility();
+      });
+    }
+    if (onetimeRadio) {
+      onetimeRadio.addEventListener('change', toggleElementsVisibility);
+    }
+
+    // Make entire subscription option areas clickable
+    document.querySelectorAll('.fragile-subscription_option').forEach((option) => {
+      option.addEventListener('click', function (e) {
+        // Don't trigger if clicking on the radio button or label directly
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'LABEL' || e.target.closest('label')) {
+          return;
+        }
+
+        // Don't trigger if the option is disabled
+        if (this.classList.contains('disabled')) {
+          return;
+        }
+
+        // Find the radio button within this option and click it
+        const radio = this.querySelector('input[type="radio"]');
+        if (radio && !radio.disabled) {
+          radio.checked = true;
+          radio.dispatchEvent(new Event('change'));
+        }
+      });
+    });
+
+    // Listen for variant changes to update checkout URL and price
+    document.addEventListener('change', function (e) {
+      if (e.target.matches('input[type="radio"]') && e.target.name.includes('-')) {
+        // This is a variant option change
+        waitForFragilePriceData(() => {
+          updateSubscriptionPrice();
+        });
+        const isSubscriptionSelected = document.getElementById('fragile-subscribe').checked;
+        if (isSubscriptionSelected) {
+          updateSubscribeButtonUrl();
+        }
+      }
+    });
+
+    // Manual trigger function for testing
+    window.triggerFragilePriceUpdate = function () {
+      waitForFragilePriceData(() => {
+        updateSubscriptionPrice();
+        updatePurchasePrice();
+      });
+    };
+
+    // Debug function to show current state
+    window.debugFragileState = function () {
+      console.log('=== Fragile Debug Info ===');
+      console.log('Price element exists:', !!document.getElementById('fragile-subscription-price'));
+      console.log('Purchase price element exists:', !!document.getElementById('fragile-purchase-price'));
+      console.log('Current URL:', window.location.href);
+      console.log('Current variant ID from URL:', getCurrentVariantId());
+      console.log('Current variant object:', getCurrentVariant());
+      console.log('Product mapping:', productMapping);
+
+      // Check for window.currentProduct
+      if (typeof window.currentProduct !== 'undefined') {
+        console.log('window.currentProduct found:', window.currentProduct);
+        console.log('Available variants:', window.currentProduct.variants);
+      } else {
+        console.log('window.currentProduct not found');
+      }
+
+      waitForFragilePriceData(() => {
+        updateSubscriptionPrice();
+        updatePurchasePrice();
+      });
+    };
+
+    // Use window.currentProduct and monitor URL changes for variant ID
+    let lastVariantId = null;
+
+    function getCurrentVariantId() {
+      // Extract variant ID from URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const variantId = urlParams.get('variant');
+
+      if (variantId) {
+        return parseInt(variantId);
+      }
+
+      // Fallback: try to get from window.currentProduct
+      if (window.currentProduct && window.currentProduct.selected_or_first_available_variant) {
+        return window.currentProduct.selected_or_first_available_variant.id;
+      }
+
+      return null;
+    }
+
+    function getCurrentVariant() {
+      const variantId = getCurrentVariantId();
+
+      if (!variantId || !window.currentProduct || !window.currentProduct.variants) {
+        return null;
+      }
+
+      return window.currentProduct.variants.find((variant) => variant.id === variantId);
+    }
+
+    function checkForVariantChanges() {
+      const currentVariantId = getCurrentVariantId();
+
+      if (currentVariantId && currentVariantId !== lastVariantId) {
+        // console.log('Variant changed from', lastVariantId, 'to', currentVariantId);
+
+        // Update subscription availability based on current variant
+        updateSubscriptionAvailability();
+
+        lastVariantId = currentVariantId;
+        waitForFragilePriceData(() => {
+          updateSubscriptionPrice();
+          updatePurchasePrice();
+        });
+
+        const isSubscriptionSelected = document.getElementById('fragile-subscribe').checked;
+        if (isSubscriptionSelected) {
+          updateSubscribeButtonUrl();
+        }
+      }
+    }
+
+    // Check every 200ms for variant changes
+    setInterval(checkForVariantChanges, 200);
+
+    // Function to ensure checkout URL is initialized
+    function initializeCheckoutUrl() {
+      const subscribeButton = document.getElementById('fragile-subscribe-now');
+      if (subscribeButton && (!subscribeButton.href || subscribeButton.href === '#')) {
+        // Only set checkout URL if subscription is available
+        if (isSubscriptionAvailable()) {
+          updateSubscribeButtonUrl();
+        }
+      }
+    }
+
+    // Initialize checkout URL when window.currentProduct becomes available
+    function waitForCurrentProduct() {
+      if (window.currentProduct) {
+        initializeCheckoutUrl();
+      } else {
+        setTimeout(waitForCurrentProduct, 100);
+      }
+    }
+
+    // Start waiting for currentProduct
+    waitForCurrentProduct();
+
+    // Additional timer to ensure checkout URL is updated after page load
+    let checkoutUrlUpdateAttempts = 0;
+    const maxAttempts = 50; // 5 seconds total (50 * 100ms)
+
+    function updateCheckoutUrlWithTimer() {
+      checkoutUrlUpdateAttempts++;
+
+      if (window.currentProduct && window.currentProduct.variants && window.currentProduct.variants.length > 0) {
+        // Only set checkout URL if subscription is available
+        if (isSubscriptionAvailable()) {
+          updateSubscribeButtonUrl();
+        }
+        return; // Success, stop trying
+      }
+
+      if (checkoutUrlUpdateAttempts < maxAttempts) {
+        setTimeout(updateCheckoutUrlWithTimer, 100);
+      } else {
+        console.warn('Max attempts reached for checkout URL update');
+      }
+    }
+
+    // Start the timer-based update
+    setTimeout(updateCheckoutUrlWithTimer, 200);
+
+    // Override the add to cart form submission
+    const productForm = document.querySelector('product-form form');
+    if (productForm) {
+      productForm.addEventListener('submit', function (e) {
+        const isSubscriptionSelected = document.getElementById('fragile-subscribe').checked;
+
+        if (isSubscriptionSelected) {
+          // For subscription, redirect to external checkout
+          e.preventDefault();
+          const url = buildCheckoutUrl();
+          window.location.href = url;
+          return;
+        } else {
+          // For one-time purchase, proceed normally
+          // Remove any subscription-related inputs that might interfere
+          const subscriptionInputs = this.querySelectorAll('input[name="selling_plan"]');
+          subscriptionInputs.forEach((input) => input.remove());
+        }
+      });
+    }
+
+    // Check URL parameters first
+    checkUrlParams();
+
+    // Initialize on page load with delay to override any JS interference
+    setTimeout(function () {
+      // Update subscription availability based on current variant
+      updateSubscriptionAvailability();
+
+      // Check URL parameters to avoid overriding user's URL-based selection
+      const urlParams = new URLSearchParams(window.location.search);
+      const hasSubscribeParam =
+        urlParams.get('subscribe') === '1' || urlParams.get('rental') === 'true' || urlParams.get('rental') === '1';
+
+      const onetimeRadio = document.getElementById('fragile-onetime');
+      if (onetimeRadio && !onetimeRadio.checked && !hasSubscribeParam) {
+        onetimeRadio.click();
+      }
+      waitForFragilePriceData(() => {
+        updateSubscriptionPrice();
+        updatePurchasePrice();
+      });
+
+      // Only update checkout URL if subscription is available
+      if (isSubscriptionAvailable()) {
+        updateSubscribeButtonUrl();
+      }
+
+      toggleElementsVisibility();
+    }, 100);
+
+    // Additional delay as backup
+    setTimeout(function () {
+      // Update subscription availability based on current variant
+      updateSubscriptionAvailability();
+
+      // Check URL parameters to avoid overriding user's URL-based selection
+      const urlParams = new URLSearchParams(window.location.search);
+      const hasSubscribeParam =
+        urlParams.get('subscribe') === '1' || urlParams.get('rental') === 'true' || urlParams.get('rental') === '1';
+
+      const onetimeRadio = document.getElementById('fragile-onetime');
+      if (onetimeRadio && !onetimeRadio.checked && !hasSubscribeParam) {
+        onetimeRadio.click();
+      }
+      waitForFragilePriceData(() => {
+        updateSubscriptionPrice();
+        updatePurchasePrice();
+      });
+
+      // Only update checkout URL if subscription is available
+      if (isSubscriptionAvailable()) {
+        updateSubscribeButtonUrl();
+      }
+
+      toggleElementsVisibility();
+    }, 500);
+
+    // Fade in the subscription price element on page load
+    setTimeout(function () {
+      const subscriptionPriceElement = document.getElementById('fragile-subscription-price');
+      if (subscriptionPriceElement) {
+        subscriptionPriceElement.style.opacity = '1';
+      }
+    }, 100);
+  });
+</script>
+
+<style>
+  .fragile-sub_widget {
+    margin: 20px 0;
+    padding: 0;
+  }
+  /*
+.or-divider-new, #pay-later-container, .fragile-price .product-price__old-price, .fragile-price .sale-tag {
+  display: none; 
+}
+
+#pay-now-container .product-price__cost{
+  flex-direction: row;
+}
+
+*/
+
+  .one-time-features {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #d0d0d0;
+    transition: all 0.3s ease, border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .fragile-subscription_option.selected .one-time-features {
+    border-top: 1px solid #23272a;
+  }
+
+  .fragile-subscription_option:hover .one-time-features {
+    border-top: 1px solid #23272a;
+  }
+
+  .one-time-features-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .one-time-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .fragile-subscription_wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .fragile-subscription_option {
+    border: 1px solid #d0d0d0;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease, border-color 0.2s ease, background-color 0.2s ease;
+    background-color: white;
+    margin-bottom: 0;
+  }
+
+  .fragile-subscription_option:first-child {
+    border-radius: var(--gsc-button-radii, 0) var(--gsc-button-radii, 0) 0 0;
+    border-bottom: none;
+  }
+
+  .fragile-subscription_option:last-child {
+    border-radius: 0 0 var(--gsc-button-radii, 0) var(--gsc-button-radii, 0);
+    border-top: 1px solid #23272a;
+  }
+
+  .fragile-subscription_option:hover {
+    border-color: #23272a;
+    opacity: 0.95;
+  }
+
+  .fragile-subscription_option.selected {
+    border-color: #23272a;
+    background-color: #f5f5f5;
+  }
+
+  .fragile-subscription_option.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #f9f9f9;
+  }
+
+  .fragile-subscription_option.disabled:hover {
+    border-color: #d0d0d0;
+    background-color: #f9f9f9;
+  }
+
+  .fragile-subscription_option.disabled .fragile-price_wrapper {
+    display: none;
+  }
+
+  .fragile-radio_wrapper {
+    display: flex;
+    align-items: center;
+  }
+
+  .fragile-radio_wrapper input[type='radio'] {
+    display: none;
+  }
+
+  .fragile-radio_label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    width: 100%;
+  }
+
+  .fragile-option_text {
+    font-weight: 600;
+    font-size: 16px;
+    flex-grow: 1;
+    color: #23272a;
+  }
+
+  .fragile-price_wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .fragile-price {
+    font-weight: 700;
+    font-size: 16px;
+    color: #23272a;
+  }
+
+  #fragile-subscription-price {
+    max-width: 100px;
+    white-space: nowrap;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+  }
+
+  .fragile-compare_price {
+    text-decoration: line-through;
+    color: #666;
+    font-size: 14px;
+  }
+
+  .fragile-short-explainer {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #d0d0d0;
+    transition: all 0.3s ease, border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .fragile-features {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #d0d0d0;
+    transition: all 0.3s ease, border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .fragile-subscription_option.selected .fragile-features {
+    border-top: 1px solid #23272a;
+  }
+  .fragile-subscription_option:hover .fragile-features {
+    border-top: 1px solid #23272a;
+  }
+
+  .fragile-features p {
+    margin: 0;
+    font-size: 14px;
+    color: #23272a;
+    line-height: 1.4;
+  }
+
+  #fragile-subscribe-now {
+    margin-top: 20px;
+    min-height: 55px;
+    font-size: 16px;
+    font-weight: 600;
+    background-color: #23272a;
+    color: white;
+    border: none;
+    border-radius: var(--gsc-button-radii, 0);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+  }
+
+  #fragile-subscribe-now:hover {
+    background-color: #1a1d20;
+    text-decoration: none;
+    color: white;
+  }
+
+  /* Screen reader only class */
+  .sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+
+  /* Hide subscription widget when not needed */
+  .fragile-sub_widget.hidden {
+    display: none;
+  }
+  .fragile-subscription-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .fragile-subscription-header .fragile-subscription-title,
+  .fragile-subscription-title.product-variant-picker__option-label {
+    margin: 0;
+  }
+  .fragile-learn-more-link {
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    color: #23272a;
+    font: inherit;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1.25px;
+    text-decoration-color: currentColor;
+    margin-left: auto;
+    font-size: 14px !important;
+  }
+  .fragile-learn-more-link:hover {
+    text-decoration-thickness: 2px;
+  }
+  .fragile-learn-more-link:focus-visible {
+    outline: 2px solid #23272a;
+    outline-offset: 2px;
+  }
+  .fragile-payinfo-copy .accordeon-plus {
+    border-color: #e5e5e5;
+    background-color: #f5f5f5;
+    padding: 0 20px;
+    margin-bottom: 12px;
+    border-radius: 4px;
+    border: none;
+  }
+  .fragile-payinfo-copy .accordeon-plus__btn {
+    font-size: 16px;
+    font-weight: 700;
+    color: #23272a;
+    padding: 24px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .fragile-payinfo-copy .accordeon-plus__content {
+    padding-bottom: 24px;
+    padding-top: 0;
+  }
+  .fragile-payinfo-copy .accordeon-plus--bottom-bordered {
+    border-bottom: none;
+  }
+  .fragile-payinfo-copy .accordeon-plus--top-bordered {
+    border-top: none;
+  }
+  .fragile-payinfo-copy .rte p {
+    margin: 0 0 16px 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #23272a;
+  }
+  .fragile-payinfo-copy .rte p:last-child {
+    margin-bottom: 0;
+  }
+  .fragile-payinfo-copy .rte ol {
+    margin: 0 0 16px 18px;
+    padding: 0;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .fragile-payinfo-copy .rte ol:last-child {
+    margin-bottom: 0;
+  }
+  .fragile-payinfo-copy .rte li {
+    margin-bottom: 8px;
+  }
+  .fragile-payinfo-copy .rte li:last-child {
+    margin-bottom: 0;
+  }
+  .fragile-payinfo-copy .rte strong {
+    font-weight: 600;
+  }
+  @media (max-width: 640px) {
+    .fragile-subscription-header {
+      flex-wrap: wrap;
+      row-gap: 6px;
+    }
+    .fragile-learn-more-link {
+      margin-left: auto;
+      font-size: 14px;
+    }
+  }
+  .fragile-payinfo-copy {
+    font-size: 15px;
+    color: #23272a;
+    line-height: 1.6;
+  }
+  .fragile-payinfo-copy ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+  .fragile-payinfo-copy a {
+    color: #23272a;
+    text-decoration: underline;
+  }
+  .fragile-payinfo-copy a:hover {
+    text-decoration: none;
+  }
+  .fragile-features-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .fragile-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .fragile-feature-icon {
+    flex-shrink: 0;
+  }
+
+  /* Hide elements for onetime purchase by default (until JS toggles them) */
+  .fragile-features,
+  .block-collapsible_row_rental_no_commitment,
+  .block-collapsible_row_rental_warranty,
+  .block-collapsible_row_rental_free_returns_and_exchanges {
+    display: none;
+  }
+</style>

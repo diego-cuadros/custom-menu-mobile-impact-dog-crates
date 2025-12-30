@@ -1,0 +1,677 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "video_banner_q9xBrY": {
+      "type": "video-banner",
+      "settings": {
+        "color_scheme": "custom-1",
+        "enable_background_around_container": false,
+        "container_size": "large",
+        "desktop_ratio": 0.6,
+        "mobile_ratio": 0.7,
+        "shopify_video": "shopify://files/videos/IMPACT CRATE LONG LANDING PAGE.mp4",
+        "youtube_or_vimeo_video": "",
+        "video_alt_text": "",
+        "enable_autoplay": false,
+        "enable_controls": true,
+        "enable_looping": true,
+        "mute_video": true,
+        "cover_image": "shopify://shop_images/WillAthertonCoverPhoto.png",
+        "desktop_overlay_opacity": 25,
+        "mobile_overlay_opacity": 30,
+        "subheading": "",
+        "heading": "Impact's Crate Training Course",
+        "heading_size": "display3",
+        "text": "<p>Led by expert canine behaviorist, Will Atherton</p>",
+        "body_size": "body2",
+        "desktop_content_position": "bottom-center",
+        "desktop_content_align": "center",
+        "content_width": 1304,
+        "content_spacing": 116,
+        "mobile_content_position": "bottom-center",
+        "mobile_content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 15,
+        "section_spacing_bottom": 15
+      }
+    },
+    "rich_text_JgFCPf": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_rGHAHE": {
+          "type": "heading",
+          "settings": {
+            "title": "Create a Safe Haven for Your Dog",
+            "heading_size": "h2"
+          }
+        },
+        "text_yJLyqD": {
+          "type": "text",
+          "settings": {
+            "text": "<p>In this course, canine behaviorist Will Atherton will guide you through a proven, step-by-step system to crate train your dog successfully. Whether you’re dealing with a new puppy or a rescue, Will’s methods will help your dog love their crate and transform it into a place of comfort and safety.</p>",
+            "text_2": "",
+            "text_3": "",
+            "body_size": "body3"
+          }
+        },
+        "buttons_mEkf7G": {
+          "type": "buttons",
+          "settings": {
+            "btn_text": "Start Today",
+            "btn_url": "shopify://products/impact-crate-training-course",
+            "custom_cta_url": "",
+            "custom_cta_onClick": "window.dgchat.methods.launchWidget(); return false;",
+            "custom_cta_text": "Take the Quiz",
+            "btn_style": "solid",
+            "extra_btn_text": "",
+            "extra_btn_url": "",
+            "extra_btn_style": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "heading_rGHAHE",
+        "text_yJLyqD",
+        "buttons_mEkf7G"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "medium",
+        "content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 24,
+        "section_spacing_bottom": 48
+      }
+    },
+    "multicolumn_JMPPN4": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_with_icon_BbY8Mn": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-sharp fa-solid fa-graduation-cap\"></i>",
+            "icon_size": 40,
+            "title": "Expert Guidance",
+            "text": "<p>Learn from a world-renowned canine behaviorist with proven results</p>",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": ""
+          }
+        },
+        "column_with_icon_GhJwgy": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-kit fa-paw-fill1-wght400-grad200-opsz24\"></i>",
+            "icon_size": 40,
+            "title": "Step-by-Step System",
+            "text": "<p>Easy-to-follow process for crate training success, no matter your dog’s age or behavior.</p>",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": ""
+          }
+        },
+        "column_with_icon_JTYYhA": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-kit fa-love-fill1-wght400-grad200-opsz24\"></i>",
+            "icon_size": 40,
+            "title": "Positive Reinforcement",
+            "text": "<p>Focus on making the crate a safe, enjoyable space your dog will love.</p>",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": ""
+          }
+        },
+        "column_with_icon_BWTri9": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-sharp fa-solid fa-paintbrush-pencil\"></i>",
+            "icon_size": 40,
+            "title": "Customizable Approach",
+            "text": "<p>Tailored strategies to suit your dog's unique temperament and needs.</p>",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": ""
+          }
+        },
+        "column_with_icon_kKQ9Nn": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-sharp fa-solid fa-shield-dog\"></i>",
+            "icon_size": 40,
+            "title": "Lasting Behavior Change",
+            "text": "<p>Create a lifelong foundation for good behavior and a stress-free home environment.</p>",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_with_icon_BbY8Mn",
+        "column_with_icon_GhJwgy",
+        "column_with_icon_JTYYhA",
+        "column_with_icon_BWTri9",
+        "column_with_icon_kKQ9Nn"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "desktop_layout": "grid",
+        "mobile_layout": "carousel",
+        "title": "",
+        "heading_size": "h5",
+        "text": "",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "column_heading_size": "h7",
+        "column_body_size": "body4",
+        "column_alignment": "center",
+        "desktop_columns": 5,
+        "desktop_space_between_cards": 24,
+        "desktop_content_spacing": 24,
+        "mobile_space_between_cards": 16,
+        "mobile_content_spacing": 24,
+        "show_column_background": true,
+        "show_navigation_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 4,
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_Vhebgp": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_JKep9r": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/image.png"
+          }
+        }
+      },
+      "block_order": [
+        "image_JKep9r"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": false,
+        "blob_enabled": true,
+        "blob_shape": "blob_6_gray",
+        "icon": "none",
+        "subheading": "Meet Your Instructor",
+        "heading": "Learn from a World-Renowned Expert",
+        "heading_size": "h2",
+        "body": "<p>Will Atherton is a highly respected canine behaviorist with a deep commitment to keeping dogs out of shelters and off the euthanasia table. With a Master’s degree in Clinical Animal Behavior and a first-class degree in Education, Will has helped thousands of dog owners around the world achieve their perfect canine companion.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "link",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 0
+      }
+    },
+    "multicolumn_EqbxRL": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_with_icon_e6U9Kg": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-sharp fa-solid fa-user-plus\"></i>",
+            "icon_size": 40,
+            "title": "Over 1 million followers",
+            "text": "",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": ""
+          }
+        },
+        "column_with_icon_8YzjNL": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-sharp fa-solid fa-award\"></i>",
+            "icon_size": 40,
+            "title": "Proven results with thousands of dogs",
+            "text": "",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": ""
+          }
+        },
+        "column_with_icon_QN9bdM": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-sharp fa-solid fa-shield-dog\"></i>",
+            "icon_size": 40,
+            "title": "Specializes in extreme behavior modification",
+            "text": "",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_with_icon_e6U9Kg",
+        "column_with_icon_8YzjNL",
+        "column_with_icon_QN9bdM"
+      ],
+      "settings": {
+        "color_scheme": "primary",
+        "container_size": "large",
+        "desktop_layout": "grid",
+        "mobile_layout": "one-column-grid",
+        "title": "",
+        "heading_size": "h5",
+        "text": "",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "column_heading_size": "h6",
+        "column_body_size": "body4",
+        "column_alignment": "center",
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 24,
+        "desktop_content_spacing": 24,
+        "mobile_space_between_cards": 16,
+        "mobile_content_spacing": 24,
+        "show_column_background": false,
+        "show_navigation_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 4,
+        "add_side_paddings": true,
+        "section_spacing_top": 24,
+        "section_spacing_bottom": 24
+      }
+    },
+    "images_with_text_jP6piA": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_NJggzK": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/High-Anxiety238-Enhanced-NR.jpg"
+          }
+        },
+        "image_7ebdTg": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/High-Anxiety405.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_NJggzK",
+        "image_7ebdTg"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_3_gray",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Why Crate Training is Crucial",
+        "heading_size": "h2",
+        "body": "<p>Crate training is more than just a method—it's a solution. From preventing destructive behaviors to easing separation anxiety, Will believes crate training is the single most important part of a dog’s behavior management at home. Proper crate training not only keeps your dog safe but also taps into their natural instincts to create a space they love.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "Discover the Benefits",
+        "first_button_link": "shopify://products/impact-crate-training-course",
+        "first_button_style": "link",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_Bwdtnn": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_J8anwM": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/DSCF1775_compressed.jpg"
+          }
+        },
+        "image_gxXJmn": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/compressed_High-Anxiety132.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_J8anwM",
+        "image_gxXJmn"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_3_gray",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Understanding Your Dog's Instincts",
+        "heading_size": "h2",
+        "body": "<p>Dogs share 99.9% of their DNA with wolves, which is why they seek out den-like environments for safety and comfort. In this course, Will will teach you how to leverage your dog's natural denning instincts to make their crate a place they love. You’ll also learn why creating this environment is crucial to a well-adjusted, stress-free dog.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "link",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_PwXLnp": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_jpEjjK": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/high_anxiety.jpg"
+          }
+        },
+        "image_gTdia8": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/High-Anxiety070.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_jpEjjK",
+        "image_gTdia8"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_3_gray",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Why Impact Crates Are the Best",
+        "heading_size": "h2",
+        "body": "<p>Your dog’s crate should be more than just a cage—it’s their safe space. Impact Crates offer unrivaled quality, safety, and durability, making them the perfect choice for your dog. Whether you choose the collapsible, stationary, or high anxiety model, Impact Crates are designed to meet your dog’s specific needs, helping ensure long-term success with crate training.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "Shop Crates",
+        "first_button_link": "shopify://collections/dog-crates",
+        "first_button_style": "link",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_337YYQ": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_fVyn9L": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/cali-bernese.jpg"
+          }
+        },
+        "image_KY6ijE": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Collapsible-30-white-home-life2.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_fVyn9L",
+        "image_KY6ijE"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_3_gray",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Setting Up for Success",
+        "heading_size": "h2",
+        "body": "<p>Along with the right crate, you’ll need a few essentials to make crate training a smooth experience. Will walks you through selecting the perfect bed, using Kongs, snuffle mats, and other puzzle games to make crate time enjoyable and engaging for your dog. Each tool will help reinforce positive associations with the crate, leading to faster and more effective training.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "link",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_yREY7D": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_GrYrBY": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/White-Collapsible-GSD397.jpg"
+          }
+        },
+        "image_NiQMrm": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/HighAnxiety42.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_GrYrBY",
+        "image_NiQMrm"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_3_gray",
+        "icon": "none",
+        "subheading": "",
+        "heading": "The Key to a Well-Behaved Dog",
+        "heading_size": "h2",
+        "body": "<p>Will emphasizes that successful crate training is built on leadership. Using his Pyramid of Success, Will shows you how developing calm, consistent leadership will improve your dog’s behavior not just in the crate, but throughout their life. Remember, 'Leadership is love,' and through crate training, you’ll build a deeper bond with your dog.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "link",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "split_image_banner_Lmmyia": {
+      "type": "split-image-banner",
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_ratio": 0.4,
+        "image_proportion": 50,
+        "content_wrapper_width": 30,
+        "desktop_left_img": "shopify://shop_images/High-Anxiety415-Enhanced-NR.jpg",
+        "desktop_right_img": "shopify://shop_images/HighAnxiety21.jpg",
+        "caption": "",
+        "pre_header_text_size": 24,
+        "mobile_pre_header_text_size": 16,
+        "letter_spacing": 0,
+        "title": "Get Started Today",
+        "heading_size": "h2",
+        "text": "<p>Enroll in the Crate Training Masterclass and give your dog the gift of a safe, happy space they’ll love. With Will Atherton’s expert guidance, you’ll have all the tools you need to create the perfect crate training experience for your dog.</p>",
+        "body_size": "body3",
+        "content_max_width": 424,
+        "desktop_content_align": "center",
+        "mobile_content_align": "center",
+        "btn_text": "Buy Now",
+        "btn_url": "shopify://products/impact-crate-training-course",
+        "btn_style": "solid",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "rich_text_gKVPr4": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_zXh3CY": {
+          "type": "heading",
+          "settings": {
+            "title": "Reviews",
+            "heading_size": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "heading_zXh3CY"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "page-width",
+        "content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
+      }
+    },
+    "17122539303c0cfb28": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_6qAFDQ": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "high-anxiety-crate-xl",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_6qAFDQ"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "custom_liquid": "",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "page",
+    "video_banner_q9xBrY",
+    "rich_text_JgFCPf",
+    "multicolumn_JMPPN4",
+    "images_with_text_Vhebgp",
+    "multicolumn_EqbxRL",
+    "images_with_text_jP6piA",
+    "images_with_text_Bwdtnn",
+    "images_with_text_PwXLnp",
+    "images_with_text_337YYQ",
+    "images_with_text_yREY7D",
+    "split_image_banner_Lmmyia",
+    "rich_text_gKVPr4",
+    "17122539303c0cfb28"
+  ]
+}

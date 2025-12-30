@@ -1,0 +1,93 @@
+{%- liquid
+  assign with_only_links = true
+  assign is_first_link = true
+  assign is_second_link = true
+
+  if btn_text != blank and btn_style != 'link'
+    assign with_only_links = false
+    assign is_first_link = false
+  endif
+
+  if extra_btn_text != blank and extra_btn_style != 'link'
+    assign with_only_links = false
+    assign is_second_link = false
+  endif
+
+  if text != blank
+    assign with_only_links = false
+  endif
+-%}
+
+{%- if caption != blank or title != blank or text != blank or btn_text != blank or extra_btn_text != blank -%}
+  <div class='split-image-banner__content-wrap'>
+    <div class='split-image-banner__content'>
+      {%- if caption != blank -%}
+        <div class='caption split-image-banner__caption body-color'>{{ caption }}</div>
+      {%- endif -%}
+      {%- if title != blank -%}
+        <h2 class='split-image-banner__title {{ heading_size }}'>{{ title }}</h2>
+      {%- endif -%}
+      {%- if text != blank -%}
+        <div class='rte {{ body_size }} {% if title != blank %} body-color {% endif %} split-image-banner__text body-font-weight-from-global-settings'>
+          {{ text | newline_to_br }}
+        </div>
+      {%- endif -%}
+      {% if btn_text != blank or extra_btn_text != blank -%}
+        <div class='split-image-banner__btns {% if is_first_link %} split-image-banner__btns--with-first-button-link {% endif %} {% if is_second_link %} split-image-banner__btns--with-second-button-link {% endif %} {% if with_only_links %} split-image-banner__btns--with-only-links {% endif %}'>
+          {%- if btn_text != blank -%}
+            {% if btn_style == 'link' -%}
+              <a
+                class='link split-image-banner__btn-link'
+                {% if btn_url != blank %}
+                  href='{{ btn_url }}'
+                {% endif %}
+                aria-label='{% if btn_text != blank %}{{ btn_text | strip_html | escape }}{% elsif btn_url.title != blank %}{{ btn_url.title | strip_html | escape }}{% else %}#{% endif %}'
+              >
+                <span class="link-parent-for-hover">
+                  <span class='link__text'>{{ btn_text }}</span>
+                </span>
+                {%- render 'icon', icon_name: 'link-chevron', class: 'link__chevron' -%}
+              </a>
+            {%- else -%}
+              <a
+                class='btn btn--{{ btn_style }} split-image-banner__btn'
+                {% if btn_url != blank %}
+                  href='{{ btn_url }}'
+                {% endif %}
+                aria-label='{% if btn_text != blank %}{{ btn_text | strip_html | escape }}{% elsif btn_url.title != blank %}{{ btn_url.title | strip_html | escape }}{% else %}#{% endif %}'
+              >
+                {{- btn_text -}}
+              </a>
+            {%- endif -%}
+          {%- endif -%}
+          {%- if extra_btn_text != blank -%}
+            {% if extra_btn_style == 'link' -%}
+              <a
+                class='link split-image-banner__btn-link'
+                {% if extra_btn_url != blank %}
+                  href='{{ extra_btn_url }}'
+                {% endif %}
+                aria-label='{% if extra_btn_text != blank %}{{ extra_btn_text | strip_html | escape }}{% elsif extra_btn_url.title != blank %}{{ extra_btn_url.title | strip_html | escape }}{% else %}#{% endif %}'
+              >
+                <span class="link-parent-for-hover">
+                  <span class='link__text'>{{ extra_btn_text }}</span>
+                </span>
+                {%- render 'icon', icon_name: 'link-chevron', class: 'link__chevron' -%}
+              </a>
+            {%- else -%}
+              <a
+                class='btn btn--{{ extra_btn_style }} split-image-banner__btn'
+                {% if extra_btn_url != blank %}
+                  href='{{ extra_btn_url }}'
+                {% endif %}
+                aria-label='{% if extra_btn_text != blank %}{{ extra_btn_text | strip_html | escape }}{% elsif extra_btn_url.title != blank %}{{ extra_btn_url.title | strip_html | escape }}{% else %}#{% endif %}'
+              >
+                {{- extra_btn_text -}}
+              </a>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}

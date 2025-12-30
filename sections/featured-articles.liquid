@@ -1,0 +1,410 @@
+<div id="shopify-section-{{ section.id }}" class="featured-articles__container swiper">
+    <div class="swiper-wrapper">
+        {% for block in section.blocks %}
+            <div id="block-{{ block.id }}" class="featured-articles__carousel-wrapper swiper-slide" data-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+                <div class="featured-articles__content-container">
+                    <div class="featured-articles__title-container">
+                        {% if block.settings.logo != blank %}
+                            <img
+                                src="{{ block.settings.logo | image_url: width: 64, format: 'webp', quality: 50 }}"
+                                srcset="{{ block.settings.logo | image_url: width: 100, format: 'webp', quality: 85 }} 100w,
+                                        {{ block.settings.logo | image_url: width: 150, format: 'webp', quality: 85 }} 150w,
+                                        {{ block.settings.logo | image_url: width: 200, format: 'webp', quality: 85 }} 200w,
+                                        {{ block.settings.logo | image_url: width: 250, format: 'webp', quality: 85 }} 250w"
+                                sizes="(max-width: 767px) {{ block.settings.icon_size | divided_by: 2 }}px, 
+                                    {{ block.settings.icon_size }}px"
+                                alt="{{ block.settings.logo.alt | escape }}"
+                                loading="lazy"
+                                fetchpriority="auto"
+                                width="{{ block.settings.logo.width }}"
+                                height="{{ block.settings.logo.height }}"
+                                style="object-position: {{ block.settings.logo.presentation.focal_point }};"
+                                class="lazyload rich-text__icon"
+                                data-parent-fit="cover"
+                                data-aspectratio="{{ block.settings.logo.aspect_ratio }}"
+                            />
+                        {% else %}
+                            <h2>{{ block.settings.title }}</h2>
+                        {% endif %}
+                    </div>
+                    <div class="featured-articles__text-container">
+                        <p>{{ block.settings.text }}</p>
+                    </div>
+                </div>
+                <div class="featured-articles__image-wrapper">
+                    {% if block.settings.image != blank %}
+                        <img
+                            src="{{ block.settings.image | image_url: width: 64, format: 'webp', quality: 50 }}"
+                            srcset="{{ block.settings.image | image_url: width: 200, format: 'webp', quality: 85 }} 200w,
+                                    {{ block.settings.image | image_url: width: 300, format: 'webp', quality: 85 }} 300w,
+                                    {{ block.settings.image | image_url: width: 400, format: 'webp', quality: 85 }} 400w,
+                                    {{ block.settings.image | image_url: width: 500, format: 'webp', quality: 85 }} 500w"
+                            sizes="(max-width: 767px) 275px, 
+                                (max-width: 991px) 175px, 
+                                200px"
+                            alt="{{ block.settings.image.alt | escape }}"
+                            loading="lazy"
+                            fetchpriority="auto"
+                            width="{{ block.settings.image.width }}"
+                            height="{{ block.settings.image.height }}"
+                            class="lazyload"
+                        />
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- Swiper navigation buttons -->
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div> 
+
+    <!-- Swiper pagination -->
+    <div class="swiper-pagination"></div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const swiperElement = document.querySelector(".swiper");
+
+    if (swiperElement) {
+      const enableAutoplay = {{ section.settings.enable_autoplay | json }};
+      const autoplaySpeed = {{ section.settings.autoplay_speed | json }};
+
+      const swiper = new Swiper(swiperElement, {
+        loop: false,
+        spaceBetween: 8,
+        slidesPerView: "auto",
+        breakpoints: {
+          768: { 
+            slidesPerView: 2,
+            spaceBetween: 16,
+            pagination: {
+              el: ".swiper-pagination",
+              clickable: true,
+            },
+          },
+          992: { 
+            slidesPerView: 3,
+            spaceBetween: 24,
+            autoplay: enableAutoplay ? {
+              delay: parseInt(autoplaySpeed, 10) || 3500,
+              disableOnInteraction: false,
+            } : false,
+            pagination: {
+              el: ".swiper-pagination",
+              clickable: true,
+            },
+            navigation: {
+              nextEl: ".swiper-button-next",
+              prevEl: ".swiper-button-prev",
+            },
+          },
+        },
+        on: {
+          init: function (swiper) {
+            if (window.innerWidth >= 992 && enableAutoplay) {
+              swiper.autoplay.start();
+            }
+          },
+        },
+      });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth >= 992 && enableAutoplay) {
+          swiper.autoplay.start();
+        } else {
+          swiper.autoplay.stop();
+        }
+      });
+    }
+  });
+</script>
+
+
+{% style %}
+#shopify-section-{{ section.id }}{
+    background-color: {{ section.settings.background_color }};
+}
+{% for block in section.blocks %}
+    #block-{{ block.id }} {
+        color: {{ block.settings.article_text_color }};
+        background-color: {{ block.settings.article_background_color }};
+    }
+    #block-{{ block.id }} .featured-articles__title-container img {
+        width: {{ block.settings.icon_size }}px;
+    }
+    @media (max-width: 767px) {
+        #block-{{ block.id }} .featured-articles__title-container img {
+            width: calc({{ block.settings.icon_size }}px / 2);
+        }
+    }
+{% endfor %}
+.featured-articles__container {
+    max-width: 1440px;
+    margin: 0 auto;
+    overflow: hidden;
+    padding: 0 15px;
+}
+.featured-articles__carousel-wrapper {
+    display: flex;
+    flex-direction: row;
+    height: 200px;
+    width: 550px;
+    justify-content: center;
+    border-radius: 4px;
+}
+.swiper-slide {
+    margin-top: 48px;
+    margin-bottom: 48px;
+}
+.featured-articles__content-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    width: 55%;
+    padding: 32px 0 32px 32px;
+}
+.featured-articles__title-container {}
+.featured-articles__title-container h2 {
+    font-weight: 40px;
+    line-height: normal;
+}
+.featured-articles__text-container {}
+.featured-articles__text-container p {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: normal;
+}
+/* recommended styling
+.featured-articles__image-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    max-width: 100%;
+    width: 40%;
+}
+.featured-articles__image-wrapper img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+} */
+.featured-articles__image-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    border-radius: 4px;
+    width: 45%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+}
+.featured-articles__image-wrapper img {
+    width: 200%;
+    height: auto;
+    object-fit: cover;
+    object-position: right center;
+    position: absolute;
+    right: -120px;
+}
+.swiper-button-prev,
+.swiper-button-next {
+    color: #000;
+    cursor: pointer;
+}
+.swiper-button-next {
+    right: 15px;
+}
+.swiper-button-prev {
+    left: 15px;
+}
+.swiper-button-next::after, 
+.swiper-button-prev::after {
+    font-size: 24px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+.swiper-pagination {
+    display: none;
+}
+
+@media (max-width: 991px) {
+    .featured-articles__container {
+        width: calc(100% - 30px);
+        margin-left: auto;
+        margin-right: auto;
+        padding: 0;
+    }
+    .swiper-wrapper {
+        width: 100%;
+    }
+    .featured-articles__carousel-wrapper {
+        height: 150px;  
+        width: calc(50% - 8px) !important;
+    }
+    .featured-articles__content-container {
+        padding: 32px 0 32px 16px;
+    }
+    .featured-articles__title-container h2 {
+        font-size: 32px;
+    }
+    .featured-articles__text-container p {
+        font-size: 14px;
+    }
+    .featured-articles__image-wrapper img {
+        width: 175%;
+        right: -100px;
+    }
+    .swiper-button-prev,
+    .swiper-button-next {
+        display: none;
+    }
+    .swiper-pagination {
+        position: relative;
+        margin-top: 16px;
+        text-align: center;
+        display: block;
+    }
+    .swiper-horizontal>.swiper-pagination-bullets, 
+    .swiper-pagination-bullets.swiper-pagination-horizontal, 
+    .swiper-pagination-custom, .swiper-pagination-fraction {
+        bottom: 40px;
+    }
+    .swiper-pagination-bullet {
+        width: 12px;
+        height: 12px;
+        background: #767676;
+        opacity: 0.5;
+        transition: opacity 0.3s ease;
+    }
+    .swiper-pagination-bullet-active {
+        width: 48px;
+        border-radius: 18px;
+        background: #000;
+        opacity: 1;
+    }
+}
+@media (max-width: 767px) {
+    .featured-articles__container {
+        width: 100%;
+    }
+    .featured-articles__carousel-wrapper {
+        width: 275px !important;
+        max-width: none;
+    }
+    .swiper-slide {
+        margin-left: 15px;
+    }
+    .swiper-slide:last-of-type {
+        margin-right: 15px;
+    }
+    .featured-articles__image-wrapper img {
+        width: 250%;
+        right: -130px;
+    }
+    .swiper-pagination {
+        display: none;
+    }
+}
+{% endstyle %}
+
+{% schema %}
+{
+    "name": "Featured Articles",
+    "settings": [
+        {
+            "type": "color",
+            "id": "background_color",
+            "label": "Background Color"
+        },
+        {
+            "type": "checkbox",
+            "id": "enable_autoplay",
+            "label": "Enable Autoplay",
+            "default": true
+        },
+        {
+            "type": "text",
+            "id": "autoplay_speed",
+            "label": "Autoplay Speed",
+            "info": "Enter speed in Milliseconds (1000 = 1 second, 3000 = 3 seconds, etc.)",
+            "default": "3500"
+        }
+    ],
+    "blocks": [
+        {
+            "type": "slide",
+            "name": "Featured Article",
+            "settings": [
+                {
+                    "type": "color",
+                    "id": "article_background_color",
+                    "label": "Background Color",
+                    "default": "#F2F2F2"
+                }, 
+                {
+                    "type": "color",
+                    "id": "article_text_color",
+                    "label": "Text Color",
+                    "default": "#23272A"
+                }, 
+                {
+                    "type": "image_picker",
+                    "id": "logo",
+                    "label": "logo"
+                },
+                {
+                    "type": "range",
+                    "id": "icon_size",
+                    "min": 24,
+                    "max": 200,
+                    "step": 2,
+                    "default": 126,
+                    "unit": "px",
+                    "label": "Icon Size"
+                },
+                {
+                    "type": "text",
+                    "id": "title",
+                    "label": "Title",
+                    "default": "Forbes"
+                },
+                {
+                    "type": "textarea",
+                    "id": "text",
+                    "label": "Text",
+                    "default": "Best dog crate for High Anxiety Dogs."
+                },
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "image"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Featured Articles",
+            "blocks": [
+                {
+                    "type": "slide"
+                },
+                {
+                    "type": "slide"
+                },
+                {
+                    "type": "slide"
+                }
+            ]
+        }
+    ]
+}
+{% endschema %}

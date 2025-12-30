@@ -1,0 +1,193 @@
+{%- liquid
+  assign options = block.settings
+  assign show_tax_status_custom = options.show_tax_status_custom
+  assign taxes_included = cart.taxes_included
+  assign enable_affirm_custom = options.enable_affirm_custom
+-%}
+
+{% capture section_background_color %}
+  {% render 'get-section-background-color', section: section %}
+{% endcapture %}
+
+<div class='product-general-info-block block-{{ block.id }}' {{ block.shopify_attributes }}>
+  <product-block
+    class='product-price-wrapper {% if block.settings.enable_affirm %} product-block--affirm{% endif %}'
+    id='product-price-{{ product.id }}-{{ sectionId }}'
+  >
+    {%- for variant in product.variants -%}
+      {% assign price = variant.price | default: 0 %}
+      {% assign discount_percent = variant.metafields.custom.discount_percent_off | default: product.metafields.custom.discount_percent_off %}
+      {% assign discounted_price = price %}
+
+      {% if discount_percent != blank and discount_percent > 0 %}
+        {% assign discount_value = price | times: discount_percent | divided_by: 100 %}
+        {% assign discounted_price = price | minus: discount_value %}
+      {% endif %}
+
+      <template data-product-block-template='{{ variant.id }}'>
+        <div class='product-price__content' data-product-block-item>
+          <div class='product-price__cost'>
+  {%- if discount_percent > 0 -%}
+    <div class='product-price__old-price'>
+      <span class="original-price" aria-label="Original price: {{ price | money }}">{{ price | money }}</span>
+    </div>
+  {%- endif -%}
+
+  <div class='product-price__current-price {% if discount_percent > 0 %} product-price__current-price--highlight-sale{% endif %}'>
+    <span class="discounted-price" aria-label="Discounted price: {{ discounted_price | money }}">{{ discounted_price | money }}</span>
+
+    {%- if variant.unit_price_measurement -%}
+      ({{ variant.unit_price | money }}
+      <span aria-hidden='true'>/</span>
+      {%- if variant.unit_price_measurement.reference_value != 1 -%}
+        {{- variant.unit_price_measurement.reference_value -}}
+      {%- endif -%}
+      {{ variant.unit_price_measurement.reference_unit }})
+    {%- endif -%}
+  </div>
+
+  {%- if discount_percent > 0 -%}
+    {%- assign discount_percentage = price | minus: discounted_price | times: 100 | divided_by: price | round -%}
+    <div class="sale-tag" aria-label="{{ discount_percentage }}% off">
+      {{ discount_percentage }}% OFF
+    </div>
+  {%- endif -%}
+</div>
+        </div>
+      </template>
+    {%- endfor -%}
+
+    {%- liquid
+      assign variant = variant | default: product.selected_or_first_available_variant
+      assign price = variant.price | default: 0
+      assign discount_percent = variant.metafields.custom.discount_percent_off | default: product.metafields.custom.discount_percent_off
+      assign discounted_price = price
+
+      if discount_percent != blank and discount_percent > 0
+        assign discount_value = price | times: discount_percent | divided_by: 100
+        assign discounted_price = price | minus: discount_value
+      endif
+    -%}
+
+    <div class='product-price' data-product-block-container>
+      <div class='product-price__content' data-product-block-item>
+        <div class='product-price__cost'>
+          {%- if discount_percent > 0 -%}
+            <div class='product-price__old-price'>
+              <span class="original-price">{{ price | money }}</span>
+            </div>
+          {%- endif -%}
+
+          <div class='product-price__current-price {% if discount_percent > 0 %} product-price__current-price--highlight-sale{% endif %}'>
+            <span class="discounted-price">{{ discounted_price | money }}</span>
+
+            {%- if variant.unit_price_measurement -%}
+              ({{ variant.unit_price | money }}
+              <span aria-hidden='true'>/</span>
+              {%- if variant.unit_price_measurement.reference_value != 1 -%}
+                {{- variant.unit_price_measurement.reference_value -}}
+              {%- endif -%}
+              {{ variant.unit_price_measurement.reference_unit }})
+            {%- endif -%}
+          </div>
+
+          {%- if discount_percent > 0 -%}
+            {%- assign discount_percentage = price | minus: discounted_price | times: 100 | divided_by: price | round -%}
+            <div class="sale-tag">
+              {{ discount_percentage }}% OFF
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    {%- if show_tax_status -%}
+      <div class='product-price__tax-status body-color'>
+        {% render 'taxes-included-label' %}
+      </div>
+    {%- endif -%}
+  </product-block>
+
+  {% if enable_affirm_custom %}
+    <p class="affirm-as-low-as" data-page-type="category" data-amount="{{ product.price }}"></p>
+  {% endif %}
+</div>
+
+{% style %}
+    .discounted-price {
+      font-size: 2.2rem;
+      font-weight: 700;
+    }
+    .product-price__old-price {
+      text-decoration: none !important;
+    }
+    .product-price__old-price .original-price {
+      position: relative;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #757575;
+      text-decoration: none;
+    }
+    .product-price__old-price .original-price::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: currentColor;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .sale-tag {
+        display: inline-block;
+        margin: auto 0;
+        background-color: #ff0831;
+        color: #FFF;
+        font-size: 12px;
+        font-weight: bold;
+        padding: 4px 8px;
+        margin-left: 5px;
+        border-radius: 4px;
+        text-transform: uppercase;
+    }
+{% endstyle %}
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+    const variantSelector = document.querySelector("select[name='id']");
+    if (!variantSelector) return;
+
+    variantSelector.addEventListener("change", function (event) {
+        let selectedVariantId = event.target.value;
+        let priceContainer = document.querySelector(".product-price[data-product-block-container] .product-price__current-price");
+        let oldPriceContainer = document.querySelector(".product-price[data-product-block-container] .product-price__old-price");
+
+        let selectedTemplate = document.querySelector(`template[data-product-block-template='${selectedVariantId}']`);
+        
+        if (selectedTemplate) {
+            let newOldPriceElement = selectedTemplate.content.querySelector(".product-price__old-price");
+            let newPriceElement = selectedTemplate.content.querySelector(".product-price__current-price");
+
+            if (newOldPriceElement && oldPriceContainer) {
+                oldPriceContainer.className = newOldPriceElement.className;
+                oldPriceContainer.innerHTML = newOldPriceElement.innerHTML.trim();
+                oldPriceContainer.style.display = "inline";
+            } else if (oldPriceContainer) {
+                oldPriceContainer.style.display = "none";
+            }
+
+            if (newPriceElement && priceContainer) {
+                priceContainer.className = newPriceElement.className; 
+                priceContainer.innerHTML = newPriceElement.innerHTML.trim();
+            }
+
+            if (newPriceElement && priceContainer) {
+                // Preserve classes and replace content
+                priceContainer.className = newPriceElement.className;
+                priceContainer.innerHTML = newPriceElement.innerHTML.trim();
+            }
+        }
+    });
+});
+</script>

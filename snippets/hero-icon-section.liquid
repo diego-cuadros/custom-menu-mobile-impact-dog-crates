@@ -1,0 +1,158 @@
+<div id="shopify-section-{{ section.id }}" class="hero-icon-section__container">
+    <div class="hero-icon-bar icon-bar--{{ section.id }}">
+        <div class="hero-icon-bar__item">
+            {% if section.settings.image_1 != blank %}
+                <img class="hero-icon-bar__image" width="auto" height="auto" src="{{ section.settings.image_1 | img_url: 'master' }}" alt="{{ section.settings.image_1.alt }}"/>
+            {% else %}
+                <div class="hero-icon-bar__icon">
+                    {{ section.settings.custom_icon_1 }}
+                </div>
+            {% endif %}
+            <div class="hero-icon-title">
+                <span>{{ section.settings.title_1 }}</span>
+            </div>
+        </div>
+
+        <div class="hero-icon-bar__item">
+            {% if section.settings.image_2 != blank %}
+                <img class="hero-icon-bar__image" width="auto" height="auto" src="{{ section.settings.image_2 | img_url: 'master' }}" alt="{{ section.settings.image_2.alt }}"/>
+            {% else %}
+                <div class="hero-icon-bar__icon">
+                    {{ section.settings.custom_icon_2 }}
+                </div>
+            {% endif %}
+            <div class="hero-icon-title">
+                <span>{{ section.settings.title_2 }}</span>
+            </div>
+        </div>
+
+        <div class="hero-icon-bar__item">
+            {% if section.settings.image_3 != blank %}
+                <img class="hero-icon-bar__image" width="auto" height="auto" src="{{ section.settings.image_3 | img_url: 'master' }}" alt="{{ section.settings.image_3.alt }}"/>
+            {% else %}
+                <div class="hero-icon-bar__icon">
+                    {{ section.settings.custom_icon_3 }}
+                </div>
+            {% endif %}
+            <div class="hero-icon-title">
+                <span>{{ section.settings.title_3 }}</span>
+            </div>
+        </div>
+
+        <div class="hero-icon-bar__item">
+            {% if section.settings.image_4 != blank %}
+                <img class="hero-icon-bar__image" width="auto" height="auto" src="{{ section.settings.image_4 | img_url: 'master' }}" alt="{{ section.settings.image_4.alt }}"/>
+            {% else %}
+                <div class="hero-icon-bar__icon">
+                    {{ section.settings.custom_icon_4 }}
+                </div>
+            {% endif %}
+            <div class="hero-icon-title">
+                <span>{{ section.settings.title_4 }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{%- style -%}
+    #shopify-section-{{ section.id }}.hero-icon-section__container {
+        background-color: {{ section.settings.background_color }};
+        height: auto;
+        padding: 24px 0;
+    }
+    #shopify-section-{{ section.id }}.hero-icon-section__container.container-max-width {
+        max-width: 1440px;
+        margin: 0 auto;
+    }
+    .hero-icon-section-header {
+        display: flex;
+        justify-content: center;
+        padding-bottom: 24px;
+    }
+    h2.hero-icon-section-header__title {
+        color: {{ section.settings.text_color }};
+        text-align: center;
+        padding: 16px;
+    }
+    .hero-icon-bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .hero-icon-bar__item {
+        height: 100%;
+        align-items: center;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        margin: 0 24px;
+    }
+    img.hero-icon-bar__image {
+        display: block;
+        max-width: 100%;
+        min-width: 35px;
+        width: 35px;
+        height: 35px;
+        min-height: 35px;
+        border-radius: 0;
+    }
+    .hero-icon-bar__icon {
+        display: flex;
+        font-size: 35px;
+        width: 35px;
+        justify-content: center;
+        align-items: center;
+        color: {{ section.settings.icon_color }};
+    }
+    i.fa-solid.fa-house-heart.fa-fw {
+        font-size: 34px;
+    }
+    .hero-icon-title {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 8px;
+    }
+    .hero-icon-title span {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.5;
+        text-transform: uppercase;
+        font-weight: 500;
+        color: {{ section.settings.text_color }};
+    }
+
+    @media(max-width: 991px) {
+        .hero-icon-bar {
+            align-items: flex-start;
+        }
+        .hero-icon-bar__item {
+            flex-direction: column;
+            text-align: center;
+        }
+        .hero-icon-title span {
+            font-size: 16px;
+        }
+        img.hero-icon-bar__image, .hero-icon-bar__icon {
+            width: auto;
+        }
+    }
+    @media(max-width: 589px) {
+        #shopify-section-{{ section.id }}.hero-icon-section__container {
+            height: auto;
+            padding: 24px 0;
+        }
+        h2.hero-icon-section-header__title {
+            font-size: 28px;
+        }
+        .hero-icon-bar__item {
+            margin: 0;
+            width: 90%;
+            height: 100%;
+        }
+        .hero-icon-title span {
+            font-size: 12px;
+        }
+    }
+{%- endstyle -%}

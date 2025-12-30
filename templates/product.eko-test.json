@@ -1,0 +1,1127 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "ff03a7f7-70a4-4aa2-8e65-56be8e7dbefc": {
+      "type": "breadcrumbs",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "show_breadcrumbs_product_title": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 16,
+        "section_spacing_bottom": 0
+      }
+    },
+    "main": {
+      "type": "product",
+      "blocks": {
+        "badges_EpaTa3": {
+          "type": "badges",
+          "disabled": true,
+          "settings": {
+            "show_sold_out_badge": true,
+            "show_sale_badge": true,
+            "show_custom_1_badge": true,
+            "show_custom_2_badge": true,
+            "show_custom_3_badge": true
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h5",
+            "enable_reviews_stars": true
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "price_size": "sm",
+            "enable_affirm": true,
+            "show_tax_status": false,
+            "show_sale_amount_badge": true,
+            "highlight_sale_price": true
+          }
+        },
+        "collapsible_row_m6bc7w": {
+          "type": "collapsible_row",
+          "disabled": true,
+          "settings": {
+            "style": "static",
+            "title": "",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Don't settle for outdated dog crates that hog space in your home. Upgrade to the Impact Collapsible Dog Crate! Its innovative folding design saves room while ensuring top-notch safety and comfort for your pup. Crafted from lightweight yet durable material, it's easy to transport and a must-have for pet travel.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 60
+          }
+        },
+        "inventory_status": {
+          "type": "inventory_status",
+          "disabled": true,
+          "settings": {
+            "show_inventory_status": "always",
+            "inventory_threshhold": 11,
+            "text_when_many_in_stock": "Many in stock",
+            "text_when_few_in_stock": "Act now, few in stock!",
+            "show_inventory_counter": true,
+            "high_level_indicator_color": "#00c853",
+            "low_level_indicator_color": "#ff3d3d",
+            "color_inventory_label": false
+          }
+        },
+        "28586830-d855-4547-8946-94914bac9e85": {
+          "type": "description",
+          "disabled": true,
+          "settings": {
+            "title": "",
+            "heading_size": "caption3",
+            "body_size": "body3",
+            "block_style": "static",
+            "icon": "none"
+          }
+        },
+        "c9188b10-e29c-4c63-b385-a3faa860d64a": {
+          "type": "information_tag",
+          "disabled": true,
+          "settings": {
+            "tag_style": "solid",
+            "heading": "<p>Sizing Genius</p>",
+            "heading_size": "caption3",
+            "body": "<p>Need help finding the right size crate? Click here to find out!</p>",
+            "body_size": "body4",
+            "content_alignment": "left",
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-kit fa-sizing-genius-fill1-wght400-grad200-opsz24\"></i>",
+            "icon_size": 24,
+            "icon_position": "inline",
+            "tag_background_color": "#f5f5ff",
+            "tag_gradient_background_color": "linear-gradient(68deg, rgba(90, 115, 220, 1) 2%, rgba(187, 48, 254, 1) 98%)",
+            "tag_text_color": "#23272a",
+            "enable_drawer": true,
+            "drawer_text": "<p>Introducing our Sizing Genius! Please enter your dogs breed and it will let you know which size to get!</p>",
+            "drawer_page": "sizing-genius",
+            "drawer_body_size": "body3",
+            "drawer_media_size": 60
+          }
+        },
+        "variant_picker_edULKb": {
+          "type": "variant_picker",
+          "settings": {
+            "option_type": "button-outline",
+            "primary_swatch_option_type": "variant-images",
+            "secondary_swatch_option_type": "button-outline",
+            "hide_single_value_options": false,
+            "option_name": "Size",
+            "information_drawer_button_pre_label": "",
+            "information_drawer_button_label": "Find the perfect crate size - Sizing Genius",
+            "enable_sizing_genius_button": true,
+            "custom_icon_html": "<i class=\"fa-kit fa-sizing-genius-fill1-wght400-grad200-opsz24\"></i>",
+            "text": "",
+            "page": "sizing-genius",
+            "image_width": 60
+          }
+        },
+        "free_gift_banner_jtPeK3": {
+          "type": "free-gift-banner",
+          "settings": {
+            "background_color": "#fcfcff",
+            "border_color": "#23272a",
+            "text_color": "#23272a",
+            "free_gift_image": "shopify://shop_images/Fi-Collar-Hover-square_9d2660d0-c065-4751-9e2a-ee34ce8e00d0.jpg",
+            "free_gift_product_title": "Fi Collar + 6 Month Membership",
+            "free_gift_product_price": "",
+            "free_gift_product_price_new": "FREE",
+            "free_gift_product_price_new_color": "#5a73dc",
+            "free_gift_promo_tag_text": "Free Gift On Us",
+            "free_gift_promo_tag_text_color": "#23272a",
+            "free_gift_promo_tag_background_color": "#ffff01",
+            "free_gift_info_text": "$20 Activation fee not included",
+            "free_gift_inventory_text": "",
+            "free_gift_savings_icon_enabled": false,
+            "free_gift_savings_text": "With Crate Purchase"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "enable_pickup_availability": false,
+            "enable_gift_card": false,
+            "add_to_cart_btn_style": "solid",
+            "checkout_btn_style": "outline",
+            "enable_shop_pay": true,
+            "enable_affirm_section": false,
+            "enable_new_pricing_section": false,
+            "enable_custom_sale_tag": false,
+            "enable_pdq_promise": false,
+            "custom_sale_tag_background_color": "#f6d6ad",
+            "custom_sale_tag_text_color": "#23272a",
+            "custom_sale_tag_border_color": "#fbac49",
+            "custom_sale_tag_text": "Save $200"
+          }
+        },
+        "pdq_checkout_fulfill_ship_product_delivery_promise_hTcNKj": {
+          "type": "shopify://apps/prettydamnquick-pdq/blocks/product-delivery-promise/a668eab0-b569-4206-8f4c-a0f244820a6b",
+          "settings": {}
+        },
+        "button_PfVGrH": {
+          "type": "button",
+          "settings": {
+            "text": "Talk to an expert",
+            "url": "",
+            "phone_number_html": "tel:+12089080118",
+            "btn_style": "outline",
+            "icon": "phone",
+            "button_background_color": "#23272a",
+            "button_text_color": "#23272a"
+          }
+        },
+        "description_icons_MiQcLi": {
+          "type": "description-icons",
+          "disabled": true,
+          "settings": {
+            "description_icon_text": "Escape Proof",
+            "description_icon": "<i class=\"fa-kit fa-escape-proof-fill1-wght400-grad200-opsz24\"></i>",
+            "description_icon_text_2": "Lifetime Dog Damage Guarantee",
+            "description_icon_2": "<i class=\"fa-solid fa-shield-check\"></i>",
+            "description_icon_text_3": "Lifetime Warranty",
+            "description_icon_3": "<i class=\"fa-kit fa-lifetime-guarantee-fill1-wght400-grad200-opsz24\"></i>",
+            "description_icon_text_4": "Free Exchanges",
+            "description_icon_4": "<i class=\"fa-kit fa-free-exchanges-fill1-wght400-grad200-opsz24\"></i>",
+            "description_icon_text_5": "Flexible Financing",
+            "description_icon_5": "<i class=\"fa-kit fa-flexible-financing-fill1-wght400-grad200-opsz24\"></i>",
+            "description_icon_text_6": "Built to Last",
+            "description_icon_6": "<i class=\"fa-kit fa-built-to-last-fill1-wght400-grad200-opsz24\"></i>"
+          }
+        },
+        "6d6606d5-ae7e-4306-b3d7-67030f2e4136": {
+          "type": "related_products",
+          "settings": {
+            "color_scheme": "primary",
+            "show_background": true,
+            "show_in_quick_view": true,
+            "block_layout": "carousel-with-horizontal-cards",
+            "img_ratio": "square",
+            "title": "Buy a Crate, Get 30% Off Add-Ons",
+            "heading_size": "h6",
+            "alignment": "left",
+            "product_recommendations_type": "manually",
+            "featured_collection": "",
+            "featured_products": [
+              "impact-crate-training-course",
+              "high-anxiety-side-door-add-on",
+              "impact-orthopedic-crate-pad",
+              "the-liner",
+              "dog-crate-cart-200",
+              "puppy-divider"
+            ],
+            "products_to_show": 5,
+            "show_navigation_on_hover": true,
+            "autoplay_mode": "one_at_time",
+            "autoplay_interval": 3
+          }
+        },
+        "collapsible_row_KgWrP3": {
+          "type": "collapsible_row",
+          "disabled": true,
+          "settings": {
+            "style": "collapsible_row_closed",
+            "title": "Shipping",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Pair image with text to tell more about your product: care instructions, country of origin, manufacturer information, matching colors and accessories.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 60
+          }
+        },
+        "collapsible_row_z9RdAF": {
+          "type": "collapsible_row",
+          "disabled": true,
+          "settings": {
+            "style": "collapsible_row_closed",
+            "title": "Returns & Exchanges",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Pair image with text to tell more about your product: care instructions, country of origin, manufacturer information, matching colors and accessories.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 60
+          }
+        },
+        "product_drawer_with_tabs_cjba8V": {
+          "type": "product_drawer_with_tabs",
+          "disabled": true,
+          "settings": {
+            "btn_style": "text",
+            "popup_link_text": "<p>Drawer with tabs</p>",
+            "heading_size": "caption3",
+            "icon": "information",
+            "icon_size": 24,
+            "button_background_color": "#e9ffcd",
+            "button_text_color": "#141416",
+            "tab_1_title": "Tab 1",
+            "tab_1_text": "<p>Tell more about your product, care instructions, country of origin, manufacturer information, matching colors and accessories.</p>",
+            "tab_1_page": "",
+            "tab_1_body_size": "body3",
+            "tab_2_title": "Tab 2",
+            "tab_2_text": "<p>Tell more about your product, care instructions, country of origin, manufacturer information, matching colors and accessories.</p>",
+            "tab_2_page": "",
+            "tab_2_body_size": "body3",
+            "tab_3_title": "Tab 3",
+            "tab_3_text": "<p>Tell more about your product, care instructions, country of origin, manufacturer information, matching colors and accessories.</p>",
+            "tab_3_page": "",
+            "tab_3_body_size": "body3"
+          }
+        },
+        "related_products_gDMPF8": {
+          "type": "related_products",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "default",
+            "show_background": true,
+            "show_in_quick_view": true,
+            "block_layout": "carousel-with-horizontal-cards",
+            "img_ratio": "square",
+            "title": "Buy 2 Collars, Get 1 Leash Free!",
+            "heading_size": "h6",
+            "alignment": "left",
+            "product_recommendations_type": "manually",
+            "featured_collection": "",
+            "featured_products": [
+              "impact-dog-collar",
+              "impact-dog-collar-2",
+              "biothane-dog-collar",
+              "impact-dog-leash-1"
+            ],
+            "products_to_show": 6,
+            "show_navigation_on_hover": true,
+            "autoplay_mode": "one_at_time",
+            "autoplay_interval": 3
+          }
+        }
+      },
+      "block_order": [
+        "badges_EpaTa3",
+        "title",
+        "price",
+        "collapsible_row_m6bc7w",
+        "inventory_status",
+        "28586830-d855-4547-8946-94914bac9e85",
+        "c9188b10-e29c-4c63-b385-a3faa860d64a",
+        "variant_picker_edULKb",
+        "free_gift_banner_jtPeK3",
+        "buy_buttons",
+        "pdq_checkout_fulfill_ship_product_delivery_promise_hTcNKj",
+        "button_PfVGrH",
+        "description_icons_MiQcLi",
+        "6d6606d5-ae7e-4306-b3d7-67030f2e4136",
+        "collapsible_row_KgWrP3",
+        "collapsible_row_z9RdAF",
+        "product_drawer_with_tabs_cjba8V",
+        "related_products_gDMPF8"
+      ],
+      "settings": {
+        "color_scheme": "primary",
+        "container_size": "large",
+        "layout": "121-column",
+        "desktop_space_between_media": 20,
+        "thumbnails_size": 88,
+        "mobile_layout": "carousel-1-5",
+        "img_ratio": "square",
+        "show_only_selected_variants": true,
+        "enable_image_zoom": true,
+        "enable_video_looping": true,
+        "enable_video_autoplay": true,
+        "scale_video": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 15,
+        "section_spacing_bottom": 15
+      }
+    },
+    "product_details_e7VfwA": {
+      "type": "product-details",
+      "blocks": {
+        "description_39tPxq": {
+          "type": "description",
+          "settings": {
+            "title": "Description",
+            "heading_size": "caption3",
+            "body_size": "body3",
+            "icon": "document"
+          }
+        },
+        "collapsible_row_gpLfKW": {
+          "type": "collapsible_row",
+          "settings": {
+            "title": "Shipping",
+            "heading_size": "caption3",
+            "icon": "shipping-box",
+            "text": "<p><strong>Fast Shipping on All Sizes:</strong> All crate sizes ship within 24 hours.<br/><br/><strong>We're Here to Help:</strong> Your satisfaction is our priority. Stay informed every step of the way with updates from our dedicated team. For immediate availability or any inquiries, don't hesitate to reach out via Chat or give us a call.<br/><br/><strong>Delivery & Tracking:</strong> As soon as your crate, in any size or color, is ready, it will be shipped via FedEx or UPS. Look out for an email with your tracking information, allowing you to follow its journey straight to your home.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 45
+          }
+        },
+        "collapsible_row_TnAiEi": {
+          "type": "collapsible_row",
+          "disabled": true,
+          "settings": {
+            "title": "What's in the Box",
+            "heading_size": "caption3",
+            "icon": "information",
+            "text": "<p>Front Panel x1<br/>Back Panel x1<br/>Bottom Pan x1<br/>Top Pan x1<br/>Side Panels x2<br/>Bag 1 x1<br/>Bag 2 x1<br/>Bag 3 x1</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "collapsible_row_eV7GJr": {
+          "type": "collapsible_row",
+          "settings": {
+            "title": "Returns & Exchanges",
+            "heading_size": "caption3",
+            "icon": "easy-returns",
+            "text": "<h4>Return Policy</h4><p>You have 30 calendar days to return your unused product from the date of delivery.</p><p>If the return is initiated <em>after</em> the first 10 calendar days of receiving your product, you will be charged a minimum 10% restocking fee. (higher if returned damaged or used)</p><p>All items must be returned in original condition, must include manufacturer packaging, tags and documentation. Returns will be refused if items arrive used or damaged due to improper packaging. Please ensure returns are carefully packaged.</p><p></p><h4>Exchange Policy</h4><p>We allow one free product exchange per order for customers located within the contiguous 48 States. </p><p>Exchange must be claimed within 10 calendar days of receiving the product.</p><p>To be valid for an exchange, the product must be returned in original condition including manufacturer packaging, tags and documentation. Exchanges will be refused if items arrive used or damaged due to improper packaging. Please ensure your product is carefully packaged. <br/><br/><a href=\"/pages/returns\" title=\"Returns & Exchanges\">Learn More</a></p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "description_39tPxq",
+        "collapsible_row_gpLfKW",
+        "collapsible_row_TnAiEi",
+        "collapsible_row_eV7GJr"
+      ],
+      "settings": {
+        "color_scheme": "primary",
+        "enable_background_around_container": true,
+        "container_size": "medium",
+        "style": "collapsible-rows",
+        "expand_first_collapsible_row": false,
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 40
+      }
+    },
+    "sizing_specifications_6YTth6": {
+      "type": "sizing-specifications",
+      "blocks": {
+        "slide_dA4fWn": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/HA_30_IN_e7ffc0dc-72d7-4d54-be50-8d017942e3b4.png",
+            "title": "SIZING INFORMATION",
+            "subtitle": "30\" (Medium)",
+            "weight": "Weight",
+            "weight_text": "45 LBS",
+            "dimension": "Dimensions",
+            "dimension_text": "30.5\"L x 20.5\"W x 26\"H",
+            "more_dimensions": "",
+            "more_dimension_text": "",
+            "material": "Ventilation Holes",
+            "material_text": "0.5\"",
+            "origin": "",
+            "origin_text": "",
+            "breeds": "Recommended Breeds",
+            "breeds_text": "American Eskimo Dog, Brittany, Bull Terrier (Miniature), Cardigan Welsh Corgi, Soft Coated Wheaten Terrier, Whippet"
+          }
+        },
+        "slide_cckkRJ": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/HA_34_IN_c3f8bc84-9a5f-4b53-9739-20e057486ddb.png",
+            "title": "SIZING INFORMATION",
+            "subtitle": "34\" (Intermediate)",
+            "weight": "Weight",
+            "weight_text": "49 LBS",
+            "dimension": "Dimensions",
+            "dimension_text": "34.5\"L x 23\"W x 29\"H",
+            "more_dimensions": "",
+            "more_dimension_text": "",
+            "material": "Ventilation Holes",
+            "material_text": "0.5\"",
+            "origin": "",
+            "origin_text": "",
+            "breeds": "Recommended Breeds",
+            "breeds_text": "Labrador, Poodle, Pit Bull, Border Collie, Chow Chow, Goldendoodle, Labradoodle, Dalmatian, Golden Retriever"
+          }
+        },
+        "slide_TtrErp": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/HA_40_IN_49eec4bf-9731-4736-a4fb-43d774a1eb69.png",
+            "title": "SIZING INFORMATION",
+            "subtitle": "40” (Large)",
+            "weight": "Weight",
+            "weight_text": "53 LBS",
+            "dimension": "Dimensions",
+            "dimension_text": "40.5\"L x 23\"W x 28.87\"H",
+            "more_dimensions": "",
+            "more_dimension_text": "34.5L x 23W x 28.97H",
+            "material": "Ventilation Holes",
+            "material_text": "0.5\"",
+            "origin": "",
+            "origin_text": "",
+            "breeds": "Recommended Breeds",
+            "breeds_text": "Irish Setter, German Shorthaired Pointer, Weimaraner, Dutch Shepherd, Catahoula Leopard Dog, Boxer"
+          }
+        },
+        "slide_cdhYaQ": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/HA_40_W_T_IN_95000b01-2407-4d90-a42f-ca93f2dcdeda.png",
+            "title": "SIZING INFORMATION",
+            "subtitle": "40\"+ (Extra Large)",
+            "weight": "Weight",
+            "weight_text": "60 LBS",
+            "dimension": "Dimensions",
+            "dimension_text": "40.5\"L x 27.5”W x 34\"H",
+            "more_dimensions": "",
+            "more_dimension_text": "",
+            "material": "Ventilation Holes",
+            "material_text": "0.5\"",
+            "origin": "",
+            "origin_text": "",
+            "breeds": "Recommended Breeds",
+            "breeds_text": "Bernese Mountain Dog, Cane Corso, Doberman Pinscher, German Shepherd, Giant Schnauzer, Rottweiler"
+          }
+        },
+        "slide_V4htKy": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/HA_48_IN_f4a71b44-7069-448f-9c71-68d251f7ba79.png",
+            "title": "SIZING INFORMATION",
+            "subtitle": "48\" (Double Extra Large)",
+            "weight": "Weight",
+            "weight_text": "79 LBS",
+            "dimension": "Dimensions",
+            "dimension_text": "48.5\"L x 32.5\"W x 36\"H",
+            "more_dimensions": "",
+            "more_dimension_text": "",
+            "material": "Ventilation Holes",
+            "material_text": "0.5\"",
+            "origin": "Origin",
+            "origin_text": "Made in the USA",
+            "breeds": "Recommended Breeds",
+            "breeds_text": "Bernese Mountain Dog, Tibetan Mastiff, St. Bernard, Shiloh Shepherd, Scottish Deerhound, Presa Canario, Newfoundland"
+          }
+        }
+      },
+      "block_order": [
+        "slide_dA4fWn",
+        "slide_cckkRJ",
+        "slide_TtrErp",
+        "slide_cdhYaQ",
+        "slide_V4htKy"
+      ],
+      "settings": {
+        "background_color": "#23272a",
+        "text_color": "#ffffff",
+        "add_spacing": true
+      }
+    },
+    "multicolumn_6pcbjb": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_89XqPT": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/HighAnxiety14.jpg",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1,
+            "title": "Reduces Anxiety",
+            "text": "<p>Designed with privacy and security in mind, our High Anxiety Crate significantly reduces anxiety by providing a secure, enclosed space that serves as a tranquil haven for anxious pets.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "column_RAHi8y": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/High-Anxiety405.jpg",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1,
+            "title": "Escape Proof",
+            "text": "<p>Crafted from 62% thicker aluminum alloy and secured with four extra butterfly latches plus a zinc-plated steel paddle latch, our crate offers unmatched strength and an escape-proof design that withstands even the most determined attempts, ensuring your pet's safety and your peace of mind.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "column_DQt8Ei": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/High-Anxiety070.jpg",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1,
+            "title": "Safety In Every Detail",
+            "text": "<p>The small circle ventilation holes, measuring at 0.5 inches, are specifically designed to prevent dogs from getting their K9 teeth in and potentially harming themselves. These ventilation holes provide adequate air flow while ensuring your pet's safety.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "column_riPMRR": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/HighAnxiety42.jpg",
+            "desktop_image_width": 100,
+            "mobile_image_width": 100,
+            "image_ratio": 1,
+            "title": "Peace of Mind",
+            "text": "<p>With a Lifetime Dog Damage Guarantee and a Lifetime Warranty, our High Anxiety Crate is more than a product—it's a promise for a stress-free home. <strong>If your dog breaks it, we'll replace it!</strong> Ensure peace of mind for every member of the family with a crate that truly stands the test of time.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_89XqPT",
+        "column_RAHi8y",
+        "column_DQt8Ei",
+        "column_riPMRR"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "desktop_layout": "grid",
+        "mobile_layout": "carousel",
+        "title": "Features",
+        "heading_size": "h2",
+        "text": "",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "column_heading_size": "h6",
+        "column_body_size": "body4",
+        "column_alignment": "center",
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 64,
+        "desktop_content_spacing": 24,
+        "mobile_space_between_cards": 16,
+        "mobile_content_spacing": 24,
+        "show_column_background": false,
+        "show_navigation_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "video_banner_3TqqV9": {
+      "type": "video-banner",
+      "settings": {
+        "color_scheme": "custom-1",
+        "enable_background_around_container": false,
+        "container_size": "large",
+        "desktop_ratio": 0.6,
+        "mobile_ratio": 0.6,
+        "shopify_video": "shopify://files/videos/High Anxiety Callout V1 Horitontal-compressed.mp4",
+        "youtube_or_vimeo_video": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "video_alt_text": "",
+        "enable_autoplay": true,
+        "enable_controls": false,
+        "enable_looping": true,
+        "mute_video": true,
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "subheading": "",
+        "heading": "",
+        "heading_size": "h2",
+        "text": "",
+        "body_size": "body3",
+        "desktop_content_position": "center",
+        "desktop_content_align": "center",
+        "content_width": 528,
+        "content_spacing": 116,
+        "mobile_content_position": "center",
+        "mobile_content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0
+      }
+    },
+    "images_with_text_c7ECwn": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_7YFwcA": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/HighAnxiety14.jpg"
+          }
+        },
+        "image_iYcx6P": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/high_anxiety.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_7YFwcA",
+        "image_iYcx6P"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_3_blue",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Reduces Anxiety",
+        "heading_size": "h2",
+        "body": "<p>Designed with privacy and security in mind, our High Anxiety Crate significantly reduces anxiety by providing a secure, enclosed space that serves as a tranquil haven for anxious pets.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_ebrp49": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_aypJFi": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/High-Anxiety238-Enhanced-NR.jpg"
+          }
+        },
+        "image_jLVjcF": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/High-Anxiety405.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_aypJFi",
+        "image_jLVjcF"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_3_yellow",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Escape Proof",
+        "heading_size": "h2",
+        "body": "<p>Crafted from 62% thicker aluminum alloy and secured with four extra butterfly latches plus a zinc-plated steel paddle latch, our crate offers unmatched strength and an escape-proof design that withstands even the most determined attempts, ensuring your pet's safety and your peace of mind.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_tVgyyx": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_VpjrQR": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/compressed_High-Anxiety132.jpg"
+          }
+        },
+        "image_krHY3j": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/High-Anxiety070.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_VpjrQR",
+        "image_krHY3j"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_3_blue",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Safety In Every Detail",
+        "heading_size": "h2",
+        "body": "<p>The small circle ventilation holes, measuring at 0.5 inches, are specifically designed to prevent dogs from getting their K9 teeth in and potentially harming themselves. These ventilation holes provide adequate air flow while ensuring your pet's safety.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_cUmrgD": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_dLmJap": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/High-Anxiety433-Enhanced-NR.jpg"
+          }
+        },
+        "image_VQVfmp": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/A7404063.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_dLmJap",
+        "image_VQVfmp"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_3_yellow",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Sleek & Secure",
+        "heading_size": "h2",
+        "body": "<p>Crafted for style and security, our crate features military-grade handles for dependable transport and a stackable design for efficient space use, ensuring your pet's safety with a sleek touch.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_tUzkHn": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_iinhDA": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/cali-bernese.jpg"
+          }
+        },
+        "image_aqgtgt": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/HighAnxiety42.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_iinhDA",
+        "image_aqgtgt"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_3_blue",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Peace of Mind",
+        "heading_size": "h2",
+        "body": "<p>With a Lifetime Dog Damage Guarantee and a Lifetime Warranty, our High Anxiety Crate is more than a product—it's a promise for a stress-free home. <strong>If your dog breaks it, we'll replace it!</strong> Ensure peace of mind for every member of the family with a crate that truly stands the test of time.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "faq_HF8yDb": {
+      "type": "faq",
+      "blocks": {
+        "question_eCbLTm": {
+          "type": "question",
+          "settings": {
+            "title": "What benefits does the High Anxiety Crate offer for escape artists, or dogs with high anxiety?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>The High Anxiety Impact Crate is designed to provide a secure and safe space for dogs that have high anxiety or are prone to escaping from other crates. Customers report that their dogs feel secure and safe in the crate, with many settling in quickly and showing reduced signs of anxiety.</p><p>The sturdy construction and heavy-duty latches make the crate escape-proof and bite-proof, helping to contain even the most talented escape artists. Furthermore, the crate offers additional privacy for dogs, which can help alleviate anxiety. The design also appears to be calming for dogs, providing them with a dark and enclosed space where they can feel comfortable. It is praised for its durability, easy assembly, and the fact that it has a resale value due to its quality construction.<br/><br/>The High Anxiety crate is also the only crate on the market that offers a Lifetime Dog Damage Guarantee. Meaning <strong>if your dog breaks it, we'll replace it.</strong></p><p>In essence, the High Anxiety Impact Dog Crate has been shown to be a worthwhile investment for pet owners whose dogs suffer from severe separation anxiety or who have a continuous problem with other crates. Its the last crate you'll ever need, guaranteed.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_PzGpLE": {
+          "type": "question",
+          "settings": {
+            "title": "Do you cover dog damage?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>The High Anxiety crate is our only crate covered by the Lifetime Dog Damage Guarantee. <strong>If your dog breaks it, we'll replace it.</strong> We do not cover dog damage on the Stationary or Collapsible crate models.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_N8HmCE": {
+          "type": "question",
+          "settings": {
+            "title": "I purchased the High Anxiety crate. What does this Lifetime Dog Damage Guarantee cover?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>If your dog damages a part of the crate causing a malfunction or compromising the safety of your dog and the crate, those parts will be replaced for free. Free replacement parts, or even crate replacement, is provided within this lifetime timespan. If this happens, please contact us immediately, so we can provide you with replacement parts or a brand new crate.<br/><br/><strong>If your dog breaks it, we'll replace it!</strong></p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_7gPmi7": {
+          "type": "question",
+          "settings": {
+            "title": "Can I order the High Anxiety Crate in a different color?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>The High Anxiety crate is only available in gray. This is to ensure we can send any replacement parts in a timely manner, if needed.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_gLJErL": {
+          "type": "question",
+          "settings": {
+            "title": "Is the High Anxiety Crate's air ventilation differ from other crate models?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>It is a common misconception that the High Anxiety crate will have less air circulation than the Stationary model. The High Anxiety model does have smaller ventilation holes to help prevent the dog from being able to get their teeth, paws or noses into these holes. Although we use smaller ventilation holes of 1/2 inch, we have increased the overall amount of ventilation holes to provide the same air flow as our Stationary models.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_fm8xPF": {
+          "type": "question",
+          "settings": {
+            "title": "Can I fly with the High Anxiety Crate?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>No. The High Anxiety crate is not airline compliant.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_nyyz9h": {
+          "type": "question",
+          "settings": {
+            "title": "What is the difference between High Anxiety, the Collapsible, and Stationary crates?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>The High Anxiety crate will have double the thickness of aluminum, welded and riveted, and reduced 1/2\" ventilation holes. It incorporates the use of a paddle latch rather than the slam latch and also includes 4 additional butterfly latches for extra security on the front door. The High Anxiety crate also is our only model that includes a lifetime dog damage guarantee and the only crate we have not had a single dog escape from.<br/><br/>Our Collapsible is extremely versatile, it can be collapsed and set up in under a minute and transported very easily. Additionally it is the only crate that offers our 54\" size perfect for Great Danes.<br/><br/>Our Stationary has a wide range of sizes from small breeds to large breeds, has the ability to have a side door add on for different home configurations, and is Airline Approved right out of the box.</p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_6RqLKe": {
+          "type": "question",
+          "settings": {
+            "title": "Does the High Anxiety Crate collapse down?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>No, only our Collapsible Crate will collapse down. The High Anxiety crate does require assembly so if needed you can disassemble the crate to relocate it. </p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        },
+        "question_JrmTbq": {
+          "type": "question",
+          "settings": {
+            "title": "How do I assemble my High Anxiety crate?",
+            "heading_size": "caption2",
+            "icon": "none",
+            "text": "<p>Please see <a href=\"https://www.youtube.com/watch?v=f1bDo3nbgsE\" target=\"_blank\"><span style=\"text-decoration:underline\">this video </span></a>for assembly instructions. </p>",
+            "page": "",
+            "body_size": "body3",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "question_eCbLTm",
+        "question_PzGpLE",
+        "question_N8HmCE",
+        "question_7gPmi7",
+        "question_gLJErL",
+        "question_fm8xPF",
+        "question_nyyz9h",
+        "question_6RqLKe",
+        "question_JrmTbq"
+      ],
+      "settings": {
+        "color_scheme": "primary",
+        "enable_background_around_container": false,
+        "color_tabs": "content_tabs_separately",
+        "container_size": "medium",
+        "section_layout": "bottom-tabs",
+        "expand_first_tab": false,
+        "title": "FAQ",
+        "heading_size": "h2",
+        "text": "",
+        "body_size": "body3",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 15,
+        "section_spacing_bottom": 15
+      }
+    },
+    "1712076465df385e2b": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_hD9337": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "high-anxiety-crate-xl",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_hD9337"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "custom_liquid": "",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "small",
+        "desktop_layout": "carousel",
+        "mobile_layout": "carousel",
+        "title": "You may also like",
+        "heading_size": "h2",
+        "alignment": "center",
+        "product_recommendations_type": "manually",
+        "featured_collection": "accessories",
+        "featured_products": [
+          "impact-orthopedic-crate-pad",
+          "the-liner",
+          "impact-orthopedic-dog-bed",
+          "high-anxiety-side-door-add-on",
+          "dog-crate-cart-200"
+        ],
+        "img_ratio": "square",
+        "product_card_align": "center",
+        "cards_to_show": 7,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 12,
+        "mobile_space_between_cards": 16,
+        "show_navigation_on_hover": true,
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "ff03a7f7-70a4-4aa2-8e65-56be8e7dbefc",
+    "main",
+    "product_details_e7VfwA",
+    "sizing_specifications_6YTth6",
+    "multicolumn_6pcbjb",
+    "video_banner_3TqqV9",
+    "images_with_text_c7ECwn",
+    "images_with_text_ebrp49",
+    "images_with_text_tVgyyx",
+    "images_with_text_cUmrgD",
+    "images_with_text_tUzkHn",
+    "faq_HF8yDb",
+    "1712076465df385e2b",
+    "product-recommendations"
+  ]
+}

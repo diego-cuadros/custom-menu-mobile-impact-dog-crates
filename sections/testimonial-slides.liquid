@@ -1,0 +1,475 @@
+{%- liquid
+  assign options = section.settings
+  
+  assign heading = options.heading
+  assign section_padding_top = options.section_padding_top
+  assign section_padding_bottom = options.section_padding_bottom
+  assign mobile_padding_top = options.mobile_padding_top
+  assign mobile_padding_bottom = options.mobile_padding_bottom
+-%}
+
+<section class="testimonial-slides-{{ section.id }}">
+  <div class="testimonial-slides__container">
+    {%- if heading != blank -%}
+      <h2 class="testimonial-slides__heading">{{ heading }}</h2>
+    {%- endif -%}
+
+    {%- comment -%} Desktop Grid {%- endcomment -%}
+    <div class="testimonial-slides__grid">
+      {%- for block in section.blocks -%}
+        {%- render 'testimonial-slide-card', block: block -%}
+      {%- endfor -%}
+    </div>
+
+    {%- comment -%} Mobile/Tablet Swiper {%- endcomment -%}
+    <div class="testimonial-slides__swiper swiper" data-testimonial-swiper>
+      <div class="swiper-wrapper">
+        {%- for block in section.blocks -%}
+          <div class="swiper-slide">
+            {%- render 'testimonial-slide-card', block: block -%}
+          </div>
+        {%- endfor -%}
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const swiperEl = document.querySelector('.testimonial-slides-{{ section.id }} [data-testimonial-swiper]');
+    if (!swiperEl) return;
+
+    // Check if Swiper is available
+    if (typeof Swiper === 'undefined') {
+      // Load Swiper if not already loaded
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css';
+      document.head.appendChild(link);
+
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js';
+      script.onload = initSwiper;
+      document.head.appendChild(script);
+    } else {
+      initSwiper();
+    }
+
+    function initSwiper() {
+      new Swiper(swiperEl, {
+        slidesPerView: 1,
+        spaceBetween: 16,
+        pagination: {
+          el: '.testimonial-slides-{{ section.id }} .swiper-pagination',
+          clickable: true,
+        },
+        breakpoints: {
+          768: {
+            slidesPerView: 2,
+            spaceBetween: 24,
+          }
+        }
+      });
+    }
+  });
+</script>
+
+{% style %}
+/* ==========================================================================
+   Testimonial Slides Section
+   ========================================================================== */
+
+.testimonial-slides-{{ section.id }} {
+  background-color: #ffffff;
+  padding: {{ section_padding_top }}px 15px {{ section_padding_bottom }}px;
+}
+
+.testimonial-slides__container {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  align-items: center;
+}
+
+/* Heading */
+.testimonial-slides__heading {
+  font-size: 40px;
+  font-weight: 800;
+  color: #23272A;
+  text-transform: uppercase;
+  text-align: center;
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+  opacity: 0.96;
+  margin: 0;
+}
+
+/* Grid for Desktop */
+.testimonial-slides__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  width: 100%;
+}
+
+/* Swiper Container - Hidden on desktop */
+.testimonial-slides__swiper {
+  display: none;
+  width: 100%;
+}
+
+/* Card Styles */
+.testimonial-slides__card {
+  background-color: #f4f6f7;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.testimonial-slides__card-image {
+  width: 100%;
+  height: 244px;
+  background-color: #081526;
+  overflow: hidden;
+  position: relative;
+}
+
+.testimonial-slides__card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.testimonial-slides__card-image--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  opacity: 0.5;
+}
+
+.testimonial-slides__card-image--placeholder svg {
+  width: 64px;
+  height: 64px;
+}
+
+.testimonial-slides__card-content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+/* Stars */
+.testimonial-slides__stars {
+  display: flex;
+  gap: 3px;
+}
+
+.testimonial-slides__star {
+  width: 16px;
+  height: 16px;
+  color: #23272A;
+}
+
+/* Review Text */
+.testimonial-slides__review-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #23272A;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.testimonial-slides__review-text {
+  font-size: 16px;
+  font-weight: 400;
+  color: #23272A;
+  line-height: 1.4;
+  margin: 0;
+  flex: 1;
+}
+
+/* Author Info */
+.testimonial-slides__author {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.testimonial-slides__author-name {
+  font-size: 18px;
+  font-weight: 500;
+  color: #23272A;
+  line-height: 1.4;
+}
+
+.testimonial-slides__verified {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #23272A;
+  line-height: 1.4;
+}
+
+.testimonial-slides__verified svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Swiper Pagination */
+.testimonial-slides__swiper .swiper-pagination {
+  position: relative;
+  margin-top: 24px;
+}
+
+.testimonial-slides__swiper .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background-color: #d9d9d9;
+  opacity: 1;
+}
+
+.testimonial-slides__swiper .swiper-pagination-bullet-active {
+  background-color: #23272A;
+}
+
+/* ==========================================================================
+   Tablet Styles (max-width: 991px) - Swiper with 2 slides
+   ========================================================================== */
+
+@media screen and (max-width: 991px) {
+  .testimonial-slides-{{ section.id }} {
+    padding: {{ mobile_padding_top }}px 15px {{ mobile_padding_bottom }}px;
+  }
+
+  .testimonial-slides__container {
+    gap: 32px;
+  }
+
+  .testimonial-slides__heading {
+    font-size: 32px;
+    letter-spacing: -0.64px;
+  }
+
+  /* Hide grid, show swiper */
+  .testimonial-slides__grid {
+    display: none;
+  }
+
+  .testimonial-slides__swiper {
+    display: block;
+  }
+
+  .testimonial-slides__swiper .swiper-slide {
+    height: auto;
+  }
+
+  .testimonial-slides__card-image {
+    height: 200px;
+  }
+}
+
+/* ==========================================================================
+   Mobile Styles (max-width: 767px) - Swiper with 1 slide
+   ========================================================================== */
+
+@media screen and (max-width: 767px) {
+  .testimonial-slides__heading {
+    font-size: 28px;
+  }
+
+  .testimonial-slides__card-image {
+    height: 280px;
+  }
+}
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Testimonial Slides",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Loved by Dogs. Trusted by Owners. Built to Last."
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 64,
+      "unit": "px",
+      "label": "Desktop padding top"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 64,
+      "unit": "px",
+      "label": "Desktop padding bottom"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "default": 32,
+      "unit": "px",
+      "label": "Mobile padding top"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "default": 32,
+      "unit": "px",
+      "label": "Mobile padding bottom"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "select",
+          "id": "image_position",
+          "label": "Image vertical position",
+          "options": [
+            {
+              "value": "top",
+              "label": "Top"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "bottom",
+              "label": "Bottom"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "range",
+          "id": "star_rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5,
+          "label": "Star rating"
+        },
+        {
+          "type": "text",
+          "id": "review_title",
+          "label": "Review title",
+          "default": "PERFECT for my GIANT GSD"
+        },
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Review text",
+          "default": "I bought the 48-in double XL collapsible crate as a travel crate for my 2 year old GSD, Ryker. A while back, Ryker ate my headrest while I shopped at Kroger for 20 minutes."
+        },
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Author name",
+          "default": "Robin"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_verified",
+          "label": "Show verified buyer badge",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonial Slides",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "review_title": "PERFECT for my GIANT GSD",
+            "review_text": "I bought the 48-in double XL collapsible crate as a travel crate for my 2 year old GSD, Ryker. A while back, Ryker ate my headrest while I shopped at Kroger for 20 minutes.",
+            "author_name": "Robin"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "review_title": "Perfect for my German Shepherd",
+            "review_text": "I was worried about the size and if my dog would like the crate. He's a rescue so we don't know what kind of history he has had (might hate crates).",
+            "author_name": "Richard S."
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "review_title": "Best on the market",
+            "review_text": "Ordered the 40\" collapsible crate. Very easy to assemble. Solid materials, and workmanship. Will never use a wire crate again. Definitely recommend.",
+            "author_name": "Kieran O."
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "review_title": "Life changing",
+            "review_text": "Ellie Mae gets very anxious during storms. She's hurt herself badly in a traditional crate and caused some pretty serious damage to the house when not crated. She loves her impact crate and is quiet when inside!",
+            "author_name": "James K."
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "review_title": "Best purchase I ever made!",
+            "review_text": "He has gotten over his anxiety and now absolutely loves his crate. We're now looking into getting a second one for the foster dogs that come through our house for training. Thank you for changing our lives for the better!",
+            "author_name": "Casey A."
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "review_title": "Great crate, very sturdy.",
+            "review_text": "Awesome crate",
+            "author_name": "Eli R."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

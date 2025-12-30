@@ -1,0 +1,119 @@
+.rental-features-wrapper {
+  width: 100%;
+}
+
+.rental-features-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.rental-features-section {
+  background-color: #f5f5f7;
+  padding: 6rem 1rem 6rem 1rem;
+  margin-left: 2rem;
+  margin-right: 2rem;
+}
+
+.rental-features__title-wrapper {
+  text-align: left;
+}
+
+.rental-features__title {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.rental-features__grid {
+  display: grid;
+  gap: 3rem;
+  align-items: start;
+}
+
+.rental-features__grid.grid--4-col-desktop {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.rental-features__grid.grid--3-col-desktop {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.rental-features__grid.grid--2-col-desktop {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.rental-features__item {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+@media screen and (max-width: 989px) {
+  .rental-features__grid.grid--2-col-tablet-down {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .rental-features__grid.grid--2-col-tablet-down {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  
+  .rental-features__title-wrapper {
+    margin-bottom: 3rem;
+  }
+  
+  .rental-features__item {
+    text-align: center;
+    align-items: center;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+  
+  .rental-features__item:last-child {
+    border-bottom: none;
+  }
+}
+
+.rental-features__icon {
+  margin-bottom: 1rem;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rental-features__icon svg {
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+}
+
+.rental-features__icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.rental-features__heading {
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 0 0 0.5rem 0;
+  color: #000;
+}
+
+.rental-features__description {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: #333;
+  margin: 0;
+}

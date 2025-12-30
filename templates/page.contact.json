@@ -1,0 +1,322 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "image_banner_BgfTDg": {
+      "type": "image-banner",
+      "settings": {
+        "color_scheme": "custom-1",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_ratio": 0.3,
+        "mobile_ratio": 1,
+        "desktop_img": "shopify://shop_images/6_9.jpg",
+        "mobile_img": "shopify://shop_images/6_9.jpg",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "caption": "",
+        "pre_header_text_size": 24,
+        "mobile_pre_header_text_size": 16,
+        "letter_spacing": 0,
+        "sale_tag": "",
+        "sale_tag_align": "center",
+        "mobile_sale_tag_align": "mobile-center",
+        "stars_html": "",
+        "title": "<p>Contact Us</p>",
+        "title_html": "",
+        "heading_size": "display3",
+        "enable_manual_mobile_header_size": false,
+        "mobile_heading_size": 28,
+        "text": "",
+        "letter_spacing_body": 0,
+        "body_size": "body3",
+        "desktop_content_position": "align-items:center;justify-content:center;",
+        "desktop_content_align": "center",
+        "content_max_width": 1304,
+        "content_spacing": 116,
+        "mobile_content_position": "align-items:center;justify-content:center;",
+        "enable_mobile_header_separate": false,
+        "mobile_content_align": "center",
+        "desktop_content_background": "shadow",
+        "mobile_content_background": "shadow",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_onClick": "window.dgchat.methods.launchWidget(); return false;",
+        "extra_btn_style": "solid",
+        "add_side_paddings": false,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "enable_icon_section": false,
+        "background_color": "#23272a",
+        "text_color": "#ffffff",
+        "icon_color": "#ffffff",
+        "custom_icon_1": "",
+        "title_1": "",
+        "custom_icon_2": "",
+        "title_2": "",
+        "custom_icon_3": "",
+        "title_3": "",
+        "custom_icon_4": "",
+        "title_4": "",
+        "enable_promo_banner": false,
+        "promo_banner_position": "-121px",
+        "promo_background_color": "#a30e1f",
+        "promo_sale_text_color": "#fcfcff",
+        "promo_text_color": "#e6d394",
+        "promo_background_img": "",
+        "enable_promo_ribbon": true,
+        "promo_ribbon_color": "#0ea392",
+        "promo_ribbon_text_color": "#fcfcff",
+        "promo_ribbon_icon": "",
+        "promo_ribbon_title": "Black Friday Sale",
+        "promo_sale_prefix": "up to",
+        "promo_sale_offer": "30% off",
+        "promo_sale_subject": "All Crates",
+        "promo_sale_prefix_position_left": "168px",
+        "promo_sale_prefix_position_left_mobile": "114px",
+        "promo_sale_prefix_position_top": "-4px",
+        "promo_sale_prefix_position_top_mobile": "-2px",
+        "promo_text_align": "left",
+        "promo_sale_prefix_text_size": "27px",
+        "promo_sale_prefix_text_size_mobile": "18px",
+        "promo_sale_offer_text_size": "80px",
+        "promo_sale_offer_text_size_mobile": "54px",
+        "promo_sale_subject_text_size": "33px",
+        "promo_sale_subject_text_size_mobile": "21px",
+        "promo_btn_text": "Shop Now",
+        "promo_btn_url": "",
+        "promo_button_color": "#fcfcff",
+        "promo_button_text_color": "#a30e1f",
+        "promo_button_border_color": "#ead283",
+        "promo_button_hover_color": "#ead283",
+        "promo_button_hover_text_color": "#23272a",
+        "promo_button_hover_border_color": "#ead283",
+        "countdown_text_color": "#fcfcff",
+        "countdown_numbers_color": "#e6d394",
+        "countdown_timer_enabled": false,
+        "countdown_text": "<p>Free Shipping & Returns!</p>",
+        "countdown_alignment": "center",
+        "countdown_title_text_size": 45,
+        "mobile_countdown_title_text_size": 26,
+        "countdown_title_font_weight": "700",
+        "countdown_text_size": 36,
+        "mobile_countdown_text_size": 32,
+        "year": "2024",
+        "month": "01",
+        "day": "1",
+        "hour": "12",
+        "minute": "00",
+        "hide_timer": false,
+        "hide_timer_message": "Sale has ended, thank you!",
+        "enable_promo_banner_new": false,
+        "promo_title": "<h4>30% OFF</h4>",
+        "promo_banner_new_text_align": "left",
+        "promo_btn_text_new": "Shop Now",
+        "promo_btn_url_new": ""
+      }
+    },
+    "multicolumn_jxfTrE": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_with_icon_HBKrKc": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-sharp fa-solid fa-phone\"></i>",
+            "icon_size": 40,
+            "title": "Call Us",
+            "text": "<p><strong>OPEN MONDAY - FRIDAY 7:30AM - 4PM (PST)</strong></p><p>Call us with any questions, we're here to help!</p>",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": "<a href=\"tel:208-908-0118\"> (208) 908-0118</a>"
+          }
+        },
+        "column_with_icon_QcQpTk": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-sharp fa-solid fa-comment-dots\"></i>",
+            "icon_size": 40,
+            "title": "Text Us",
+            "text": "<p><strong>OPEN MONDAY - FRIDAY 9AM - 4PM (PST)</strong></p><p></p><p>Text the experts!</p>",
+            "link_text": "Send a Text",
+            "link_url": "https://impactdogcrates.attn.tv/p/qkP/landing-page",
+            "custom_cta_html": ""
+          }
+        },
+        "column_with_icon_ewYCVJ": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-sharp fa-solid fa-comments\"></i>",
+            "icon_size": 40,
+            "title": "Start a Chat",
+            "text": "<p><strong>OPEN 24/7</strong></p><p>Our Experts are available to chat at all times!</p>",
+            "link_text": "",
+            "link_url": "",
+            "custom_cta_html": "<a href=\"#\" onclick=\"window.dgchat.methods.launchWidget(); return false;\">Start a Chat\n</a>"
+          }
+        },
+        "column_with_icon_k3iMwB": {
+          "type": "column_with_icon",
+          "disabled": true,
+          "settings": {
+            "icon": "none",
+            "custom_icon_html": "<i class=\"fa-solid fa-headset\"></i>",
+            "icon_size": 40,
+            "title": "Crate Concierge",
+            "text": "<p><strong>FIND A TIME THATS AVAILABLE</strong><br/><br/>Book a call with our team of experts!</p>",
+            "link_text": "Schedule Now",
+            "link_url": "https://calendly.com/sierra-impactdogcrates/crate-concierge?month=2024-09",
+            "custom_cta_html": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_with_icon_HBKrKc",
+        "column_with_icon_QcQpTk",
+        "column_with_icon_ewYCVJ",
+        "column_with_icon_k3iMwB"
+      ],
+      "settings": {
+        "color_scheme": "secondary",
+        "container_size": "large",
+        "desktop_layout": "grid",
+        "mobile_layout": "one-column-grid",
+        "title": "Need help finding the perfect crate? Our Experts are here for you!",
+        "heading_size": "h2",
+        "text": "",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "column_heading_size": "h6",
+        "column_body_size": "body4",
+        "column_alignment": "center",
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 24,
+        "desktop_content_spacing": 24,
+        "mobile_space_between_cards": 16,
+        "mobile_content_spacing": 24,
+        "show_column_background": true,
+        "show_navigation_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_4YbP3x": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_L7XUUq": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/White-Collapsible-GSD380.jpg"
+          }
+        },
+        "image_9GJ8dF": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Collapsible-30-white-home-life.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_L7XUUq",
+        "image_9GJ8dF"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "secondary",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_3_gray",
+        "icon": "none",
+        "subheading": "PERSONALIZED CRATE SUPPORT",
+        "heading": "Crate Concierge",
+        "heading_size": "h2",
+        "body": "<p>Our Crate Concierge service offers a one-on-one, personalized experience with our crate experts. Whether you need help setting up your new crate, ensuring your dog acclimates comfortably, or seeking guidance on cleaning and maintaining your crate, we’re here to assist every step of the way. <br/><br/>Simply book a time that works for you, and we’ll provide tailored support to ensure you and your dog have the best crate experience possible. </p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 500,
+        "first_button_text": "Book a time",
+        "first_button_link": "https://calendly.com/sierra-impactdogcrates/crate-concierge?month=2024-09",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "custom_liquid_tVHycp": {
+      "type": "custom-liquid",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "custom_liquid": "<div data-gorgias-contact-form-uid=\"1aed1fup\"></div>\n<script defer src=\"https://contact.gorgias.help/api/contact-forms/loader.js?v=2\" data-gorgias-loader-contact-form></script>",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "contact-form": {
+      "type": "contact-form",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "black",
+        "container_size": "xsmall",
+        "title": "Contact us",
+        "heading_size": "h2",
+        "text": "Fill in the text to remind customers to fill in the form correctly so that your support team could contact them to help with the issues and answer all the questions.",
+        "body_size": "body3",
+        "text_align": "center",
+        "input_style": "solid",
+        "show_phone": false,
+        "show_captcha": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "page",
+    "image_banner_BgfTDg",
+    "multicolumn_jxfTrE",
+    "images_with_text_4YbP3x",
+    "custom_liquid_tVHycp",
+    "contact-form"
+  ]
+}

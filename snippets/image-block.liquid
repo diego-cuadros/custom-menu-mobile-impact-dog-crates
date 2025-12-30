@@ -1,0 +1,280 @@
+{% liquid
+  assign is_to_show_default_btn = false
+
+  if hover_effect == 'show_button' or hover_effect == 'show_text'
+    assign is_to_show_default_btn = true  
+  endif
+%}
+
+<div class='image-block link-parent-for-hover zoom-parent-for-hover {{ class }} {% if hover_effect == 'show_all' %} image-block--show-all-on-hover {% endif %} {% if hover_effect == 'show_button' %} image-block--show-button-on-hover {% endif %} {% if hover_effect == 'show_text' %} image-block--show-text-on-hover {% endif %} {% if compact_mobile %} image-block--compact-mobile {% endif %}'>
+  <div class='shape shape--{{ img_ratio }} {% if img_ratio contains 'fit' %} shape--fit {% endif %}'>
+    <div class='overlay overlay--black'></div>
+    {%- if badge_1_text != blank or badge_2_text != blank -%}
+      <div class="image-block__badges image-block__badges--desktop">{%- if badge_1_text != blank -%}<span class="image-block__badge">{{ badge_1_text }}</span>{%- endif -%}{%- if badge_2_text != blank -%}<span class="image-block__badge image-block__badge--red">{{ badge_2_text }}</span>{%- endif -%}</div>
+    {%- endif -%}
+    {%- if video != blank -%}
+      {% render 'video-with-alt',
+        video: video,
+        class: 'zoom shape__target-image',
+        autoplay: true,
+        loop: true,
+        muted: true,
+        controls: false,
+        loading: 'eager'
+      %}
+    {%- elsif image != blank -%}
+      {% assign class = 'shape__target-image zoom' %}
+      <img
+        {% render 'image-attributes', image: image, size: 'medium', class: class %}
+      >
+    {%- else -%}
+      {% assign class = 'placeholder-image shape__target-image zoom' %}
+      {{ 'image' | placeholder_svg_tag: class }}
+    {%- endif -%}
+    {%- if caption != blank or title != blank or text != blank or link_text != blank -%}
+      <div class='image-block__content-wrap'>
+        <div class='image-block__content {% if enable_vertical_text %} image-block__content--vertical {% endif %}'>
+          {%- if caption != blank -%}
+            <div class='caption image-block__caption'>{{ caption }}</div>
+          {%- endif -%}
+
+          {%- if title != blank -%}
+            <h6 class='image-block__title {{ heading_size }}'>{{ title }}</h6>
+          {%- endif -%}
+
+          {% if hover_effect == 'show_text' %}
+            <div class='image-block__text-wrapper'>
+          {% endif %}
+
+          {%- if text != blank -%}
+            <div class='image-block__text rte {{ body_size }} body-font-weight-from-global-settings'>{{ text }}</div>
+          {%- endif -%}
+
+          {%- if link_text != blank -%}
+            <div class='image-block__btn'>
+              {%- if btn_style == 'link' -%}
+                <a
+              class='link {% if enable_vertical_text %} link--vertical {% endif %}'
+                  {% if link != blank %}
+                    href='{{ link }}'
+                  {% endif %}
+                  aria-label='{{ link_text }}'
+                >
+                  <span class="link-parent-for-hover">
+                    <span class='link__text'>{{ link_text }}</span>
+                  </span>
+                  {%- render 'icon', icon_name: 'link-chevron', class: 'link__chevron' -%}
+                </a>
+              {%- else -%}
+                <a
+                  class='btn btn--{{ btn_style }} rich-text__btn'
+                  {% if link != blank %}
+                    href='{{ link }}'
+                  {% endif %}
+                  aria-label='{{- link_text -}}'
+                >
+                  {{- link_text -}}
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+          {%- if link_text == blank and link != blank and is_to_show_default_btn == true -%}
+            <div class='image-block__btn'>
+              <a
+                class='btn btn--solid image-block__btn--default'
+                {% if link != blank %}
+                  href='{{ link }}'
+                {% endif %}
+                aria-label='{{- link_text -}}'
+              >
+                {% render 'icon-pack', icon: 'arrow', class: '' %}
+              </a>
+            </div>
+          {%- endif -%}
+
+          {% if hover_effect == 'show_text' %}
+            </div>
+          {% endif %}
+
+          {%- if badge_1_text != blank or badge_2_text != blank -%}
+            <div class="image-block__badges image-block__badges--mobile">{%- if badge_1_text != blank -%}<span class="image-block__badge">{{ badge_1_text }}</span>{%- endif -%}{%- if badge_2_text != blank -%}<span class="image-block__badge image-block__badge--red">{{ badge_2_text }}</span>{%- endif -%}</div>
+          {%- endif -%}
+        </div>
+
+        {% comment %} <a
+          {% if link != blank %}
+            href='{{ link }}'
+          {% endif %}
+          class='unstyled-link image-block__image-link {% if link == blank %}image-block__image-link--without-cursor{% endif %}'
+          aria-label='{% if link_text != blank %}{{ link_text }}{% elsif link.title != blank %}{{ link.title }}{% else %}#{% endif %}'
+        ></a> {% endcomment %}
+        <a
+          href="{% if link != blank %}{{ link }}{% else %}#{% endif %}"
+          class="unstyled-link image-block__image-link {% if link == blank %}image-block__image-link--without-cursor{% endif %}"
+          aria-label="{% if link_text != blank %}{{ link_text }}{% elsif link.title != blank %}{{ link.title }}{% else %}No Image link{% endif %}"
+        ></a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<style>
+  /* Badge base styles */
+  .image-block__badges {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 2;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .image-block__badge {
+    display: inline-block;
+    padding: 4px 8px;
+    background-color: #23272A;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  .image-block__content-wrap {
+    padding: 1.2rem !important;
+  }
+  .image-block__btn .link {
+    font-size: 1.4rem !important;
+  }
+
+  .image-block__badge--red {
+    background-color: #FF0831;
+    color: #FFFFFF;
+  }
+
+  /* Hide mobile badges by default (show only on compact mobile) */
+  .image-block__badges--mobile {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    /* Mobile compact image block styles - horizontal card layout */
+    .image-block--compact-mobile {
+      position: relative;
+      width: 100%;
+      height: 100px;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: #FFFFFF;
+      border: 1px solid #E5E5E5;
+    }
+
+    /* The .shape contains both the image AND content-wrap as children */
+    .image-block--compact-mobile > .shape {
+      position: static;
+      padding-bottom: 0 !important;
+      height: 100px;
+      width: 100%;
+    }
+
+    /* Image positioned to the right as a 100x100 square */
+    .image-block--compact-mobile .shape__target-image {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: auto;
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(2);
+    }
+
+    /* Hide overlay on compact mobile */
+    .image-block--compact-mobile .shape .overlay {
+      display: none;
+    }
+
+    /* Content wrap - left side of the card */
+    .image-block--compact-mobile .image-block__content-wrap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 100px;
+      bottom: 0;
+      display: flex;
+      align-items: flex-start !important;
+      padding: 12px 16px;
+      background: transparent;
+      color: #23272A;
+    }
+
+    .image-block--compact-mobile .image-block__content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start !important;
+      text-align: left !important;
+      gap: 4px;
+    }
+
+    .image-block--compact-mobile .image-block__content > * + * {
+      padding: 0;
+    }
+
+    .image-block--compact-mobile .image-block__title {
+      font-size: 14px;
+      line-height: 1.3;
+      margin: 0;
+      color: #23272A;
+    }
+
+    .image-block--compact-mobile .image-block__text {
+      font-size: 12px;
+      line-height: 1.4;
+      margin: 0;
+      color: #23272A;
+    }
+
+    .image-block--compact-mobile .image-block__caption {
+      font-size: 11px;
+      line-height: 1.3;
+      color: #23272A;
+    }
+
+    .image-block--compact-mobile .image-block__btn {
+      padding-top: 8px;
+    }
+
+    .image-block--compact-mobile .image-block__btn .link,
+    .image-block--compact-mobile .image-block__btn .btn {
+      font-size: 12px;
+      color: #23272A;
+    }
+
+    /* Clickable link overlay */
+    .image-block--compact-mobile .image-block__image-link {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+
+    /* Compact mobile badges - hide desktop badges, show mobile badges */
+    .image-block--compact-mobile .image-block__badges--desktop {
+      display: none;
+    }
+
+    .image-block--compact-mobile .image-block__badges--mobile {
+      display: flex;
+      position: static;
+      margin-top: 8px;
+    }
+
+    .image-block--compact-mobile .image-block__badge {
+      font-size: 10px;
+      padding: 2px 6px;
+    }
+  }
+</style>

@@ -1,0 +1,424 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "image_banner_JgYFgP": {
+      "type": "image-banner",
+      "settings": {
+        "color_scheme": "custom-1",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_ratio": 0.3,
+        "mobile_ratio": 1,
+        "desktop_img": "shopify://shop_images/CyberTruckCollapsible265.jpg",
+        "mobile_img": "shopify://shop_images/CyberTruckCollapsible265.jpg",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "enable_gradient_overlay": false,
+        "mobile_gradient_enable": false,
+        "mobile_gradient_top_opacity": 90,
+        "mobile_gradient_mid_opacity": 70,
+        "mobile_gradient_bottom_opacity": 100,
+        "mobile_gradient_angle": "180deg",
+        "caption": "",
+        "pre_header_text_size": 24,
+        "mobile_pre_header_text_size": 16,
+        "letter_spacing": 0,
+        "sale_tag": "",
+        "sale_tag_align": "center",
+        "mobile_sale_tag_align": "mobile-center",
+        "sale_tag_solid": false,
+        "sale_tag_bg_color": "#000000",
+        "sale_tag_text_color": "#ffffff",
+        "title": "<p>Limited Editions</p>",
+        "title_html": "",
+        "heading_size": "display3",
+        "enable_manual_mobile_header_size": false,
+        "mobile_heading_size": 28,
+        "text": "",
+        "mobile_text": "<p>The crate of choice for canine pros and serious dog lovers.</p>",
+        "letter_spacing_body": 0,
+        "body_size": "body3",
+        "stars_html": "",
+        "quote": "",
+        "mobile_quote": "",
+        "desktop_content_position": "align-items:flex-end;justify-content:center;",
+        "desktop_content_align": "center",
+        "content_max_width": 1304,
+        "content_spacing": 116,
+        "mobile_content_position": "align-items:center;justify-content:center;",
+        "enable_mobile_header_separate": false,
+        "enable_mobile_heading_text_separate": false,
+        "mobile_content_align": "center",
+        "desktop_content_background": "none",
+        "mobile_content_background": "none",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_onClick": "window.dgchat.methods.launchWidget(); return false;",
+        "extra_btn_style": "solid",
+        "show_button_reviews": false,
+        "button_reviews_html": "<i class=\"fa-sharp fa-solid fa-star\"></i><i class=\"fa-sharp fa-solid fa-star\"></i><i class=\"fa-sharp fa-solid fa-star\"></i><i class=\"fa-sharp fa-solid fa-star\"></i><i class=\"fa-sharp fa-solid fa-star\"></i>",
+        "button_reviews_text": "2,300+ Happy Customers",
+        "one_long_btn_text": "",
+        "one_long_btn_url": "",
+        "add_side_paddings": false,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "enable_icon_section": false,
+        "background_color": "#23272a",
+        "text_color": "#ffffff",
+        "icon_color": "#ffffff",
+        "custom_icon_1": "",
+        "title_1": "",
+        "custom_icon_2": "",
+        "title_2": "",
+        "custom_icon_3": "",
+        "title_3": "",
+        "custom_icon_4": "",
+        "title_4": "",
+        "enable_promo_banner": false,
+        "promo_banner_position": "-121px",
+        "promo_background_color": "#a30e1f",
+        "promo_sale_text_color": "#fcfcff",
+        "promo_text_color": "#e6d394",
+        "promo_background_img": "",
+        "promo_img_position": "center",
+        "enable_promo_ribbon": true,
+        "promo_ribbon_color": "#0ea392",
+        "promo_ribbon_text_color": "#fcfcff",
+        "promo_ribbon_icon": "",
+        "promo_ribbon_title": "Black Friday Sale",
+        "enable_promo_ribbon_2": false,
+        "promo_ribbon_color_2": "#0ea392",
+        "promo_ribbon_text_color_2": "#fcfcff",
+        "promo_ribbon_title_2": "Anniversary Deal",
+        "promo_sale_prefix": "up to",
+        "promo_sale_offer": "30% off",
+        "promo_sale_subject": "All Crates",
+        "promo_sale_prefix_position_left": "168px",
+        "promo_sale_prefix_position_left_mobile": "114px",
+        "promo_sale_prefix_position_top": "-4px",
+        "promo_sale_prefix_position_top_mobile": "-2px",
+        "promo_text_align": "left",
+        "promo_sale_prefix_text_size": "27px",
+        "promo_sale_prefix_text_size_mobile": "18px",
+        "promo_sale_offer_text_size": "80px",
+        "promo_sale_offer_text_size_mobile": "54px",
+        "promo_sale_subject_text_size": "33px",
+        "promo_sale_subject_text_size_mobile": "21px",
+        "promo_btn_text": "Shop Now",
+        "promo_btn_url": "",
+        "promo_button_color": "#fcfcff",
+        "promo_button_text_color": "#a30e1f",
+        "promo_button_border_color": "#ead283",
+        "promo_button_hover_color": "#ead283",
+        "promo_button_hover_text_color": "#23272a",
+        "promo_button_hover_border_color": "#ead283",
+        "countdown_text_color": "#fcfcff",
+        "countdown_numbers_color": "#e6d394",
+        "countdown_timer_enabled": false,
+        "countdown_text": "<p>Free Shipping & Returns!</p>",
+        "countdown_alignment": "center",
+        "countdown_title_text_size": 45,
+        "mobile_countdown_title_text_size": 26,
+        "countdown_title_font_weight": "700",
+        "countdown_text_size": 36,
+        "mobile_countdown_text_size": 32,
+        "year": "2024",
+        "month": "01",
+        "day": "1",
+        "hour": "12",
+        "minute": "00",
+        "hide_timer": false,
+        "hide_timer_message": "Sale has ended, thank you!",
+        "enable_promo_banner_new": false,
+        "promo_title": "<h4>30% OFF</h4>",
+        "promo_banner_new_text_align": "left",
+        "promo_btn_text_new": "Shop Now",
+        "promo_btn_url_new": ""
+      }
+    },
+    "featured_products_text_rrGj4r": {
+      "type": "featured-products-text",
+      "disabled": true,
+      "name": "Featured Products w/ txt",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_position": "left",
+        "featured_products": [
+          "mini-stationary-dog-crate"
+        ],
+        "icon": "none",
+        "caption": "BLACK FRIDAY SALE",
+        "title": "Limited Edition Dog Crates",
+        "heading_size": "h5",
+        "text": "",
+        "body_size": "body3",
+        "link_text": "",
+        "link_url": "",
+        "content_alignment": "left",
+        "img_ratio": "default",
+        "product_card_align": "left",
+        "cards_to_show": 1,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "show_navigation_on_hover": true,
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 64,
+        "section_spacing_bottom": 64
+      }
+    },
+    "dual_product_cards_iDzMtP": {
+      "type": "dual-product-cards",
+      "blocks": {
+        "product_card_iAAay7": {
+          "type": "product_card",
+          "settings": {
+            "background_image": "shopify://shop_images/od-green-mobile.png",
+            "image_overlay_opacity": 0,
+            "image_position": "center",
+            "stars_html": "",
+            "product_title": "OD GREEN",
+            "product_blurb": "Collapses fast. Adventure ready. Airline approved. Limited supply.",
+            "shop_button_txt": "SHOP NOW",
+            "shop_button_url": "shopify://products/limited-edition-od-green-collapsible-dog-crate"
+          }
+        },
+        "product_card_LbrF9e": {
+          "type": "product_card",
+          "settings": {
+            "background_image": "shopify://shop_images/teal-mobile.png",
+            "image_overlay_opacity": 20,
+            "image_position": "left",
+            "stars_html": "",
+            "product_title": "TEAL",
+            "product_blurb": "Folds in seconds. Travels light. Airline compliant. Limited edition color.",
+            "shop_button_txt": "SHOP NOW",
+            "shop_button_url": "shopify://products/limited-edition-teal-collapsible-dog-crate"
+          }
+        }
+      },
+      "block_order": [
+        "product_card_iAAay7",
+        "product_card_LbrF9e"
+      ],
+      "disabled": true,
+      "name": "Dual Product Cards",
+      "settings": {
+        "section_title": "LIMITED EDITIONS",
+        "heading_size": "h2",
+        "show_sale_tag": true,
+        "sale_tag": "FALL SALE",
+        "sale_tag_background_color": "#ffe6ea",
+        "sale_tag_text_color": "#ff0831",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "featured_products_text_4pii7L": {
+      "type": "featured-products-text",
+      "disabled": true,
+      "name": "Featured Products w/ txt",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_position": "left",
+        "featured_products": [
+          "limited-edition-teal-collapsible-dog-crate",
+          "limited-edition-od-green-collapsible-dog-crate"
+        ],
+        "icon": "none",
+        "caption": "",
+        "title": "Limited Edition Dog Crates",
+        "heading_size": "h5",
+        "text": "",
+        "body_size": "body3",
+        "link_text": "",
+        "link_url": "",
+        "content_alignment": "left",
+        "img_ratio": "default",
+        "product_card_align": "left",
+        "cards_to_show": 6,
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "show_navigation_on_hover": true,
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 64,
+        "section_spacing_bottom": 64
+      }
+    },
+    "images_with_text_jLFzAj": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_btYnYb": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/1_3bfe187a-aca7-4abd-89c9-30de1efd4f80.png"
+          }
+        },
+        "image_6iDxfR": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/PIC-1.png"
+          }
+        }
+      },
+      "block_order": [
+        "image_btYnYb",
+        "image_6iDxfR"
+      ],
+      "settings": {
+        "color_scheme": "primary",
+        "container_size": "large",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_6_gray",
+        "icon": "none",
+        "subheading": "FEATURING",
+        "heading": "The Doge Crate",
+        "heading_size": "h2",
+        "body": "<p>A Shiba Inu once climbed into his crate, launched to Mars, and never looked back. Now he leads the intergalactic doggo expedition — powered by dreams, rockets, and pure meme energy.<br/><br/>The DOGE Crate isn’t just a place to chill. It’s a launchpad. Forged for adventure. Sealed for security. Styled for the internet.<br/><br/>This crate is how dogs go everywhere.</p>",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "desktop_content_width": 900,
+        "first_button_text": "SHOP NOW",
+        "first_button_link": "https://dogecrates.com/",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "featured_collection_hFpVTD": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "desktop_layout": "carousel",
+        "mobile_layout": "one-column",
+        "title": "",
+        "heading_size": "h5",
+        "alignment": "center",
+        "collection": "",
+        "featured_products": [
+          "collapsible-crate-no-bad-dogs"
+        ],
+        "img_ratio": "square",
+        "product_card_align": "left",
+        "cards_to_show": 16,
+        "desktop_columns": 2,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "show_navigation_on_hover": false,
+        "collection_card_position": "after-all-items",
+        "collection_card_content_position": "on-image-bottom",
+        "collection_card_content_align": "left",
+        "collection_card_heading_size": "h6",
+        "collection_card_show_product_count": false,
+        "collection_card_overlay_opacity": 15,
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_D7zFJU": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_RDTren": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/TD_Impact_Studio-2.jpg"
+          }
+        },
+        "image_wEPR3n": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/TD_1_compressed.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_RDTren",
+        "image_wEPR3n"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "primary",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": true,
+        "blob_enabled": true,
+        "blob_shape": "blob_6_gray",
+        "icon": "none",
+        "subheading": "INTRODUCING",
+        "heading": "Tom Davis: \"No Bad Dogs.\" Signature Crate",
+        "heading_size": "h2",
+        "body": "<p>Developed in collaboration with renowned dog trainer Tom Davis, this crate combines style and functionality for seamless travel and home use. Includes the innovative ‘No Bad Dogs.’ lick mat for enhanced comfort.</p>",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "desktop_content_width": 900,
+        "first_button_text": "Shop Now",
+        "first_button_link": "shopify://products/collapsible-crate-no-bad-dogs",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "page",
+    "image_banner_JgYFgP",
+    "featured_products_text_rrGj4r",
+    "dual_product_cards_iDzMtP",
+    "featured_products_text_4pii7L",
+    "images_with_text_jLFzAj",
+    "featured_collection_hFpVTD",
+    "images_with_text_D7zFJU"
+  ]
+}

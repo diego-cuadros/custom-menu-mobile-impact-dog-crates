@@ -1,0 +1,2356 @@
+{%- liquid
+  assign blocks = section.blocks
+  assign options = section.settings
+  assign block_count = blocks.size | at_most: 3
+-%}
+
+{% capture css %}
+{% style %}
+  .pc-v3 {
+    --pc-v3-bg: {{ options.background_color }};
+    --pc-v3-text: {{ options.text_color }};
+    --pc-v3-accent: {{ options.accent_color }};
+    --pc-v3-greyed: {{ options.greyed_out_color }};
+    --pc-v3-dropdown-selected-bg: {{ options.dropdown_selected_bg }};
+
+    background-color: var(--pc-v3-bg);
+    color: var(--pc-v3-text);
+    padding: 48px 0;
+  }
+
+  .pc-v3__container {
+    {% if options.page_width %}
+      max-width: {{ options.max_width }}px;
+      margin: 0 auto;
+      padding: 0 15px;
+    {% endif %}
+  }
+
+  .pc-v3__header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .pc-v3__header h2 {
+    font-size: 40px;
+    font-weight: 800;
+    margin: 0 0 8px;
+    color: var(--pc-v3-text);
+  }
+
+  .pc-v3__header p {
+    font-size: 18px;
+    color: var(--pc-v3-greyed);
+    margin: 0;
+  }
+
+  /* Main Grid */
+  .pc-v3__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    position: relative;
+  }
+
+  /* Product Cards */
+  .pc-v3__product-card {
+    padding: 24px;
+    min-width: 0;
+  }
+
+  .pc-v3__image-wrapper {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    background: #F9FAFB;
+    border: 1px solid #CFCFCF;
+    display: block;
+  }
+
+  .pc-v3__image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 0.15s ease;
+  }
+
+  .pc-v3__sale-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 1;
+  }
+
+  .pc-v3__best-for {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .pc-v3__info {
+    margin-bottom: 16px;
+  }
+
+  .pc-v3__info h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    color: var(--pc-v3-text);
+  }
+
+  .pc-v3__price {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--pc-v3-greyed);
+    margin: 0 0 8px;
+  }
+
+  .pc-v3__price strong {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--pc-v3-text);
+  }
+
+  .pc-v3__customize {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--pc-v3-accent);
+    text-decoration: none;
+  }
+
+  .pc-v3__customize:hover {
+    text-decoration: underline;
+  }
+
+  /* Color Swatches in Product Card */
+  .pc-v3__colors {
+    margin-top: 16px;
+  }
+
+  .pc-v3__colors-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--pc-v3-greyed);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .pc-v3__swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pc-v3__swatch {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    cursor: pointer;
+    padding: 0;
+    background: transparent;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+  }
+
+  .pc-v3__swatch:hover {
+    transform: scale(1.1);
+  }
+
+  .pc-v3__swatch.active {
+    border: 1px solid #23272A;
+    box-shadow: 0 0 0 1px #23272A;
+  }
+
+  .pc-v3__swatch:focus {
+    outline: none;
+  }
+
+  .pc-v3__swatch:focus-visible {
+    outline: 2px solid var(--pc-v3-accent);
+    outline-offset: 2px;
+  }
+
+  /* Two-tone swatch */
+  .pc-v3__swatch.two-tone {
+    display: flex;
+    overflow: hidden;
+  }
+
+  .pc-v3__swatch-half {
+    width: 50%;
+    height: 100%;
+  }
+
+  /* Section Headers - Span all columns */
+  .pc-v3__section-header {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid #E5E7EB;
+    padding: 32px 24px 16px;
+    margin-top: 24px;
+  }
+
+  .pc-v3__section-header:first-of-type {
+    margin-top: 0;
+  }
+
+  .pc-v3__section-header h3 {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+    color: var(--pc-v3-text);
+  }
+
+  .pc-v3__section-header h3 span {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--pc-v3-greyed);
+    text-transform: none;
+  }
+
+  /* Feature Rows - Use display: contents */
+  .pc-v3__feature-row,
+  .pc-v3__spec-row,
+  .pc-v3__dimensions-row,
+  .pc-v3__cta-row {
+    display: contents;
+  }
+
+  /* Hidden row when feature has no label */
+  .pc-v3__feature-row.hidden-row,
+  .pc-v3__spec-row.hidden-row {
+    display: none;
+  }
+
+  /* Feature Cells */
+  .pc-v3__feature-cell {
+    padding: 16px 24px;
+    {% if options.show_row_borders %}
+    border-bottom: 1px solid #F3F4F6;
+    {% endif %}
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pc-v3__feature-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--pc-v3-text);
+  }
+
+  /* Paw Rating */
+  .pc-v3__paws {
+    display: flex;
+    gap: 4px;
+  }
+
+  .pc-v3__paw {
+    width: 20px;
+    height: 20px;
+    color: #D1D5DB;
+  }
+
+  .pc-v3__paw.filled {
+    color: var(--pc-v3-accent);
+  }
+
+  .pc-v3__paw svg,
+  .pc-v3__paw i {
+    width: 100%;
+    height: 100%;
+    font-size: 20px;
+  }
+
+  /* Boolean Feature - Checkmark */
+  .pc-v3__feature-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pc-v3__check-icon {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pc-v3__check-icon--enabled {
+    color: var(--pc-v3-accent);
+  }
+
+  .pc-v3__check-icon--disabled {
+    color: #D1D5DB;
+  }
+
+  /* Greyed Out State */
+  .pc-v3__feature-cell.greyed-out,
+  .pc-v3__spec-cell.greyed-out {
+    opacity: 0.5;
+  }
+
+  .pc-v3__feature-cell.greyed-out .pc-v3__feature-label,
+  .pc-v3__feature-cell.greyed-out .pc-v3__paw.filled {
+    color: var(--pc-v3-greyed);
+  }
+
+  /* Spec Cells */
+  .pc-v3__spec-cell {
+    padding: 16px 24px;
+    {% if options.show_row_borders %}
+    border-bottom: 1px solid #F3F4F6;
+    {% endif %}
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pc-v3__spec-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--pc-v3-accent);
+    line-height: 1.2;
+  }
+
+  .pc-v3__spec-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--pc-v3-text);
+  }
+
+  .pc-v3__spec-cell.greyed-out .pc-v3__spec-value {
+    color: var(--pc-v3-greyed);
+  }
+
+  /* Dimensions Cells */
+  .pc-v3__dimensions-cell {
+    padding: 16px 24px;
+    {% if options.show_row_borders %}
+    border-bottom: 1px solid #F3F4F6;
+    {% endif %}
+  }
+
+  .pc-v3__dimension-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    {% if options.show_row_borders %}
+    border-bottom: 1px solid #F3F4F6;
+    {% endif %}
+  }
+
+  .pc-v3__dimension-item:last-child {
+    border-bottom: none;
+  }
+
+  .pc-v3__dimension-item strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--pc-v3-text);
+  }
+
+  .pc-v3__dimension-item span {
+    font-size: 14px;
+    color: var(--pc-v3-greyed);
+  }
+
+  /* CTA Cells */
+  .pc-v3__cta-cell {
+    padding: 24px;
+  }
+
+  .pc-v3__cta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--pc-v3-accent);
+    text-decoration: none;
+  }
+
+  .pc-v3__cta-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Dropdown Styles */
+  .pc-v3__dropdown {
+    position: relative;
+    margin-bottom: 8px;
+  }
+
+  .pc-v3__dropdown-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 12px 16px;
+    background: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--pc-v3-text);
+    text-align: left;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .pc-v3__dropdown-toggle:hover {
+    border-color: var(--pc-v3-accent);
+  }
+
+  .pc-v3__dropdown-toggle:focus {
+    outline: none;
+    border-color: var(--pc-v3-accent);
+    box-shadow: 0 0 0 3px rgba(27, 115, 255, 0.1);
+  }
+
+  .pc-v3__dropdown-toggle[aria-expanded="true"] {
+    border-color: var(--pc-v3-accent);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .pc-v3__dropdown-toggle[aria-expanded="true"] .pc-v3__dropdown-chevron {
+    transform: rotate(180deg);
+  }
+
+  .pc-v3__dropdown-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-right: 8px;
+  }
+
+  .pc-v3__dropdown-chevron {
+    width: 16px;
+    height: 16px;
+    color: var(--pc-v3-greyed);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .pc-v3__dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #FFFFFF;
+    border: 1px solid var(--pc-v3-accent);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 240px;
+    overflow-y: auto;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .pc-v3__dropdown.open .pc-v3__dropdown-menu {
+    display: block;
+  }
+
+  .pc-v3__dropdown-item {
+    padding: 12px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--pc-v3-text);
+    transition: background-color 0.15s ease;
+  }
+
+  .pc-v3__dropdown-item:hover {
+    background-color: #F3F4F6;
+  }
+
+  .pc-v3__dropdown-item.selected {
+    background-color: var(--pc-v3-dropdown-selected-bg);
+    color: var(--pc-v3-accent);
+    font-weight: 600;
+  }
+
+  .pc-v3__dropdown-item.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #F9FAFB;
+  }
+
+  .pc-v3__dropdown-item.disabled:hover {
+    background-color: #F9FAFB;
+  }
+
+/* Enable sticky positioning */
+.pc-v3,
+.pc-v3__container,
+.pc-v3__grid,
+.section-product-comparison-v3 {
+    overflow: visible !important;
+}
+
+.pc-v3__sticky-row {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    position: sticky;
+    top: 75px;
+    z-index: 10;
+    background-color: var(--pc-v3-bg);
+    padding: 8px 0;
+}
+
+.pc-v3__dropdown-cell {
+    padding: 0 24px;
+}
+
+  /* Mobile: 2 columns - hide 3rd */
+  @media (max-width: 991px) {
+    .pc-v3__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pc-v3__product-card[data-column="2"],
+    .pc-v3__feature-cell[data-column="2"],
+    .pc-v3__spec-cell[data-column="2"],
+    .pc-v3__dimensions-cell[data-column="2"],
+    .pc-v3__cta-cell[data-column="2"] {
+      display: none;
+    }
+
+    .pc-v3__header h2 {
+      font-size: 32px;
+    }
+
+    .pc-v3__section-header h3 {
+      font-size: 20px;
+    }
+
+    .pc-v3__spec-value {
+      font-size: 28px;
+    }
+
+    .pc-v3__sticky-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      top: 62px;
+    }
+
+    .pc-v3__dropdown-cell {
+      padding: 0 22px;
+    }
+
+    .pc-v3__dropdown-cell[data-column="2"] {
+      display: none;
+    }
+  }
+
+  /* Small mobile: tighten spacing but KEEP 2 columns */
+  @media (max-width: 767px) {
+    .pc-v3__container {
+      padding: 0 12px;
+    }
+
+    .pc-v3__product-card {
+      padding: 12px;
+    }
+
+    .pc-v3__feature-cell,
+    .pc-v3__spec-cell,
+    .pc-v3__dimensions-cell,
+    .pc-v3__cta-cell {
+      padding: 12px;
+    }
+
+    .pc-v3__header h2 {
+      font-size: 24px;
+    }
+
+    .pc-v3__section-header {
+      padding: 24px 12px 12px;
+    }
+
+    .pc-v3__section-header h3 {
+      font-size: 18px;
+    }
+
+    .pc-v3__info h3 {
+      font-size: 16px;
+    }
+
+    .pc-v3__price strong {
+      font-size: 18px;
+    }
+
+    .pc-v3__spec-value {
+      font-size: 24px;
+    }
+
+    .pc-v3__swatch {
+      width: 28px;
+      height: 28px;
+    }
+
+    .pc-v3__dropdown-toggle {
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    .pc-v3__sale-tag {
+      top: 8px;
+      left: 8px;
+      padding: 4px 8px;
+      font-size: 10px;
+    }
+    .pc-v3__best-for {
+      padding: 4px 8px;
+      font-size: 10px;
+    }
+    .pc-v3__dimension-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .pc-v3__dimension-item strong {
+      font-size: 16px;
+    }
+
+    .pc-v3__dimension-item span {
+      font-size: 12px;
+    }
+    
+    .pc-v3__dropdown-cell {
+      padding: 0 12px;
+    }
+  }
+{% endstyle %}
+{% endcapture %}
+{%- render 'inline-css-minifier', css: css -%}
+
+<div class="pc-v3" id="product-comparison-v3">
+  <div class="pc-v3__container">
+    <!-- Section Header -->
+    <div class="pc-v3__header">
+      <h2>{{ options.section_header }}</h2>
+      {% if options.section_subheader != blank %}
+        <p>{{ options.section_subheader }}</p>
+      {% endif %}
+    </div>
+
+    <div class="pc-v3__grid">
+      <!-- PRODUCT CARDS ROW -->
+      <div class="pc-v3__sticky-row">
+    {% for block in blocks limit: 3 %}
+      {% assign product = block.settings.main_product %}
+      <div class="pc-v3__dropdown-cell" data-column="{{ forloop.index0 }}">
+        <div class="pc-v3__dropdown" data-column="{{ forloop.index0 }}">
+          <button type="button" class="pc-v3__dropdown-toggle" aria-expanded="false" aria-haspopup="listbox">
+            <span class="pc-v3__dropdown-text">{{ product.title | default: 'Select Product' }}</span>
+            <svg class="pc-v3__dropdown-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <ul class="pc-v3__dropdown-menu" role="listbox" aria-label="Select product">
+            {% for b in blocks %}
+              {% assign dropdown_product = b.settings.main_product %}
+              <li
+                class="pc-v3__dropdown-item {% if dropdown_product.handle == product.handle %}selected{% endif %}"
+                role="option"
+                data-block-index="{{ forloop.index0 }}"
+                data-product-handle="{{ dropdown_product.handle }}"
+                aria-selected="{% if dropdown_product.handle == product.handle %}true{% else %}false{% endif %}"
+              >
+                {{ dropdown_product.title }}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- PRODUCT CARDS (NO dropdown inside - just image, title, price, swatches) -->
+  {% for block in blocks limit: 3 %}
+    {% assign product = block.settings.main_product %}
+    {% assign custom_image = block.settings.custom_image %}
+    {% assign display_title = block.settings.custom_title | default: product.title | default: 'Product Name' %}
+
+    <div class="pc-v3__product-card" data-column="{{ forloop.index0 }}" data-product-handle="{{ product.handle }}" {{ block.shopify_attributes }}>
+      <!-- Image (Clickable) -->
+      <a href="{{ product.url }}" class="pc-v3__image-wrapper">
+        {% if block.settings.sale_tag_text != blank %}
+          <span class="pc-v3__sale-tag" style="background-color: {{ block.settings.sale_tag_bg_color }}; color: {{ block.settings.sale_tag_text_color }};">
+            {{ block.settings.sale_tag_text }}
+          </span>
+        {% endif %}
+        {% if custom_image != blank %}
+          <img
+            src="{{ custom_image | image_url: width: 600 }}"
+            alt="{{ custom_image.alt | default: product.title }}"
+            loading="lazy"
+            width="600"
+            height="600"
+          >
+        {% elsif product.featured_image != blank %}
+          <img
+            src="{{ product.featured_image | image_url: width: 600 }}"
+            alt="{{ product.featured_image.alt | default: product.title }}"
+            loading="lazy"
+            width="600"
+            height="600"
+          >
+        {% else %}
+          {{ 'product-1' | placeholder_svg_tag: 'pc-v3__placeholder' }}
+        {% endif %}
+      </a>
+
+      <!-- Title & Price -->
+      <div class="pc-v3__info">
+        <h3>{{ display_title }}</h3>
+        {% if block.settings.show_price %}
+          <p class="pc-v3__price">
+            Starting at <strong>{{ product.price | money }}</strong>
+          </p>
+        {% endif %}
+        {% if block.settings.customize_text != blank %}
+            <a href="{{ product.url }}" class="pc-v3__customize">{{ block.settings.customize_text | default: 'Customize' }} ></a>
+        {% endif %}
+      </div>
+
+      <!-- Best For Tag -->
+      {% if block.settings.best_for_text != blank %}
+        <span class="pc-v3__best-for" style="background-color: {{ block.settings.best_for_bg_color }}; color: {{ block.settings.best_for_text_color }};">
+            {{ block.settings.best_for_text }}
+        </span>
+      {% endif %}
+
+      <!-- Color Swatches -->
+        {% if product.variants.size > 0 %}
+        <div class="pc-v3__colors">
+            <span class="pc-v3__colors-label">Colors</span>
+            <div class="pc-v3__swatches" data-product-handle="{{ product.handle }}">
+            {% assign displayed_colors = '' %}
+            {% for variant in product.variants %}
+                {% assign color = variant.option2 %}
+                {% unless displayed_colors contains color %}
+                {% assign color_parts = color | split: '/' %}
+                {% if color_parts.size == 2 %}
+                    {% assign color1 = color_parts[0] | strip %}
+                    {% assign color2 = color_parts[1] | strip %}
+                    {% assign hex1 = '#808080' %}
+                    {% assign hex2 = '#808080' %}
+                    {% case color1 %}
+                    {% when 'Black' %}{% assign hex1 = '#23272A' %}
+                    {% when 'White' %}{% assign hex1 = '#FCFCFF' %}
+                    {% when 'Gray' %}{% assign hex1 = '#808080' %}
+                    {% when 'Desert Tan' %}{% assign hex1 = '#D2B48C' %}
+                    {% when 'OD Green' %}{% assign hex1 = '#809e44' %}
+                    {% when 'Teal' %}{% assign hex1 = '#80c4cf' %}
+                    {% when 'Blue' %}{% assign hex1 = '#5989F5' %}
+                    {% when 'Yellow' %}{% assign hex1 = '#FFCA22' %}
+                    {% when 'Red' %}{% assign hex1 = '#E86060' %}
+                    {% endcase %}
+                    {% case color2 %}
+                    {% when 'Black' %}{% assign hex2 = '#23272A' %}
+                    {% when 'White' %}{% assign hex2 = '#FCFCFF' %}
+                    {% when 'Gray' %}{% assign hex2 = '#808080' %}
+                    {% when 'Desert Tan' %}{% assign hex2 = '#D2B48C' %}
+                    {% when 'OD Green' %}{% assign hex2 = '#809e44' %}
+                    {% when 'Teal' %}{% assign hex2 = '#80c4cf' %}
+                    {% when 'Blue' %}{% assign hex2 = '#5989F5' %}
+                    {% when 'Yellow' %}{% assign hex2 = '#FFCA22' %}
+                    {% when 'Red' %}{% assign hex2 = '#E86060' %}
+                    {% endcase %}
+                    <button
+                    type="button"
+                    class="pc-v3__swatch two-tone {% if forloop.first %}active{% endif %}"
+                    data-variant-id="{{ variant.id }}"
+                    data-image-url="{% if variant.featured_image != blank %}{{ variant.featured_image | image_url: width: 600 }}{% else %}{{ product.featured_image | image_url: width: 600 }}{% endif %}"
+                    data-color="{{ color }}"
+                    title="{{ color }}"
+                    aria-label="View {{ color }} variant"
+                    >
+                    <span class="pc-v3__swatch-half" style="background-color: {{ hex1 }};"></span>
+                    <span class="pc-v3__swatch-half" style="background-color: {{ hex2 }};"></span>
+                    </button>
+                {% else %}
+                    {% assign hex_color = '#808080' %}
+                    {% case color %}
+                    {% when 'Black' %}{% assign hex_color = '#23272A' %}
+                    {% when 'White' %}{% assign hex_color = '#FCFCFF' %}
+                    {% when 'Gray' %}{% assign hex_color = '#808080' %}
+                    {% when 'Desert Tan' %}{% assign hex_color = '#D2B48C' %}
+                    {% when 'OD Green' %}{% assign hex_color = '#809e44' %}
+                    {% when 'Teal' %}{% assign hex_color = '#80c4cf' %}
+                    {% when 'Blue' %}{% assign hex_color = '#5989F5' %}
+                    {% when 'Yellow' %}{% assign hex_color = '#FFCA22' %}
+                    {% when 'Red' %}{% assign hex_color = '#E86060' %}
+                    {% endcase %}
+                    <button
+                    type="button"
+                    class="pc-v3__swatch {% if forloop.first %}active{% endif %}"
+                    data-variant-id="{{ variant.id }}"
+                    data-image-url="{% if variant.featured_image != blank %}{{ variant.featured_image | image_url: width: 600 }}{% else %}{{ product.featured_image | image_url: width: 600 }}{% endif %}"
+                    data-color="{{ color }}"
+                    title="{{ color }}"
+                    aria-label="View {{ color }} variant"
+                    style="background-color: {{ hex_color }};"
+                    ></button>
+                {% endif %}
+                {% assign displayed_colors = displayed_colors | append: color | append: ',' %}
+                {% endunless %}
+            {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+  {% endfor %}
+
+      <!-- ===================== -->
+      <!-- KEY FEATURES SECTION -->
+      <!-- ===================== -->
+      <div class="pc-v3__section-header">
+        <h3>Key Features</h3>
+      </div>
+
+      <!-- SECURITY ROW (Score) -->
+      <div class="pc-v3__feature-row" data-feature="security">
+        {% for block in blocks limit: 3 %}
+          <div class="pc-v3__feature-cell {% if block.settings.security_greyed_out %}greyed-out{% endif %}" data-column="{{ forloop.index0 }}">
+            <span class="pc-v3__feature-label">{{ block.settings.security_label }}</span>
+            <div class="pc-v3__paws" data-score="{{ block.settings.security_score }}">
+              {% for i in (1..5) %}
+                <span class="pc-v3__paw {% if i <= block.settings.security_score %}filled{% endif %}">
+                  <i class="fa-kit fa-paw-fill1-wght400-grad200-opsz24"></i>
+                </span>
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- MOBILITY ROW (Score) -->
+      <div class="pc-v3__feature-row" data-feature="mobility">
+        {% for block in blocks limit: 3 %}
+          <div class="pc-v3__feature-cell {% if block.settings.mobility_greyed_out %}greyed-out{% endif %}" data-column="{{ forloop.index0 }}">
+            <span class="pc-v3__feature-label">{{ block.settings.mobility_label }}</span>
+            <div class="pc-v3__paws" data-score="{{ block.settings.mobility_score }}">
+              {% for i in (1..5) %}
+                <span class="pc-v3__paw {% if i <= block.settings.mobility_score %}filled{% endif %}">
+                  <i class="fa-kit fa-paw-fill1-wght400-grad200-opsz24"></i>
+                </span>
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- DURABILITY ROW (Score) -->
+      <div class="pc-v3__feature-row" data-feature="durability">
+        {% for block in blocks limit: 3 %}
+          <div class="pc-v3__feature-cell {% if block.settings.durability_greyed_out %}greyed-out{% endif %}" data-column="{{ forloop.index0 }}">
+            <span class="pc-v3__feature-label">{{ block.settings.durability_label }}</span>
+            <div class="pc-v3__paws" data-score="{{ block.settings.durability_score }}">
+              {% for i in (1..5) %}
+                <span class="pc-v3__paw {% if i <= block.settings.durability_score %}filled{% endif %}">
+                  <i class="fa-kit fa-paw-fill1-wght400-grad200-opsz24"></i>
+                </span>
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- KEY FEATURES BOOLEAN ROWS -->
+      {% assign key_features = 'escape_proof,airline_compliant,sixty_second_setup,no_tools_required,stackable,side_door,removable_door,removable_tray,airline_rails,rear_airline_rails,stationary_screws' | split: ',' %}
+
+      {% for feature in key_features %}
+        {% assign has_any_label = false %}
+        {% for block in blocks limit: 3 %}
+          {% assign label_key = feature | append: '_label' %}
+          {% if block.settings[label_key] != blank %}
+            {% assign has_any_label = true %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
+
+        <div class="pc-v3__feature-row {% unless has_any_label %}hidden-row{% endunless %}" data-feature="{{ feature }}">
+          {% for block in blocks limit: 3 %}
+            {% assign label_key = feature | append: '_label' %}
+            {% assign enabled_key = feature | append: '_enabled' %}
+
+            <div class="pc-v3__feature-cell {% unless block.settings[enabled_key] %}greyed-out{% endunless %}" data-column="{{ forloop.index0 }}">
+              <div class="pc-v3__feature-check">
+                <span class="pc-v3__check-icon {% if block.settings[enabled_key] %}pc-v3__check-icon--enabled{% else %}pc-v3__check-icon--disabled{% endif %}">
+                  {% if block.settings[enabled_key] %}
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M16.6667 5L7.50001 14.1667L3.33334 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  {% else %}
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  {% endif %}
+                </span>
+                <span class="pc-v3__feature-label">{{ block.settings[label_key] }}</span>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+
+      <!-- ============================== -->
+      <!-- WARRANTIES & PURCHASING SECTION -->
+      <!-- ============================== -->
+      <div class="pc-v3__section-header">
+        <h3>Warranties & Purchasing</h3>
+      </div>
+
+      {% assign warranty_features = 'lifetime_warranty,lifetime_dog_damage,two_year_dog_damage,thirty_day_trial,rental_available,free_gift' | split: ',' %}
+
+      {% for feature in warranty_features %}
+        {% assign has_any_label = false %}
+        {% for block in blocks limit: 3 %}
+          {% assign label_key = feature | append: '_label' %}
+          {% if block.settings[label_key] != blank %}
+            {% assign has_any_label = true %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
+
+        <div class="pc-v3__feature-row {% unless has_any_label %}hidden-row{% endunless %}" data-feature="{{ feature }}">
+          {% for block in blocks limit: 3 %}
+            {% assign label_key = feature | append: '_label' %}
+            {% assign enabled_key = feature | append: '_enabled' %}
+
+            <div class="pc-v3__feature-cell {% unless block.settings[enabled_key] %}greyed-out{% endunless %}" data-column="{{ forloop.index0 }}">
+              <div class="pc-v3__feature-check">
+                <span class="pc-v3__check-icon {% if block.settings[enabled_key] %}pc-v3__check-icon--enabled{% else %}pc-v3__check-icon--disabled{% endif %}">
+                  {% if block.settings[enabled_key] %}
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M16.6667 5L7.50001 14.1667L3.33334 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  {% else %}
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  {% endif %}
+                </span>
+                <span class="pc-v3__feature-label">{{ block.settings[label_key] }}</span>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+
+      <!-- ================= -->
+      <!-- HARDWARE SECTION -->
+      <!-- ================= -->
+      <div class="pc-v3__section-header">
+        <h3>Hardware</h3>
+      </div>
+
+      {% assign hardware_features = 'thicker_aluminum,padlock_hole,locking_slam_latch,zinc_steel_paddle_latch,keys_included,butterfly_door_latches,ventilation_type' | split: ',' %}
+
+      {% for feature in hardware_features %}
+        {% assign has_any_label = false %}
+        {% for block in blocks limit: 3 %}
+          {% assign label_key = feature | append: '_label' %}
+          {% if block.settings[label_key] != blank %}
+            {% assign has_any_label = true %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
+
+        <div class="pc-v3__feature-row {% unless has_any_label %}hidden-row{% endunless %}" data-feature="{{ feature }}" data-section="hardware">
+          {% for block in blocks limit: 3 %}
+            {% assign label_key = feature | append: '_label' %}
+            {% assign enabled_key = feature | append: '_enabled' %}
+
+            <div class="pc-v3__feature-cell {% unless block.settings[enabled_key] %}greyed-out{% endunless %}" data-column="{{ forloop.index0 }}">
+              <div class="pc-v3__feature-check">
+                <span class="pc-v3__check-icon {% if block.settings[enabled_key] %}pc-v3__check-icon--enabled{% else %}pc-v3__check-icon--disabled{% endif %}">
+                  {% if block.settings[enabled_key] %}
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M16.6667 5L7.50001 14.1667L3.33334 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  {% else %}
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  {% endif %}
+                </span>
+                <span class="pc-v3__feature-label">{{ block.settings[label_key] }}</span>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+
+      <!-- ============== -->
+      <!-- SPECS SECTION -->
+      <!-- ============== -->
+      <div class="pc-v3__section-header">
+        <h3>Specs</h3>
+      </div>
+
+      {% assign specs = 'colors,weight,breed_sizes,ventilation,aluminum_thickness' | split: ',' %}
+      {% assign spec_labels = 'Number of Colors,Weight (lbs),Breed Sizes,Ventilation Measurement,Thickness of Aluminum' | split: ',' %}
+
+      {% for spec in specs %}
+        {% assign spec_index = forloop.index0 %}
+        {% assign hidden_key = 'spec_' | append: spec | append: '_hidden' %}
+        
+        {% comment %} Check if ALL blocks have this spec hidden {% endcomment %}
+        {% assign all_hidden = true %}
+        {% for block in blocks limit: 3 %}
+          {% unless block.settings[hidden_key] %}
+            {% assign all_hidden = false %}
+            {% break %}
+          {% endunless %}
+        {% endfor %}
+
+        <div class="pc-v3__spec-row {% if all_hidden %}hidden-row{% endif %}" data-spec="{{ spec }}">
+          {% for block in blocks limit: 3 %}
+            {% assign value_key = 'spec_' | append: spec | append: '_value' %}
+            {% assign greyed_key = 'spec_' | append: spec | append: '_greyed_out' %}
+
+            <div class="pc-v3__spec-cell {% if block.settings[greyed_key] %}greyed-out{% endif %}" data-column="{{ forloop.index0 }}">
+              <span class="pc-v3__spec-value">{{ block.settings[value_key] | default: '-' }}</span>
+              <span class="pc-v3__spec-label">{{ spec_labels[spec_index] }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+
+      <!-- =================== -->
+      <!-- DIMENSIONS SECTION -->
+      <!-- =================== -->
+      <div class="pc-v3__section-header">
+        <h3>Dimensions <span>(L x W x H)</span></h3>
+      </div>
+
+      <!-- DIMENSIONS ROW -->
+      <div class="pc-v3__dimensions-row">
+        {% for block in blocks limit: 3 %}
+          {% assign product = block.settings.main_product %}
+          <div class="pc-v3__dimensions-cell" data-column="{{ forloop.index0 }}">
+            {% assign displayed_sizes = '' %}
+            {% for variant in product.variants %}
+              {% assign size = variant.option1 %}
+              {% unless displayed_sizes contains size %}
+                {% if variant.metafields.custom.sizing_dimensions != blank %}
+                  <div class="pc-v3__dimension-item">
+                    <strong>{{ size }}</strong>
+                    <span>{{ variant.metafields.custom.sizing_dimensions }}</span>
+                  </div>
+                {% endif %}
+                {% assign displayed_sizes = displayed_sizes | append: size | append: ',' %}
+              {% endunless %}
+            {% endfor %}
+
+            {% if displayed_sizes == '' %}
+              <div class="pc-v3__dimension-item">
+                <span>No dimensions available</span>
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- CTA ROW -->
+      <div class="pc-v3__cta-row">
+        {% for block in blocks limit: 3 %}
+          <div class="pc-v3__cta-cell" data-column="{{ forloop.index0 }}">
+            <a href="{{ block.settings.cta_url | default: block.settings.main_product.url }}" class="pc-v3__cta-link">
+              {{ block.settings.cta_text | default: 'Shop Now' }} >
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+
+    </div>
+
+    <script type="application/json" id="pc-v3-data">
+    {
+      "colorMap": {
+        "Black": "#23272A",
+        "White": "#FCFCFF",
+        "Gray": "#808080",
+        "Desert Tan": "#D2B48C",
+        "OD Green": "#809e44",
+        "Teal": "#80c4cf",
+        "Blue": "#5989F5",
+        "Yellow": "#FFCA22",
+        "Red": "#E86060"
+      },
+      "products": [
+        {%- for block in blocks -%}
+          {%- assign prod = block.settings.main_product -%}
+          {%- if forloop.index > 1 -%},{%- endif -%}
+          {
+            "blockIndex": {{ forloop.index0 }},
+            "handle": {{ prod.handle | default: '' | json }},
+            "title": {{ prod.title | default: 'Product' | json }},
+            "customTitle": {{ block.settings.custom_title | json }},
+            "displayTitle": {% if block.settings.custom_title != blank %}{{ block.settings.custom_title | json }}{% else %}{{ prod.title | default: 'Product' | json }}{% endif %},
+            "price": {{ prod.price | money | json }},
+            "showPrice": {{ block.settings.show_price | default: true }},
+            "url": {{ prod.url | default: '#' | json }},
+            "featuredImage": {{ prod.featured_image | image_url: width: 600 | json }},
+            "customImage": {% if block.settings.custom_image != blank %}{{ block.settings.custom_image | image_url: width: 600 | json }}{% else %}""{% endif %},
+            "customizeText": {{ block.settings.customize_text | default: 'Customize' | json }},
+            "saleTag": {
+              "text": {{ block.settings.sale_tag_text | json }},
+              "textColor": {{ block.settings.sale_tag_text_color | default: '#FFFFFF' | json }},
+              "bgColor": {{ block.settings.sale_tag_bg_color | default: '#FF0831' | json }}
+            },
+            "bestFor": {
+              "text": {{ block.settings.best_for_text | json }},
+              "textColor": {{ block.settings.best_for_text_color | default: '#FFFFFF' | json }},
+              "bgColor": {{ block.settings.best_for_bg_color | default: '#23272A' | json }}
+            },
+            "variants": [
+              {%- assign displayed_colors = '' -%}
+              {%- assign variant_count = 0 -%}
+              {%- for variant in prod.variants -%}
+                {%- assign color = variant.option2 -%}
+                {%- unless displayed_colors contains color -%}
+                  {%- if variant_count > 0 -%},{%- endif -%}
+                  {
+                    "id": {{ variant.id }},
+                    "color": {{ color | json }},
+                    "imageUrl": {% if variant.featured_image != blank %}{{ variant.featured_image | image_url: width: 600 | json }}{% else %}{{ prod.featured_image | image_url: width: 600 | json }}{% endif %}
+                  }
+                  {%- assign variant_count = variant_count | plus: 1 -%}
+                  {%- assign displayed_colors = displayed_colors | append: color | append: ',' -%}
+                {%- endunless -%}
+              {%- endfor -%}
+            ],
+            "features": {
+              "security": {
+                "label": {{ block.settings.security_label | json }},
+                "score": {{ block.settings.security_score | default: 3 }},
+                "greyedOut": {{ block.settings.security_greyed_out | default: false }}
+              },
+              "mobility": {
+                "label": {{ block.settings.mobility_label | json }},
+                "score": {{ block.settings.mobility_score | default: 3 }},
+                "greyedOut": {{ block.settings.mobility_greyed_out | default: false }}
+              },
+              "durability": {
+                "label": {{ block.settings.durability_label | json }},
+                "score": {{ block.settings.durability_score | default: 3 }},
+                "greyedOut": {{ block.settings.durability_greyed_out | default: false }}
+              },
+              {%- assign all_bool_features = 'escape_proof,airline_compliant,sixty_second_setup,no_tools_required,stackable,side_door,removable_door,removable_tray,airline_rails,rear_airline_rails,stationary_screws,lifetime_warranty,lifetime_dog_damage,two_year_dog_damage,thirty_day_trial,rental_available,free_gift,thicker_aluminum,padlock_hole,locking_slam_latch,zinc_steel_paddle_latch,keys_included,butterfly_door_latches,ventilation_type' | split: ',' -%}
+              {%- for feature in all_bool_features -%}
+                {%- assign f_label_key = feature | append: '_label' -%}
+                {%- assign f_enabled_key = feature | append: '_enabled' -%}
+                "{{ feature }}": {
+                  "label": {{ block.settings[f_label_key] | json }},
+                  "enabled": {{ block.settings[f_enabled_key] | default: false }}
+                }{%- unless forloop.last -%},{%- endunless -%}
+              {%- endfor -%}
+            },
+            "specs": {
+              {%- assign specs_list = 'colors,weight,breed_sizes,ventilation,aluminum_thickness' | split: ',' -%}
+              {%- for spec in specs_list -%}
+                {%- assign s_value_key = 'spec_' | append: spec | append: '_value' -%}
+                {%- assign s_greyed_key = 'spec_' | append: spec | append: '_greyed_out' -%}
+                {%- assign s_hidden_key = 'spec_' | append: spec | append: '_hidden' -%}
+                "{{ spec }}": {
+                  "value": {{ block.settings[s_value_key] | json }},
+                  "greyedOut": {{ block.settings[s_greyed_key] | default: false }},
+                  "hidden": {{ block.settings[s_hidden_key] | default: false }}
+                }{%- unless forloop.last -%},{%- endunless -%}
+              {%- endfor -%}
+            },
+            "dimensions": [
+              {%- assign displayed_sizes = '' -%}
+              {%- assign dim_count = 0 -%}
+              {%- for variant in prod.variants -%}
+                {%- assign size = variant.option1 -%}
+                {%- unless displayed_sizes contains size -%}
+                  {%- if variant.metafields.custom.sizing_dimensions != blank -%}
+                    {%- if dim_count > 0 -%},{%- endif -%}
+                    {
+                      "size": {{ size | json }},
+                      "dimensions": {{ variant.metafields.custom.sizing_dimensions | json }}
+                    }
+                    {%- assign dim_count = dim_count | plus: 1 -%}
+                  {%- endif -%}
+                  {%- assign displayed_sizes = displayed_sizes | append: size | append: ',' -%}
+                {%- endunless -%}
+              {%- endfor -%}
+            ],
+            "cta": {
+              "text": {{ block.settings.cta_text | default: 'Shop Now' | json }},
+              "url": {{ block.settings.cta_url | default: prod.url | default: '#' | json }}
+            }
+          }
+        {%- endfor -%}
+      ]
+    }
+    </script>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+  
+  function initProductComparison() {
+    var comparisonSection = document.getElementById('product-comparison-v3');
+    if (!comparisonSection) return;
+
+    var dataElement = document.getElementById('pc-v3-data');
+    if (!dataElement) return;
+
+    var productData;
+    try {
+      productData = JSON.parse(dataElement.textContent);
+    } catch (e) {
+      console.error('Failed to parse product comparison JSON:', e);
+      return;
+    }
+
+    var selectedProducts = [0, 1, 2];
+    var colorMap = productData.colorMap || {};
+
+    comparisonSection.addEventListener('click', function(e) {
+      var toggle = e.target.closest('.pc-v3__dropdown-toggle');
+      if (toggle) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        var dropdown = toggle.closest('.pc-v3__dropdown');
+        var isOpen = dropdown.classList.contains('open');
+
+        var allDropdowns = comparisonSection.querySelectorAll('.pc-v3__dropdown');
+        for (var i = 0; i < allDropdowns.length; i++) {
+          allDropdowns[i].classList.remove('open');
+          var btn = allDropdowns[i].querySelector('.pc-v3__dropdown-toggle');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+
+        if (!isOpen) {
+          dropdown.classList.add('open');
+          toggle.setAttribute('aria-expanded', 'true');
+          updateDisabledItems();
+        }
+        return;
+      }
+
+      var item = e.target.closest('.pc-v3__dropdown-item');
+      if (item && !item.classList.contains('disabled')) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        var dropdown = item.closest('.pc-v3__dropdown');
+        var columnIndex = parseInt(dropdown.getAttribute('data-column'), 10);
+        var blockIndex = parseInt(item.getAttribute('data-block-index'), 10);
+
+        selectProduct(columnIndex, blockIndex);
+
+        dropdown.classList.remove('open');
+        dropdown.querySelector('.pc-v3__dropdown-toggle').setAttribute('aria-expanded', 'false');
+        return;
+      }
+
+      var swatch = e.target.closest('.pc-v3__swatch');
+      if (swatch) {
+        e.preventDefault();
+        
+        var swatchContainer = swatch.closest('.pc-v3__swatches');
+        var productCard = swatch.closest('.pc-v3__product-card');
+        var productImage = productCard.querySelector('.pc-v3__image-wrapper img');
+        var newImageUrl = swatch.getAttribute('data-image-url');
+
+        var allSwatches = swatchContainer.querySelectorAll('.pc-v3__swatch');
+        for (var i = 0; i < allSwatches.length; i++) {
+          allSwatches[i].classList.remove('active');
+        }
+        swatch.classList.add('active');
+
+        if (productImage && newImageUrl) {
+          productImage.style.opacity = '0';
+          setTimeout(function() {
+            productImage.src = newImageUrl;
+            productImage.style.opacity = '1';
+          }, 150);
+        }
+        return;
+      }
+    });
+
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.pc-v3__dropdown')) {
+        var allDropdowns = comparisonSection.querySelectorAll('.pc-v3__dropdown');
+        for (var i = 0; i < allDropdowns.length; i++) {
+          allDropdowns[i].classList.remove('open');
+          var btn = allDropdowns[i].querySelector('.pc-v3__dropdown-toggle');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+      }
+    });
+
+    function updateDisabledItems() {
+  // Determine how many columns are visible (2 on mobile, 3 on desktop)
+  var visibleColumns = window.innerWidth <= 991 ? 2 : 3;
+  
+  var dropdowns = comparisonSection.querySelectorAll('.pc-v3__dropdown');
+  for (var menuIndex = 0; menuIndex < dropdowns.length; menuIndex++) {
+    var menu = dropdowns[menuIndex].querySelector('.pc-v3__dropdown-menu');
+    if (!menu) continue;
+
+    var items = menu.querySelectorAll('.pc-v3__dropdown-item');
+    for (var j = 0; j < items.length; j++) {
+      var blockIndex = parseInt(items[j].getAttribute('data-block-index'), 10);
+      
+      // Only check against visible columns
+      var isSelectedElsewhere = false;
+      for (var col = 0; col < visibleColumns; col++) {
+        if (col !== menuIndex && selectedProducts[col] === blockIndex) {
+          isSelectedElsewhere = true;
+          break;
+        }
+      }
+      
+      if (isSelectedElsewhere) {
+        items[j].classList.add('disabled');
+        items[j].setAttribute('aria-disabled', 'true');
+      } else {
+        items[j].classList.remove('disabled');
+        items[j].setAttribute('aria-disabled', 'false');
+      }
+    }
+  }
+}
+
+    function selectProduct(columnIndex, blockIndex) {
+      var product = productData.products[blockIndex];
+      if (!product) return;
+
+      selectedProducts[columnIndex] = blockIndex;
+
+      updateProductCard(columnIndex, product);
+      updateFeatureCells(columnIndex, product);
+      updateSpecCells(columnIndex, product);
+      updateDimensionCell(columnIndex, product);
+      updateCtaCell(columnIndex, product);
+      updateHiddenRows();
+
+      var dropdown = comparisonSection.querySelector('.pc-v3__dropdown[data-column="' + columnIndex + '"]');
+      if (dropdown) {
+        var toggleText = dropdown.querySelector('.pc-v3__dropdown-text');
+        if (toggleText) toggleText.textContent = product.title;
+
+        var items = dropdown.querySelectorAll('.pc-v3__dropdown-item');
+        for (var i = 0; i < items.length; i++) {
+          var isSelected = parseInt(items[i].getAttribute('data-block-index'), 10) === blockIndex;
+          if (isSelected) {
+            items[i].classList.add('selected');
+            items[i].setAttribute('aria-selected', 'true');
+          } else {
+            items[i].classList.remove('selected');
+            items[i].setAttribute('aria-selected', 'false');
+          }
+        }
+      }
+
+      updateDisabledItems();
+    }
+
+    function updateProductCard(columnIndex, product) {
+      var card = comparisonSection.querySelector('.pc-v3__product-card[data-column="' + columnIndex + '"]');
+      if (!card) return;
+
+      var imageWrapper = card.querySelector('.pc-v3__image-wrapper');
+      if (imageWrapper) {
+        imageWrapper.href = product.url;
+      }
+
+      var saleTag = card.querySelector('.pc-v3__sale-tag');
+      if (product.saleTag && product.saleTag.text) {
+        if (!saleTag) {
+          saleTag = document.createElement('span');
+          saleTag.className = 'pc-v3__sale-tag';
+          imageWrapper.insertBefore(saleTag, imageWrapper.firstChild);
+        }
+        saleTag.textContent = product.saleTag.text;
+        saleTag.style.backgroundColor = product.saleTag.bgColor;
+        saleTag.style.color = product.saleTag.textColor;
+        saleTag.style.display = '';
+      } else if (saleTag) {
+        saleTag.style.display = 'none';
+      }
+
+      var bestForBadge = card.querySelector('.pc-v3__best-for');
+      if (product.bestFor && product.bestFor.text) {
+        if (!bestForBadge) {
+          bestForBadge = document.createElement('span');
+          bestForBadge.className = 'pc-v3__best-for';
+          var infoSection = card.querySelector('.pc-v3__info');
+          infoSection.parentNode.insertBefore(bestForBadge, infoSection);
+        }
+        bestForBadge.textContent = product.bestFor.text;
+        bestForBadge.style.backgroundColor = product.bestFor.bgColor;
+        bestForBadge.style.color = product.bestFor.textColor;
+        bestForBadge.style.display = '';
+      } else if (bestForBadge) {
+        bestForBadge.style.display = 'none';
+      }
+
+      var img = card.querySelector('.pc-v3__image-wrapper img');
+      if (img) {
+        var newSrc = product.customImage || product.featuredImage;
+        img.style.opacity = '0';
+        setTimeout(function() {
+          img.src = newSrc;
+          img.alt = product.displayTitle;
+          img.style.opacity = '1';
+        }, 150);
+      }
+
+      var title = card.querySelector('.pc-v3__info h3');
+      if (title) title.textContent = product.displayTitle;
+
+      var price = card.querySelector('.pc-v3__price');
+      if (price) {
+        if (product.showPrice) {
+          price.style.display = '';
+          price.innerHTML = 'Starting at <strong>' + product.price + '</strong>';
+        } else {
+          price.style.display = 'none';
+        }
+      }
+
+      var customizeLink = card.querySelector('.pc-v3__customize');
+      if (customizeLink) {
+        customizeLink.href = product.url;
+        customizeLink.textContent = product.customizeText + ' >';
+      }
+
+      card.setAttribute('data-product-handle', product.handle);
+
+      updateSwatches(card, product);
+    }
+
+    function updateSwatches(card, product) {
+      var swatchContainer = card.querySelector('.pc-v3__swatches');
+      if (!swatchContainer) return;
+
+      swatchContainer.innerHTML = '';
+
+      if (!product.variants || product.variants.length === 0) return;
+
+      for (var i = 0; i < product.variants.length; i++) {
+        var variant = product.variants[i];
+        var colorParts = variant.color ? variant.color.split('/') : [];
+        
+        if (colorParts.length === 2) {
+          var button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'pc-v3__swatch two-tone' + (i === 0 ? ' active' : '');
+          button.setAttribute('data-variant-id', variant.id);
+          button.setAttribute('data-image-url', variant.imageUrl);
+          button.setAttribute('data-color', variant.color);
+          button.title = variant.color;
+          button.setAttribute('aria-label', 'View ' + variant.color + ' variant');
+          
+          var hex1 = colorMap[colorParts[0].trim()] || '#808080';
+          var hex2 = colorMap[colorParts[1].trim()] || '#808080';
+          
+          button.innerHTML = '<span class="pc-v3__swatch-half" style="background-color: ' + hex1 + ';"></span><span class="pc-v3__swatch-half" style="background-color: ' + hex2 + ';"></span>';
+          swatchContainer.appendChild(button);
+        } else {
+          var button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'pc-v3__swatch' + (i === 0 ? ' active' : '');
+          button.setAttribute('data-variant-id', variant.id);
+          button.setAttribute('data-image-url', variant.imageUrl);
+          button.setAttribute('data-color', variant.color);
+          button.title = variant.color;
+          button.setAttribute('aria-label', 'View ' + variant.color + ' variant');
+
+          var hexColor = colorMap[variant.color] || '#808080';
+          button.style.backgroundColor = hexColor;
+
+          swatchContainer.appendChild(button);
+        }
+      }
+    }
+
+    function updateFeatureCells(columnIndex, product) {
+      var scoreFeatures = ['security', 'mobility', 'durability'];
+      for (var s = 0; s < scoreFeatures.length; s++) {
+        var feature = scoreFeatures[s];
+        var cell = comparisonSection.querySelector('.pc-v3__feature-row[data-feature="' + feature + '"] .pc-v3__feature-cell[data-column="' + columnIndex + '"]');
+        if (!cell || !product.features[feature]) continue;
+
+        var featureData = product.features[feature];
+        
+        if (featureData.greyedOut) {
+          cell.classList.add('greyed-out');
+        } else {
+          cell.classList.remove('greyed-out');
+        }
+
+        var label = cell.querySelector('.pc-v3__feature-label');
+        if (label) label.textContent = featureData.label;
+
+        var paws = cell.querySelectorAll('.pc-v3__paw');
+        for (var p = 0; p < paws.length; p++) {
+          if (p < featureData.score) {
+            paws[p].classList.add('filled');
+          } else {
+            paws[p].classList.remove('filled');
+          }
+        }
+      }
+
+      // All boolean features across all sections
+      var booleanFeatures = ['escape_proof', 'airline_compliant', 'sixty_second_setup', 'no_tools_required', 'stackable', 'side_door', 'removable_door', 'removable_tray', 'airline_rails', 'rear_airline_rails', 'stationary_screws', 'lifetime_warranty', 'lifetime_dog_damage', 'two_year_dog_damage', 'thirty_day_trial', 'rental_available', 'free_gift', 'thicker_aluminum', 'padlock_hole', 'locking_slam_latch', 'zinc_steel_paddle_latch', 'keys_included', 'butterfly_door_latches', 'ventilation_type'];
+
+      for (var b = 0; b < booleanFeatures.length; b++) {
+        var bFeature = booleanFeatures[b];
+        // Get ALL cells for this feature (may appear in multiple sections)
+        var bCells = comparisonSection.querySelectorAll('.pc-v3__feature-row[data-feature="' + bFeature + '"] .pc-v3__feature-cell[data-column="' + columnIndex + '"]');
+        
+        for (var c = 0; c < bCells.length; c++) {
+          var bCell = bCells[c];
+          if (!bCell || !product.features[bFeature]) continue;
+
+          var bFeatureData = product.features[bFeature];
+          
+          // Grey out when disabled
+          if (bFeatureData.enabled) {
+            bCell.classList.remove('greyed-out');
+          } else {
+            bCell.classList.add('greyed-out');
+          }
+
+          var bLabel = bCell.querySelector('.pc-v3__feature-label');
+          if (bLabel) bLabel.textContent = bFeatureData.label;
+
+          var checkIcon = bCell.querySelector('.pc-v3__check-icon');
+          if (checkIcon) {
+            if (bFeatureData.enabled) {
+              checkIcon.classList.add('pc-v3__check-icon--enabled');
+              checkIcon.classList.remove('pc-v3__check-icon--disabled');
+              checkIcon.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M16.6667 5L7.50001 14.1667L3.33334 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+            } else {
+              checkIcon.classList.remove('pc-v3__check-icon--enabled');
+              checkIcon.classList.add('pc-v3__check-icon--disabled');
+              checkIcon.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+            }
+          }
+        }
+      }
+    }
+
+    function updateHiddenRows() {
+      // All boolean features
+      var booleanFeatures = ['escape_proof', 'airline_compliant', 'sixty_second_setup', 'no_tools_required', 'stackable', 'side_door', 'removable_door', 'removable_tray', 'airline_rails', 'rear_airline_rails', 'stationary_screws', 'lifetime_warranty', 'lifetime_dog_damage', 'two_year_dog_damage', 'thirty_day_trial', 'rental_available', 'free_gift', 'thicker_aluminum', 'padlock_hole', 'locking_slam_latch', 'zinc_steel_paddle_latch', 'keys_included', 'butterfly_door_latches', 'ventilation_type'];
+
+      for (var i = 0; i < booleanFeatures.length; i++) {
+        var feature = booleanFeatures[i];
+        var rows = comparisonSection.querySelectorAll('.pc-v3__feature-row[data-feature="' + feature + '"]');
+        
+        for (var r = 0; r < rows.length; r++) {
+          var row = rows[r];
+          var hasAnyLabel = false;
+          for (var col = 0; col < 3; col++) {
+            var blockIndex = selectedProducts[col];
+            if (blockIndex !== undefined && productData.products[blockIndex]) {
+              var prod = productData.products[blockIndex];
+              if (prod.features[feature] && prod.features[feature].label) {
+                hasAnyLabel = true;
+                break;
+              }
+            }
+          }
+
+          if (hasAnyLabel) {
+            row.classList.remove('hidden-row');
+          } else {
+            row.classList.add('hidden-row');
+          }
+        }
+      }
+
+      // Specs
+      var specs = ['colors', 'weight', 'breed_sizes', 'ventilation', 'aluminum_thickness'];
+
+      for (var j = 0; j < specs.length; j++) {
+        var spec = specs[j];
+        var specRow = comparisonSection.querySelector('.pc-v3__spec-row[data-spec="' + spec + '"]');
+        if (!specRow) continue;
+
+        var allHidden = true;
+        for (var col = 0; col < 3; col++) {
+          var blockIndex = selectedProducts[col];
+          if (blockIndex !== undefined && productData.products[blockIndex]) {
+            var prod = productData.products[blockIndex];
+            if (prod.specs[spec] && !prod.specs[spec].hidden) {
+              allHidden = false;
+              break;
+            }
+          }
+        }
+
+        if (allHidden) {
+          specRow.classList.add('hidden-row');
+        } else {
+          specRow.classList.remove('hidden-row');
+        }
+      }
+    }
+
+    function updateSpecCells(columnIndex, product) {
+      var specs = ['colors', 'weight', 'breed_sizes', 'ventilation', 'aluminum_thickness'];
+
+      for (var i = 0; i < specs.length; i++) {
+        var spec = specs[i];
+        var cell = comparisonSection.querySelector('.pc-v3__spec-row[data-spec="' + spec + '"] .pc-v3__spec-cell[data-column="' + columnIndex + '"]');
+        if (!cell || !product.specs[spec]) continue;
+
+        var specData = product.specs[spec];
+        
+        if (specData.greyedOut) {
+          cell.classList.add('greyed-out');
+        } else {
+          cell.classList.remove('greyed-out');
+        }
+
+        var value = cell.querySelector('.pc-v3__spec-value');
+        if (value) value.textContent = specData.value || '-';
+      }
+    }
+
+    function updateDimensionCell(columnIndex, product) {
+      var cell = comparisonSection.querySelector('.pc-v3__dimensions-cell[data-column="' + columnIndex + '"]');
+      if (!cell) return;
+
+      cell.innerHTML = '';
+
+      if (product.dimensions && product.dimensions.length > 0) {
+        for (var i = 0; i < product.dimensions.length; i++) {
+          var dim = product.dimensions[i];
+          var item = document.createElement('div');
+          item.className = 'pc-v3__dimension-item';
+          item.innerHTML = '<strong>' + dim.size + '</strong><span>' + dim.dimensions + '</span>';
+          cell.appendChild(item);
+        }
+      } else {
+        var noItem = document.createElement('div');
+        noItem.className = 'pc-v3__dimension-item';
+        noItem.innerHTML = '<span>No dimensions available</span>';
+        cell.appendChild(noItem);
+      }
+    }
+
+    function updateCtaCell(columnIndex, product) {
+      var cell = comparisonSection.querySelector('.pc-v3__cta-cell[data-column="' + columnIndex + '"]');
+      if (!cell) return;
+
+      var link = cell.querySelector('.pc-v3__cta-link');
+      if (link) {
+        link.href = product.cta.url;
+        link.textContent = product.cta.text + ' >';
+      }
+    }
+
+    updateDisabledItems();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initProductComparison);
+  } else {
+    initProductComparison();
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Product Comparison V3",
+  "tag": "section",
+  "class": "section-product-comparison-v3",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#23272A"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#1B73FF"
+    },
+    {
+      "type": "color",
+      "id": "greyed_out_color",
+      "label": "Greyed Out Color",
+      "default": "#9CA3AF"
+    },
+    {
+      "type": "color",
+      "id": "dropdown_selected_bg",
+      "label": "Dropdown Selected Background",
+      "default": "#D8E7FF"
+    },
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "section_header",
+      "label": "Section Header",
+      "default": "Compare Our Crates"
+    },
+    {
+      "type": "text",
+      "id": "section_subheader",
+      "label": "Section Subheader"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "page_width",
+      "label": "Use Page Width",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max Width",
+      "min": 1200,
+      "max": 1600,
+      "step": 40,
+      "default": 1440,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_row_borders",
+      "label": "Show Row Borders",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "limit": 10,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Product Selection"
+        },
+        {
+          "type": "product",
+          "id": "main_product",
+          "label": "Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "Custom Image (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "custom_title",
+          "label": "Custom Title",
+          "info": "Overrides the product title if set"
+        },
+        {
+          "type": "header",
+          "content": "Best For Badge"
+        },
+        {
+          "type": "text",
+          "id": "best_for_text",
+          "label": "Best For Text",
+          "info": "e.g., Best for Travel, Best for Escape Artists. Leave empty to hide."
+        },
+        {
+          "type": "color",
+          "id": "best_for_bg_color",
+          "label": "Best For Background Color",
+          "default": "#23272A"
+        },
+        {
+          "type": "color",
+          "id": "best_for_text_color",
+          "label": "Best For Text Color",
+          "default": "#FFFFFF"
+        },
+        {
+          "type": "header",
+          "content": "Sale Tag"
+        },
+        {
+          "type": "text",
+          "id": "sale_tag_text",
+          "label": "Sale Tag Text",
+          "default": "20% Off",
+          "info": "Leave empty to hide the sale tag"
+        },
+        {
+          "type": "color",
+          "id": "sale_tag_text_color",
+          "label": "Sale Tag Text Color",
+          "default": "#FFFFFF"
+        },
+        {
+          "type": "color",
+          "id": "sale_tag_bg_color",
+          "label": "Sale Tag Background Color",
+          "default": "#FF0831"
+        },
+        {
+          "type": "header",
+          "content": "Product Card"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_price",
+          "label": "Show Price",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "customize_text",
+          "label": "Customize Button Text",
+          "default": "Customize"
+        },
+        {
+          "type": "header",
+          "content": "Key Features - Scores"
+        },
+        {
+          "type": "text",
+          "id": "security_label",
+          "label": "Security Label",
+          "default": "Security"
+        },
+        {
+          "type": "range",
+          "id": "security_score",
+          "label": "Security Score",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 3
+        },
+        {
+          "type": "checkbox",
+          "id": "security_greyed_out",
+          "label": "Security Greyed Out",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "mobility_label",
+          "label": "Mobility Label",
+          "default": "Mobility"
+        },
+        {
+          "type": "range",
+          "id": "mobility_score",
+          "label": "Mobility Score",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 3
+        },
+        {
+          "type": "checkbox",
+          "id": "mobility_greyed_out",
+          "label": "Mobility Greyed Out",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "durability_label",
+          "label": "Durability Label",
+          "default": "Durability"
+        },
+        {
+          "type": "range",
+          "id": "durability_score",
+          "label": "Durability Score",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 3
+        },
+        {
+          "type": "checkbox",
+          "id": "durability_greyed_out",
+          "label": "Durability Greyed Out",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Key Features - Booleans"
+        },
+        {
+          "type": "text",
+          "id": "escape_proof_label",
+          "label": "Escape Proof Label",
+          "default": "Escape Proof"
+        },
+        {
+          "type": "checkbox",
+          "id": "escape_proof_enabled",
+          "label": "Escape Proof Enabled",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "airline_compliant_label",
+          "label": "Airline Compliant Label",
+          "default": "Airline Compliant"
+        },
+        {
+          "type": "checkbox",
+          "id": "airline_compliant_enabled",
+          "label": "Airline Compliant Enabled",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "sixty_second_setup_label",
+          "label": "60 Sec Setup Label",
+          "default": "60 Sec Setup"
+        },
+        {
+          "type": "checkbox",
+          "id": "sixty_second_setup_enabled",
+          "label": "60 Sec Setup Enabled",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "no_tools_required_label",
+          "label": "No Tools Required Label",
+          "default": "No Tools Required"
+        },
+        {
+          "type": "checkbox",
+          "id": "no_tools_required_enabled",
+          "label": "No Tools Required Enabled",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "stackable_label",
+          "label": "Stackable Label",
+          "default": "Stackable"
+        },
+        {
+          "type": "checkbox",
+          "id": "stackable_enabled",
+          "label": "Stackable Enabled",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "side_door_label",
+          "label": "Side Door Compatible Label",
+          "default": "Side Door Compatible"
+        },
+        {
+          "type": "checkbox",
+          "id": "side_door_enabled",
+          "label": "Side Door Compatible Enabled",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "removable_door_label",
+          "label": "Removable Door Label",
+          "default": "Removable Door"
+        },
+        {
+          "type": "checkbox",
+          "id": "removable_door_enabled",
+          "label": "Removable Door Enabled",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "removable_tray_label",
+          "label": "Removable Tray Label",
+          "default": "Removable Tray"
+        },
+        {
+          "type": "checkbox",
+          "id": "removable_tray_enabled",
+          "label": "Removable Tray Enabled",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "airline_rails_label",
+          "label": "Airline Rails Label",
+          "default": "Airline Rails"
+        },
+        {
+          "type": "checkbox",
+          "id": "airline_rails_enabled",
+          "label": "Airline Rails Enabled",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "rear_airline_rails_label",
+          "label": "Rear Airline Rail Label",
+          "default": "Rear Airline Rail"
+        },
+        {
+          "type": "checkbox",
+          "id": "rear_airline_rails_enabled",
+          "label": "Rear Airline Rail Enabled",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "stationary_screws_label",
+          "label": "Stationary Screws Label",
+          "default": "Stationary Screws"
+        },
+        {
+          "type": "checkbox",
+          "id": "stationary_screws_enabled",
+          "label": "Stationary Screws Enabled",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Warranties & Purchasing"
+        },
+        {
+          "type": "text",
+          "id": "lifetime_warranty_label",
+          "label": "Lifetime Warranty Label",
+          "default": "Lifetime Warranty"
+        },
+        {
+          "type": "checkbox",
+          "id": "lifetime_warranty_enabled",
+          "label": "Lifetime Warranty Enabled",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "lifetime_dog_damage_label",
+          "label": "Lifetime Dog Damage Label",
+          "default": "Lifetime Dog Damage Guarantee"
+        },
+        {
+          "type": "checkbox",
+          "id": "lifetime_dog_damage_enabled",
+          "label": "Lifetime Dog Damage Enabled",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "two_year_dog_damage_label",
+          "label": "2 Year Dog Damage Add-on Label",
+          "default": "2 Year Dog Damage Add-on"
+        },
+        {
+          "type": "checkbox",
+          "id": "two_year_dog_damage_enabled",
+          "label": "2 Year Dog Damage Add-on Enabled",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "thirty_day_trial_label",
+          "label": "30 Day Trial Label",
+          "default": "30 Day Trial"
+        },
+        {
+          "type": "checkbox",
+          "id": "thirty_day_trial_enabled",
+          "label": "30 Day Trial Enabled",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "rental_available_label",
+          "label": "Rental Option Available Label",
+          "default": "Rental Option Available"
+        },
+        {
+          "type": "checkbox",
+          "id": "rental_available_enabled",
+          "label": "Rental Option Available Enabled",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "free_gift_label",
+          "label": "Free Gift Label",
+          "default": "Free Gift"
+        },
+        {
+          "type": "checkbox",
+          "id": "free_gift_enabled",
+          "label": "Free Gift Enabled",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Hardware"
+        },
+        {
+          "type": "text",
+          "id": "thicker_aluminum_label",
+          "label": "Thicker Aluminum Label",
+          "default": "62% Thicker Aluminum"
+        },
+        {
+          "type": "checkbox",
+          "id": "thicker_aluminum_enabled",
+          "label": "Thicker Aluminum Enabled",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "padlock_hole_label",
+          "label": "Padlock Hole Label",
+          "default": "Padlock Hole"
+        },
+        {
+          "type": "checkbox",
+          "id": "padlock_hole_enabled",
+          "label": "Padlock Hole Enabled",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "locking_slam_latch_label",
+          "label": "Locking Slam Latch Label",
+          "default": "Locking Slam Latch"
+        },
+        {
+          "type": "checkbox",
+          "id": "locking_slam_latch_enabled",
+          "label": "Locking Slam Latch Enabled",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "zinc_steel_paddle_latch_label",
+          "label": "Zinc Steel Paddle Latch Label",
+          "default": "Zinc Steel Paddle Latch"
+        },
+        {
+          "type": "checkbox",
+          "id": "zinc_steel_paddle_latch_enabled",
+          "label": "Zinc Steel Paddle Latch Enabled",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "keys_included_label",
+          "label": "Keys Included Label",
+          "default": "Keys Included"
+        },
+        {
+          "type": "checkbox",
+          "id": "keys_included_enabled",
+          "label": "Keys Included Enabled",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "butterfly_door_latches_label",
+          "label": "Butterfly Door Latches Label",
+          "default": "Butterfly Door Latches"
+        },
+        {
+          "type": "checkbox",
+          "id": "butterfly_door_latches_enabled",
+          "label": "Butterfly Door Latches Enabled",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "ventilation_type_label",
+          "label": "Ventilation Type Label",
+          "default": "Ventilation Type",
+          "info": "e.g., Circle, Diamond, Hexagon"
+        },
+        {
+          "type": "checkbox",
+          "id": "ventilation_type_enabled",
+          "label": "Ventilation Type Enabled",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Specs"
+        },
+        {
+          "type": "text",
+          "id": "spec_colors_value",
+          "label": "Number of Colors",
+          "info": "e.g., 12"
+        },
+        {
+          "type": "checkbox",
+          "id": "spec_colors_greyed_out",
+          "label": "Colors Greyed Out",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "spec_colors_hidden",
+          "label": "Hide Colors Row",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "spec_weight_value",
+          "label": "Weight Value",
+          "info": "e.g., 34.5"
+        },
+        {
+          "type": "checkbox",
+          "id": "spec_weight_greyed_out",
+          "label": "Weight Greyed Out",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "spec_weight_hidden",
+          "label": "Hide Weight Row",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "spec_breed_sizes_value",
+          "label": "Breed Sizes Value",
+          "info": "e.g., M - XXL"
+        },
+        {
+          "type": "checkbox",
+          "id": "spec_breed_sizes_greyed_out",
+          "label": "Breed Sizes Greyed Out",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "spec_breed_sizes_hidden",
+          "label": "Hide Breed Sizes Row",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "spec_ventilation_value",
+          "label": "Ventilation Measurement",
+          "info": "e.g., 1200 sq in"
+        },
+        {
+          "type": "checkbox",
+          "id": "spec_ventilation_greyed_out",
+          "label": "Ventilation Greyed Out",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "spec_ventilation_hidden",
+          "label": "Hide Ventilation Row",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "spec_aluminum_thickness_value",
+          "label": "Thickness of Aluminum",
+          "info": "e.g., 0.063\""
+        },
+        {
+          "type": "checkbox",
+          "id": "spec_aluminum_thickness_greyed_out",
+          "label": "Aluminum Thickness Greyed Out",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "spec_aluminum_thickness_hidden",
+          "label": "Hide Aluminum Thickness Row",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "CTA"
+        },
+        {
+          "type": "text",
+          "id": "cta_text",
+          "label": "CTA Text",
+          "default": "Shop Now"
+        },
+        {
+          "type": "url",
+          "id": "cta_url",
+          "label": "CTA URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Comparison V3",
+      "blocks": [
+        { "type": "product" },
+        { "type": "product" },
+        { "type": "product" }
+      ]
+    }
+  ]
+}
+{% endschema %}

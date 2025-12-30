@@ -1,0 +1,312 @@
+{%- liquid
+  assign section_header = section.settings.section_header
+  assign heading_size = section.settings.heading_size
+
+  assign left_desktop_img = section.settings.left_desktop_img
+  assign left_mobile_img = section.settings.left_mobile_img
+  assign left_title = section.settings.left_title
+  assign left_text = section.settings.left_text
+  assign left_btn_text = section.settings.left_btn_text
+  assign left_btn_url = section.settings.left_btn_url
+
+  assign right_desktop_img = section.settings.right_desktop_img
+  assign right_mobile_img = section.settings.right_mobile_img
+  assign right_title = section.settings.right_title
+  assign right_text = section.settings.right_text
+  assign right_btn_text = section.settings.right_btn_text
+  assign right_btn_url = section.settings.right_btn_url
+
+  assign container_size = section.settings.container_size
+  assign section_spacing_top = section.settings.section_spacing_top
+  assign section_spacing_bottom = section.settings.section_spacing_bottom
+  assign add_side_paddings = section.settings.add_side_paddings
+  assign overlay_opacity = section.settings.overlay_opacity | times: 0.01
+-%}
+
+{% capture css %}
+  {% style %}
+    .section-{{section.id}}{
+      --gsc-section-spacing-top: {{ section_spacing_top }}px;
+      --gsc-section-spacing-bottom: {{ section_spacing_bottom }}px;
+      --gsc-overlay-opacity: {{ overlay_opacity }};
+    }
+  {% endstyle %}
+{% endcapture %}
+
+{% render 'inline-css-minifier', css: css %}
+{{ 'section-dual-image-overlay.css' | asset_url | stylesheet_tag }}
+
+<div class="section-{{ section.id }} dual-image-overlay-section">
+  <div class="container container--{{ container_size }} {% if add_side_paddings == true %}container--with-aside-paddings{% endif %}">
+    {%- if section_header != blank -%}
+      <div class="dual-image-overlay__header">
+        <h2 class="dual-image-overlay__section-title {{ heading_size }}">{{ section_header }}</h2>
+      </div>
+    {%- endif -%}
+
+    <div class="dual-image-overlay__container">
+      {%- comment -%} Left Image {%- endcomment -%}
+      <div class="dual-image-overlay__item">
+        <div class="dual-image-overlay__image-wrapper">
+          {%- if left_desktop_img != blank or left_mobile_img != blank -%}
+            {%- render 'media-with-art-direction',
+              class: 'dual-image-overlay__image',
+              desktop_img: left_desktop_img,
+              mobile_img: left_mobile_img,
+              with_placeholder: true,
+              placeholder_type: 'lifestyle-1'
+            -%}
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'dual-image-overlay__placeholder' }}
+          {%- endif -%}
+
+          <div class="dual-image-overlay__overlay"></div>
+
+          <div class="dual-image-overlay__content">
+            <div class="dual-image-overlay__text-content">
+              {%- if left_title != blank -%}
+                <h3 class="dual-image-overlay__title">{{ left_title }}</h3>
+              {%- endif -%}
+
+              {%- if left_text != blank -%}
+                <div class="dual-image-overlay__text">{{ left_text }}</div>
+              {%- endif -%}
+            </div>
+
+            {%- if left_btn_text != blank -%}
+              <div class="dual-image-overlay__button-wrapper">
+                <a href="{{ left_btn_url }}" class="dual-image-overlay__button">
+                  {{ left_btn_text }}
+                </a>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+
+      {%- comment -%} Right Image {%- endcomment -%}
+      <div class="dual-image-overlay__item">
+        <div class="dual-image-overlay__image-wrapper">
+          {%- if right_desktop_img != blank or right_mobile_img != blank -%}
+            {%- render 'media-with-art-direction',
+              class: 'dual-image-overlay__image',
+              desktop_img: right_desktop_img,
+              mobile_img: right_mobile_img,
+              with_placeholder: true,
+              placeholder_type: 'lifestyle-2'
+            -%}
+          {%- else -%}
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'dual-image-overlay__placeholder' }}
+          {%- endif -%}
+
+          <div class="dual-image-overlay__overlay"></div>
+
+          <div class="dual-image-overlay__content">
+            <div class="dual-image-overlay__text-content">
+              {%- if right_title != blank -%}
+                <h3 class="dual-image-overlay__title">{{ right_title }}</h3>
+              {%- endif -%}
+
+              {%- if right_text != blank -%}
+                <div class="dual-image-overlay__text">{{ right_text }}</div>
+              {%- endif -%}
+            </div>
+
+            {%- if right_btn_text != blank -%}
+              <div class="dual-image-overlay__button-wrapper">
+                <a href="{{ right_btn_url }}" class="dual-image-overlay__button">
+                  {{ right_btn_text }}
+                </a>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% render 'save-section-data-in-global-scope', section: section %}
+
+{% schema %}
+{
+  "name": "Dual Image Overlay",
+  "tag": "section",
+  "class": "dual-image-overlay-wrapper",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Settings"
+    },
+    {
+      "type": "text",
+      "id": "section_header",
+      "label": "Section Header",
+      "default": "Featured Content"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "Small"
+        },
+        {
+          "value": "h1",
+          "label": "Medium"
+        },
+        {
+          "value": "h0",
+          "label": "Large"
+        }
+      ],
+      "default": "h1",
+      "label": "Heading size"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "options": [
+        {
+          "value": "full-screen",
+          "label": "Full Screen Width"
+        },
+        {
+          "value": "page-width",
+          "label": "Page Width"
+        },
+        {
+          "value": "large",
+          "label": "Large Width"
+        },
+        {
+          "value": "medium",
+          "label": "Medium Width"
+        }
+      ],
+      "default": "page-width",
+      "label": "Container Size"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 40,
+      "unit": "%",
+      "label": "Image Overlay Darkness"
+    },
+    {
+      "type": "header",
+      "content": "Left Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_desktop_img",
+      "label": "Desktop Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_mobile_img",
+      "label": "Mobile Image"
+    },
+    {
+      "type": "text",
+      "id": "left_title",
+      "label": "Title",
+      "default": "Left Title"
+    },
+    {
+      "type": "richtext",
+      "id": "left_text",
+      "label": "Text",
+      "default": "<p>Description for the left image</p>"
+    },
+    {
+      "type": "text",
+      "id": "left_btn_text",
+      "label": "Button Text",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "left_btn_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "header",
+      "content": "Right Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_desktop_img",
+      "label": "Desktop Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_mobile_img",
+      "label": "Mobile Image"
+    },
+    {
+      "type": "text",
+      "id": "right_title",
+      "label": "Title",
+      "default": "Right Title"
+    },
+    {
+      "type": "richtext",
+      "id": "right_text",
+      "label": "Text",
+      "default": "<p>Description for the right image</p>"
+    },
+    {
+      "type": "text",
+      "id": "right_btn_text",
+      "label": "Button Text",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "right_btn_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_side_paddings",
+      "default": true,
+      "label": "Add Side Paddings"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 48,
+      "unit": "px",
+      "label": "Top Spacing"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 48,
+      "unit": "px",
+      "label": "Bottom Spacing"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dual Image Overlay"
+    }
+  ]
+}
+{% endschema %}

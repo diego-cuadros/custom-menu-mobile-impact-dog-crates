@@ -1,0 +1,183 @@
+{%- liquid
+  assign options = block.settings
+  assign show_tax_status = options.show_tax_status_new
+  assign taxes_included = cart.taxes_included
+-%}
+
+{% capture section_background_color %}
+  {% render 'get-section-background-color', section: section %}
+{% endcapture %}
+
+<div class='product-general-info-block new-product-general-info-block block-{{ block.id }}' {{ block.shopify_attributes }}>
+  <product-block
+    class='product-price-wrapper new-product-price-wrapper {% if block.settings.enable_affirm_new %} product-block--affirm{% endif %}'
+    id='product-price-{{ product.id }}-{{ sectionId }}'
+  >
+    {%- for variant in product.variants -%}
+      {% assign price = variant.price | default: 0 %}
+
+      <template data-product-block-template='{{ variant.id }}'>
+        <div class='product-price__content' data-product-block-item>
+          <div class='product-price__cost new-product-price__cost'>
+            <div class='product-price__current-price {% if block.settings.highlight_sale_price_new and variant.compare_at_price > price %} product-price__current-price--highlight-sale{% endif %}'>
+              {{ variant.price | money }}
+
+              {%- if variant.unit_price_measurement -%}
+                ({{ variant.unit_price | money }}
+                <span aria-hidden='true'>/</span>
+                {%- if variant.unit_price_measurement.reference_value != 1 -%}
+                  {{- variant.unit_price_measurement.reference_value -}}
+                {%- endif -%}
+                {{ variant.unit_price_measurement.reference_unit }})
+              {%- endif -%}
+            </div>
+            {%- if variant.compare_at_price > price -%}
+              <div class='product-price__old-price  {% if block.settings.highlight_sale_price_new and variant.compare_at_price > price %} product-price__old-price--highlight-sale{% endif %}'>
+                {{ variant.compare_at_price | money }}
+              </div>
+            {%- endif -%}
+          </div>
+
+          {%- if variant.compare_at_price > price and variant.available and block.settings.show_sale_amount_badge_new -%}
+            {% render 'badges',
+              name: 'sale_amount',
+              section_background_color: section_background_color,
+              product: variant
+            %}
+          {%- endif -%}
+        </div>
+      </template>
+    {%- endfor -%}
+    {%- liquid
+      assign variant = product.selected_or_first_available_variant
+      assign compare_at_price = variant.compare_at_price | default: 0
+      assign price = variant.price | default: 0
+    -%}
+    <div class='product-price' data-product-block-container>
+      <div class='product-price__content new-product-price__content' data-product-block-item>
+        <div class='product-price__cost new-product-price__cost'>
+          <div class='product-price__current-price {% if block.settings.highlight_sale_price_new and variant.compare_at_price > price %} product-price__current-price--highlight-sale{% endif %}'>
+            <span data-cart-subtotal>{{ price | money }}</span>
+            {%- if variant.unit_price_measurement -%}
+              ({{ variant.unit_price | money }}
+              <span aria-hidden='true'>/</span>
+              {%- if variant.unit_price_measurement.reference_value != 1 -%}
+                {{- variant.unit_price_measurement.reference_value -}}
+              {%- endif -%}
+              {{ variant.unit_price_measurement.reference_unit }})
+            {%- endif -%}
+          </div>
+          {%- if compare_at_price > price -%}
+            <div class='product-price__old-price {% if block.settings.highlight_sale_price_new %} product-price__old-price--highlight-sale{% endif %}'>
+              {{ compare_at_price | money }}
+            </div>
+          {%- endif -%}
+        </div>
+        {%- if variant.compare_at_price > price and variant.available and block.settings.show_sale_amount_badge_new -%}
+          {% render 'badges',
+            name: 'sale_amount',
+            section_background_color: section_background_color,
+            product: variant
+          %}
+        {%- endif -%}
+      </div>
+    </div>
+    {%- if show_tax_status -%}
+      <div class='product-price__tax-status body-color'>
+        {% render 'taxes-included-label' %}
+      </div>
+    {%- endif -%}
+  </product-block>
+
+  <div class="toggle-divider">
+    <div class="divider-line"></div>
+    <span class="toggle-or">or</span>
+    <div class="divider-line"></div>
+  </div>
+
+  {% if block.settings.enable_affirm_new %}
+    <div class="new-affirm-section">
+      <p
+        class="affirm-as-low-as"
+        data-page-type="category"
+        data-amount="{{ product.price }}">
+      </p>
+    </div>
+  {% endif %}
+</div>
+
+{% style %}
+.new-product-general-info-block {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    align-items: center;
+}
+.new-product-price-wrapper, .product-price-wrapper {
+    margin-bottom: 0;
+}
+.new-product-price__content {
+    flex: 1;
+    display: flex;
+    justify-content: flex-start;
+    flex-direction: column;
+}
+.new-product-price__cost {
+    display: flex;
+    flex-direction: column;
+}
+.product-price__current-price--highlight-sale {
+    font-size: 16px;
+    font-weight: 700;
+    color: #23272A
+}
+.product-price__old-price--highlight-sale {
+    font-size: 16px;
+    font-weight: 700;
+    color: #CFCFCF;
+}
+
+.toggle-divider {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 16px;
+}
+.divider-line {
+    width: 1px;
+    height: 15px;
+    background-color: #757575;
+}
+.toggle-or {
+    font-size: 14px;
+    color: #757575;
+    margin: 4px 0;
+}
+
+.new-affirm-section {
+    flex: 2;
+    padding: 8px 12px;
+    background-color: #F2F2F2;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+.new-affirm-section .affirm-as-low-as {
+    font-size: 14px;
+}
+.new-affirm-section .affirm-ala-price {
+    font-weight: 700;
+}
+.new-affirm-section a.affirm-modal-trigger {
+    text-transform: capitalize;
+    display: flex;
+    width: 100%;
+}
+@media(max-width: 767px) {
+    .new-affirm-section .affirm-as-low-as {
+      font-size: 12px;
+  }
+}
+{% endstyle %}

@@ -1,0 +1,53 @@
+<div class="okendo-custom-star-rating">
+  <div class="okendo-custom-rating">
+    <span class="okendo-custom-average">4.9</span>
+    <div data-oke-star-rating data-oke-all-reviews="true"></div>
+  </div>
+  <div class="okendo-custom-text">
+    <span>2,207 Reviews From Pet Parents</span>
+  </div>
+</div>
+
+<style>
+.okendo-custom-rating {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+}
+.okendo-custom-star-rating {
+    text-align: center;
+}
+.okendo-custom-star-rating div[data-oke-star-rating] .oke-sr-count {
+    display: none;
+}
+.okendo-custom-star-rating .okendo-custom-average {
+    font-weight: 700;
+    font-size: 18px;
+    padding-right: 6px;
+}
+.okendo-custom-star-rating div[data-oke-star-rating] {
+    display: inline;
+}
+.okendo-custom-star-rating .oke-stars-foreground {
+    margin-top: 0;
+}
+.okendo-custom-star-rating .oke-stars svg {
+    height: 15px;
+}
+.okendo-custom-star-rating .okendo-custom-text {
+    margin-top: 0;
+    line-height: 1;
+}
+.okendo-custom-star-rating .okendo-custom-text span {
+    font-size: 14px;
+}
+.okendo-custom-star-rating div[data-oke-star-rating] {
+    display: inherit;
+}
+@media(max-width: 589px) {
+    .okendo-custom-star-rating .okendo-custom-text span {
+        font-size: 12px;
+    }
+}
+</style>

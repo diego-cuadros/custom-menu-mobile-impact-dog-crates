@@ -1,0 +1,172 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "show_heading": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "questions": {
+      "type": "faq",
+      "blocks": {
+        "category1": {
+          "type": "category",
+          "settings": {
+            "title": "Category",
+            "icon": "none"
+          }
+        },
+        "question1": {
+          "type": "question",
+          "settings": {
+            "title": "Frequently asked question",
+            "icon": "none",
+            "text": "<p>Brief and clear answer</p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question2": {
+          "type": "question",
+          "settings": {
+            "title": "Frequently asked question",
+            "icon": "none",
+            "text": "<p>Brief and clear answer</p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question3": {
+          "type": "question",
+          "settings": {
+            "title": "Frequently asked question",
+            "icon": "none",
+            "text": "<p>Brief and clear answer</p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "category2": {
+          "type": "category",
+          "settings": {
+            "title": "Category",
+            "icon": "none"
+          }
+        },
+        "question4": {
+          "type": "question",
+          "settings": {
+            "title": "Frequently asked question",
+            "icon": "none",
+            "text": "<p>Brief and clear answer</p>",
+            "page": "",
+            "image_width": 50
+          }
+        },
+        "question5": {
+          "type": "question",
+          "settings": {
+            "title": "Frequently asked question",
+            "icon": "none",
+            "text": "<p>Brief and clear answer</p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question6": {
+          "type": "question",
+          "settings": {
+            "title": "Frequently asked question",
+            "icon": "none",
+            "text": "<p>Brief and clear answer</p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question7": {
+          "type": "question",
+          "settings": {
+            "title": "Frequently asked question",
+            "icon": "none",
+            "text": "<p>Brief and clear answer</p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "category3": {
+          "type": "category",
+          "settings": {
+            "title": "Category",
+            "icon": "none"
+          }
+        },
+        "question8": {
+          "type": "question",
+          "settings": {
+            "title": "Frequently asked question",
+            "icon": "none",
+            "text": "<p>Brief and clear answer</p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question9": {
+          "type": "question",
+          "settings": {
+            "title": "Frequently asked question",
+            "icon": "none",
+            "text": "<p>Brief and clear answer</p>",
+            "page": "",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "category1",
+        "question1",
+        "question2",
+        "question3",
+        "category2",
+        "question4",
+        "question5",
+        "question6",
+        "question7",
+        "category3",
+        "question8",
+        "question9"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "section_layout": "bottom-tabs",
+        "title": "FAQ",
+        "heading_size": "h5",
+        "text": "Answers to most common questions about products, orders, shipments, and payments.",
+        "body_size": "body3",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "page",
+    "questions"
+  ]
+}

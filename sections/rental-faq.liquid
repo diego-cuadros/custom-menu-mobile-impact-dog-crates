@@ -1,0 +1,338 @@
+{% comment %}
+  Rental FAQ Section
+  Displays frequently asked questions about the rental program
+{% endcomment %}
+
+<div class="rental-faq-section color-{{ section.settings.color_scheme }}">
+  <div class="container container--{{ section.settings.container_size }}">
+    {% if section.settings.title != blank %}
+      <h2 class="rental-faq-section__title {{ section.settings.heading_size }}">
+        {{ section.settings.title }}
+      </h2>
+    {% endif %}
+
+    <div class="rental-faq-section__content">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'faq_item' %}
+            <accordeon-component
+              class="accordeon-plus accordeon-plus--top-bordered accordeon-plus--bottom-bordered rental-faq__accordeon"
+              data-aria-expanded="false"
+              {{ block.shopify_attributes }}
+            >
+              <accordeon-button class="accordeon-plus__btn rental-faq__btn" tabindex="0">
+                {{ block.settings.question }}
+                {%- render 'icon', icon_name: 'plus', class: 'accordeon-plus__icon' -%}
+              </accordeon-button>
+              <div class="accordeon-plus__content-wrap" data-accordeon-content-wrap>
+                <div class="accordeon-plus__content rental-faq__content" data-accordeon-content>
+                  <div class="rte">
+                    {{ block.settings.answer }}
+                  </div>
+                </div>
+              </div>
+            </accordeon-component>
+        {% endcase %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<style>
+  .rental-faq-section {
+    padding: {{ section.settings.section_spacing_top }}px 0 {{ section.settings.section_spacing_bottom }}px;
+  }
+
+  .rental-faq-section__title {
+    text-align: {{ section.settings.title_alignment }};
+    margin-bottom: 40px;
+  }
+
+  .rental-faq-section__content {
+    max-width: {{ section.settings.content_max_width }}px;
+    margin: 0 auto;
+  }
+
+  .rental-faq__accordeon {
+    border-color: #e5e5e5;
+    background-color: #f5f5f5;
+    padding: 0 20px;
+    margin-bottom: 12px;
+    border-radius: 4px;
+    border: none;
+  }
+
+  .rental-faq__accordeon:first-child {
+    border-top: none;
+  }
+
+  .rental-faq__btn {
+    font-size: 16px;
+    font-weight: 700;
+    color: #23272a;
+    padding: 24px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .accordeon-plus[data-aria-expanded="true"] {
+    padding-bottom: 1.5rem;
+  }
+
+  .rental-faq__content .rte p {
+    margin: 0 0 16px 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #23272a;
+  }
+
+  .rental-faq__content .rte p:last-child {
+    margin-bottom: 0;
+  }
+
+  .rental-faq__content .rte ol {
+    margin: 0 0 16px 18px;
+    padding: 0;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .rental-faq__content .rte ol:last-child {
+    margin-bottom: 0;
+  }
+
+  .rental-faq__content .rte li {
+    margin-bottom: 8px;
+  }
+
+  .rental-faq__content .rte li:last-child {
+    margin-bottom: 0;
+  }
+
+  .rental-faq__content .rte strong {
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    .rental-faq-section {
+      padding: {{ section.settings.section_spacing_top | divided_by: 1.5 }}px 0 {{ section.settings.section_spacing_bottom | divided_by: 1.5 }}px;
+    }
+
+    .rental-faq-section__title {
+      margin-bottom: 24px;
+    }
+
+    .rental-faq__btn {
+      font-size: 14px;
+      padding: 20px 0;
+    }
+
+    .rental-faq__content .rte p {
+      font-size: 14px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Rental FAQ",
+  "tag": "section",
+  "class": "rental-faq-section-wrapper",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "default",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "custom-1",
+          "label": "Custom 1"
+        },
+        {
+          "value": "custom-2",
+          "label": "Custom 2"
+        },
+        {
+          "value": "custom-3",
+          "label": "Custom 3"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "label": "Container size",
+      "default": "medium",
+      "options": [
+        {
+          "value": "xsmall",
+          "label": "Extra small"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "page-width",
+          "label": "Page width"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section title",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "title_alignment",
+      "label": "Title alignment",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "label": "Content max width (px)",
+      "min": 600,
+      "max": 1200,
+      "step": 50,
+      "default": 900
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "label": "Section spacing top",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "label": "Section spacing bottom",
+      "min": 0,
+      "max": 200,
+      "step": 8,
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Question goes here"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Answer goes here</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rental FAQ",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "HOW DOES RENTING WORK?",
+            "answer": "<p>Rent the Collapsible Dog Crate for a flat monthly fee—no commitments, cancel anytime by returning. If your crate breaks or has issues, we'll fix or replace it.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "WHAT DO I GET WITH MY RENTAL?",
+            "answer": "<p>Your rental includes a brand new or like-new Collapsible Dog Crate and a warranty for as long as you keep your crate for any issues that may arise, with the exception of user error or gross negligence.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "HOW IS RENTING DIFFERENT FROM FINANCING?",
+            "answer": "<p>This is not a rent-to-own or financing program. When you cancel your rental, you are required to return your Collapsible Dog Crate. With financing (ie \"buy-now-pay-later\" by Affirm, Klarna, etc), you're ultimately committed to a purchase spread out over a period of time, and are responsible for payments until fully paid off. With our rental, you truly have the flexibility to cancel at any time.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "CAN I CANCEL ANYTIME? ARE THERE ANY HIDDEN FEES?",
+            "answer": "<p>Yes, you can cancel your rental at any time. We will send you a pre-paid return label and pause any rental plan payments for 7 days to give you enough time to pack and ship your item before your next billing date. We do not offer partial refunds for unused days remaining on your rental plan. If you don't return your item, your monthly rental payments will continue as normal.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "WHAT IF MY CRATE IS DAMAGED OR BREAKS?",
+            "answer": "<p>If your crate breaks or is defective, we will replace it for free and also cover shipping fees in both directions. If the damage is intentional, excessive, or grossly negligent, you will typically still owe some fee. Depending on the degree of user fault, you may be charged for replacement components, parts, or shipping fees.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "WHAT AREAS ARE RENTALS DELIVERED TO?",
+            "answer": "<p>We deliver anywhere within the contiguous 48 United States; we do not offer rental plans in Alaska, Hawaii, U.S. Territories, or locations outside of the U.S.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

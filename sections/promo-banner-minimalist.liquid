@@ -1,0 +1,332 @@
+<div class="promo-banner-minimalist">
+  <div class="promo-banner-container {% unless section.settings.show_promotion %}centered{% endunless %} mobile-align-{{ section.settings.mobile_text_align }}">
+    <div class="promo-headers">
+      {% if section.settings.pre_header != blank %}
+        <p class="promo-pre-header">{{ section.settings.pre_header }}</p>
+      {% endif %}
+      
+      {% if section.settings.main_header != blank %}
+        <h2 class="promo-main-header">{{ section.settings.main_header }}</h2>
+      {% endif %}
+    </div>
+    
+    {% if section.settings.show_promotion %}
+        <div class="promo-gift-container">
+            <div class="promo-gift-inner">
+                {% if section.settings.promo_image != blank %}
+                    <div class="promo-image-wrapper">
+                        {{ section.settings.promo_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: section.settings.promo_title }}
+                    </div>
+                {% endif %}
+            
+                <div class="promo-content">
+                    {% if section.settings.promo_title != blank %}
+                        <h3 class="promo-title">{{ section.settings.promo_title }}</h3>
+                    {% endif %}
+                    
+                    {% if section.settings.promo_text != blank %}
+                        <p class="promo-text">{{ section.settings.promo_text }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    {% endif %}
+  </div>
+</div>
+
+<style>
+  .promo-banner-minimalist {
+    width: 100%;
+    background-color: {{ section.settings.background_color }};
+    padding: 48px 20px;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .promo-banner-container {
+    max-width: 1440px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .promo-banner-container.centered {
+    justify-content: center;
+    text-align: center;
+  }
+  .promo-headers {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .promo-banner-container.centered .promo-headers {
+    align-items: center;
+  }
+  .promo-pre-header {
+    font-size: 24px;
+    margin: 0;
+    color: {{ section.settings.pre_header_color }};
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  .promo-main-header {
+    font-size: 66px;
+    font-weight: 800;
+    margin: 0;
+    color: {{ section.settings.main_header_color }};
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+  .promo-gift-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: {{ section.settings.promo_bg_color }};
+    padding: 16px 24px;
+    border-radius: 4px;
+    border: {{ section.settings.promo_border_width }}px solid {{ section.settings.promo_border_color }};
+    min-width: 350px;
+  }
+  .promo-gift-inner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .promo-image-wrapper {
+    flex-shrink: 0;
+  }
+  .promo-image-wrapper img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 2px;
+    border: 2px solid #B5B5B5
+  }
+  .promo-content {
+    flex: 1;
+  }
+  .promo-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+    color: {{ section.settings.promo_title_color }};
+  }
+  .promo-text {
+    font-size: 18px;
+    margin: 0;
+    color: {{ section.settings.promo_text_color }};
+    line-height: 1.4;
+  }
+
+  @media (max-width: 991px) {
+    .promo-banner-minimalist {
+        overflow: visible;
+    }
+    .promo-banner-container {
+        position: relative;
+    }
+    .promo-banner-minimalist:has(.promo-gift-container) {
+        margin-bottom: 60px;
+    }
+    
+    .promo-banner-container:has(.promo-gift-container) {
+        padding-bottom: 50px;
+    }
+    .promo-gift-container {
+        position: absolute;
+        bottom: -95px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 75%;
+        min-width: auto;
+        padding: 12px;
+        z-index: 10;
+    }
+    .promo-gift-inner {
+        text-align: left;
+    }
+  }
+  @media (max-width: 768px) {
+    .promo-banner-minimalist:has(.promo-gift-container) {
+        margin-bottom: 60px;
+    }
+    /* .promo-banner-container:has(.promo-gift-container) {
+        padding-bottom: 30px;
+    } */
+    .promo-banner-minimalist {
+        padding: 20px 16px;
+        min-height: 115px;
+    }
+    .promo-banner-container {
+        align-items: center;
+        text-align: left;
+        gap: 8px;
+        padding: 12px;
+    }
+    .promo-banner-container.centered {
+        align-items: center;
+        text-align: center;
+    }
+    .promo-banner-container.mobile-align-left {
+      text-align: left;
+      align-items: flex-start;
+    }
+    .promo-banner-container.mobile-align-center {
+      text-align: center;
+      align-items: center;
+    }
+    .promo-main-header {
+        font-size: 48px;
+    }
+    .promo-pre-header {
+        font-size: 20px;
+    }
+    .promo-gift-container {
+        width: 90%;
+        bottom: -75px;
+    }
+    .promo-image-wrapper img {
+        width: 55px;
+        height: 55px;
+    }
+    .promo-title {
+        font-size: 16px;
+    }
+    .promo-text {
+        font-size: 14px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Promo Banner Minimalist",
+  "tag": "section",
+  "class": "section-promo-banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Settings"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "header",
+      "content": "Pre-Header"
+    },
+    {
+      "type": "text",
+      "id": "pre_header",
+      "label": "Pre-Header Text",
+      "default": "LIMITED-TIME OFFER"
+    },
+    {
+      "type": "color",
+      "id": "pre_header_color",
+      "label": "Pre-Header Color",
+      "default": "#23272A"
+    },
+    {
+      "type": "header",
+      "content": "Main Header"
+    },
+    {
+      "type": "text",
+      "id": "main_header",
+      "label": "Main Header Text",
+      "default": "SAVE 15% +"
+    },
+    {
+      "type": "color",
+      "id": "main_header_color",
+      "label": "Main Header Color",
+      "default": "#23272A"
+    },
+    {
+      "type": "header",
+      "content": "Promotion Box"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_promotion",
+      "label": "Show Promotion Box",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "promo_image",
+      "label": "Promotion Image"
+    },
+    {
+      "type": "select",
+      "id": "mobile_text_align",
+      "label": "Mobile Text Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "promo_title",
+      "label": "Promotion Title",
+      "default": "FREE GIFT WITH PURCHASE"
+    },
+    {
+      "type": "textarea",
+      "id": "promo_text",
+      "label": "Promotion Text",
+      "default": "$99 Fi GPS tracking collar + 6 month Membership"
+    },
+    {
+      "type": "color",
+      "id": "promo_bg_color",
+      "label": "Promotion Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "promo_border_color",
+      "label": "Promotion Border Color",
+      "default": "#B5B5B5"
+    },
+    {
+      "type": "range",
+      "id": "promo_border_width",
+      "label": "Promotion Border Width",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "default": 2
+    },
+    {
+      "type": "color",
+      "id": "promo_title_color",
+      "label": "Promotion Title Color",
+      "default": "#23272A"
+    },
+    {
+      "type": "color",
+      "id": "promo_text_color",
+      "label": "Promotion Text Color",
+      "default": "#23272A"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promo Banner Minimalist",
+      "category": "Promotional"
+    }
+  ]
+}
+{% endschema %}

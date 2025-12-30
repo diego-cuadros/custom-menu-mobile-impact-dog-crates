@@ -1,0 +1,202 @@
+{% assign selected_product = block.settings.dog_damage_product %}
+{% assign product_obj = all_products[selected_product] %}
+{% assign heading = block.settings.heading %}
+{% assign heading_size = block.settings.heading_size %}
+{% assign lifetime_image = block.settings.lifetime_image %}
+{% assign lifetime_title = block.settings.lifetime_title %}
+{% assign lifetime_price = block.settings.lifetime_price %}
+{% assign enable_drawer = block.settings.enable_drawer %}
+{% assign enable_fake_product = block.settings.enable_fake_product %}
+{% assign dog_damage_fake_image = block.settings.dog_damage_fake_image %}
+{% assign dog_damage_fake_title = block.settings.dog_damage_fake_title %}
+{% assign dog_damage_fake_price = block.settings.dog_damage_fake_price %}
+{% assign sectionId = section.id %}
+
+<div class="block-{{ block.id }} product-information-tag-block" {{ block.shopify_attributes }}>
+    <div class="upsell-warranty-block">
+        <div class="product-upsell__title-row">
+            <h5 class="product-upsell__title {{ heading_size }}">
+            {{ heading }}
+            </h5>
+
+            {% if enable_drawer %}
+                <sidebar-button>
+                    <button
+                        class="unstyled-button product-information-tag link-parent-for-hover product-information-tag--outline product-information-tag--left-alignment upsell-warranty-info-button"
+                        type="button"
+                        data-sidebar-id="product-information-sidebar-{{ block.id }}-{{ product.id }}-{{ sectionId }}---MainSection"
+                        data-sidebar-button
+                        aria-label="{{ block.settings.heading | strip_html | escape }}"
+                    >
+                        <span class="product-information-tag__heading-icon-wrap caption3">
+                            <i class="fa-kit fa-info-bubbler-icon"></i>
+                        </span>
+                    </button>
+                </sidebar-button>
+            {% endif %}
+        </div>
+
+        <div class="warranty-options">
+            <div class="warranty-option active" data-option="lifetime" tabindex="0" role="button" aria-pressed="true">
+                {% if lifetime_image != blank %}
+                    <img src="{{ lifetime_image | img_url: '400x' }}" alt="Lifetime Warranty">
+                {% endif %}
+                <p class="warranty-title">{{ lifetime_title }}</p>
+                <p class="warranty-price">{{ lifetime_price }}</p>
+            </div>
+
+            {% if product_obj and enable_fake_product != true %}
+                <div class="warranty-option" data-option="dog-damage" data-product-handle="{{ product_obj.handle }}" tabindex="0" role="button" aria-pressed="false">
+                    {% if product_obj.featured_image %}
+                        <img src="{{ product_obj.featured_image | img_url: '400x' }}" alt="{{ product_obj.title }}">
+                    {% endif %}
+                  <p class="warranty-title">{{ product_obj.title }}</p>
+                  <p class="warranty-price" data-product-id="{{ product_obj.id }}">{{ product_obj.price | money }}</p>
+                </div>
+            {% endif %}
+            {% if enable_fake_product %}
+              <div class="warranty-option active" data-option="lifetime" tabindex="0" role="button" aria-pressed="true">
+                  {% if dog_damage_fake_image != blank %}
+                      <img src="{{ dog_damage_fake_image | img_url: '400x' }}" alt="Dog Damage Warranty">
+                  {% endif %}
+                  <p class="warranty-title">{{ dog_damage_fake_title }}</p>
+                  <p class="warranty-price">{{ dog_damage_fake_price }}</p>
+              </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+.upsell-warranty-block {
+  margin-top: 2rem;
+}
+.product-upsell__title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+.product-upsell__title {
+  margin: 0;
+}
+.upsell-warranty-info-button {
+  margin-bottom: 1.6rem;
+  padding: 0;
+}
+i.fa-kit.fa-info-bubbler-icon {
+    font-size: 16px;
+}
+.upsell-heading {
+  margin-bottom: 1rem;
+}
+.warranty-options {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+}
+.warranty-option {
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 1rem;
+  flex: 1 1 200px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 180px;
+}
+.warranty-option.active {
+  border-color: #23272A;
+  box-shadow: 0 0 0 2px #23272A33;
+}
+.warranty-option img {
+  max-width: 100px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.warranty-title {
+  font-weight: 600;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  margin-top: auto;
+}
+.warranty-price {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #23272A;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const warrantyOptions = document.querySelectorAll(".warranty-option");
+  const form = document.querySelector('form[action^="/cart/add"]');
+  let selected = "lifetime";
+
+  document.documentElement.dataset.selectedUpsell = selected;
+
+  warrantyOptions.forEach(option => {
+    option.addEventListener("click", () => {
+      warrantyOptions.forEach(opt => opt.classList.remove("active"));
+      option.classList.add("active");
+      selected = option.dataset.option;
+      document.documentElement.dataset.selectedUpsell = selected;
+    });
+  });
+
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      const selectedUpsell = document.documentElement.dataset.selectedUpsell;
+      const dogDamageProductHandle = document.querySelector("[data-option='dog-damage']")?.dataset?.productHandle;
+
+      if (selectedUpsell === "dog-damage" && dogDamageProductHandle) {
+        e.preventDefault();
+
+        const qtyInput = form.querySelector('[name="quantity"]');
+        const crateQty = qtyInput ? parseInt(qtyInput.value, 10) || 1 : 1;
+
+        const crateFormData = new FormData(form);
+        const crateVariantId = crateFormData.get("id");
+
+        fetch(`/products/${dogDamageProductHandle}.js`)
+          .then(res => res.json())
+          .then(product => {
+            const upsellVariantId = product.variants[0].id;
+
+            const items = [
+              { id: crateVariantId, quantity: crateQty },
+              { id: upsellVariantId, quantity: crateQty }
+            ];
+
+            return fetch("/cart/add.js", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ items })
+            });
+          })
+          .then(res => res.json())
+          .then(data => {
+            console.log("Crate + Dog Damage Protection added to cart:", data);
+
+            if (typeof window.Shopify !== "undefined" && window.Shopify.theme?.cartDrawer?.open) {
+              window.Shopify.theme.cartDrawer.open(); // Common setup
+            } else if (typeof CartDrawer !== "undefined" && typeof CartDrawer.open === "function") {
+              CartDrawer.open();
+            } else {
+              document.dispatchEvent(new CustomEvent("cart:updated"));
+            }
+          })
+          .catch(err => {
+            console.error("Upsell cart error:", err);
+            form.submit();
+          });
+      }
+    });
+  }
+});
+</script>

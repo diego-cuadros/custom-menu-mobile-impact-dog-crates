@@ -1,0 +1,99 @@
+{%- liquid
+  assign has_desktop_video = false
+  assign has_desktop_image = false
+  assign has_mobile_video = false
+  assign has_mobile_image = false
+  assign placeholder_type = placeholder_type | default: 'lifestyle-2'
+  assign eager = false
+
+  if mobile_img == blank and mobile_video == blank
+    if desktop_video != blank
+      assign mobile_video = desktop_video
+    endif
+
+    if desktop_img != blank
+      assign mobile_img = desktop_img
+    endif
+  endif
+
+  if desktop_img == blank and desktop_video == blank
+    if mobile_video != blank
+      assign desktop_video = mobile_video
+    endif
+
+    if mobile_img != blank
+      assign desktop_img = mobile_img
+    endif
+  endif
+
+  if desktop_video != blank
+    assign has_desktop_video = true
+  endif
+
+  if desktop_img != blank
+    assign has_desktop_image = true
+  endif
+
+  if mobile_video != blank
+    assign has_mobile_video = true
+  endif
+
+  if mobile_img != blank
+    assign has_mobile_image = true
+  endif
+
+  if loading == blank
+    assign loading = 'lazy'
+  endif
+
+  if loading == 'eager'
+    assign eager = true
+  endif
+-%}
+
+<div class='media {{ class }}'>
+  {%- if with_overlay -%}
+    <div class='overlay'></div>
+  {%- endif -%}
+
+  {%- if has_desktop_video -%}
+    {% render 'video-with-alt',
+      video: desktop_video,
+      class: 'image media__image media__image--desktop',
+      autoplay: true,
+      loop: true,
+      muted: true,
+      controls: false,
+      loading: loading
+    %}
+  {%- elsif has_desktop_image -%}
+    <img
+      {% render 'image-attributes', is_eager_loading: eager, image: desktop_img, class: 'image media__image media__image--desktop', size: 'hero-desktop' %}
+    >
+  {%- endif -%}
+
+  {%- if has_mobile_video -%}
+    {% render 'video-with-alt',
+      video: mobile_video,
+      class: 'image media__image media__image--mobile',
+      autoplay: true,
+      loop: true,
+      muted: true,
+      controls: false,
+      loading: loading
+    %}
+  {%- elsif has_mobile_image -%}
+    <img
+      {% render 'image-attributes', is_eager_loading: eager, image: mobile_img, class: 'image media__image media__image--mobile', size: 'hero-mobile' %}
+    >
+  {%- endif -%}
+
+  {% if with_placeholder == true %}
+    {%- if desktop_img == blank and desktop_video == blank and mobile_img == blank and mobile_video == blank -%}
+      {{
+        placeholder_type
+        | placeholder_svg_tag: 'placeholder-image placeholder-image--with-content image media__image media__image-placeholder'
+      }}
+    {%- endif -%}
+  {% endif %}
+</div>

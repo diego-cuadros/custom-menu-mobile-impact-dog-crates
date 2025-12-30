@@ -1,0 +1,662 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "show_heading": true,
+        "add_side_paddings": true,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "image_banner_eP686R": {
+      "type": "image-banner",
+      "settings": {
+        "color_scheme": "custom-1",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "desktop_ratio": 0.3,
+        "mobile_ratio": 1,
+        "desktop_img": "shopify://shop_images/High-Anxiety230.jpg",
+        "mobile_img": "shopify://shop_images/High-Anxiety232-Enhanced-NR.jpg",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "enable_gradient_overlay": false,
+        "mobile_gradient_enable": false,
+        "mobile_gradient_top_opacity": 90,
+        "mobile_gradient_mid_opacity": 70,
+        "mobile_gradient_bottom_opacity": 100,
+        "mobile_gradient_angle": "180deg",
+        "caption": "",
+        "pre_header_text_size": 24,
+        "mobile_pre_header_text_size": 16,
+        "letter_spacing": 0,
+        "sale_tag": "",
+        "sale_tag_align": "center",
+        "mobile_sale_tag_align": "mobile-center",
+        "sale_tag_solid": false,
+        "sale_tag_bg_color": "#000000",
+        "sale_tag_text_color": "#ffffff",
+        "title": "<p>Paws & Relax</p>",
+        "title_html": "",
+        "heading_size": "display3",
+        "enable_manual_mobile_header_size": false,
+        "mobile_heading_size": 28,
+        "text": "<p>A guide to acclimating your dog to a life of comfort.</p>",
+        "mobile_text": "<p>A guide to acclimating your dog to a life of comfort.</p>",
+        "letter_spacing_body": 0,
+        "body_size": "body1",
+        "stars_html": "",
+        "quote": "",
+        "mobile_quote": "",
+        "desktop_content_position": "align-items:center;justify-content:center;",
+        "desktop_content_align": "center",
+        "content_max_width": 1304,
+        "content_spacing": 116,
+        "mobile_content_position": "align-items:flex-end;justify-content:center;",
+        "enable_mobile_header_separate": false,
+        "enable_mobile_heading_text_separate": false,
+        "mobile_content_align": "center",
+        "desktop_content_background": "shadow",
+        "mobile_content_background": "none",
+        "btn_text": "Shop Now",
+        "btn_url": "shopify://collections/dog-crates",
+        "btn_style": "solid",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_onClick": "window.dgchat.methods.launchWidget(); return false;",
+        "extra_btn_style": "solid",
+        "show_button_reviews": false,
+        "button_reviews_html": "<i class=\"fa-sharp fa-solid fa-star\"></i><i class=\"fa-sharp fa-solid fa-star\"></i><i class=\"fa-sharp fa-solid fa-star\"></i><i class=\"fa-sharp fa-solid fa-star\"></i><i class=\"fa-sharp fa-solid fa-star\"></i>",
+        "button_reviews_text": "2,300+ Happy Customers",
+        "one_long_btn_text": "",
+        "one_long_btn_url": "",
+        "add_side_paddings": false,
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "enable_icon_section": false,
+        "background_color": "#23272a",
+        "text_color": "#ffffff",
+        "icon_color": "#ffffff",
+        "custom_icon_1": "",
+        "title_1": "",
+        "custom_icon_2": "",
+        "title_2": "",
+        "custom_icon_3": "",
+        "title_3": "",
+        "custom_icon_4": "",
+        "title_4": "",
+        "enable_promo_banner": false,
+        "promo_banner_position": "-121px",
+        "promo_background_color": "#a30e1f",
+        "promo_sale_text_color": "#fcfcff",
+        "promo_text_color": "#e6d394",
+        "promo_background_img": "",
+        "promo_img_position": "center",
+        "enable_promo_ribbon": true,
+        "promo_ribbon_color": "#0ea392",
+        "promo_ribbon_text_color": "#fcfcff",
+        "promo_ribbon_icon": "",
+        "promo_ribbon_title": "Black Friday Sale",
+        "enable_promo_ribbon_2": false,
+        "promo_ribbon_color_2": "#0ea392",
+        "promo_ribbon_text_color_2": "#fcfcff",
+        "promo_ribbon_title_2": "Anniversary Deal",
+        "promo_sale_prefix": "up to",
+        "promo_sale_offer": "30% off",
+        "promo_sale_subject": "All Crates",
+        "promo_sale_prefix_position_left": "168px",
+        "promo_sale_prefix_position_left_mobile": "114px",
+        "promo_sale_prefix_position_top": "-4px",
+        "promo_sale_prefix_position_top_mobile": "-2px",
+        "promo_text_align": "left",
+        "promo_sale_prefix_text_size": "27px",
+        "promo_sale_prefix_text_size_mobile": "18px",
+        "promo_sale_offer_text_size": "80px",
+        "promo_sale_offer_text_size_mobile": "54px",
+        "promo_sale_subject_text_size": "33px",
+        "promo_sale_subject_text_size_mobile": "21px",
+        "promo_btn_text": "Shop Now",
+        "promo_btn_url": "",
+        "promo_button_color": "#fcfcff",
+        "promo_button_text_color": "#a30e1f",
+        "promo_button_border_color": "#ead283",
+        "promo_button_hover_color": "#ead283",
+        "promo_button_hover_text_color": "#23272a",
+        "promo_button_hover_border_color": "#ead283",
+        "countdown_text_color": "#fcfcff",
+        "countdown_numbers_color": "#e6d394",
+        "countdown_timer_enabled": false,
+        "countdown_text": "<p>Free Shipping & Returns!</p>",
+        "countdown_alignment": "center",
+        "countdown_title_text_size": 45,
+        "mobile_countdown_title_text_size": 26,
+        "countdown_title_font_weight": "700",
+        "countdown_text_size": 36,
+        "mobile_countdown_text_size": 32,
+        "year": "2024",
+        "month": "01",
+        "day": "1",
+        "hour": "12",
+        "minute": "00",
+        "hide_timer": false,
+        "hide_timer_message": "Sale has ended, thank you!",
+        "enable_promo_banner_new": false,
+        "promo_title": "<h4>30% OFF</h4>",
+        "promo_banner_new_text_align": "left",
+        "promo_btn_text_new": "Shop Now",
+        "promo_btn_url_new": ""
+      }
+    },
+    "rich_text_mU3qUW": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_ntnGRT": {
+          "type": "heading",
+          "settings": {
+            "title": "Most dogs grow to see their crate as a comforting retreat",
+            "heading_size": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "heading_ntnGRT"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "small",
+        "content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_TjRqig": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_BMpXWX": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/black-lab-puppy.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_BMpXWX"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": false,
+        "blob_enabled": false,
+        "blob_shape": "blob_1_blue",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Introduce your dog to their new crate",
+        "heading_size": "h2",
+        "body": "<ul><li>Set up the crate in a familiar, comfortable area of your home.</li><li>Leave the crate door open so your dog can explore it freely.</li><li>Place treats, toys, or even a piece of your clothing inside to make it inviting.</li><li>Allow your dog to enter and exit the crate at their leisure without closing the door behind them.</li></ul>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 900,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_D7zFJU": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_RDTren": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_design_11.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_RDTren"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": false,
+        "blob_enabled": false,
+        "blob_shape": "blob_1_blue",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Create positive associations",
+        "heading_size": "h2",
+        "body": "<ul><li>Begin feeding your dog their regular meals near the crate, gradually moving the food bowl inside.</li><li>Continue using treats to entice your dog into the crate.</li><li>The goal is for your dog to associate the crate with positive experiences.</li></ul>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 900,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_k9EVb7": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_QhdJR3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/A7404323-Enhanced-NR.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_QhdJR3"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": false,
+        "blob_enabled": false,
+        "blob_shape": "blob_1_blue",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Practice short, supervised stays",
+        "heading_size": "h2",
+        "body": "<ul><li>Once your dog is comfortable eating in the crate, start asking them to stay in the crate with the door closed while you're in the room.</li><li>Start with short durations (5-10 minutes) and gradually increase as they seem more relaxed.</li><li>Remain nearby and visible to minimize anxiety.</li></ul>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 900,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_Pk7hRW": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_8RpNtC": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/how_to_fly_with_dogs.png"
+          }
+        }
+      },
+      "block_order": [
+        "image_8RpNtC"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": false,
+        "blob_enabled": false,
+        "blob_shape": "blob_1_blue",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Extend time alone in their crate",
+        "heading_size": "h2",
+        "body": "<ul><li>Begin leaving your dog alone in the crate for short periods while you leave the room.</li><li>Gradually increase the time as your dog becomes more comfortable, starting from a few minutes to a couple of hours.</li><li>Ensure your dog has been exercised before crating to help reduce anxiety and promote relaxation.</li></ul>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 900,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_8ynfRt": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_UKRaHa": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/A7407007.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_UKRaHa"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": false,
+        "blob_enabled": false,
+        "blob_shape": "blob_1_blue",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Establish a routine",
+        "heading_size": "h2",
+        "body": "<ul><li>Establish a consistent schedule for crating—whether for sleeping through the night or when you’re out of the house.</li><li>Consistency helps your dog understand when to expect crate time, reducing uncertainty and stress.</li></ul>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 900,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_Dd3EYP": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_R8Lqqc": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/best_crate_for_separation_anxiety_dogs_d94dd7dc-ea68-40bc-a810-6d711fdf0b8c.png"
+          }
+        }
+      },
+      "block_order": [
+        "image_R8Lqqc"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": false,
+        "blob_enabled": false,
+        "blob_shape": "blob_1_blue",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Monitoring and adjustment",
+        "heading_size": "h2",
+        "body": "<ul><li>Observe your dog’s behavior in the crate and adjust durations or conditions based on their comfort levels.</li><li>Use crate time judiciously; too much time in the crate can lead to anxiety and stress for your dog.</li><li>Ensure the crate is always a positive, safe space, never using it as a form of punishment.</li><li>If your dog appears excessively anxious or distressed about the crate, it might be beneficial to consult with a professional dog trainer for personalized guidance.</li><li>Ensure the crate is appropriately sized: large enough for your dog to stand, turn around, and lie down comfortably, but not so large that they can eliminate in one corner and retreat to another.</li></ul>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 900,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "rich_text_6NkbhE": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_LWBrp6": {
+          "type": "heading",
+          "settings": {
+            "title": "Additional tips",
+            "heading_size": "h2"
+          }
+        },
+        "text_qnPWDf": {
+          "type": "text",
+          "settings": {
+            "text": "<ul><li>If your dog appears excessively anxious or distressed about the crate, it might be beneficial to consult with a professional dog trainer for personalized guidance.</li><li>Ensure the crate is appropriately sized: large enough for your dog to stand, turn around, and lie down comfortably, but not so large that they can eliminate in one corner and retreat to another.</li></ul>",
+            "text_2": "",
+            "text_3": "",
+            "body_size": "body3"
+          }
+        }
+      },
+      "block_order": [
+        "heading_LWBrp6",
+        "text_qnPWDf"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "small",
+        "content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "images_with_text_CmQYWe": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_jc9dcq": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Crate_Training_Image_1x1_PDP.png"
+          }
+        }
+      },
+      "block_order": [
+        "image_jc9dcq"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "box_shadow_enabled": false,
+        "blob_enabled": false,
+        "blob_shape": "blob_1_blue",
+        "icon": "none",
+        "subheading": "",
+        "heading": "Need Extra Support?",
+        "heading_size": "h2",
+        "body": "<p>For expert guidance, check out the <em>Impact Crate Training Course by Will Atherton</em>. This course offers step-by-step instruction from a leading canine behaviorist, helping you master crate training with confidence. Whether you’re facing challenges or just getting started, this course provides the tools you need for crate training success.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 900,
+        "first_button_text": "Purchase Now",
+        "first_button_link": "shopify://products/impact-crate-training-course",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 80
+      }
+    },
+    "instagram_MekQ8h": {
+      "type": "instagram",
+      "blocks": {
+        "post_xmkTE4": {
+          "type": "post",
+          "settings": {
+            "link": "https://www.youtube.com/watch?v=xS1AtUxTMd0",
+            "icon": "none"
+          }
+        },
+        "post_kJ46eq": {
+          "type": "post",
+          "settings": {
+            "link": "https://www.youtube.com/watch?v=mbjQUgVYanw",
+            "icon": "none"
+          }
+        },
+        "post_xrgCB9": {
+          "type": "post",
+          "settings": {
+            "link": "https://www.youtube.com/watch?v=h6v4m1nufRc",
+            "icon": "none"
+          }
+        },
+        "post_97Dpt8": {
+          "type": "post",
+          "settings": {
+            "link": "https://www.youtube.com/watch?v=Xj5vXsmeY3U",
+            "icon": "none"
+          }
+        },
+        "post_dNEeae": {
+          "type": "post",
+          "settings": {
+            "link": "",
+            "icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "post_xmkTE4",
+        "post_kJ46eq",
+        "post_xrgCB9",
+        "post_97Dpt8",
+        "post_dNEeae"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "desktop_layout": "grid",
+        "mobile_layout": "carousel",
+        "title": "UGC Content on Crate Training Here",
+        "heading_size": "h5",
+        "text": "",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "img_ratio": 1,
+        "desktop_columns": 5,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "show_arrows_on_hover": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "autoplay_mode": "disabled",
+        "autoplay_interval": 3,
+        "add_side_paddings": true,
+        "section_spacing_top": 64,
+        "section_spacing_bottom": 8
+      }
+    },
+    "1714066495bd1667de": {
+      "type": "apps",
+      "blocks": {
+        "okendo_media_carousel_CCjaAz": {
+          "type": "shopify://apps/okendo/blocks/media-carousel/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": ""
+          }
+        }
+      },
+      "block_order": [
+        "okendo_media_carousel_CCjaAz"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "custom_liquid": "",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "video_banner_GTRmrN": {
+      "type": "video-banner",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "custom-1",
+        "enable_background_around_container": false,
+        "container_size": "large",
+        "desktop_ratio": 0.4,
+        "mobile_ratio": 1.6,
+        "youtube_or_vimeo_video": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "video_alt_text": "",
+        "enable_autoplay": false,
+        "enable_controls": true,
+        "enable_looping": false,
+        "mute_video": true,
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "subheading": "",
+        "heading": "Acclimating your dog.",
+        "heading_size": "h2",
+        "text": "<p>Add our own video here</p>",
+        "body_size": "body3",
+        "desktop_content_position": "center",
+        "desktop_content_align": "center",
+        "content_width": 528,
+        "content_spacing": 116,
+        "mobile_content_position": "center",
+        "mobile_content_align": "center",
+        "add_side_paddings": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "page",
+    "image_banner_eP686R",
+    "rich_text_mU3qUW",
+    "images_with_text_TjRqig",
+    "images_with_text_D7zFJU",
+    "images_with_text_k9EVb7",
+    "images_with_text_Pk7hRW",
+    "images_with_text_8ynfRt",
+    "images_with_text_Dd3EYP",
+    "rich_text_6NkbhE",
+    "images_with_text_CmQYWe",
+    "instagram_MekQ8h",
+    "1714066495bd1667de",
+    "video_banner_GTRmrN"
+  ]
+}

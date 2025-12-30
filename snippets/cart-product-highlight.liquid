@@ -1,0 +1,181 @@
+{% liquid
+  assign product = block.settings.featured_product
+  assign background_color = block.settings.background_color
+  assign text_color = block.settings.text_color
+  assign title = block.settings.title
+  assign hide_for_empty_cart = block.settings.hide_for_empty_cart
+%}
+
+{% if hide_for_empty_cart == false or cart != empty %}
+  {% if product != null %}
+    <horizontal-product-card class="cart-product-highlight__container"
+        data-url='{{ product.url }}'
+        data-id='{{ product.id }}'
+        {% if block != blank %}
+            data-block-id='{{ block.id }}'
+        {% endif %}
+        {{ data }}
+         >
+        <div class="cart-product-highlight__img-container">
+            <img src="{{ product.featured_image | img_url: 'medium' }}" alt="{{ product.title }}">
+        </div>
+
+    <div class="cart-product-highlight__info">
+        <div class="cart-product-highlight__title">
+            <span>"{{ title }}"</span>
+        </div>
+        <div class="cart-product-highlight__product-title">
+            <span>{{ product.title }}</span>
+        </div>
+        <div class="cart-product-highlight__price">
+            <div class="cart-product-highlight__price">
+                {% render 'product-price-block-custom', product: product, section: section, block: block, sectionId: sectionId %}
+            </div>
+            {% comment %} <span>
+                {% if product.price_varies %}
+                    From {{ product.price_min | money }}
+                {% else %}
+                    {{ product.price | money }}
+                {% endif %}
+            </span> {% endcomment %}
+        </div>
+
+            <div class='horizontal-product-card__buttons cart-product-highlight__buttons'>
+                {%- if settings.show_quick_view == true -%}
+                    <div id='product-card-quick-view-btn-{{ product.id }}' class='horizontal-product-card__button-wrapper'>
+                        <button
+                            class='btn btn--solid btn--md horizontal-product-card__button quick-view__button cart-product-highlight__quick-view-button'
+                            data-quick-view-button
+                            data-product-card-quick-view-button
+                            data-quick-view-id='Quick-view'
+                            aria-label='{{- "cards.horizontal_product_card.screen_reader.quick_view_button_label" | t -}}'
+                        >
+                            <span class="quick-view__mobile-text">{{- "cards.product_card.store_front.quick_view_button_label" | t -}}</span>
+                                <div class="loading-spinner btn__loading-spinner horizontal-product-card__btn-loading-spinner"></div>
+                        </button>
+                    </div>
+                {%- endif -%}
+                {%- if settings.show_add_to_cart == true and product.variants.size == 1 and product.available -%}
+                    <product-form class='horizontal-product-card__button-wrapper'>
+                        {%- form 'product', product, data-type: 'add-to-cart-form' -%}
+                            <input
+                            type='hidden'
+                            name='id'
+                            value='{{ product.selected_or_first_available_variant.id }}'
+                            data-product-form-variant
+                            id='{{ product_form_id }}-IdInput-{{ form.id }}'
+                            >
+                            <button
+                            type='submit'
+                            name='add'
+                            class='btn btn--solid btn--md horizontal-product-card__button add-to-cart__button cart-product-highlight__add-to-cart-button'
+                            aria-label='{{- "cards.horizontal_product_card.screen_reader.add_to_cart_button_label" | t -}}'
+                            >
+                            <span class="add-to-cart-text cart-product-highlight__add-to-cart-text">Add</span>
+                                <div class="loading-spinner btn__loading-spinner horizontal-product-card__btn-loading-spinner"></div>
+                            </button>
+                        {%- endform -%}
+                    </product-form>
+                {%- endif -%}
+            </div>
+
+        </div>
+    </horizontal-product-card>
+  {% endif %}
+{% endif %}
+
+{% style %}
+.cart-drawer__block--product {
+    padding: 2.4rem
+}
+.cart-product-highlight__container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    background-color: {{ background_color }};
+    border-radius: var(--gsc-base-radii);
+    padding: 16px;
+    margin: 0 2rem;
+    gap: 1.6rem;
+}
+.cart-product-highlight__img-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.cart-product-highlight__img-container img {
+    width: 100%;
+    max-width: 140px;
+    /* max-height: 105px; */
+    border-radius: 0.2rem;
+    object-fit: cover;
+}
+.cart-product-highlight__info {
+    width: 55%;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+.cart-product-highlight__title span {
+    font-size: 16px;
+    font-weight: 700;
+    color: {{ text_color }};
+    margin-bottom: 4px;
+}
+.cart-product-highlight__product-title span {
+    color: {{ text_color }};
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+.cart-product-highlight__price span {
+    color: {{ text_color }};
+    font-weight: 700;
+    line-height: 1.5;
+}
+.cart-product-highlight__buttons {
+    margin-top: 8px;
+}
+.cart-product-highlight__quick-view-button {
+    background-color: transparent !important;
+    border: 1px solid #FCFCFF !important;
+    border-radius: 0.2rem !important;
+    color: #FCFCFF !important;
+}
+.cart-product-highlight__add-to-cart-button {
+    background-color: #FCFCFF !important;
+    border-radius: 0.2rem !important;
+}
+.cart-product-highlight__add-to-cart-text {
+    color: #23272A !important;
+}
+.cart-product-highlight__quick-view-button:hover {
+    background-color: #FCFCFF !important;
+    border: 1px solid #FCFCFF !important;
+    color: #23272A !important;
+}
+.cart-product-highlight__add-to-cart-button:hover {
+    background-color: #5A73DC !important;
+    color: #FCFCFF !important;
+}
+
+
+.cart-product-highlight__container .product-price__old-price span.original-price {
+    font-size: 1.2rem;
+}
+
+.cart-product-highlight__container .product-price__current-price--highlight-sale span.discounted-price {
+    font-size: 1.4rem;
+}
+
+.cart-product-highlight__container .sale-tag {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .cart-drawer__block--product {
+        padding: 0;
+    }
+}
+{% endstyle %}

@@ -1,0 +1,845 @@
+{% liquid
+  assign upsell_slider_title = block.settings.upsell_slider_title
+  assign upsell_slider_heading_size = block.settings.upsell_slider_heading_size
+  assign upsell_slider_alignment = block.settings.upsell_slider_alignment
+  assign upsell_slider_featured_products = block.settings.upsell_slider_featured_products
+  assign more_info_title = block.settings.more_info_title
+  assign sold_out_label = 'product.store_front.sold_out' | t
+
+  assign upsell_first_product = upsell_slider_featured_products | first
+%}
+
+<div id="upsell-slider" class='product-upsell__container swiper block-{{ block.id }}' {{ block.shopify_attributes }}>
+    {% if upsell_slider_title != blank or more_info_title != blank %}
+        <div class="product-upsell__header {% if upsell_slider_alignment == 'center' %}text-center{% endif %}">
+            {% if upsell_slider_title != blank %}
+            <h5 class='product-upsell__title {{ upsell_slider_heading_size }}'>
+                {{ upsell_slider_title }}
+            </h5>
+            {% endif %}
+
+            {% if more_info_title != blank and upsell_first_product %}
+            <horizontal-product-card
+                class="horizontal-product-card upsell-qv-host"
+                data-url="{{ upsell_first_product.url }}"
+                data-id="{{ upsell_first_product.id }}"
+            >
+                <div class="horizontal-product-card__buttons">
+                    <div id="product-card-quick-view-btn-{{ upsell_first_product.id }}" class="horizontal-product-card__button-wrapper upsell-more-info-wrapper">
+                        <button
+                            class="horizontal-product-card__button btn--link-style"
+                            data-quick-view-button
+                            data-product-card-quick-view-button
+                            data-quick-view-id="Quick-view"
+                            aria-label="Quick view: {{ upsell_first_product.title | escape }}"
+                            type="button"
+                        >
+                        <span class="quick-view__mobile-text">{{ more_info_title }}</span>
+                            <div class="loading-spinner btn__loading-spinner horizontal-product-card__btn-loading-spinner"></div>
+                        </button>
+                    </div>
+                </div>
+            </horizontal-product-card>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    <div class='product-upsell__carousel-wrapper swiper-wrapper'>
+        {% for product in upsell_slider_featured_products %}
+        <div class='product-upsell__carousel-slide swiper-slide'>
+            {%- if product.metafields.custom.custom_product_tag != blank -%}
+                <div class="product-upsell__tag">{{ product.metafields.custom.custom_product_tag }}</div>
+            {%- endif -%}
+
+            <div class='product-upsell__content-wrapper'>
+                <!-- Product Image -->
+                <div class='product-upsell__content'>
+                    <div class='product-upsell__image'>
+                        <img src="{{ product.featured_image | img_url: '400x400' }}" alt="{{ product.title }}">
+                    </div>
+
+                    <div class="product-upsell__title-price">
+                        <!-- Product Title -->
+                        <h6 class='product-upsell__name'>
+                            {{ product.title }}
+                        </h6>
+
+                        <!-- Product Price -->
+                        <div class="product-upsell__pricing">
+                            {% assign matching_variant = product.variants | where: "option1", selectedSize | first %}
+                            {% assign matching_variant = matching_variant | default: product.selected_or_first_available_variant %}
+                            {% assign price = matching_variant.price | default: 0 %}
+                            {% assign discount_percent = matching_variant.metafields.custom.discount_percent_off | default: product.metafields.custom.discount_percent_off %}
+                            {% assign discounted_price = price %}
+                          
+                            {% if discount_percent != blank and discount_percent > 0 %}
+                              {% assign discount_value = price | times: discount_percent | divided_by: 100 %}
+                              {% assign discounted_price = price | minus: discount_value %}
+                            {% endif %}
+                          
+                            {% if matching_variant.available %}
+                              <div class='product-price__cost'>
+                                {% if discount_percent > 0 %}
+                                  <div class='product-price__old-price'>
+                                    <span class="original-price">{{ price | money }}</span>
+                                  </div>
+                                {% endif %}
+                          
+                                <div class='product-price__current-price {% if discount_percent > 0 %}product-price__current-price--highlight-sale{% endif %}'>
+                                  <span class="discounted-price">{{ discounted_price | money }}</span>
+                                </div>
+                          
+                                {% if discount_percent > 0 %}
+                                  {% assign discount_percentage = price | minus: discounted_price | times: 100 | divided_by: price | round %}
+                                  <div class="sale-tag">
+                                    {{ discount_percentage }}% OFF
+                                  </div>
+                                {% endif %}
+                              </div>
+                            {% else %}
+                              <div class='product-upsell__sold-out'>
+                                {{ sold_out_label }}
+                              </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Toggle -->
+                <div class="upsell-slider-toggle">
+                    <input
+                        type="checkbox"
+                        name="upsell-toggle"
+                        class="upsellSliderIOSToggleInput"
+                        id="upsellSliderIOSToggleInput--{{ product.id }}"
+                        value="addition"
+                        data-variant-options='[
+                        {% for v in product.variants %}
+                            {
+                            "id": {{ v.id }},
+                            "price": {{ v.price }},
+                            "compare_at_price": {{ v.compare_at_price | default: 0 }},
+                            "available": {{ v.available | json }},
+                            "options": {{ v.options | json }},
+                            "metafields": {
+                                "custom": {
+                                "discount_percent_off": {{ v.metafields.custom.discount_percent_off | default: 0 }}
+                                }
+                            }
+                            }{% unless forloop.last %},{% endunless %}
+                        {% endfor %}
+                        ]'
+                        data-product-id="{{ product.id }}"
+                        data-product-handle="{{ product.handle }}"
+                    >
+                    <label
+                        class="upsell-slider-input-toggle"
+                        for="upsellSliderIOSToggleInput--{{ product.id }}"
+                        aria-label="Toggle upsell"
+                    >
+                        <i class="toggler"></i>
+                    </label>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="product-upsell__navigation" style="display:none;">
+        <div class="swiper-button-prev" style="display:none;"></div>
+        <div class="swiper-button-next" style="display:none;"></div> 
+    </div>
+
+    <div class="swiper-pagination" style="display:none;"></div>
+</div>
+
+{% style %}
+/* Toasts */
+.upsell-toast-container {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 9999;
+  pointer-events: none; /* clicks through */
+}
+
+.upsell-toast {
+  min-width: 240px;
+  max-width: 90vw;
+  background: #111;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.35;
+  padding: 10px 14px;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .2s ease, transform .2s ease;
+  pointer-events: auto; /* so close button works if you add one later */
+}
+
+.upsell-toast--success { background: #1B73FF; }   /* teal-ish */
+.upsell-toast--info    { background: #23272A;    }   /* default */
+.upsell-toast--warn    { background: ##ff0831; }   /* brown/orange */
+
+.upsell-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.product-upsell__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.6rem;
+}
+.product-upsell__more-info {
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: #23272A;
+    cursor: pointer;
+    text-decoration: underline
+}
+.upsell-qv-host {
+    padding: 0;
+}
+.upsell-more-info-wrapper {
+    min-height: auto;
+    height: auto;
+    line-height: normal;
+    display: flex;
+    align-items: baseline;
+}
+.btn--link-style {
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    color: #23272A;
+    font-size: 1.4rem;
+    font-weight: 500;
+    text-decoration: underline;
+    cursor: pointer;
+}
+button.btn--link-style:hover,
+button.btn--link-style:focus {
+  text-decoration: none;
+  color: #636363 !important;
+  background: none !important;
+}
+.btn--link-style .btn__loading-spinner {
+    display: none !important;
+}
+.product-upsell__title {
+    line-height: 1;
+}
+.product-upsell__tag {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    background-color: #D8E7FF;
+    color: #1B73FF;
+    font-size: 10px;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 4px;
+    border-radius: 2px;
+    z-index: 10;
+}
+.product-upsell__carousel-slide {
+    display: flex;
+    flex-direction: row;
+    /* padding: 12px 16px; */
+    padding: 12px;
+    border-radius: var(--gsc-base-radii);
+    gap: 4px;
+    border: 1px solid #CFCFCF;
+    align-items: center;
+    align-self: stretch;
+    width: 400px;
+    max-width: 400px;
+    box-sizing: border-box;
+}
+#upsell-slider {
+    padding-bottom: 4px;
+}
+#upsell-slider .swiper-slide {
+    width: 100% !important;
+}
+.product-upsell__image {
+    /* width: 80px;
+    height: 80px; */
+    width: 60px;
+    height: 60px;
+    border-radius: 0.2rem;
+}
+.product-upsell__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.product-upsell__content-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 1rem;
+}
+.product-upsell__content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.product-upsell__title-price {
+    display: flex;
+    flex-direction: column;
+    padding: 0 12px;
+}
+.product-upsell__name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+#upsell-slider .product-price__old-price .original-price {
+    font-size: 1.2rem;
+}
+#upsell-slider .discounted-price {
+    /* font-size: 1.4rem; */
+    font-size: 1.2rem;
+}
+#upsell-slider .sale-tag-2 {
+    font-size: 10px;
+    padding: 4px 8px;
+    line-height: 1;
+    border-radius: 2px;
+}
+.product-upsell__sold-out {
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 2.4;
+}
+
+/* Toggle Wrapper */
+.upsell-slider-toggle {
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+/* Hide Native Checkbox */
+/* UNCOMMENT WHEN MORE THAN ONE PRODUCT IS ADDED / COMMENT OUT .upsellSliderIOSToggleInput WHEN YOU WANT NAVIGATION HIDDEN */
+.upsellSliderIOSToggleInput {
+  display: none;
+}
+
+/* Label as the Toggle */
+.upsell-slider-input-toggle {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 25px;
+  background-color: #e5e7eb;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* Circle (Toggler) */
+.upsell-slider-input-toggle .toggler {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 21px;
+  height: 21px;
+  background-color: #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+/* When Checked (Active State) */
+.upsellSliderIOSToggleInput:checked + .upsell-slider-input-toggle {
+  /* background-color: #5a73dc; */
+    background-color: #1B73FF;
+}
+
+.upsellSliderIOSToggleInput:checked + .upsell-slider-input-toggle .toggler {
+  transform: translateX(25px);
+}
+
+#upsell-slider .product-upsell__navigation {
+    /* display: none; */
+}
+/* UNCOMMENT WHEN MORE THAN ONE PRODUCT IS ADDED / COMMENT OUT #upsell-slider .product-upsell__navigation WHEN YOU WANT NAVIGATION HIDDEN */
+#upsell-slider .product-upsell__navigation {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: 25px;
+    bottom: 10px;
+    right: 0;
+    z-index: 11;
+    gap: 5px;
+  }
+  #upsell-slider .swiper-button-prev,
+  #upsell-slider .swiper-button-next {
+    position: relative;
+    width: 15px;
+    height: 25px;
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    right: 0;
+    left: 0;
+    z-index: 15;
+  }
+  #upsell-slider .swiper-button-next::after, 
+  #upsell-slider .swiper-button-prev::after {
+    font-size: 20px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  #upsell-slider .swiper-pagination {
+    position: relative;
+    margin-top: 16px;
+    text-align: left;
+    display: block;
+  }
+  #upsell-slider .swiper-pagination-bullet {
+    width: 12px;
+    height: 12px;
+    background: #767676;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+  }
+  #upsell-slider .swiper-pagination-bullet-active {
+    width: 48px;
+    border-radius: 18px;
+    background: #000;
+    opacity: 1;
+  }
+
+@media (max-width: 767px) {
+    .product-upsell__carousel-wrapper {
+        overflow: visible;
+        padding-left: 0;
+    }
+    .product-upsell__carousel-slide {
+        box-sizing: border-box;
+    }
+    .product-upsell__container {
+        max-width: 100%;
+        width: 100%;
+        overflow: hidden;
+    }
+    #upsell-slider .swiper-wrapper {
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+    #upsell-slider .swiper-slide {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        /* width: 315px !important; */ /* UNCOMMENT WHEN MORE THAN ONE PRODUCT IS ADDED */
+    }
+}
+{% endstyle %}
+
+{% comment %} <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const swiperElement = document.querySelector(".product-upsell__container.swiper");
+    const slides = swiperElement.querySelectorAll(".swiper-slide");
+    const nextButton = swiperElement.querySelector(".swiper-button-next");
+    const prevButton = swiperElement.querySelector(".swiper-button-prev");
+
+    if (swiperElement) {
+        const swiper = new Swiper(swiperElement, {
+            loop: false,
+            spaceBetween: 10,
+            slidesPerView: "auto",
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+            breakpoints: {
+                768: { 
+                    slidesPerView: 1,
+                },
+            },
+        });
+
+        // Hide arrows if only 1 or 0 slides
+        if (slides.length <= 1) {
+            nextButton.style.display = "none";
+            prevButton.style.display = "none";
+        }
+    }
+});
+</script> {% endcomment %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const swiperElement = document.querySelector("#upsell-slider.block-{{ block.id }}");
+  if (!swiperElement) return;
+
+  const slides = swiperElement.querySelectorAll(".swiper-slide");
+  const navWrap = swiperElement.querySelector(".product-upsell__navigation");
+  const nextButton = swiperElement.querySelector(".swiper-button-next");
+  const prevButton = swiperElement.querySelector(".swiper-button-prev");
+  const paginationEl = swiperElement.querySelector(".swiper-pagination");
+
+  // If 0 or 1 slides, keep everything hidden (inline styles already hide them)
+  if (slides.length <= 1) return;
+
+  // Reveal controls now that we know there are multiple slides
+  if (navWrap) navWrap.style.display = "";
+  if (nextButton) nextButton.style.display = "";
+  if (prevButton) prevButton.style.display = "";
+  if (paginationEl) paginationEl.style.display = "";
+
+  new Swiper(swiperElement, {
+    loop: false,
+    spaceBetween: 10,
+    slidesPerView: "auto",
+    pagination: { el: paginationEl, clickable: true },
+    navigation: { nextEl: nextButton, prevEl: prevButton },
+    breakpoints: { 768: { slidesPerView: 1 } },
+  });
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Scope to this upsell block
+  const container = document.getElementById('upsell-slider-2-{{ block.id }}') || document.querySelector('#upsell-slider.block-{{ block.id }}') || document.querySelector('.product-upsell__container.block-{{ block.id }}');
+  if (!container) return;
+
+  // ====== Variant sync (DROPDOWN PICKER FIRST-CLASS) ======
+  const productForm = container.closest('form.product-form') || document.querySelector('form.product-form');
+  const productSection = productForm ? productForm.closest('section') : document.querySelector('section');
+  const variantPicker = productSection ? productSection.querySelector('variant-picker') : document.querySelector('variant-picker');
+
+  const upsellInputs = container.querySelectorAll('.upsell2ToggleInput, .upsellSliderIOSToggleInput');
+  let quantityInput = productForm ? productForm.querySelector('input[name="quantity"]') : null;
+
+  // Prefer the first option name advertised by your variant-picker
+  const firstOptionName = (variantPicker && variantPicker.getAttribute('data-first-option-name')) || 'Size';
+
+  // -----------------------
+  // Helpers
+  // -----------------------
+  const norm = (s) => String(s || '')
+    .toLowerCase()
+    .replace(/[\(\)\[\]\{\},.&/\\-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  function titleHasHA(s) {
+    const t = norm(s);
+    return /\bhigh anxiety\b/.test(t) || /\bha\b/.test(t);
+  }
+  function titleHasCollapsible(s) {
+    return /\bcollapsible\b/.test(norm(s));
+  }
+
+  // Detect PDP "family" from the PDP context (title, selected variant string nearby, etc.)
+  function getParentFamily() {
+    const titleEl = (productSection && productSection.querySelector('.product__title, h1')) || document.querySelector('.product__title, h1');
+    const extraText = (variantPicker && variantPicker.textContent) || '';
+    const blob = `${titleEl ? titleEl.textContent : ''} ${extraText}`;
+    if (titleHasHA(blob)) return 'ha';
+    if (titleHasCollapsible(blob)) return 'collapsible';
+    return ''; // neutral / stationary
+  }
+
+  // Read the currently selected size from DROPDOWN/RADIOS
+  function getSelectedSizeFromDropdown() {
+    if (!variantPicker) return null;
+    const radio = variantPicker.querySelector(`input[type="radio"][name^="${CSS.escape(firstOptionName)}-"]:checked`);
+    if (radio && radio.value) return radio.value.trim();
+    const select = variantPicker.querySelector(`select[name="options[${firstOptionName}]"]`);
+    if (select && select.value) return select.value.trim();
+    return null;
+  }
+
+  // Canonicalize sizes from labels (returns '48"' or '40+' etc.)
+  function canonicalSize(label) {
+    if (!label) return null;
+    const str = String(label).toLowerCase();
+    const m = str.match(/\b(20|24|30|34|36|40|42|48|54)\s*(?:"|(?:\s*inch))?\s*\+?/i);
+    if (!m) return null;
+    const after = str.slice(m.index + m[0].length - 1, m.index + m[0].length + 2);
+    const hasPlus = /\+/.test(m[0]) || /\+/.test(after);
+    const base = m[1];
+    return (hasPlus && base === '40') ? '40+' : `${base}"`;
+  }
+
+  // Shape a variant option object for matching
+  function variantShape(v) {
+    const title = v.title || '';
+    const options = Array.isArray(v.options) ? v.options : [];
+    const joined = `${title} ${options.join(' ')}`;
+    return {
+      raw: v,
+      id: v.id,
+      available: v.available !== false,
+      size: canonicalSize(joined),
+      hasHA: titleHasHA(joined)
+    };
+  }
+
+  // Pick a variant by size + family preference
+  function findMatchingVariant(variantOptions, parentFamily, selectedSizeRaw) {
+    if (!selectedSizeRaw) return null;
+    const selectedSize = canonicalSize(selectedSizeRaw);
+    if (!selectedSize) return null;
+
+    const shaped = variantOptions.map(variantShape);
+
+    // Anchor: candidates with the same size
+    let candidates = shaped.filter(s => s.size === selectedSize);
+
+    // Family rules:
+    if (parentFamily === 'ha') {
+      // Prefer HA-labeled at that size
+      const ha = candidates.find(c => c.hasHA);
+      if (ha) return ha.raw;
+    } else if (parentFamily === 'collapsible') {
+      // Prefer non-HA at that size
+      const nonHA = candidates.find(c => !c.hasHA);
+      if (nonHA) return nonHA.raw;
+    } else {
+      // Neutral/stationary: prefer non-HA when both exist
+      const nonHAdefault = candidates.find(c => !c.hasHA);
+      if (nonHAdefault) return nonHAdefault.raw;
+    }
+
+    // Size-only fallback
+    if (candidates.length) return candidates[0].raw;
+
+    // Last resort: any available, then first
+    return (shaped.find(s => s.available) || shaped[0] || {}).raw || null;
+  }
+
+  function renderPricing(slideEl, variantObj) {
+    const pricingContainer = slideEl.querySelector('.product-upsell-2__pricing, .product-upsell__pricing');
+    if (!pricingContainer) return;
+
+    const toggle = slideEl.querySelector('.upsell2ToggleInput, .upsellSliderIOSToggleInput');
+
+    if (!variantObj || !variantObj.available) {
+      if (toggle) { toggle.checked = false; toggle.setAttribute('disabled', 'true'); }
+      pricingContainer.innerHTML = `<div class="product-upsell-2__sold-out product-upsell__sold-out">{{ 'product.store_front.sold_out' | t }}</div>`;
+      return;
+    }
+
+    const price = Number(variantObj.price || 0);
+    const variantDiscount = Number(variantObj.metafields?.custom?.discount_percent_off || 0);
+    const productDiscount = Number(variantObj.product?.metafields?.custom?.discount_percent_off || 0);
+    const discountPercent = variantDiscount || productDiscount || 0;
+
+    let discounted = price;
+    let showCompare = false;
+
+    if (discountPercent > 0) {
+      discounted = price - (price * (discountPercent / 100));
+      showCompare = true;
+    }
+
+    const oldPriceHTML = showCompare
+      ? `<div class="product-price-2__old-price product-price__old-price"><span class="original-price">$${(price/100).toFixed(2)}</span></div>`
+      : '';
+
+    const currentHTML = `
+      <div class="product-price-2__current product-price__current-price${showCompare ? ' product-price-2__current--sale product-price__current-price--highlight-sale' : ''}">
+        <span class="discounted-price">$${(discounted/100).toFixed(2)}</span>
+      </div>`;
+
+    const discountHTML = showCompare
+      ? `<div class="sale-tag-2 sale-tag">${Math.round(((price - discounted) * 100) / price)}% OFF</div>`
+      : '';
+
+    pricingContainer.innerHTML = `<div class="product-price-2__cost product-price__cost">${oldPriceHTML}${currentHTML}${discountHTML}</div>`;
+    if (toggle) toggle.removeAttribute('disabled');
+  }
+
+  function addHiddenInput(name, value) {
+    if (!productForm) return;
+    let input = productForm.querySelector(`input[name="${name}"]`);
+    if (!input) {
+      input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = name;
+      productForm.appendChild(input);
+    }
+    input.value = value;
+  }
+
+  function removeHiddenInput(name) {
+    if (!productForm) return;
+    const input = productForm.querySelector(`input[name="${name}"]`);
+    if (input) input.remove();
+  }
+
+  function handleUpsellToggle(inputEl) {
+    const variantOptions = JSON.parse(inputEl.dataset.variantOptions || '[]');
+
+    // Upsell product title if needed elsewhere
+    const productTitle =
+      (variantOptions[0] && variantOptions[0].product && variantOptions[0].product.title) ||
+      (inputEl.closest('.product-upsell__carousel-slide')?.querySelector('.product-upsell__name')?.textContent?.trim()) ||
+      'Item';
+
+    const selectedSize = getSelectedSizeFromDropdown();
+    const parentFamily = getParentFamily();
+    const match = findMatchingVariant(variantOptions, parentFamily, selectedSize);
+    const qty = parseInt((quantityInput && quantityInput.value) || '1', 10) || 1;
+
+    if (inputEl.checked && match) {
+      addHiddenInput(`items[${match.id}][id]`, match.id);
+      addHiddenInput(`items[${match.id}][quantity]`, qty);
+
+      if (typeof window.showUpsellToast === 'function') {
+        const sizeLabel = Array.isArray(match.options) && match.options.length ? match.options[0] : (selectedSize || '');
+        window.showUpsellToast(`Bundle ready: "${productTitle}"${sizeLabel ? ` (${sizeLabel})` : ''} will be added with your order.`, 'success');
+      }
+    } else if (match) {
+      removeHiddenInput(`items[${match.id}][id]`);
+      removeHiddenInput(`items[${match.id}][quantity]`);
+
+      if (typeof window.showUpsellToast === 'function') {
+        window.showUpsellToast(`Removed from bundle: "${productTitle}".`, 'info');
+      }
+    }
+  }
+
+  function updateAllSlides() {
+    const selectedSize = getSelectedSizeFromDropdown();
+    const parentFamily = getParentFamily();
+    upsellInputs.forEach(inputEl => {
+      const slide = inputEl.closest('.product-upsell-2__slide, .product-upsell__carousel-slide');
+      const variantOptions = JSON.parse(inputEl.dataset.variantOptions || '[]');
+      const productTitle = variantOptions[0]?.product?.title || '';
+      const match = findMatchingVariant(variantOptions, parentFamily, selectedSize);
+      renderPricing(slide, match);
+
+      // If user had it checked but the new size isn't available, clear hidden inputs
+      if (inputEl.checked && (!match || !match.available)) {
+        inputEl.checked = false;
+        if (match) {
+          removeHiddenInput(`items[${match.id}][id]`);
+          removeHiddenInput(`items[${match.id}][quantity]`);
+        }
+      }
+    });
+  }
+
+  // Quantity changes keep hidden inputs in sync
+  document.body.addEventListener('change', (e) => {
+    if (e.target.matches('input[name="quantity"]')) {
+      quantityInput = e.target;
+      upsellInputs.forEach(inputEl => { if (inputEl.checked) handleUpsellToggle(inputEl); });
+    }
+  });
+
+  // Toggle listeners
+  upsellInputs.forEach(inputEl => {
+    inputEl.addEventListener('change', () => handleUpsellToggle(inputEl));
+  });
+
+  // Listen to ANY change inside the dropdown variant picker
+  if (variantPicker) {
+    variantPicker.addEventListener('change', (e) => {
+      if (e.target && (e.target.matches('input[type="radio"]') || e.target.matches('select'))) {
+        updateAllSlides();
+        upsellInputs.forEach(inputEl => { if (inputEl.checked) handleUpsellToggle(inputEl); });
+      }
+    });
+  }
+
+  // Reset upsells after submit to avoid lingering hidden inputs
+  if (productForm) {
+    productForm.addEventListener('submit', () => {
+      upsellInputs.forEach(inputEl => { inputEl.checked = false; });
+      const hidden = productForm.querySelectorAll('input[type="hidden"]');
+      hidden.forEach(h => { if (h.name && h.name.startsWith('items[')) h.remove(); });
+    });
+  }
+
+  // Initial render (uses current dropdown/radio selection)
+  updateAllSlides();
+});
+</script>
+
+<script>
+(function(){
+  // Ensure one shared container
+  function ensureToastContainer() {
+    let c = document.querySelector('.upsell-toast-container');
+    if (!c) {
+      c = document.createElement('div');
+      c.className = 'upsell-toast-container';
+      c.setAttribute('role', 'region');
+      c.setAttribute('aria-label', 'Notifications');
+      // aria-live region to announce messages
+      const live = document.createElement('div');
+      live.style.position = 'absolute';
+      live.style.width = '1px';
+      live.style.height = '1px';
+      live.style.overflow = 'hidden';
+      live.style.clip = 'rect(1px,1px,1px,1px)';
+      live.setAttribute('aria-live', 'polite');
+      c.appendChild(live);
+
+      document.body.appendChild(c);
+    }
+    return c;
+  }
+
+  window.showUpsellToast = function(message, type='info', ttl=3000) {
+    const container = ensureToastContainer();
+    const toast = document.createElement('div');
+    toast.className = `upsell-toast upsell-toast--${type}`;
+    toast.textContent = message;
+
+    // announce for screen readers
+    const live = container.querySelector('[aria-live]');
+    if (live) live.textContent = message;
+
+    container.appendChild(toast);
+    // trigger animation
+    requestAnimationFrame(() => toast.classList.add('show'));
+
+    // auto-remove
+    const remove = () => {
+      toast.classList.remove('show');
+      setTimeout(() => toast.remove(), 200);
+    };
+    const timer = setTimeout(remove, ttl);
+
+    // optional: click to dismiss
+    toast.addEventListener('click', () => {
+      clearTimeout(timer);
+      remove();
+    });
+  };
+})();
+</script>

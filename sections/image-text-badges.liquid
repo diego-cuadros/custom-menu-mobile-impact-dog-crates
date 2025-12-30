@@ -1,0 +1,704 @@
+<div class="image-text-badges">
+  <div class="image-text-badges__container {% if section.settings.image_position == 'left' %}image-text-badges__container--image-left{% endif %}">
+    {%- comment -%} Content Side {%- endcomment -%}
+    <div class="image-text-badges__content">
+      <div class="image-text-badges__content-inner">
+        {%- comment -%} Header Block {%- endcomment -%}
+        <div class="image-text-badges__header">
+          {%- if section.settings.heading != blank -%}
+            <h2 class="image-text-badges__heading">{{ section.settings.heading }}</h2>
+          {%- endif -%}
+          
+          {%- if section.settings.description != blank -%}
+            <p class="image-text-badges__description">{{ section.settings.description }}</p>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} Image (Mobile Only) {%- endcomment -%}
+        <div class="image-text-badges__image-wrapper image-text-badges__image-wrapper--mobile">
+          {%- if section.settings.image != blank -%}
+            <img 
+              src="{{ section.settings.image | image_url: width: 800 }}"
+              srcset="{{ section.settings.image | image_url: width: 400 }} 400w,
+                      {{ section.settings.image | image_url: width: 600 }} 600w,
+                      {{ section.settings.image | image_url: width: 800 }} 800w"
+              sizes="(max-width: 991px) calc(100vw - 30px), 50vw"
+              alt="{{ section.settings.image.alt | escape }}"
+              loading="lazy"
+              class="image-text-badges__image"
+            >
+          {%- else -%}
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'image-text-badges__placeholder' }}
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} Feature Badges {%- endcomment -%}
+        {%- if section.blocks.size > 0 -%}
+          <div class="image-text-badges__badges">
+            {%- for block in section.blocks -%}
+              <div class="image-text-badges__badge" {{ block.shopify_attributes }}>
+                <div class="image-text-badges__badge-icon">
+                  {%- if block.settings.icon == 'durability' -%}
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
+                      <circle cx="12" cy="12" r="6" stroke="currentColor" stroke-width="1.5"/>
+                      <circle cx="12" cy="12" r="2" fill="currentColor"/>
+                    </svg>
+                  {%- elsif block.settings.icon == 'military' -%}
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 4L6 8V12L12 16L18 12V8L12 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                      <path d="M12 10L6 14V18L12 22L18 18V14L12 10Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                    </svg>
+                  {%- elsif block.settings.icon == 'safety' -%}
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 3L4 7V11C4 16.52 7.4 21.74 12 23C16.6 21.74 20 16.52 20 11V7L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                      <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  {%- elsif block.settings.icon == 'infinity' -%}
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M18 7.5C15.93 7.5 14.31 8.49 13.2 9.9L12 11.52L10.8 9.9C9.69 8.49 8.07 7.5 6 7.5C3.1 7.5 0.75 9.86 0.75 12.75C0.75 15.64 3.1 18 6 18C8.07 18 9.69 17.01 10.8 15.6L12 13.98L13.2 15.6C14.31 17.01 15.93 18 18 18C20.9 18 23.25 15.64 23.25 12.75C23.25 9.86 20.9 7.5 18 7.5ZM6 15.75C4.34 15.75 3 14.41 3 12.75C3 11.09 4.34 9.75 6 9.75C7.26 9.75 8.28 10.44 9.06 11.46L10.02 12.75L9.06 14.04C8.28 15.06 7.26 15.75 6 15.75ZM18 15.75C16.74 15.75 15.72 15.06 14.94 14.04L13.98 12.75L14.94 11.46C15.72 10.44 16.74 9.75 18 9.75C19.66 9.75 21 11.09 21 12.75C21 14.41 19.66 15.75 18 15.75Z" fill="currentColor"/>
+                    </svg>
+                  {%- elsif block.settings.icon == 'shield' -%}
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 1.5L3 6V11.25C3 16.635 6.78 21.6525 12 22.5C17.22 21.6525 21 16.635 21 11.25V6L12 1.5ZM12 11.9925H19.5C18.5025 16.005 15.57 19.545 12 20.43V12H4.5V7.05L12 3.51V11.9925Z" fill="currentColor"/>
+                    </svg>
+                  {%- elsif block.settings.icon == 'check' -%}
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 1.5C6.21 1.5 1.5 6.21 1.5 12C1.5 17.79 6.21 22.5 12 22.5C17.79 22.5 22.5 17.79 22.5 12C22.5 6.21 17.79 1.5 12 1.5ZM9.75 16.5L5.25 12L6.66 10.59L9.75 13.68L17.34 6.09L18.75 7.5L9.75 16.5Z" fill="currentColor"/>
+                    </svg>
+                  {%- elsif block.settings.icon == 'custom' and block.settings.custom_icon != blank -%}
+                    <img 
+                      src="{{ block.settings.custom_icon | image_url: width: 96 }}" 
+                      alt="" 
+                      loading="lazy"
+                    >
+                  {%- endif -%}
+                </div>
+                {%- if block.settings.label != blank -%}
+                  <span class="image-text-badges__badge-label">{{ block.settings.label }}</span>
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- comment -%} Image Side (Desktop) {%- endcomment -%}
+    <div class="image-text-badges__image-wrapper image-text-badges__image-wrapper--desktop">
+      {%- if section.settings.image != blank -%}
+        <img 
+          src="{{ section.settings.image | image_url: width: 1200 }}"
+          srcset="{{ section.settings.image | image_url: width: 600 }} 600w,
+                  {{ section.settings.image | image_url: width: 900 }} 900w,
+                  {{ section.settings.image | image_url: width: 1200 }} 1200w"
+          sizes="50vw"
+          alt="{{ section.settings.image.alt | escape }}"
+          loading="lazy"
+          class="image-text-badges__image"
+        >
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'image-text-badges__placeholder' }}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% style %}
+/* ==========================================================================
+   Image Text Badges Section
+   Desktop-first approach - mobile breakpoint at 991px
+   ========================================================================== */
+
+.section-image-text-badges {
+  --itb-bg: {{ section.settings.background_color }};
+  --itb-text: {{ section.settings.text_color }};
+  --itb-badge-bg: {{ section.settings.badge_background }};
+  --itb-badge-text: {{ section.settings.badge_text_color }};
+  --itb-heading-size: {{ section.settings.heading_size }}px;
+  --itb-description-size: {{ section.settings.description_size }}px;
+  --itb-badge-icon-size: {{ section.settings.badge_icon_size }}px;
+  --itb-img-ratio: {{ section.settings.image_ratio | times: 100 }}%;
+  --itb-text-align: {{ section.settings.text_alignment }};
+  padding-top: {{ section.settings.section_padding_top }}px;
+  padding-bottom: {{ section.settings.section_padding_bottom }}px;
+  padding-left: 15px;
+  padding-right: 15px;
+  background-color: var(--itb-bg, #f4f6f7);
+}
+
+.image-text-badges {
+  width: 100%;
+}
+
+.image-text-badges__container {
+  display: flex;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  flex-direction: row;
+}
+
+/* Reversed: Image left, Content right */
+.image-text-badges__container--image-left {
+  flex-direction: row-reverse;
+}
+
+/* ==========================================================================
+   Content Side
+   ========================================================================== */
+
+.image-text-badges__content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: {{ section.settings.content_alignment }};
+  padding: 40px 80px 40px 104px;
+}
+
+.image-text-badges__container--image-left .image-text-badges__content {
+  padding: 40px 104px 40px 80px;
+}
+
+.image-text-badges__content-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+  max-width: 616px;
+  text-align: var(--itb-text-align, left);
+}
+
+/* ==========================================================================
+   Header Block
+   ========================================================================== */
+
+.image-text-badges__header {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.image-text-badges__heading {
+  font-size: var(--itb-heading-size, 32px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--itb-text, #23272A);
+  margin: 0;
+  opacity: 0.96;
+}
+
+.image-text-badges__description {
+  font-size: var(--itb-description-size, 20px);
+  font-weight: 400;
+  line-height: 1.34;
+  color: var(--itb-text, #23272A);
+  margin: 0;
+  opacity: 0.96;
+}
+
+/* ==========================================================================
+   Image Side
+   ========================================================================== */
+
+.image-text-badges__image-wrapper--desktop {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.image-text-badges__image-wrapper--desktop::before {
+  content: "";
+  display: block;
+  padding-bottom: var(--itb-img-ratio, 100%);
+}
+
+.image-text-badges__image-wrapper--mobile {
+  display: none;
+}
+
+.image-text-badges__image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 8px;
+}
+
+.image-text-badges__placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: #e5e5e5;
+}
+
+/* ==========================================================================
+   Feature Badges
+   ========================================================================== */
+
+.image-text-badges__badges {
+  display: flex;
+  gap: 12px;
+  {% if section.settings.text_alignment == 'center' %}
+  justify-content: center;
+  {% endif %}
+}
+
+.image-text-badges__badge {
+  flex: 1;
+  max-width: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--itb-badge-bg, #eceff0);
+  border-radius: 8px;
+  padding: 16px 12px;
+  overflow: hidden;
+}
+
+.image-text-badges__badge-icon {
+  width: var(--itb-badge-icon-size, 24px);
+  height: var(--itb-badge-icon-size, 24px);
+  color: var(--itb-badge-text, #23272A);
+}
+
+.image-text-badges__badge-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.image-text-badges__badge-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.image-text-badges__badge-label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--itb-badge-text, #23272A);
+}
+
+/* ==========================================================================
+   Tablet Styles (max-width: 1200px)
+   ========================================================================== */
+
+@media screen and (max-width: 1200px) {
+  .image-text-badges__content,
+  .image-text-badges__container--image-left .image-text-badges__content {
+    padding: 40px 48px;
+  }
+
+  .image-text-badges__content-inner {
+    gap: 32px;
+  }
+
+  .image-text-badges__heading {
+    font-size: calc(var(--itb-heading-size, 32px) * 0.875);
+  }
+
+  .image-text-badges__description {
+    font-size: calc(var(--itb-description-size, 20px) * 0.9);
+  }
+
+  .image-text-badges__badge-label {
+    font-size: 12px;
+  }
+}
+
+/* ==========================================================================
+   Mobile Styles (max-width: 991px)
+   ========================================================================== */
+
+@media screen and (max-width: 991px) {
+  .section-image-text-badges {
+    padding-top: {{ section.settings.mobile_padding_top }}px;
+    padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+  }
+
+  .image-text-badges__container,
+  .image-text-badges__container--image-left {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .image-text-badges__content,
+  .image-text-badges__container--image-left .image-text-badges__content {
+    width: 100%;
+    padding: 0;
+    order: 1;
+  }
+
+  .image-text-badges__content-inner {
+    gap: 24px;
+    max-width: none;
+    text-align: center;
+  }
+
+  .image-text-badges__header {
+    gap: 12px;
+  }
+
+  .image-text-badges__heading {
+    font-size: 32px;
+  }
+
+  .image-text-badges__description {
+    font-size: 16px;
+  }
+
+  .image-text-badges__image-wrapper--desktop {
+    display: none;
+  }
+
+  .image-text-badges__image-wrapper--mobile {
+    display: block;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    order: 2;
+  }
+
+  .image-text-badges__image-wrapper--mobile::before {
+    content: "";
+    display: block;
+    padding-bottom: var(--itb-img-ratio, 100%);
+  }
+
+  .image-text-badges__badges {
+    gap: 4px;
+    order: 3;
+    justify-content: center;
+  }
+
+  .image-text-badges__badge {
+    padding: 12px 8px;
+    border-radius: 8px;
+    max-width: none;
+  }
+
+  .image-text-badges__badge-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .image-text-badges__badge-label {
+    font-size: 11px;
+  }
+}
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Image Text Badges",
+  "tag": "section",
+  "class": "section-image-text-badges",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Content vertical alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "range",
+      "id": "image_ratio",
+      "min": 0.7,
+      "max": 1.5,
+      "step": 0.1,
+      "default": 1.0,
+      "unit": ":1",
+      "label": "Image ratio",
+      "info": "Height relative to width. 1.0 = square, lower = wider, higher = taller"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Rooted in Family. Driven by Purpose."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Impact began with one family's mission to protect every dog — and that mission hasn't changed. Today, we still craft each crate with the same hands-on care and commitment to quality that started it all. Because when your dog's safety is on the line, family comes first."
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 20,
+      "max": 48,
+      "step": 2,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "label": "Description size",
+      "min": 14,
+      "max": 28,
+      "step": 2,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Badge Settings"
+    },
+    {
+      "type": "range",
+      "id": "badge_icon_size",
+      "label": "Badge icon size",
+      "min": 16,
+      "max": 48,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#f4f6f7"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#23272A"
+    },
+    {
+      "type": "color",
+      "id": "badge_background",
+      "label": "Badge background color",
+      "default": "#eceff0"
+    },
+    {
+      "type": "color",
+      "id": "badge_text_color",
+      "label": "Badge text color",
+      "default": "#23272A"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Padding"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Padding"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Mobile padding top",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Mobile padding bottom",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Feature Badge",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "durability",
+              "label": "Durability (Target)"
+            },
+            {
+              "value": "military",
+              "label": "Military Grade (Chevrons)"
+            },
+            {
+              "value": "safety",
+              "label": "Safety (Shield Check)"
+            },
+            {
+              "value": "infinity",
+              "label": "Infinity"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "check",
+              "label": "Checkmark"
+            },
+            {
+              "value": "custom",
+              "label": "Custom Image"
+            }
+          ],
+          "default": "durability"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_icon",
+          "label": "Custom icon image",
+          "info": "Used when 'Custom Image' is selected above"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Unmatched Durability"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image Text Badges",
+      "blocks": [
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "durability",
+            "label": "Unmatched Durability"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "military",
+            "label": "Military Grade Strength"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "icon": "safety",
+            "label": "Safety in Every Detail"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,975 @@
+<section id="shopify-section-{{ section.id }}" class="section-wall-of-love">
+  <wall-of-love data-max-height="1000" data-reveal-threshold="{{ section.settings.reveal_threshold }}" data-stagger-delay="{{ section.settings.stagger_delay }}">
+    <div class="container">
+      <div class="masonry__header-row">
+        <div class="masonry__heading">
+          <h2 class='{{ section.settings.heading_size }}'>{{ section.settings.header }}</h2>
+        </div>
+        {%- if section.settings.btn_text != blank -%}
+          <div class="masonry__cta desktop-only">
+            <a class="btn btn--solid"
+              {% if section.settings.btn_url != blank %}
+                href="{{ section.settings.btn_url }}"
+              {% endif %}
+              aria-label="{{ section.settings.btn_text | strip_html | escape }}"
+            >
+              {{- section.settings.btn_text -}}
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+      <div class="masonry desktop">
+        {% for column_number in (1..4) %}
+          <div class="column">
+            {% assign item_index = 0 %}
+            {% for block in section.blocks %}
+              {% if block.settings.column == column_number %}
+                {% case block.type %}
+                  {% when 'social-post' %}
+                    <div class="masonry-tweet scroll-reveal" data-reveal-delay="{{ item_index }}">
+                      <div class="author">
+                        <img 
+                          src="{{ block.settings.author_image | image_url: width: 64, format: 'webp', quality: 50 }}" 
+                          srcset="{{ block.settings.author_image | image_url: width: 32, format: 'webp', quality: 85 }} 32w,
+                                  {{ block.settings.author_image | image_url: width: 48, format: 'webp', quality: 85 }} 48w,
+                                  {{ block.settings.author_image | image_url: width: 64, format: 'webp', quality: 85 }} 64w,
+                                  {{ block.settings.author_image | image_url: width: 96, format: 'webp', quality: 85 }} 96w"
+                          sizes="(max-width: 991px) 26px, 44px"
+                          alt="{{ block.settings.author }}"
+                          loading="lazy"
+                          fetchpriority="auto"
+                          width="44"
+                          height="44"
+                        >
+                        <div class="author__info">
+                          <span class="name">
+                            <span>{{ block.settings.author }}</span>
+                            {% if block.settings.verification_enabled %}
+                              <i class="fa-sharp fa-solid fa-badge-check" style="color: #0195f7;"></i>
+                            {% endif %}
+                          </span>
+                          <div class="user">
+                            <span>{{ block.settings.handle }}</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="tweet__wrapper">
+                        {{ block.settings.text }}
+                      </div>
+                    </div>
+                  {% when 'video' %}
+                    <div class="masonry-video-wrapper scroll-reveal" data-reveal-delay="{{ item_index }}">
+                      <div class="masonry-video">
+                        {% if block.settings.cover_image != blank %}
+                          <div class="masonry-video-cover" style="background-image: url({{ block.settings.cover_image | img_url: 'master' }});">
+                            <div class="masonry-video-overlay"></div>
+                            <div class="masonry-video-text">
+                              <span class="masonry-video-author">{{ block.settings.author }}</span>
+                              <span class="masonry-video-description">{{ block.settings.description }}</span>
+                            </div>
+                            <button class="masonry-play-button" aria-label="Play video">
+                              {% render 'icon', icon_name: 'play-without-round', class: 'testimonial-tile__play-button-icon' %}
+                            </button>
+                          </div>
+                        {% endif %}
+                        <div class="masonry-video-element">
+                          {% render 'video-with-alt',
+                            video: block.settings.video,
+                            class: 'masonry-video-content',
+                            autoplay: true,
+                            loop: false,
+                            muted: false,
+                            controls: true,
+                            loading: 'lazy'
+                          %}
+                        </div>
+                      </div>
+                    </div>
+                {% endcase %}
+                {% assign item_index = item_index | plus: 1 %}
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="masonry mobile">
+        <div class="column">
+          {% assign item_index = 0 %}
+          {% for block in section.blocks %}
+            {% if block.settings.column == 1 or block.settings.column == 3 %}
+              {% case block.type %}
+                {% when 'social-post' %}
+                  <div class="masonry-tweet scroll-reveal" data-reveal-delay="{{ item_index }}">
+                    <div class="author">
+                      <img 
+                        src="{{ block.settings.author_image | image_url: width: 64, format: 'webp', quality: 50 }}" 
+                        srcset="{{ block.settings.author_image | image_url: width: 32, format: 'webp', quality: 85 }} 32w,
+                                {{ block.settings.author_image | image_url: width: 48, format: 'webp', quality: 85 }} 48w,
+                                {{ block.settings.author_image | image_url: width: 64, format: 'webp', quality: 85 }} 64w,
+                                {{ block.settings.author_image | image_url: width: 96, format: 'webp', quality: 85 }} 96w"
+                        sizes="(max-width: 991px) 26px, 44px"
+                        alt="{{ block.settings.author }}"
+                        loading="lazy"
+                        fetchpriority="auto"
+                        width="44"
+                        height="44"
+                      >
+                      <div class="author__info">
+                        <span class="name">
+                          <span>{{ block.settings.author }}</span>
+                          {% if block.settings.verification_enabled %}
+                            <i class="fa-sharp fa-solid fa-badge-check" style="color: #0195f7;"></i>
+                          {% endif %}
+                        </span>
+                        <div class="user">
+                          <span>{{ block.settings.handle }}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="tweet__wrapper">
+                      {{ block.settings.text }}
+                    </div>
+                  </div>
+                {% when 'video' %}
+                  <div class="masonry-video-wrapper scroll-reveal" data-reveal-delay="{{ item_index }}">
+                    <div class="masonry-video">
+                      {% if block.settings.cover_image != blank %}
+                        <div class="masonry-video-cover" style="background-image: url({{ block.settings.cover_image | img_url: 'master' }}); display: block;">
+                          <div class="masonry-video-overlay"></div>
+                          <div class="masonry-video-text">
+                            <span class="masonry-video-author">{{ block.settings.author }}</span>
+                            <span class="masonry-video-description">{{ block.settings.description }}</span>
+                          </div>
+                          <button class="masonry-play-button" aria-label="Play video">
+                            {% render 'icon', icon_name: 'play-without-round', class: 'testimonial-tile__play-button-icon' %}
+                          </button>
+                        </div>
+                      {% endif %}
+                      <div class="masonry-video-element">
+                        {% render 'video-with-alt',
+                          video: block.settings.video,
+                          class: 'masonry-video-content',
+                          autoplay: true,
+                          loop: false,
+                          muted: false,
+                          controls: true,
+                          loading: 'lazy'
+                        %}
+                      </div>
+                    </div>
+                  </div>
+              {% endcase %}
+              {% assign item_index = item_index | plus: 1 %}
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <div class="column">
+          {% assign item_index = 0 %}
+          {% for block in section.blocks %}
+            {% if block.settings.column == 2 or block.settings.column == 4 %}
+              {% case block.type %}
+                {% when 'social-post' %}
+                  <div class="masonry-tweet scroll-reveal" data-reveal-delay="{{ item_index }}">
+                    <div class="author">
+                      <img 
+                        src="{{ block.settings.author_image | image_url: width: 64, format: 'webp', quality: 50 }}" 
+                        srcset="{{ block.settings.author_image | image_url: width: 32, format: 'webp', quality: 85 }} 32w,
+                                {{ block.settings.author_image | image_url: width: 48, format: 'webp', quality: 85 }} 48w,
+                                {{ block.settings.author_image | image_url: width: 64, format: 'webp', quality: 85 }} 64w,
+                                {{ block.settings.author_image | image_url: width: 96, format: 'webp', quality: 85 }} 96w"
+                        sizes="(max-width: 991px) 26px, 44px"
+                        alt="{{ block.settings.author }}"
+                        loading="lazy"
+                        fetchpriority="auto"
+                        width="44"
+                        height="44"
+                      >
+                      <div class="author__info">
+                        <span class="name">
+                          <span>{{ block.settings.author }}</span>
+                          {% if block.settings.verification_enabled %}
+                            <i class="fa-sharp fa-solid fa-badge-check" style="color: #0195f7;"></i>
+                          {% endif %}
+                        </span>
+                        <div class="user">
+                          <span>{{ block.settings.handle }}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="tweet__wrapper">
+                      {{ block.settings.text }}
+                    </div>
+                  </div>
+                  {% when 'video' %}
+                    {% if block.settings.cover_image != blank %}
+                      <link rel="preload" as="image" href="{{ block.settings.cover_image | img_url: 'master' }}">
+                    {% endif %}
+                    <div class="masonry-video-wrapper scroll-reveal" data-reveal-delay="{{ item_index }}">
+                      <div class="masonry-video">
+                        {% if block.settings.cover_image != blank %}
+                          <div class="masonry-video-cover" style="background-image: url({{ block.settings.cover_image | img_url: 'master' }});">
+                            <div class="masonry-video-overlay"></div>
+                            <div class="masonry-video-text">
+                              <span class="masonry-video-author">{{ block.settings.author }}</span>
+                              <span class="masonry-video-description">{{ block.settings.description }}</span>
+                            </div>
+                            <button class="masonry-play-button" aria-label="Play video">
+                              {% render 'icon', icon_name: 'play-without-round', class: 'testimonial-tile__play-button-icon' %}
+                            </button>
+                          </div>
+                        {% endif %}
+                        <div class="masonry-video-element">
+                          {% render 'video-with-alt',
+                            video: block.settings.video,
+                            class: 'masonry-video-content',
+                            autoplay: true,
+                            loop: false,
+                            muted: false,
+                            controls: true,
+                            loading: 'lazy'
+                          %}
+                        </div>
+                      </div>
+                    </div>
+              {% endcase %}
+              {% assign item_index = item_index | plus: 1 %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="masonry__video-modal">
+      <div class="backdrop"></div>
+      <div class="modal__container">
+        <div class="video-wrapper">
+          <iframe src="" frameborder="0" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+    {% if section.settings.transparency_enabled %}
+      <div class="masonry-fade-overlay"></div>
+    {% endif %}
+  </wall-of-love>
+  {%- if section.settings.btn_text != blank -%}
+    <div class="masonry__cta mobile-only">
+      <a class="btn btn--solid"
+        {% if section.settings.btn_url != blank %}
+          href="{{ section.settings.btn_url }}"
+        {% endif %}
+        aria-label="{{ section.settings.btn_text | strip_html | escape }}"
+      >
+        {{ section.settings.btn_text }}
+      </a>
+    </div>
+  {%- endif -%}
+</section>
+
+<script>
+  let currentlyPlaying = null;
+
+  document.querySelectorAll('.masonry-play-button').forEach(function (button) {
+    button.addEventListener('click', function (e) {
+      e.stopPropagation();
+      const videoWrapper = button.closest('.masonry-video');
+      const cover = videoWrapper.querySelector('.masonry-video-cover');
+      const videoElement = videoWrapper.querySelector('.masonry-video-element');
+      const video = videoElement.querySelector('video');
+
+      if (currentlyPlaying && currentlyPlaying !== videoWrapper) {
+        const prevCover = currentlyPlaying.querySelector('.masonry-video-cover');
+        const prevVideoElement = currentlyPlaying.querySelector('.masonry-video-element');
+        const prevVideo = prevVideoElement.querySelector('video');
+
+        prevCover.classList.remove('hidden');
+        prevVideoElement.classList.remove('visible');
+        if (prevVideo) {
+          prevVideo.pause();
+          prevVideo.currentTime = 0;
+        }
+        currentlyPlaying = null;
+      }
+
+      cover.classList.add('hidden');
+      videoElement.classList.add('visible');
+
+      if (video) {
+        video.muted = false;
+        video.play();
+        currentlyPlaying = videoWrapper;
+      }
+    });
+  });
+</script>
+
+<script>
+  function clamp(value, min, max) {
+    return Math.min(Math.max(value, min), max);
+  }
+
+  document.querySelectorAll('.masonry-tweet, .masonry-video').forEach((card) => {
+    const xSensitivity = 64;
+    const ySensitivity = 64;
+    const maxXRotation = 2.5;
+    const maxYRotation = 2.5;
+
+    card.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - (rect.left + rect.width / 2);
+      const y = e.clientY - (rect.top + rect.height / 2);
+      const rotationX = clamp(-y / ySensitivity, -maxXRotation, maxXRotation);
+      const rotationY = clamp(x / xSensitivity, -maxYRotation, maxYRotation);
+      card.style.transform = `perspective(600px) rotateX(${rotationX}deg) rotateY(${rotationY}deg)`;
+      card.style.transition = 'unset';
+    });
+
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = 'perspective(600px) rotateX(0deg) rotateY(0deg)';
+      card.style.transition = 'transform 0.5s ease';
+    });
+  });
+</script>
+
+<!-- Scroll Reveal Animation Script -->
+<script>
+  (function() {
+    const wallOfLove = document.querySelector('#shopify-section-{{ section.id }} wall-of-love');
+    if (!wallOfLove) return;
+
+    const threshold = parseFloat(wallOfLove.dataset.revealThreshold) || 0.15;
+    const baseDelay = parseInt(wallOfLove.dataset.staggerDelay) || 100;
+
+    const revealElements = wallOfLove.querySelectorAll('.scroll-reveal');
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    
+    if (prefersReducedMotion) {
+      revealElements.forEach(el => el.classList.add('is-revealed'));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const element = entry.target;
+          const delay = parseInt(element.dataset.revealDelay) || 0;
+          
+          setTimeout(() => {
+            element.classList.add('is-revealed');
+          }, delay * baseDelay);
+
+          observer.unobserve(element);
+        }
+      });
+    }, {
+      threshold: threshold,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    revealElements.forEach(el => observer.observe(el));
+
+    setTimeout(() => {
+      revealElements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        const inViewport = rect.top < window.innerHeight && rect.bottom > 0;
+        if (inViewport) {
+          const delay = parseInt(el.dataset.revealDelay) || 0;
+          setTimeout(() => {
+            el.classList.add('is-revealed');
+          }, delay * baseDelay);
+          observer.unobserve(el);
+        }
+      });
+    }, 100);
+  })();
+</script>
+
+{% style %}
+/* ===== Scroll Reveal Animation ===== */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 
+    opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.scroll-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-reveal.is-revealed.masonry-tweet,
+.scroll-reveal.is-revealed .masonry-video {
+  transform: perspective(600px) rotateX(0deg) rotateY(0deg);
+}
+
+/* ===== Wall of Love ===== */
+.section-wall-of-love {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 48px 0;
+}
+wall-of-love {
+  display: block;
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+}
+.section-wall-of-love .masonry__heading {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.masonry__header-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.5rem;
+}
+.masonry__cta.desktop-only {
+  display: none;
+}
+.masonry__cta.mobile-only {
+  display: block;
+  text-align: center;
+}
+.section-wall-of-love .masonry__heading h2 {
+  text-align: center;
+}
+.section-wall-of-love .masonry {
+  padding: 1.5rem;
+  align-items: start;
+  margin-top: 2rem;
+}
+.section-wall-of-love .masonry.mobile .column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+.section-wall-of-love .masonry.mobile {
+  display: grid;
+  gap: 1.6rem;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+.section-wall-of-love .masonry:not(.mobile) {
+  display: none;
+}
+.section-wall-of-love .masonry .column {
+  align-items: start;
+  display: grid;
+  gap: 1.6rem;
+  grid-template-columns: repeat(1,minmax(0,1fr));
+}
+.masonry-fade-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #fff 100%);
+  pointer-events: none;
+  z-index: 5;
+}
+.masonry__video-modal {
+  align-items: center;
+  display: flex;
+  height: 100vh;
+  justify-content: center;
+  left: 0;
+  opacity: 0;
+  padding: 1.6rem;
+  position: fixed;
+  top: 0;
+  visibility: hidden;
+  width: 100%;
+  z-index: 9999;
+}
+.masonry__video-modal .backdrop {
+  background-color: rgba(0,0,0,.5);
+  height: 100%;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+.masonry__video-modal .modal__container {
+  max-width: 128rem;
+  width: 100%;
+}
+.masonry__video-modal .video-wrapper {
+  padding-bottom: 56.25%;
+  position: relative;
+}
+.masonry__video-modal .video-wrapper iframe {
+  border-radius: 8px;
+  height: 100%;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+
+/* ===== Tweets & Articles Styles ===== */
+.masonry-tweet {
+  background-color: #f4f4f4;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.2rem;
+  position: relative;
+  text-decoration: none;
+  transform-style: preserve-3d;
+  user-select: none;
+  width: 100%;
+}
+.masonry-tweet .author {
+  align-items: center;
+  display: flex;
+}
+.masonry-tweet .author>img {
+  border-radius: 100%;
+  flex-shrink: 0;
+  height: 2.6rem;
+  object-fit: cover;
+  object-position: center;
+  width: 2.6rem;
+}
+.masonry-tweet .author>img+.author__info {
+  margin-left: .8rem;
+}
+.masonry-tweet .author .author__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.masonry-tweet .author .author__info .name {
+  align-items: center;
+  color: #252525;
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 10.4px;
+}
+.masonry-tweet .author .author__info .name>span {
+  vertical-align: middle
+}
+.masonry-tweet .author .author__info .name img {
+  display: inline;
+  flex-shrink: 0;
+  height: 1.2rem;
+  vertical-align: middle;
+  width: 1.2rem;
+}
+.masonry-tweet .author .author__info .user {
+  color: #252525;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.2rem;
+  opacity: .6;
+}
+.masonry-tweet .author+.tweet__wrapper {
+  margin-top: 1rem;
+}
+.masonry-tweet .tweet__wrapper {
+  display: flex;
+  flex-direction: column;
+}
+.masonry-tweet .tweet__wrapper>p {
+  color: #252525;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.3rem;
+  margin: 0;
+}
+
+/* ===== Video Styles ===== */
+.masonry-video {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  transform-style: preserve-3d;
+  user-select: none;
+  min-height: 100%;
+  height: 100%;
+  width: 100%;
+}
+.masonry-video-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+}
+.masonry-video-cover {
+  position: relative;
+  border-radius: 8px;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  display: block;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+.masonry-video-cover.hidden {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+}
+.masonry-play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.6);
+  border: none;
+  border-radius: 50%;
+  padding: 1.2rem;
+  z-index: 2;
+  cursor: pointer;
+}
+.masonry-play-button .testimonial-tile__play-button-icon {
+  color: #23272A;
+}
+.masonry-video-overlay {
+  position: absolute;
+  border-radius: 8px;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+.masonry-video-text {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  bottom: 1rem;
+  color: #FFF;
+  text-align: left;
+  padding: 1.2rem;
+  z-index: 2;
+}
+.masonry-video-author {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0;
+}
+.masonry-video-description {
+  font-size: 1rem;
+}
+.masonry-video video {
+  border-radius: 8px;
+  height: auto;
+  width: 100%;
+}
+.masonry-video-element,
+.masonry-video-cover {
+  position: absolute;
+  inset: 0;
+}
+.masonry-video-element {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.masonry-video-element.visible {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 3;
+}
+.masonry-tweet, .masonry-video {
+  will-change: transform;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease, box-shadow 0.25s ease-in-out;
+  box-shadow: rgba(0, 0, 0, 0.05) 2px 2px 12px;
+}
+.masonry-tweet:hover, .masonry-video:hover {
+  box-shadow: rgba(0, 0, 0, 0.25) 4px 4px 12px;
+}
+
+/* ===== Desktop Styles ===== */
+@media (min-width: 992px) {
+  .section-wall-of-love .masonry__heading h2 {
+    text-align: left;
+  }
+  .section-wall-of-love .masonry {
+    margin-top: 2rem;
+  }
+  .section-wall-of-love .masonry.mobile {
+    display: none;
+  }
+  .section-wall-of-love .masonry:not(.mobile) {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .section-wall-of-love .masonry .column {
+    gap: 2rem;
+  }
+  .masonry-video-author {
+    font-size: 2.2rem;
+  }
+  .masonry-video-description {
+    font-size: 1.6rem;
+  }
+  .masonry-tweet {
+    padding: 1.5rem;
+  }
+  .masonry-tweet .author>img {
+    height: 4.4rem;
+    width: 4.4rem;
+  }
+  .masonry-tweet .author>img+.author__info {
+    margin-left: 1.2rem;
+  }
+  .masonry-tweet .author .author__info .name {
+    font-size: 1.3rem;
+    line-height: 1.69rem;
+  }
+  .masonry-tweet .author .author__info .name img {
+    height: 1.4rem;
+    width: 1.4rem;
+  }
+  .masonry-tweet .author .author__info .user {
+    font-size: 1.3rem;
+    line-height: 1.69rem;
+  }
+  .masonry-tweet .author+.tweet__wrapper {
+    margin-top: 1.3rem;
+  }
+  .masonry-tweet .tweet__wrapper>p {
+    font-size: 1.5rem;
+    line-height: 1.95rem;
+  }
+  .masonry-fade-overlay {
+    height: 40%;
+  }
+  .masonry__header-row {
+    justify-content: space-between;
+  }
+  .masonry__cta.desktop-only {
+    display: block;
+  }
+  .masonry__cta.mobile-only {
+    display: none;
+  }
+}
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Testimonial Wall",
+  "settings": [
+    {
+      "type": "text",
+      "id": "header",
+      "label": "Header",
+      "default": "What our customers are saying"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.general_section_settings.label_for_heading_size_setting",
+      "options": [
+        {
+          "value": "display1",
+          "label": "t:sections.general_section_settings.display_size_1_option"
+        },
+        {
+          "value": "display2",
+          "label": "t:sections.general_section_settings.display_size_2_option"
+        },
+        {
+          "value": "display3",
+          "label": "t:sections.general_section_settings.display_size_3_option"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.general_section_settings.heading_size_1_option"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.general_section_settings.heading_size_2_option"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.general_section_settings.heading_size_3_option"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.general_section_settings.heading_size_4_option"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.general_section_settings.heading_size_5_option"
+        },
+        {
+          "value": "h6",
+          "label": "t:sections.general_section_settings.heading_size_6_option"
+        },
+        {
+          "value": "caption1",
+          "label": "t:sections.general_section_settings.caption_size_1_option"
+        },
+        {
+          "value": "caption2",
+          "label": "t:sections.general_section_settings.caption_size_2_option"
+        },
+        {
+          "value": "caption3",
+          "label": "t:sections.general_section_settings.caption_size_3_option"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button Text",
+      "default": "View More Reviews"
+    },
+    {
+      "type": "url",
+      "id": "btn_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "transparency_enabled",
+      "label": "Enable Transparency"
+    },
+    {
+      "type": "header",
+      "content": "Scroll Animation Settings"
+    },
+    {
+      "type": "range",
+      "id": "reveal_threshold",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.2,
+      "label": "Reveal Threshold",
+      "info": "How much of the item must be visible before animating (0 = immediately, 1 = fully visible)"
+    },
+    {
+      "type": "range",
+      "id": "stagger_delay",
+      "min": 0,
+      "max": 300,
+      "step": 25,
+      "default": 100,
+      "unit": "ms",
+      "label": "Stagger Delay",
+      "info": "Delay between each item's animation within a column"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "social-post",
+      "name": "Social Post / Article",
+      "settings": [
+        {
+          "type": "number",
+          "id": "column",
+          "label": "Column Number (1-4)",
+          "default": 1
+        },
+        {
+          "type": "image_picker",
+          "id": "author_image",
+          "label": "Author Image"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author Name"
+        },
+        {
+          "type": "text",
+          "id": "handle",
+          "label": "Handle"
+        },
+        {
+          "type": "checkbox",
+          "id": "verification_enabled",
+          "label": "Verified?"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "<p>Add authentic testimonials of your customers talking about your products</p>",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        {
+          "type": "number",
+          "id": "column",
+          "label": "Column Number (1-4)",
+          "default": 1
+        },
+        {
+          "type": "image_picker",
+          "id": "cover_image",
+          "label": "Cover Image"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author Name"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonial Wall",
+      "blocks": [
+        {
+          "type": "video"
+        },
+        {
+          "type": "social-post"
+        },
+        {
+          "type": "video"
+        },
+        {
+          "type": "social-post"
+        },
+        {
+          "type": "video"
+        },
+        {
+          "type": "social-post"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

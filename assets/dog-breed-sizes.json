@@ -1,0 +1,896 @@
+[
+  {
+    "Dog breed": "Airedale Terrier",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Akita",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Alaskan Malamute",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "American Bulldog",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "American Bully (Standard)",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "American Eskimo Dog (Miniature)",
+    "Impact Dog Crate Size": "30\" (Medium)"
+  },
+  {
+    "Dog breed": "American Eskimo Dog (Standard)",
+    "Impact Dog Crate Size": "30\" (Medium)"
+  },
+  {
+    "Dog breed": "American Staffordshire Terrier",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "American Pit Bull Terrier",
+    "Impact Dog Crate Size": "34\" (Intermediate)",
+    "Aliases": [
+      "Pitbull",
+      "Pit Bull",
+      "Pit Mix",
+      "Pitbull Mix"
+    ]
+  },
+  {
+    "Dog breed": "Australian Cattle Dog (Heeler)",
+    "Impact Dog Crate Size": "34\" (Intermediate)",
+    "Aliases": [
+      "Blue Heeler",
+      "Heeler",
+      "Cattle Dog"
+    ]
+  },
+  {
+    "Dog breed": "Australian Kelpie",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Australian Shepherd",
+    "Impact Dog Crate Size": "34\" (Intermediate)",
+    "Aliases": [
+      "Australian Shepard",
+      "Aussie"
+    ]
+  },
+  {
+    "Dog breed": "Australian Terrier",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Barbet",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Basenji",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Basset Hound",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Beagle",
+    "Impact Dog Crate Size": "30\" (Medium)"
+  },
+  {
+    "Dog breed": "Beauceron",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Bedlington Terrier",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Belgian Malinois",
+    "Impact Dog Crate Size": "34\" (Intermediate)",
+    "Aliases": [
+      "Malinois",
+      "Belgian Mal",
+      "Belgium Malinois"
+    ]
+  },
+  {
+    "Dog breed": "Belgian Tervuren",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Bernese Mountain Dog",
+    "Impact Dog Crate Size": "40\"+ (Extra Large) or 48\" (Double Extra Large)"
+  },
+  {
+    "Dog breed": "Bichon Frise",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Black and Tan Coonhound",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Bloodhound",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Bluetick Coonhound",
+    "Impact Dog Crate Size": "40\" (Large)"
+  },
+  {
+    "Dog breed": "Boerboel",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Border Collie",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Border Terrier",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Boston Terrier",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Bouvier des Flandres",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Boxer",
+    "Impact Dog Crate Size": "40\" (Large)"
+  },
+  {
+    "Dog breed": "Boykin Spaniel",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Bracco Italiano",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Briard",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Brittany",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Bull Terrier (Standard)",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Bull Terrier (Miniature)",
+    "Impact Dog Crate Size": "30\" (Medium)"
+  },
+  {
+    "Dog breed": "Bulldog",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Bullmastiff",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Cairn Terrier",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Cane Corso",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Cardigan Welsh Corgi",
+    "Impact Dog Crate Size": "30\" (Medium)"
+  },
+  {
+    "Dog breed": "Catahoula Leopard Dog",
+    "Impact Dog Crate Size": "40\" (Large)"
+  },
+  {
+    "Dog breed": "Caucasian Shepherd (Ovcharka)",
+    "Impact Dog Crate Size": "40\"+ (Extra Large) or 48\" (Double Extra Large)"
+  },
+  {
+    "Dog breed": "Cavalier King Charles Spaniel",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Chesapeake Bay Retriever",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Chihuahua (Long hair)",
+    "Impact Dog Crate Size": "20\" (Extra Small)"
+  },
+  {
+    "Dog breed": "Chihuahua (Smooth)",
+    "Impact Dog Crate Size": "20\" (Extra Small)"
+  },
+  {
+    "Dog breed": "Chinese Crested",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Chinese Shar-Pei",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Chinook",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Chow Chow",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Clumber Spaniel",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Cocker Spaniel (American)",
+    "Impact Dog Crate Size": "30\" (Medium)",
+    "Aliases": [
+      "Cocker Spaniel"
+    ]
+  },
+  {
+    "Dog breed": "Cocker Spaniel (English)",
+    "Impact Dog Crate Size": "30\" (Medium)"
+  },
+  {
+    "Dog breed": "Collie (Smooth)",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Collie (Rough)",
+    "Impact Dog Crate Size": "34\" (Intermediate)",
+    "Aliases": [
+      "Rough Collie"
+    ]
+  },
+  {
+    "Dog breed": "Coton De Tulear",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Dachsund (miniature)",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Dachshund (smooth)",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Dachshund (wire/long haired)",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Dalmatian",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Doberman Pinscher",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Dogo Argentino",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Dutch Shepherd",
+    "Impact Dog Crate Size": "40\" (Large)",
+    "Aliases": [
+      "Dutch Shepard"
+    ]
+  },
+  {
+    "Dog breed": "English Setter",
+    "Impact Dog Crate Size": "40\" (Large)"
+  },
+  {
+    "Dog breed": "English Shepherd",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "English Springer Spaniel",
+    "Impact Dog Crate Size": "34\" (Intermediate)",
+    "Aliases": [
+      "Springer Spaniel"
+    ]
+  },
+  {
+    "Dog breed": "English Toy Spaniel",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "English Toy Terrier",
+    "Impact Dog Crate Size": "20\" (Extra Small)"
+  },
+  {
+    "Dog breed": "English Mastiff",
+    "Impact Dog Crate Size": "48\" (Double Extra Large)"
+  },
+  {
+    "Dog breed": "Eurasier",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Field Spaniel",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Finnish Lapphund",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Finnish Spitz",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Flat Coat Retriever",
+    "Impact Dog Crate Size": "40\" (Large)"
+  },
+  {
+    "Dog breed": "French Bulldog",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "German Pinscher",
+    "Impact Dog Crate Size": "30\" (Medium)"
+  },
+  {
+    "Dog breed": "German Shepherd",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)",
+    "Aliases": [
+      "German Shepard",
+      "German Shephard",
+      "German Sheperd",
+      "Shepherd Mix",
+      "German Shepherd Dog",
+      "GSD"
+    ]
+  },
+  {
+    "Dog breed": "German Shorthaired Pointer",
+    "Impact Dog Crate Size": "40\" (Large)",
+    "Aliases": [
+      "GSP",
+      "German Shorthair Pointer"
+    ]
+  },
+  {
+    "Dog breed": "Giant Schnauzer",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Glen of Imaal Terrier",
+    "Impact Dog Crate Size": "30\" (Medium)"
+  },
+  {
+    "Dog breed": "Golden Retriever",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Gordon Setter",
+    "Impact Dog Crate Size": "40\" (Large)"
+  },
+  {
+    "Dog breed": "Great Dane",
+    "Impact Dog Crate Size": "54\" (Triple Extra Large)"
+  },
+  {
+    "Dog breed": "Great Pyrenees",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Greyhound",
+    "Impact Dog Crate Size": "40\" (Large)"
+  },
+  {
+    "Dog breed": "Harrier",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Havanese",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Irish Setter",
+    "Impact Dog Crate Size": "40\" (Large)"
+  },
+  {
+    "Dog breed": "Irish Terrier",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Irish Wolfhound",
+    "Impact Dog Crate Size": "54\" (Triple Extra Large)"
+  },
+  {
+    "Dog breed": "Italian Greyhound",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Japanese Chin",
+    "Impact Dog Crate Size": "20\" (Extra Small)"
+  },
+  {
+    "Dog breed": "Japanese Spitz",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Keeshond",
+    "Impact Dog Crate Size": "30\" (Medium)"
+  },
+  {
+    "Dog breed": "Komondor",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Kooikerhondje",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Kuvasz",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Labrador Retriever",
+    "Impact Dog Crate Size": "34\" (Intermediate)",
+    "Aliases": [
+      "Lab",
+      "Black Lab",
+      "Chocolate Lab",
+      "Lab Mix"
+    ]
+  },
+  {
+    "Dog breed": "Lagotto Romagnolo",
+    "Impact Dog Crate Size": "30\" (Medium)"
+  },
+  {
+    "Dog breed": "Lancashire Heeler",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Leonberger",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Lhasa Apso",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Maltese",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Miniature American Shepherd",
+    "Impact Dog Crate Size": "30\" (Medium)",
+    "Aliases": [
+      "Mini Aussie",
+      "Mini Australian Shepherd"
+    ]
+  },
+  {
+    "Dog breed": "Miniature Pinscher",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Miniature Schnauzer",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Mixed Breed",
+    "Impact Dog Crate Size": "Varies",
+    "Aliases": [
+      "Mutt",
+      "Mix",
+      "Mixed",
+      "Unknown"
+    ]
+  },
+  {
+    "Dog breed": "Newfoundland",
+    "Impact Dog Crate Size": "48\" (Double Extra Large)"
+  },
+  {
+    "Dog breed": "Norfolk Terrier",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Norwich Terrier",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Nova Scotia Duck Tolling Retriever",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Olde English Bulldogge",
+    "Impact Dog Crate Size": "34\" (Intermediate)",
+    "Aliases": [
+      "English bulldog"
+    ]
+  },
+  {
+    "Dog breed": "Old English Sheepdog",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Papillon",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Parson Russell Terrier",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Patterdale Terrier (Smooth or Broken)",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Patterdale Terrier (Rough)",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Pekingese",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Pembroke Welsh Corgi",
+    "Impact Dog Crate Size": "30\" (Medium)",
+    "Aliases": [
+      "Corgi"
+    ]
+  },
+  {
+    "Dog breed": "Pharaoh Hound",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Plott",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Pointer (English)",
+    "Impact Dog Crate Size": "40\" (Large)"
+  },
+  {
+    "Dog breed": "Pomeranian",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Poodle (Miniature)",
+    "Impact Dog Crate Size": "20\" (Extra Small)"
+  },
+  {
+    "Dog breed": "Poodle (Standard)",
+    "Impact Dog Crate Size": "34\" (Intermediate)",
+    "Aliases": [
+      "Standard Poodle"
+    ]
+  },
+  {
+    "Dog breed": "Poodle (Toy)",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Portuguese Water Dog",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Presa Canario",
+    "Impact Dog Crate Size": "40\"+ (Extra Large) or 48\" (Double Extra Large)"
+  },
+  {
+    "Dog breed": "Pug",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Puli",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Pumi",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Rat Terrier",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Redbone Coonhound",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Rhodesian Ridgeback",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Rottweiler",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Russian Toy",
+    "Impact Dog Crate Size": "20\" (Extra Small)"
+  },
+  {
+    "Dog breed": "Saluki",
+    "Impact Dog Crate Size": "40\" (Large)"
+  },
+  {
+    "Dog breed": "Samoyed",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Schipperke",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Scottish Deerhound",
+    "Impact Dog Crate Size": "40\"+ (Extra Large) or 48\" (Double Extra Large)"
+  },
+  {
+    "Dog breed": "Scottish Terrier",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Shetland Sheepdog (Sheltie)",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Shiba Inu",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Shih Tzu",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Siberian Husky",
+    "Impact Dog Crate Size": "34\" (Intermediate)",
+    "Aliases": [
+      "Husky",
+      "Husky Mix"
+    ]
+  },
+  {
+    "Dog breed": "Shiloh Shepherd",
+    "Impact Dog Crate Size": "40\"+ (Extra Large) or 48\" (Double Extra Large)"
+  },
+  {
+    "Dog breed": "Silky Terrier",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Smooth Fox Terrier",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Soft Coated Wheaten Terrier",
+    "Impact Dog Crate Size": "30\" (Medium)"
+  },
+  {
+    "Dog breed": "Spanish Water Dog",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Spinone Italiano",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "St. Bernard",
+    "Impact Dog Crate Size": "40\"+ (Extra Large) or 48\" (Double Extra Large)"
+  },
+  {
+    "Dog breed": "Staffordshire Bull Terrier",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Standard Schnauzer",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Swedish Vallhund",
+    "Impact Dog Crate Size": "30\" (Medium)"
+  },
+  {
+    "Dog breed": "Thai Ridgeback",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Tibetan Mastiff",
+    "Impact Dog Crate Size": "40\"+ (Extra Large) or 48\" (Double Extra Large)"
+  },
+  {
+    "Dog breed": "Tibetan Spaniel",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Tibetan Terrier",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Toy Fox Terrier",
+    "Impact Dog Crate Size": "20\" (Extra Small)"
+  },
+  {
+    "Dog breed": "Treeing Walker Coonhound",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Vizsla",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Weimaraner",
+    "Impact Dog Crate Size": "40\" (Large)"
+  },
+  {
+    "Dog breed": "Welsh Springer Spaniel",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "West Highland White Terrier",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Whippet",
+    "Impact Dog Crate Size": "30\" (Medium)"
+  },
+  {
+    "Dog breed": "White Shepherd",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Wire Fox Terrier",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Wirehaired Pointing Griffon",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Xoloitzcuintli",
+    "Impact Dog Crate Size": "30\" (Medium)"
+  },
+  {
+    "Dog breed": "Yorkshire Terrier",
+    "Impact Dog Crate Size": "24\" (Small)",
+    "Aliases": [
+      "Yorkie",
+      "Yorky"
+    ]
+  },
+  {
+    "Dog breed": "Bernedoodle (Standard)",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Mini Bernedoodle",
+    "Impact Dog Crate Size": "30\" (Medium)"
+  },
+  {
+    "Dog breed": "Goldendoodle (Standard)",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Mini Goldendoodle",
+    "Impact Dog Crate Size": "30\" (Medium)"
+  },
+  {
+    "Dog breed": "Labradoodle (Standard)",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Mini Labradoodle",
+    "Impact Dog Crate Size": "30\" (Medium)"
+  },
+  {
+    "Dog breed": "Aussiedoodle (Standard)",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Mini Aussiedoodle",
+    "Impact Dog Crate Size": "30\" (Medium)"
+  },
+  {
+    "Dog breed": "Sheepadoodle (Standard)",
+    "Impact Dog Crate Size": "40\"+ (Extra Large)"
+  },
+  {
+    "Dog breed": "Mini Sheepadoodle",
+    "Impact Dog Crate Size": "30\" (Medium)"
+  },
+  {
+    "Dog breed": "Cavapoo (Cavalier + Poodle)",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Cockapoo (Cocker Spaniel + Poodle)",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Maltipoo (Maltese + Poodle)",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Yorkipoo (Yorkie + Poodle)",
+    "Impact Dog Crate Size": "24\" (Small)",
+    "Aliases": [
+      "Yorkipoo",
+      "Yorkiepoo"
+    ]
+  },
+  {
+    "Dog breed": "Schnoodle (Schnauzer + Poodle)",
+    "Impact Dog Crate Size": "30\" (Medium)"
+  },
+  {
+    "Dog breed": "Whoodle (Wheaten Terrier + Poodle)",
+    "Impact Dog Crate Size": "30\" (Medium)"
+  },
+  {
+    "Dog breed": "Pomapoo (Pomeranian + Poodle)",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Newfypoo (Newfoundland + Poodle)",
+    "Impact Dog Crate Size": "48\" (Double Extra Large)"
+  },
+  {
+    "Dog breed": "Irish Doodle (Irish Setter + Poodle)",
+    "Impact Dog Crate Size": "40\" (Large)"
+  },
+  {
+    "Dog breed": "Boxerdoodle (Boxer + Poodle)",
+    "Impact Dog Crate Size": "40\" (Large)"
+  },
+  {
+    "Dog breed": "Dorkie (Dachshund + Yorkie)",
+    "Impact Dog Crate Size": "24\" (Small)",
+    "Aliases": [
+      "Dachsund",
+      "Doxie"
+    ]
+  },
+  {
+    "Dog breed": "Pomsky (Pomeranian + Husky)",
+    "Impact Dog Crate Size": "34\" (Intermediate)"
+  },
+  {
+    "Dog breed": "Chorkie (Chihuahua + Yorkie)",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Puggle (Pug + Beagle)",
+    "Impact Dog Crate Size": "30\" (Medium)"
+  },
+  {
+    "Dog breed": "Shorkie (Shih Tzu + Yorkie)",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Havapoo (Havanese + Poodle)",
+    "Impact Dog Crate Size": "24\" (Small)"
+  },
+  {
+    "Dog breed": "Saint Berdoodle (Saint Bernard + Poodle)",
+    "Impact Dog Crate Size": "48\" (Double Extra Large)",
+    "Aliases": [
+      "Saint Bernedoodle",
+      "Saint Bernadoodle",
+      "St. Berdoodle"
+    ]
+  }
+]

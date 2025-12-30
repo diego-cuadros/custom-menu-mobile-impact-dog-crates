@@ -1,0 +1,31 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "main-aside-group.json",
+  "context": {
+    "market": "all-b2b"
+  },
+  "sections": {
+    "cart-drawer": {
+      "settings": {},
+      "blocks": {
+        "in_cart_banner_fcC4AA": {
+          "disabled": true,
+          "settings": {}
+        },
+        "in_cart_related_bGz9Bz": {
+          "settings": {
+            "heading": "You may also like"
+          }
+        }
+      }
+    }
+  }
+}

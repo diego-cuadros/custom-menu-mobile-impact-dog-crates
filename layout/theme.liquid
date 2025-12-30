@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang='{{ request.locale.iso_code }}'>
+
+<head>
+  <meta charset='utf-8'>
+  <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+  <meta name='viewport' content='width=device-width,initial-scale=1'>
+  <meta name='theme-color' content='{{ settings.default_color_scheme }}'>
+
+  {% if request.path contains '/tagged/' %}
+    <meta name="robots" content="noindex, follow"/>
+  {% endif %}
+  
+  {%- if page_description -%}
+    <meta name='description' content='{{ page_description | escape }}'>
+  {%- endif -%}
+
+  {%- if settings.favicon != blank -%}
+    <link rel='icon' type='image/png' href='{{ settings.favicon | image_url: width: 32, height: 32 }}'>
+  {%- endif -%}
+
+  {% render 'meta-tags' %}
+
+  <link rel='preconnect' href='https://cdn.shopify.com' crossorigin>
+  <link rel='preconnect' href='https://fonts.shopifycdn.com' crossorigin>
+  <link rel='preconnect dns-prefetch' href='https://whale.camera/' crossorigin />
+  <link rel='preconnect dns-prefetch' href='https://triplewhale-pixel.web.app/' crossorigin />
+  <link rel='preconnect' href='https://cdn.intelligems.io'>
+  <link rel='preconnect' href='https://cdn.intelligems.io' crossorigin>
+  <link rel="preload" href="{{'TT_Norms_Pro_Compact_Regular.woff2' | file_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{'TT_Norms_Pro_Regular.woff2' | file_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"></noscript>
+  <link rel="preload" href="{{ 'jquery-3.7.1.min.js' | asset_url }}" as="script">
+
+  {% liquid
+    assign canon = canonical_url
+
+    if request.path == '/pages/high-anxiety-crate'
+      assign canon = 'https://www.impactdogcrates.com/products/high-anxiety-crate-xl'
+    elsif request.path == '/pages/collapsible-crate-1'
+      assign canon = 'https://www.impactdogcrates.com/products/collapsible-crate-1'
+    elsif request.path == '/pages/welcome-collapsible'
+      assign canon = 'https://www.impactdogcrates.com/pages/collapsible-crate-1'
+    elsif request.path == '/products/collapsible-dog-crate-v1'
+      assign canon = 'https://www.impactdogcrates.com/pages/collapsible-crate-1'
+    elsif request.path == '/pages/welcome-high-anxiety'
+      assign canon = 'https://www.impactdogcrates.com/products/high-anxiety-crate-xl'
+    elsif request.path == '/pages/3'
+      assign canon = 'https://www.impactdogcrates.com/'
+    endif
+  %}
+  <link rel="canonical" href="{{ canon }}">
+
+  {% render 'css-variables' %}
+  {{ 'bundle.css' | asset_url | stylesheet_tag: preload: true }}
+
+  {% render 'replo-head' %}
+
+  <!-- HEATMAP - OPTIMIZED -->
+  <script>
+    // Defer heatmap until after page is fully loaded and interactive
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(function() {
+            (function (h,e,a,t,m,ap) {
+              (h._heatmap_paq = []).push([ 'setTrackerUrl', (h.heatUrl = e) + a]);
+              h.hErrorLogs=h.hErrorLogs || []; ap=t.createElement('script'); 
+              ap.src=h.heatUrl+'preprocessor.min.js?sid='+m; 
+              ap.defer=true; t.head.appendChild(ap);
+              ['error', 'unhandledrejection'].forEach(function (ty) {
+                  h.addEventListener(ty, function (et) { h.hErrorLogs.push({ type: ty, event: et }); });
+              });
+            })(window,'https://dashboard.heatmap.com/','heatmap.php',document,3689);
+          });
+        }
+      }, 2000); // Wait 2 seconds after page load
+    });
+  </script>
+  
+  {% comment %} Script for PSI Scores / Improved Load Speeds {% endcomment %} 
+  <script>
+    eval(function(e, t, n, a, r, o) {
+      if (r = function(e) {
+        return (e < t ? '' : r(parseInt(e / t))) + (35 < (e %= t) ? String.fromCharCode(e + 29) : e.toString(36));
+      }, !''.replace(/^/, String)) {
+        for (; n--;) o[r(n)] = a[n] || r(n);
+        a = [function(e) {
+          return o[e];
+        }], r = function() {
+          return '\\w+';
+        }, n = 1;
+      }
+      for (; n--;) a[n] && (e = e.replace(new RegExp('\\b' + r(n) + '\\b', 'g'), a[n]));
+      return e;
+    }('l(r.O=="P y"){i j=[],s=[];u Q(a,b=R){S c;T(...d)=>{U(c),c=V(()=>a.W(X,d),b)}}2.m="Y"+(2.z||"")+"Z";2.A="10"+(2.z||"")+"11";12{i a=r[2.m],e=r[2.A];2.k=(e.B(\'y\')>-1&&a.B(\'13\')<0),2.m="!1",c=C}14(d){2.k=!1;i c=C;2.m="!1"}2.k=k;l(k)i v=D E(e=>{e.8(({F:e})=>{e.8(e=>{1===e.5&&"G"===e.6&&(e.4("n","o"),e.4("f-3",e.3),e.g("3")),1===e.5&&"H"===e.6&&++p>q&&e.4("n","o"),1===e.5&&"I"===e.6&&j.w&&j.8(t=>{e.7.h(t)&&(e.4("f-7",e.7),e.g("7"))}),1===e.5&&"J"===e.6&&(e.4("f-3",e.3),e.g("3"),e.15="16/17")})})}),p=0,q=K;18 i v=D E(e=>{e.8(({F:e})=>{e.8(e=>{1===e.5&&"G"===e.6&&(e.4("n","o"),e.4("f-3",e.3),e.g("3")),1===e.5&&"H"===e.6&&++p>q&&e.4("n","o"),1===e.5&&"I"===e.6&&j.w&&j.8(t=>{e.7.h(t)&&(e.4("f-7",e.7),e.g("7"))}),1===e.5&&"J"===e.6&&(s.w&&s.8(t=>{e.3.h(t)&&(e.4("f-3",e.3),e.g("3"))}),e.9.h("x")&&(e.9=e.9.L("l(2.M)","N.19(\'1a\',u(1b){x();});l(2.M)").1c(", x",", u(){}")),(e.9.h("1d")||e.9.h("1e"))&&(e.9=e.9.L("1f","1g")))})})}),p=0,q=K;v.1h(N.1i,{1j:!0,1k:!0})}', 62, 83, '||window|src|setAttribute|nodeType|tagName|href|forEach|innerHTML||||||data|removeAttribute|includes|var|lazy_css|__isPSA|if|___mnag|loading|lazy|imageCount|lazyImages|navigator|lazy_js||function|uLTS|length|asyncLoad|x86_64|___mnag1|___plt|indexOf|null|new|MutationObserver|addedNodes|IFRAME|IMG|LINK|SCRIPT|20|replace|attachEvent|document|platform|Linux|_debounce|300|let|return|clearTimeout|setTimeout|apply|this|userA|gent|plat|form|try|CrOS|catch|type|text|lazyload|else|addEventListener|asyncLazyLoad|event|replaceAll|PreviewBarInjector|adminBarInjector|DOMContentLoaded|loadBarInjector|observe|documentElement|childList|subtree'.split('|'), 0, {}));
+  </script>
+  {% comment %} END of Script for PSI Scores / Improved Load Speeds {% endcomment %} 
+
+  <script>
+    function updateCartDrawer() {
+        const cartDrawer = document.querySelector('cart-drawer');
+        if (cartDrawer) {
+            cartDrawer.update();
+        } else {
+            console.error('Cart drawer element not found');
+        }
+    }
+  </script>
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KT9SRDD');</script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Global site tag (gtag.js) - Google Ads: 871457173 -->
+  {% comment %} <script async src="https://www.googletagmanager.com/gtag/js?id=AW-871457173"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+
+    gtag('config', 'AW-871457173', { 'allow_enhanced_conversions': true });
+  </script> {% endcomment %}
+  <!-- END Global site tag (gtag.js) - Google Ads: 871457173 -->
+
+  <title>
+    {{ page_title }}
+    {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+    {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+    {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  </title>
+
+    {% render 'fonts' %}
+
+    {{ content_for_header }}
+
+    <!-- Meta Pixel Code -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '108959806233570');
+      fbq('track', 'PageView');
+      </script>
+      <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=108959806233570&ev=PageView&noscript=1"
+      /></noscript>
+    <!-- End Meta Pixel Code -->
+
+  <!-- Theme Settings Needed For Free Gift -->
+  <script>
+    window.themeSettings = {
+      enable_cart_free_gift: {{ settings.enable_cart_free_gift | json }},
+      cart_required_products: {{ settings.cart_required_products | json }},
+      cart_freegifts_list: {{ settings.cart_freegifts_list | json }}
+    };
+  </script>
+  <!-- END Theme Settings Needed For Free Gift -->
+
+  <!-- TriplePixel - abandonedBrowseTW -->
+  <script>
+    window.shopifyProduct = {
+      productId: "{{ product.id }}",
+      productName: "{{ product.title | escape }}",
+      imageUrl: "{{ product.featured_image | img_url: 'large' }}",
+      pageUrl: "{{ request.origin }}{{ request.path }}",
+      email: "{{ customer.email }}"
+    };
+  </script>
+  <!-- END TriplePixel - abandonedBrowseTW -->
+
+  <!-- TriplePixel - abandonedCartTW -->
+  {% if template == 'cart' %}
+    <script>
+      window.shopifyCart = {
+        cartValue: {{ cart.total_price | money_without_currency }},
+        email: "{{ customer.email }}",
+        items: [
+          {% for item in cart.items %}
+            {
+              productId: "{{ item.product.id }}",
+              productName: "{{ item.product.title }}",
+              imageUrl: "{{ item.product.featured_image | img_url: 'large' }}"
+            }{% unless forloop.last %},{% endunless %}
+          {% endfor %}
+        ]
+      };
+    </script>
+  {% endif %}
+  <!-- TriplePixel - abandonedCartTW -->
+
+  <!-- Jquery's cdn, please do not remove or some replo pages will stop working properly -->
+  <script src="{{ 'jquery-3.7.1.min.js' | asset_url }}" defer></script>
+
+  <!-- FONT AWESOME -->
+  <script src="https://kit.fontawesome.com/3badc9cba5.js" crossorigin="anonymous" defer></script>
+  <!-- END FONT AWESOME -->
+
+  <!-- Fragile Dynamic Pricing Script -->
+    <script src="https://script-cdn.fragile.co/fragile-static-impact.js" defer></script>
+  <!-- END Fragile Dynamic Pricing Script -->
+
+  <!-- Start RAEK Code for www.impactdogcrates.com -->
+    <script>
+    (function(window, document, id){
+        var script = document.createElement('script');
+        script.id = 'raekTag';
+        script.type = 'text/javascript';
+        script.src = 'https://cdn.raek.net/js/raek.min.js?id='+id;
+        script.async = true;
+        document.getElementsByTagName('head')[0].appendChild(script);
+    })(window, document, "215316118479006c57e2c6089fa1ade3c314a38a54630d7c49dd97069e0136d7aff6e795cf4e48165f647de8b3d50ad4c7f61702cd3e9f89abebf0fcd82b67f0");
+    </script>
+  <!-- End RAEK Code -->
+
+  {% comment %} INTELLIGEMS {% endcomment %}
+    <script>
+      window.Shopify = window.Shopify || {theme: {id: {{ theme.id }}, role: '{{ theme.role }}' } };
+      window._template = {
+          directory: "{{ template.directory }}",
+          name: "{{ template.name }}",
+          suffix: "{{ template.suffix }}"
+      };
+    </script>
+
+    <script type="module" src="https://cdn.intelligems.io/esm/4088411164e6/bundle.js" async></script>
+  {% comment %} END OF INTELLIGEMS {% endcomment %}
+
+  {% comment %} CUSTOMERS.AI PIXEL {% endcomment %}
+    <script async="async" src="https://mm-uxrv.com/js/mm_150edd13-9317-4db3-8c24-31b79473f23e-96247197.js"></script>
+    <script>
+      window.xrayDataLayer = window.xrayDataLayer || [];
+      function xrayData() { xrayDataLayer.push(arguments); }
+    </script>
+  {% comment %} END OF CUSTOMERS.AI PIXEL {% endcomment %}
+
+  </head>
+  <body class='color-{{ settings.default_color_scheme }} round-level-{{ settings.round_level }} {% if settings.round_level != "0" %} round-style {% endif %}'>
+    <a id='SkipContent' class='visually-hidden skip-to-content-link btn btn--lg btn--solid' href='#MainContent'>
+      {{ 'accessibility.skip_to_text' | t }}
+    </a>
+
+    {% if template.name == 'password' %}
+      {% sections 'password-header-group' %}
+    {% else %}
+      {% sections 'main-header-group' %}
+      {% sections 'main-aside-group' %}
+    {% endif %}
+
+  {% sections 'popup-group' %}
+
+    <main id='MainContent'> {% comment %} used to be id="main"{% endcomment %}
+      {{ content_for_layout }}
+    </main>
+
+  {%- if template.name == 'password' -%}
+  {% sections 'password-footer-group' %}
+  {%- else -%}
+  {% sections 'main-footer-group' %}
+  {%- endif -%}
+
+    {% comment %} {%- if settings.show_back_to_top_button -%}
+      {% render 'back-to-top-button' %}
+    {%- endif -%} {% endcomment %}
+
+    {%- render 'dialog-components' -%}
+    {%- render 'interface-controls' -%}
+    {%- render 'page-overlays' -%}
+
+    <div id='Portal'></div>
+    {%- render 'inject-routes' -%}
+    {%- render 'save-global-data-in-global-scope' -%}
+
+    {% comment %} 
+    <script>
+      if (Shopify.designMode) {
+        document.documentElement.className = `${document.documentElement.className} is-editor-mode`
+      }
+    </script> 
+    {% endcomment %}
+
+    <script>
+      window.lazySizesConfig = window.lazySizesConfig || {}
+      lazySizesConfig.loadMode = 1
+    </script>
+    <script src='{{ 'bundle.js' | asset_url }}' ></script>
+
+  <!-- Digital Genius Chat Widget: launcher visible only on /pages/contact -->
+  <script>
+    (function () {
+      // Add any contact URLs you use here
+      const contactPaths = [/^\/pages\/contact\/?$/i];
+      const isContact = contactPaths.some((re) => re.test(window.location.pathname));
+
+      window.DG_CHAT_WIDGET_CONFIG = {
+        widgetId: "073bd7dc-a484-427b-a0fe-b024a5e66ac9",
+        env: "us",
+        metadata: { flow: "master" },
+        callbacks: {
+          onChatInitialised: () => {
+            // Always reset to default flow after chat initializes
+            window.DG_CHAT_WIDGET_CONFIG.metadata = { flow: "master" };
+          }
+        },
+        styles: {
+          fonts: [
+            {
+              fontFamily: "TT Norms Pro Compact",
+              url: "https://cdn.shopify.com/s/files/1/1164/4236/files/TT_Norms_Pro_Compact_Normal.woff2?v=1737683174",
+              type: "woff2",
+              role: "primary"
+            },
+            {
+              fontFamily: "TT Norms Pro Compact Extra Bold",
+              url: "https://cdn.shopify.com/s/files/1/1164/4236/files/TT_Norms_Pro_Compact_ExtraBold.woff2?v=1737683174",
+              type: "woff2"
+            }
+          ],
+          widgetStyles: {
+            ".dg-chat-header": {
+              backgroundColor: "#23272A",
+              color: "#FFFFFF",
+              fontWeight: 800,
+              fontSize: "18px",
+              textTransform: "uppercase"
+            },
+            ".dg-chat-header-wrapper": { fontFamily: "TT Norms Pro Compact Extra Bold" },
+            ".dg-chat-header-icon-wrapper": { borderRadius: "0" },
+            ".dg-chat-widget-powered-by": { display: "none" },
+            ".dg-chat-sender-avatar": { borderRadius: "0" },
+            ".dg-chat-header-icon-wrapper img": { display: "none" },
+            ".dg-chat-header-icon-wrapper": {
+              backgroundImage: 'url("https://cdn.shopify.com/s/files/1/1164/4236/files/main-logo-white.svg?v=1746631142")',
+              backgroundRepeat: "no-repeat",
+              backgroundPosition: "center",
+              backgroundSize: "contain",
+              width: "32px",
+              height: "32px",
+              marginRight: "8px",
+              overflow: "hidden",
+              borderRadius: "0"
+            }
+          },
+
+          // Hide the launcher and proactive bubble everywhere except contact
+          launcherStyles: {
+            ".dg-chat-launcher": isContact ? {} : { display: "none" }
+          },
+          proactiveStyles: {
+            ".dg-proactive-button": isContact ? {} : { display: "none" }
+          }
+        }
+      };
+
+      // Helper to neutralize the outer launcher container on non-contact pages
+      function neutralizeLauncherContainer() {
+        if (isContact) return; // keep it normal on the contact page
+
+        const launcher = document.getElementById("dg-chat-widget-launcher");
+        if (launcher) {
+          launcher.style.pointerEvents = "none";
+          launcher.style.width = "0px";
+          launcher.style.height = "0px";
+          launcher.style.overflow = "hidden";
+          launcher.style.border = "0";
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const dgScript = document.createElement("script");
+        dgScript.src = "https://chat.digitalgenius.com/init.js";
+        dgScript.defer = true;
+        dgScript.onload = function () {
+          if (window.dgchat && typeof window.dgchat.init === "function") {
+            window.dgchat.init();
+          }
+
+          // Once DG has initialized, kill the hitbox on non-contact pages
+          neutralizeLauncherContainer();
+
+          // In case DG recreates the launcher later, watch for changes
+          if (!isContact && "MutationObserver" in window) {
+            const observer = new MutationObserver(neutralizeLauncherContainer);
+            observer.observe(document.body, { childList: true, subtree: true });
+          }
+        };
+        document.body.appendChild(dgScript);
+      });
+
+      // Programmatic open stays the same and works even if launcher is hidden
+      window.handleCrateQuizClick = () => {
+        if (window.DG_CHAT_WIDGET_CONFIG) {
+          window.DG_CHAT_WIDGET_CONFIG.metadata = { flow: "crate-quiz" };
+        }
+        window.dgchat?.methods?.launchWidget?.();
+        return false;
+      };
+    })();
+  </script>
+  <!-- END Digital Genius Chat Widget -->
+
+    {%- unless template == 'index' or template == 'cart' or template == 'list-collections' or template == '404' -%}
+    {%- assign t = template | split: '.' | first -%}
+
+    <script type="application/ld+json">
+        {
+         "@context": "http://schema.org",
+         "@type": "BreadcrumbList",
+         "itemListElement":
+         [
+        {
+         "@type": "ListItem",
+         "position": 1,
+         "item":
+         {
+        "@id": "https://www.impactdogcrates.com/",
+        "name": "Main"
+        }
+        },
+
+        {%- case t -%}
+            {%- when 'page' -%}
+        {
+        "@type": "ListItem",
+        "position": 2,
+        "item":
+           {
+           "@id": "https://www.impactdogcrates.com/{{ page.url }}",
+           "name": "{{ page.title }}"
+           }
+        }
+      {%- when 'product' -%}
+            {%- if collection.url -%}
+          {
+          "@type": "ListItem",
+          "position": 2,
+          "item":
+             {
+             "@id": "https://www.impactdogcrates.com/{{ collection.url }}",
+             "name": "{{ collection.title }}"
+             }
+          },
+        {%- endif -%}
+          {
+          "@type": "ListItem",
+          "position": {%- if collection.url -%} 3{%- else -%} 2{%- endif -%},
+          "item":
+             {
+             "@id": "https://www.impactdogcrates.com/{{ product.url }}",
+             "name": "{{ product.title }}"
+             }
+          }
+      {%- when 'collection' and collection.handle -%}
+          {
+          "@type": "ListItem",
+          "position": 2,
+          "item":
+             {
+             "@id": "https://www.impactdogcrates.com/{{ collection.url }}",
+             "name": "{{ collection.title }}"
+             }
+          }
+      {%- when 'blog' -%}
+          {
+          "@type": "ListItem",
+          "position": 2,
+          "item":
+             {
+             "@id": "https://www.impactdogcrates.com/{{ blog.url }}",
+             "name": "{{ blog.title }}"
+             }
+          }
+      {%- when 'article' -%}
+          {
+          "@type": "ListItem",
+          "position": 2,
+          "item":
+             {
+             "@id": "https://www.impactdogcrates.com/{{ blog.url }}",
+             "name": "{{ blog.title }}"
+             }
+          },
+          {
+          "@type": "ListItem",
+          "position": 3,
+          "item":
+             {
+             "@id": "https://www.impactdogcrates.com/{{ article.url }}",
+             "name": "{{ article.title }}"
+             }
+          }
+      {%- else -%}
+          {
+          "@type": "ListItem",
+          "position": 2,
+          "item":
+             {
+             "@id": "https://www.impactdogcrates.com/{{ request.path }}",
+             "name": "{{ page_title }}"
+             }
+          }
+    {%- endcase -%}
+        ]
+       }
+    </script>
+{%- endunless -%}
+
+{%- if template == 'index' -%}
+    <script type="application/ld+json">{
+            "@context": "http://schema.org",
+            "@type": "LocalBusiness",
+            "url": "https://www.impactdogcrates.com/",
+            "priceRange": "$",
+            "name": "Impact Dog Crates | Pet Parenting, Made Easy",
+            "logo": "https://cdn.shopify.com/s/files/1/1164/4236/files/Logo_Royal-Blue.svg?v=1711997821",
+            "image": [
+                "http://www.impactdogcrates.com/cdn/shop/files/C6DB2E60-467E-44F5-85C1-6CD98F4EFF3E.jpg?crop=center&height=3265&v=1592625625&width=4898"
+            ],
+            "sameAs": [
+                "https://www.instagram.com/impactdogcrates/",
+                "https://www.facebook.com/impactdogcrates"
+            ],
+            "currenciesAccepted": "USD",
+            "paymentAccepted": "cash, credit card",
+            "hasMap": "https://maps.app.goo.gl/kAZkQv61sZmgjrwC7",
+            "address": {
+                "@type": "PostalAddress",
+                "@id": "https://www.impactdogcrates.com/pages/contact",
+                "name": "Impact Dog Crates",
+                "addressRegion": "Hayden",
+                "addressLocality": "Hayden",
+                "postalCode": "83835",
+                "streetAddress": "2160 W Miles Ave",
+                "telephone": "+12089080118",
+                "email": "hello@superiorcare.pet",
+                "addressCountry": "USA"
+            },
+            "contactPoint": [
+                {
+                    "@type": "ContactPoint",
+                    "telephone": "+12089080118",
+                    "contactType": "customer support"
+                }
+            ],
+            "openingHoursSpecification": [
+                {
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": [
+                        "Monday",
+                        "Tuesday",
+                        "Wednesday",
+                        "Thursday",
+                        "Friday"
+                    ],
+                    "opens": "09:00",
+                    "closes": "16:00"
+                },
+                {
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": [
+                        "Saturday",
+                        "Sunday"
+                    ],
+                    "opens": "09:00",
+                    "closes": "16:00"
+                }
+            ]
+        }
+    </script>
+{%- endif -%}
+  <!-- FREE GIFT -->
+    <script src="{{ 'free-gift.js' | asset_url }}" defer></script>
+  <!-- END FREE GIFT -->
+
+  <!-- DOG SIZE INPUT -->
+    <script>
+      window.breedSizeDataUrl = "{{ 'dog-breed-sizes.json' | asset_url }}";
+    </script>
+    <script src="{{ 'dog-sizes.js' | asset_url }}" defer></script>
+  <!-- DOG SIZE INPUT -->
+
+  <!-- SWIPER JS -->
+    <script defer src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <!-- END SWIPER JS -->
+
+  <!-- TriplePixel - abandonedCheckoutTW -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const selectors = [
+        'button[name="checkout"][form="CartPageForm"]',
+        'button[name="checkout"][form="CartDrawerForm"]'
+      ];
+
+      selectors.forEach(selector => {
+        document.querySelectorAll(selector).forEach(button => {
+          button.addEventListener('click', function () {
+            // Fire Triple Whale custom GTM event
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({ event: 'checkoutButtonClicked' });
+            console.log('🟢 checkoutButtonClicked event pushed to dataLayer');
+          });
+        });
+      });
+    });
+  </script>
+  <!-- END TriplePixel - abandonedCheckoutTW -->
+
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KT9SRDD"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <script>
+    (function() {
+      const originalTitle = document.title;
+      const awayTitle = '🐶 Peace of Mind Awaits!';
+      
+      document.addEventListener('visibilitychange', function() {
+        document.title = document.hidden ? awayTitle : originalTitle;
+      });
+    })();
+  </script>
+
+  </body>
+</html>

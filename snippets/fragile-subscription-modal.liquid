@@ -1,0 +1,232 @@
+  <product-information-drawer
+    id="product-information-sidebar-fragile-{{ product.id }}"
+    class="product-information-drawer fragile-payinfo-drawer"
+    data-with-overlay
+    data-with-close-on-outside
+    data-with-close-on-escape
+    data-overlay-important
+    data-open-direction="right"
+    tabindex="-1"
+  >
+    <template data-sidebar-template="product-information-sidebar-fragile-{{ product.id }}">
+      <div class="product-information-drawer__body" data-sidebar-body>
+        <div class="product-information-drawer__header">
+          <div class="product-information-drawer__header-title">RENTING THE CRATE</div>
+          <sidebar-button>
+            <button
+              data-sidebar-button
+              class="unstyled-button product-information-drawer__header-close-button-wrapper close-button-with-scale-hover-wrapper"
+              data-sidebar-id="product-information-sidebar-fragile-{{ product.id }}"
+              type="button"
+            >
+              <span
+                class="close-button-with-scale-hover product-information-drawer__close-button-with-scale-hover"
+              ></span>
+            </button>
+          </sidebar-button>
+        </div>
+
+        <div class="product-information-drawer__viewport" data-product-information-drawer-viewport>
+          <div class="product-information-drawer__content body-color product-information-drawer__content--restrict-top-space">
+            <div class="fragile-payinfo-copy">
+              <p>
+                Starting at $49/mo, get the full experience of military-grade aluminum protection and lifetime warranty,
+                without long-term commitments.
+              </p>
+
+              <style>
+                .fragile-rental-benefits {
+                  display: flex;
+                  flex-direction: column;
+                  gap: 6px;
+                  margin: 24px 0;
+                }
+                .fragile-rental-benefit-item {
+                  display: flex;
+                  align-items: center;
+                  gap: 12px;
+                }
+                .fragile-rental-benefit-icon {
+                  flex-shrink: 0;
+                  width: 32px;
+                  height: 32px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                }
+                .fragile-rental-benefit-text {
+                  flex: 1;
+                }
+              </style>
+
+              <div class="fragile-rental-benefits">
+                <div class="fragile-rental-benefit-item">
+                  <div class="fragile-rental-benefit-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M15.0187 18.2531C14.4703 18.2531 13.9641 18.1078 13.5094 17.8172C13.0594 17.5172 12.7031 17.0953 12.4359 16.5469C12.1687 15.9985 12.0375 15.3563 12.0375 14.6297C12.0375 13.8938 12.1687 13.2563 12.4359 12.7125C12.7031 12.1641 13.0594 11.7422 13.5094 11.4516C13.9641 11.1516 14.4703 11.0063 15.0187 11.0063C15.5672 11.0063 16.0687 11.1563 16.5187 11.4516C16.9734 11.7422 17.3344 12.1641 17.6016 12.7125C17.8687 13.2563 18 13.8938 18 14.6297C18 15.3563 17.8687 15.9985 17.6016 16.5469C17.3344 17.0953 16.9781 17.5219 16.5187 17.8172C16.0687 18.1078 15.5672 18.2531 15.0187 18.2531ZM15.0187 16.8844C15.2906 16.8844 15.5391 16.8 15.7641 16.636C15.9891 16.4719 16.1672 16.2188 16.2984 15.8813C16.4391 15.5391 16.5094 15.1219 16.5094 14.6297C16.5094 14.1328 16.4391 13.7156 16.2984 13.3781C16.1672 13.0406 15.9891 12.7875 15.7641 12.6235C15.5391 12.45 15.2906 12.3656 15.0187 12.3656C14.7469 12.3656 14.4984 12.45 14.2734 12.6235C14.0484 12.7875 13.8656 13.0406 13.725 13.3781C13.5937 13.7156 13.5281 14.1328 13.5281 14.6297C13.5281 15.1219 13.5937 15.5391 13.725 15.8813C13.8656 16.2188 14.0484 16.4719 14.2734 16.636C14.4984 16.8 14.7469 16.8844 15.0187 16.8844ZM8.56406 18.2531C8.01562 18.2531 7.50938 18.1406 7.04531 17.9156C6.58125 17.6906 6.23438 17.4375 6.00469 17.161L6.92813 16.2188C7.06875 16.3969 7.275 16.561 7.55156 16.7063C7.82813 16.8469 8.13281 16.9172 8.46563 16.9172C8.82188 16.9172 9.10312 16.8328 9.3 16.6688C9.50625 16.4953 9.60938 16.2797 9.60938 16.0219C9.60938 15.7688 9.50625 15.5625 9.3 15.3985C9.10312 15.2344 8.82188 15.15 8.46563 15.15H7.73906V13.8516H8.46563C8.76563 13.8516 8.99531 13.7813 9.15937 13.6406C9.32344 13.5 9.40781 13.3172 9.40781 13.0828C9.40781 12.8485 9.32344 12.6657 9.15937 12.525C8.99531 12.3797 8.76094 12.3047 8.46563 12.3047C8.19375 12.3047 7.93594 12.3656 7.69219 12.4922C7.45313 12.6188 7.27031 12.7594 7.14375 12.9188L6.22969 11.986C6.45 11.7328 6.76875 11.5078 7.19531 11.3016C7.62187 11.0953 8.08594 10.9922 8.59687 10.9922C9.075 10.9922 9.4875 11.0766 9.83906 11.25C10.1953 11.4235 10.4719 11.6531 10.6641 11.9438C10.8562 12.2344 10.95 12.5532 10.95 12.8953C10.95 13.275 10.8328 13.5985 10.5938 13.8797C10.3641 14.1516 10.1016 14.3297 9.82031 14.4141C10.0312 14.475 10.2422 14.5781 10.4438 14.7328C10.6547 14.8828 10.8281 15.0797 10.9594 15.3188C11.1 15.5578 11.1703 15.825 11.1703 16.125C11.1703 16.5141 11.0625 16.875 10.8516 17.1985C10.6453 17.5172 10.3453 17.7703 9.94687 17.9625C9.55781 18.15 9.09375 18.2391 8.56406 18.2391V18.2531ZM4.85156 22.7531C4.125 22.7531 3.49687 22.4953 2.98125 21.975C2.46562 21.4547 2.20312 20.8313 2.20312 20.1047V5.79846C2.20312 5.0719 2.46094 4.44377 2.98125 3.92815C3.50156 3.41252 4.125 3.15002 4.85156 3.15002H5.05313V1.25159H7.70156V3.15002H16.2984V1.25159H18.9469V3.15002H19.1484C19.875 3.15002 20.5031 3.40784 21.0187 3.92815C21.5344 4.44846 21.7969 5.0719 21.7969 5.79846V20.1C21.7969 20.8266 21.5391 21.4547 21.0187 21.9703C20.4984 22.486 19.875 22.7485 19.1484 22.7485H4.85156V22.7531ZM4.85156 20.1047H19.1484V9.50159H4.85156V20.1V20.1047Z" fill="#24272A"/>
+                    </svg>
+                  </div>
+                  <div class="fragile-rental-benefit-text">Rent for as long as you'd like</div>
+                </div>
+
+                <div class="fragile-rental-benefit-item">
+                  <div class="fragile-rental-benefit-icon">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M4 16L16 4M19 10C19 14.9706 14.9706 19 10 19C7.51472 19 5.26472 17.9926 3.63604 16.364C2.00736 14.7353 1 12.4853 1 10C1 5.02944 5.02944 1 10 1C12.4853 1 14.7353 2.00736 16.364 3.63604C17.9926 5.26472 19 7.51472 19 10Z" stroke="#24272A" stroke-width="2" stroke-linecap="square"/>
+                    </svg>
+                  </div>
+                  <div class="fragile-rental-benefit-text">Cancel anytime</div>
+                </div>
+
+                <div class="fragile-rental-benefit-item">
+                  <div class="fragile-rental-benefit-icon">
+                    <svg width="20" height="16" viewBox="0 0 20 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M8 12H12M7 10V3H4.60555C3.60249 3 2.6658 3.5013 2.1094 4.3359L1.50385 5.24423C1.17531 5.73703 1 6.31605 1 6.90833V10.2857C1 11.2325 1.76751 12 2.71429 12M7 5V4C7 2.34315 8.34315 1 10 1H16C17.6569 1 19 2.34315 19 4V10C19 11.1046 18.1046 12 17 12M8 12.5C8 13.8807 6.88071 15 5.5 15C4.11929 15 3 13.8807 3 12.5C3 11.1193 4.11929 10 5.5 10C6.88071 10 8 11.1193 8 12.5ZM17 12.5C17 13.8807 15.8807 15 14.5 15C13.1193 15 12 13.8807 12 12.5C12 11.1193 13.1193 10 14.5 10C15.8807 10 17 11.1193 17 12.5Z" stroke="#24272A" stroke-width="2" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div class="fragile-rental-benefit-text">Free shipping, both ways</div>
+                </div>
+
+                <div class="fragile-rental-benefit-item">
+                  <div class="fragile-rental-benefit-icon">
+                    <svg width="18" height="21" viewBox="0 0 18 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M6.5 9.74994L8 11.2499L11.5 7.74994M17 9.91228V5.17731C17 4.32332 16.4578 3.56355 15.6502 3.28594L9.97524 1.33518C9.34323 1.11793 8.65677 1.11793 8.02476 1.33518L2.34984 3.28594C1.54224 3.56355 1 4.32332 1 5.17731V9.91228C1 14.8848 5 16.9999 9 19.1579C13 16.9999 17 14.8848 17 9.91228Z" stroke="#24272A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div class="fragile-rental-benefit-text">Full coverage</div>
+                </div>
+              </div>
+
+              <accordeon-component
+                class="accordeon-plus accordeon-plus--bottom-bordered"
+                data-aria-expanded="false"
+              >
+                <accordeon-button class="accordeon-plus__btn fragile-faq__btn" tabindex="0">
+                  HOW DOES RENTING WORK?
+                  {%- render 'icon', icon_name: 'plus', class: 'accordeon-plus__icon' -%}
+                </accordeon-button>
+                <div class="accordeon-plus__content-wrap" data-accordeon-content-wrap>
+                  <div class="accordeon-plus__content fragile-faq__content" data-accordeon-content>
+                    <div class="rte">
+                      <p>
+                        Rent the Collapsible Dog Crate for a flat monthly fee—no commitments, cancel anytime by
+                        returning. If your crate breaks or has issues, we’ll fix or replace it.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </accordeon-component>
+
+              <accordeon-component
+                class="accordeon-plus accordeon-plus--top-bordered accordeon-plus--bottom-bordered"
+                data-aria-expanded="false"
+              >
+                <accordeon-button class="accordeon-plus__btn fragile-faq__btn" tabindex="0">
+                  What do I get with my rental?
+                  {%- render 'icon', icon_name: 'plus', class: 'accordeon-plus__icon' -%}
+                </accordeon-button>
+                <div class="accordeon-plus__content-wrap" data-accordeon-content-wrap>
+                  <div class="accordeon-plus__content fragile-faq__content" data-accordeon-content>
+                    <div class="rte">
+                      <p>
+                        Your rental includes a brand new or like-new Collapsible Dog Crate and a warranty for as long as
+                        you keep your crate for any issues that may arise, with the exception of user error or gross
+                        negligence.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </accordeon-component>
+
+              <accordeon-component
+                class="accordeon-plus accordeon-plus--top-bordered accordeon-plus--bottom-bordered"
+                data-aria-expanded="false"
+              >
+                <accordeon-button class="accordeon-plus__btn fragile-faq__btn" tabindex="0">
+                  HOW IS RENTING DIFFERENT FROM FINANCING?
+                  {%- render 'icon', icon_name: 'plus', class: 'accordeon-plus__icon' -%}
+                </accordeon-button>
+                <div class="accordeon-plus__content-wrap" data-accordeon-content-wrap>
+                  <div class="accordeon-plus__content fragile-faq__content" data-accordeon-content>
+                    <div class="rte">
+                      <p>
+                        This is not a rent-to-own or financing program. When you cancel your rental, you are required to
+                        return your Collapsible Dog Crate. With financing (ie "buy-now-pay-later" by Affirm, Klarna,
+                        etc), you’re ultimately committed to a purchase spread out over a period of time, and are
+                        responsible for payments until fully paid off. With our rental, you truly have the flexibility
+                        to cancel at any time.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </accordeon-component>
+
+              <accordeon-component
+                class="accordeon-plus accordeon-plus--top-bordered accordeon-plus--bottom-bordered"
+                data-aria-expanded="false"
+              >
+                <accordeon-button class="accordeon-plus__btn fragile-faq__btn" tabindex="0">
+                  CAN I CANCEL ANYTIME? ARE THERE ANY HIDDEN FEES?
+                  {%- render 'icon', icon_name: 'plus', class: 'accordeon-plus__icon' -%}
+                </accordeon-button>
+                <div class="accordeon-plus__content-wrap" data-accordeon-content-wrap>
+                  <div class="accordeon-plus__content fragile-faq__content" data-accordeon-content>
+                    <div class="rte">
+                      <p>
+                        Yes, you can cancel your rental at any time. We will send you a pre-paid return label and pause
+                        any rental plan payments for 7 days to give you enough time to pack and ship your item before
+                        your next billing date. We do not offer partial refunds for unused days remaining on your rental
+                        plan. If you don’t return your item, your monthly rental payments will continue as normal.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </accordeon-component>
+
+              <accordeon-component
+                class="accordeon-plus accordeon-plus--top-bordered"
+                data-aria-expanded="false"
+              >
+                <accordeon-button class="accordeon-plus__btn fragile-faq__btn" tabindex="0">
+                  WHAT IF MY CRATE IS DAMAGED OR BREAKS?
+                  {%- render 'icon', icon_name: 'plus', class: 'accordeon-plus__icon' -%}
+                </accordeon-button>
+                <div class="accordeon-plus__content-wrap" data-accordeon-content-wrap>
+                  <div class="accordeon-plus__content fragile-faq__content" data-accordeon-content>
+                    <div class="rte">
+                      <p>
+                        If your crate breaks or is defective, we will replace it for free and also cover shipping fees
+                        in both directions. If the damage is intentional, excessive, or grossly negligent, you will
+                        typically still owe some fee. Depending on the degree of user fault, you may be charged for
+                        replacement components, parts, or shipping fees.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </accordeon-component>
+
+              <accordeon-component
+                class="accordeon-plus accordeon-plus--top-bordered"
+                data-aria-expanded="false"
+              >
+                <accordeon-button class="accordeon-plus__btn fragile-faq__btn" tabindex="0">
+                  WHAT AREAS ARE RENTALS DELIVERED TO?
+                  {%- render 'icon', icon_name: 'plus', class: 'accordeon-plus__icon' -%}
+                </accordeon-button>
+                <div class="accordeon-plus__content-wrap" data-accordeon-content-wrap>
+                  <div class="accordeon-plus__content fragile-faq__content" data-accordeon-content>
+                    <div class="rte">
+                      <p>
+                        We deliver anywhere within the contiguous 48 United States; we do not offer rental plans in
+                        Alaska, Hawaii, U.S. Territories, or locations outside of the U.S.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </accordeon-component>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+  </product-information-drawer>

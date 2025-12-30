@@ -1,0 +1,299 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "product",
+      "blocks": {
+        "vendor": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h2"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "price_size": "sm",
+            "show_tax_status": false,
+            "show_sale_amount_badge": true,
+            "highlight_sale_price": true
+          }
+        },
+        "inventory_status": {
+          "type": "inventory_status",
+          "settings": {
+            "show_inventory_status": "always",
+            "inventory_threshhold": 15,
+            "text_when_many_in_stock": "Many in stock",
+            "text_when_few_in_stock": "Act now, few in stock!",
+            "show_inventory_counter": false,
+            "high_level_indicator_color": "#16a716",
+            "low_level_indicator_color": "#ff3d3d"
+          }
+        },
+        "28586830-d855-4547-8946-94914bac9e85": {
+          "type": "description",
+          "settings": {
+            "title": "",
+            "block_style": "static",
+            "icon": "none"
+          }
+        },
+        "d3d427d0-4e7d-4f81-9057-c64f65a4f183": {
+          "type": "variant_picker",
+          "settings": {
+            "option_name": "",
+            "information_drawer_button_label": "",
+            "text": "",
+            "page": "",
+            "image_width": 60
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "enable_pickup_availability": true
+          }
+        },
+        "edbb4b23-1b3a-4a57-8613-10ea5d51195c": {
+          "type": "share",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "price",
+        "inventory_status",
+        "28586830-d855-4547-8946-94914bac9e85",
+        "d3d427d0-4e7d-4f81-9057-c64f65a4f183",
+        "quantity_selector",
+        "buy_buttons",
+        "edbb4b23-1b3a-4a57-8613-10ea5d51195c"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "layout": "thumbnails-left",
+        "img_ratio": "portrait",
+        "enable_image_zoom": true,
+        "enable_video_looping": true,
+        "enable_video_autoplay": true,
+        "scale_video": true,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "product-details": {
+      "type": "product-details",
+      "blocks": {
+        "eaea97df-77ab-4b25-ab4d-7127a70f662c": {
+          "type": "description",
+          "settings": {
+            "title": "Description",
+            "icon": "none"
+          }
+        },
+        "860566f2-5be2-4ed8-9964-b27e88c6c92b": {
+          "type": "collapsible_row",
+          "settings": {
+            "title": "Content tab",
+            "icon": "none",
+            "text": "<p>Pair image with text to tell more about your product: care instructions, country of origin, manufacturer information, matching colors and accessories.</p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "5594cd3a-1c1c-436c-82e1-5acc9d0e8bcf": {
+          "type": "collapsible_row",
+          "settings": {
+            "title": "Content tab",
+            "icon": "none",
+            "text": "<p>Pair image with text to tell more about your product: care instructions, country of origin, manufacturer information, matching colors and accessories.</p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "4987e3cf-fed0-4e1b-921a-99aaa4edfc74": {
+          "type": "collapsible_row",
+          "settings": {
+            "title": "Content tab",
+            "icon": "none",
+            "text": "<p>Pair image with text to tell more about your product: care instructions, country of origin, manufacturer information, matching colors and accessories.</p>",
+            "page": "",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "eaea97df-77ab-4b25-ab4d-7127a70f662c",
+        "860566f2-5be2-4ed8-9964-b27e88c6c92b",
+        "5594cd3a-1c1c-436c-82e1-5acc9d0e8bcf",
+        "4987e3cf-fed0-4e1b-921a-99aaa4edfc74"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": true,
+        "container_size": "large",
+        "style": "tabs",
+        "expand_first_collapsible_row": false,
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96
+      }
+    },
+    "1c58a53e-d2dd-4e5c-b684-b7aecf54a6be": {
+      "type": "collage",
+      "blocks": {
+        "534bf55b-7398-4fa0-ac15-dc87ef799863": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 2,
+            "desktop_rows": 2,
+            "overlay_opacity": 20,
+            "caption": "IMAGE",
+            "title": "Image with text",
+            "heading_size": "h6",
+            "text": "<p>Fill in the text to tell customers by what your products are inspired.</p>",
+            "body_size": "body3",
+            "link_text": "Link label",
+            "link": "",
+            "content_position": "center-center"
+          }
+        },
+        "3e1d9eaf-4579-49c0-9cfd-19c26e8bf3d6": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 2,
+            "desktop_rows": 2,
+            "overlay_opacity": 20,
+            "caption": "IMAGE",
+            "title": "Image with text",
+            "heading_size": "h6",
+            "text": "<p>Fill in the text to tell customers by what your products are inspired.</p>",
+            "body_size": "body3",
+            "link_text": "Link label",
+            "link": "",
+            "content_position": "center-center"
+          }
+        }
+      },
+      "block_order": [
+        "534bf55b-7398-4fa0-ac15-dc87ef799863",
+        "3e1d9eaf-4579-49c0-9cfd-19c26e8bf3d6"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "full-screen",
+        "title": "",
+        "heading_size": "h5",
+        "alignment": "center",
+        "columns": 4,
+        "desktop_space_between_cards": 12,
+        "mobile_row_height": 500,
+        "mobile_space_between_cards": 16,
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48
+      }
+    },
+    "35a80c75-d4b0-4340-9552-75a9f11586de": {
+      "type": "images-with-text",
+      "blocks": {
+        "template--16729789563121__35a80c75-d4b0-4340-9552-75a9f11586de-1681824353e40c4786-0": {
+          "type": "image",
+          "settings": {}
+        },
+        "template--16729789563121__35a80c75-d4b0-4340-9552-75a9f11586de-1681824353e40c4786-1": {
+          "type": "image",
+          "settings": {}
+        },
+        "template--16729789563121__35a80c75-d4b0-4340-9552-75a9f11586de-1681824353e40c4786-2": {
+          "type": "image",
+          "settings": {}
+        },
+        "template--16729789563121__35a80c75-d4b0-4340-9552-75a9f11586de-1681824353e40c4786-3": {
+          "type": "image",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "template--16729789563121__35a80c75-d4b0-4340-9552-75a9f11586de-1681824353e40c4786-0",
+        "template--16729789563121__35a80c75-d4b0-4340-9552-75a9f11586de-1681824353e40c4786-1",
+        "template--16729789563121__35a80c75-d4b0-4340-9552-75a9f11586de-1681824353e40c4786-2",
+        "template--16729789563121__35a80c75-d4b0-4340-9552-75a9f11586de-1681824353e40c4786-3"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1.3,
+        "rotate_images": false,
+        "icon": "none",
+        "subheading": "IMAGES WITH TEXT",
+        "heading": "Promo with featured images",
+        "heading_size": "h2",
+        "body": "<p>Share information about your brand with your customers. Describe a product, make announcements or welcome customers to your store.</p>",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 440,
+        "first_button_text": "Button label",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid",
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 80
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "full-screen",
+        "title": "You may also like",
+        "heading_size": "h5",
+        "alignment": "center",
+        "product_recommendations_type": "auto",
+        "featured_collection": "",
+        "featured_products": [],
+        "img_ratio": "portrait",
+        "product_card_align": "center",
+        "cards_to_show": 18,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 12,
+        "mobile_space_between_cards": 16,
+        "show_navigation_on_hover": true,
+        "autoplay_interval": 3,
+        "section_spacing_top": 80,
+        "section_spacing_bottom": 80
+      }
+    }
+  },
+  "order": [
+    "main",
+    "product-details",
+    "1c58a53e-d2dd-4e5c-b684-b7aecf54a6be",
+    "35a80c75-d4b0-4340-9552-75a9f11586de",
+    "product-recommendations"
+  ]
+}

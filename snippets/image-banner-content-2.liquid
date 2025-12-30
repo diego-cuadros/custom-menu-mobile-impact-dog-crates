@@ -1,0 +1,336 @@
+{%- liquid
+  assign with_only_links = true
+  assign is_first_link = true
+  assign is_second_link = true
+
+  if btn_text != blank and btn_style != 'link'
+    assign with_only_links = false
+    assign is_first_link = false
+  endif
+
+  if extra_btn_text != blank and extra_btn_style != 'link'
+    assign with_only_links = false
+    assign is_second_link = false
+  endif
+
+  if text != blank
+    assign with_only_links = false
+  endif
+-%}
+
+{%- if caption != blank or title != blank or text != blank or btn_text != blank or extra_btn_text != blank -%}
+  <div class='image-banner__content-wrap'>
+    <div class='image-banner__content image-banner__content--desktop image-banner__content--with-{{ desktop_content_background }}-background'>
+      {%- if caption != blank -%}
+        <div class='caption image-banner__caption {% if desktop_content_background == 'solid' %} desktop-body-color {% endif %}'>{{ caption }}</div>
+      {%- endif -%}
+      {%- if sale_tag != blank -%}
+        {%- if sale_tag_solid -%}
+          <div class='image-banner__sale-tag image-banner__sale-tag--solid image-banner__sale-tag--{{ sale_tag_align }} image-banner__sale-tag--{{ mobile_sale_tag_align }}'>{{ sale_tag }}</div>
+        {%- else -%}
+          <div class='image-banner__sale-tag image-banner__sale-tag--{{ sale_tag_align }} image-banner__sale-tag--{{ mobile_sale_tag_align }}'>{{ sale_tag }}</div>
+        {%- endif -%}
+      {%- endif -%}
+      {%- if stars_html != blank -%}
+        <span class='image-banner__stars'>{{ stars_html }}</span>
+      {%- endif -%}
+      {%- if title != blank -%}
+        <h2 class='image-banner__title {{ heading_size }}'>{{ title | newline_to_br }}</h2>
+      {%- endif -%}
+      {%- if title_html != blank -%}
+        <h2 class='image-banner__title {{ heading_size }} image-banner__title-html'>{{ title_html }}</h2>
+      {%- endif -%}
+      {%- if text != blank -%}
+        <div class='rte {{ body_size }} {% if desktop_content_background == 'solid' and title != blank %} desktop-body-color {% endif %} image-banner__text body-font-weight-from-global-settings'>
+          {{ text | newline_to_br }}
+        </div>
+      {%- endif -%}
+      {%- if btn_text != blank or extra_btn_text != blank -%}
+        <div class='image-banner__btns {% if is_first_link %} image-banner__btns--with-first-button-link {% endif %} {% if is_second_link %} image-banner__btns--with-second-button-link {% endif %} {% if with_only_links %} image-banner__btns--with-only-links {% endif %}'>
+          {%- if btn_text != blank -%}
+            {%- if btn_style == 'link' -%}
+              <a
+                class='link image-banner__btn-link'
+                {% if btn_url != blank %}
+                  href='{{ btn_url }}'
+                {% endif %}
+                aria-label='{% if btn_text != blank %}{{ btn_text | strip_html | escape }}{% elsif btn_url.title != blank %}{{ btn_url.title | strip_html | escape }}{% else %}#{% endif %}'
+              >
+                <span class="link-parent-for-hover">
+                  <span class='link__text'>{{ btn_text }}</span>
+                </span>
+                {%- render 'icon', icon_name: 'link-chevron', class: 'link__chevron' -%}
+              </a>
+            {%- else -%}
+              <a
+                class='btn btn--{{ btn_style }} image-banner__btn'
+                {% if btn_url != blank %}
+                  href='{{ btn_url }}'
+                {% endif %}
+                aria-label='{% if btn_text != blank %}{{ btn_text | strip_html | escape }}{% elsif btn_url.title != blank %}{{ btn_url.title | strip_html | escape }}{% else %}#{% endif %}'
+              >
+                {{- btn_text -}}
+              </a>
+            {%- endif -%}
+          {%- endif -%}
+          {%- if extra_btn_text != blank -%}
+            {% if extra_btn_style == 'link' -%}
+              <a
+                class='link image-banner__btn-link'
+                {% if extra_btn_url != blank %}
+                  href='{{ extra_btn_url }}'
+                {% endif %}
+                aria-label='{% if extra_btn_text != blank %}{{ extra_btn_text | strip_html | escape }}{% elsif extra_btn_url.title != blank %}{{ extra_btn_url.title | strip_html | escape }}{% else %}#{% endif %}'
+              >
+                <span class="link-parent-for-hover">
+                  <span class='link__text'>{{ extra_btn_text }}</span>
+                </span>
+                {%- render 'icon', icon_name: 'link-chevron', class: 'link__chevron' -%}
+              </a>
+            {%- else -%}
+              <a
+                class='btn btn--{{ extra_btn_style }} image-banner__btn'
+                {% if extra_btn_url != blank %}
+                  href='{{ extra_btn_url }}'
+                {% endif %}
+                aria-label='{% if extra_btn_text != blank %}{{ extra_btn_text | strip_html | escape }}{% elsif extra_btn_url.title != blank %}{{ extra_btn_url.title | strip_html | escape }}{% else %}#{% endif %}'
+              >
+                {{- extra_btn_text -}}
+              </a>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+    <div class='image-banner__content image-banner__content--mobile image-banner__content--with-{{ mobile_content_background }}-background'>
+      {%- if caption != blank -%}
+        <div class='caption image-banner__caption {% if mobile_content_background == 'solid' %} mobile-body-color {% endif %}'>{{ caption }}</div>
+      {%- endif -%}
+      {%- if sale_tag != blank -%}
+        {%- if sale_tag_solid -%}
+          <div class='image-banner__sale-tag image-banner__sale-tag--solid image-banner__sale-tag--{{ sale_tag_align }} image-banner__sale-tag--{{ mobile_sale_tag_align }}'>{{ sale_tag }}</div>
+        {%- else -%}
+          <div class='image-banner__sale-tag image-banner__sale-tag--{{ sale_tag_align }} image-banner__sale-tag--{{ mobile_sale_tag_align }}'>{{ sale_tag }}</div>
+        {%- endif -%}
+      {%- endif -%}
+      {%- if stars_html != blank -%}
+        <span class='image-banner__stars'>{{ stars_html }}</span>
+      {%- endif -%}
+      {%- if title != blank -%}
+        <h2 class='image-banner__title {{ heading_size }}'>{{ title }}</h2>
+      {%- endif -%}
+      {%- if title_html != blank -%}
+        <h2 class='image-banner__title {{ heading_size }} image-banner__title-html'>{{ title_html }}</h2>
+      {%- endif -%}
+      {%- if text != blank -%}
+        <div class='rte {{ body_size }} image-banner__text body-font-weight-from-global-settings {% if mobile_content_background == 'solid' and title != blank %} mobile-body-color {% endif %}'>
+          {{ text | newline_to_br }}
+        </div>
+      {%- endif -%}
+      {%- if btn_text != blank or extra_btn_text != blank -%}
+        <div class='image-banner__btns {% if is_first_link %} image-banner__btns--with-first-button-link {% endif %} {% if is_second_link %} image-banner__btns--with-second-button-link {% endif %} {% if with_only_links %} image-banner__btns--with-only-links {% endif %}'>
+          {%- if btn_text != blank -%}
+            {%- if btn_style == 'link' -%}
+              <a
+                class='link image-banner__btn-link'
+                {% if btn_url != blank %}
+                  href='{{ btn_url }}'
+                {% endif %}
+                aria-label='{{ btn_text | strip_html | escape }}'
+                tabindex='-1'
+              >
+                <span class="link-parent-for-hover">
+                  <span class='link__text'>{{ btn_text }}</span>
+                </span>
+                {%- render 'icon', icon_name: 'link-chevron', class: 'link__chevron' -%}
+              </a>
+            {%- else -%}
+              <a
+                class='btn btn--{{ btn_style }} image-banner__btn'
+                {% if btn_url != blank %}
+                  href='{{ btn_url }}'
+                {% endif %}
+                aria-label='{{- btn_text | strip_html | escape -}}'
+                tabindex='-1'
+              >
+                {{- btn_text -}}
+              </a>
+            {%- endif -%}
+          {%- endif -%}
+          {%- if extra_btn_text != blank -%}
+            {% if extra_btn_style == 'link' -%}
+              <a
+                class='link image-banner__btn-link'
+                {% if extra_btn_url != blank %}
+                  href='{{ extra_btn_url }}'
+                {% endif %}
+                aria-label='{{ extra_btn_text | strip_html | escape }}'
+                tabindex='-1'
+              >
+                <span class="link-parent-for-hover">
+                  <span class='link__text'>{{ extra_btn_text }}</span>
+                </span>
+                {%- render 'icon', icon_name: 'link-chevron', class: 'link__chevron' -%}
+              </a>
+            {%- else -%}
+              <a
+                class='btn btn--{{ extra_btn_style }} image-banner__btn'
+                {% if extra_btn_url != blank %}
+                  href='{{ extra_btn_url }}'
+                {% endif %}
+                aria-label='{{- extra_btn_text | strip_html | escape -}}'
+                tabindex='-1'
+              >
+                {{- extra_btn_text -}}
+              </a>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% style %}
+  .section-{{section.id}} .image-banner__sale-tag {
+    border: 1px solid #FFFFFF;
+    min-width: 100px; /* Ensures it never goes below 100px */
+    max-width: 140px; /* Ensures it never exceeds 140px */
+    width: fit-content;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin: 1.6rem 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1.2px;
+    text-align: center;
+    line-height: 1;
+  }
+  .section-{{section.id}} .image-banner__sale-tag--solid {
+    background-color: {{ sale_tag_bg_color }};
+    color: {{ sale_tag_text_color }};
+    border: none;
+  }
+  .section-{{section.id}} .image-banner__sale-tag--center {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .section-{{section.id}} .image-banner__sale-tag--left {
+    margin-left: 0;
+    margin-right: auto;
+  }
+  @media (max-width: 767px) {
+    .section-{{section.id}} .image-banner__sale-tag--mobile-center {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .section-{{section.id}} .image-banner__sale-tag--mobile-left {
+      margin-left: 0;
+      margin-right: auto;
+    }
+  }
+  .section-{{section.id}} .image-banner__text {
+    letter-spacing: {{ letter_spacing_body }}px;
+  }
+
+  .image-banner__title.image-banner__title-html {
+      position: relative;
+      z-index: 2;
+    }
+  
+    span.underline-yellow, 
+    span.underline-red, 
+    span.underline-blue {
+      position: relative;
+      display: inline-block;
+      text-decoration: none;
+    }
+  
+    .underline-yellow:after,
+    .underline-red:after,
+    .underline-blue:after {
+      content: '';
+      position: absolute;
+      width: 235px;
+      height: 12px;
+      left: 50%;
+      transform: translateX(-41%);
+      bottom: 10px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center bottom;
+      z-index: -1;
+    }
+  
+    .underline-yellow:after {
+      background-image: url('{{ 'underline_yellow.svg' | asset_url }}');
+    }
+  
+    .underline-red:after {
+      background-image: url('{{ 'underline_red.svg' | asset_url }}');
+    }
+  
+    .underline-blue:after {
+      background-image: url('{{ 'underline_blue.svg' | asset_url }}');
+    }
+  
+    @media (max-width: 1399px) and (min-width: 1200px) {
+      .underline-yellow:after,
+      .underline-red:after,
+      .underline-blue:after {
+        width: 225px;
+        bottom: 11px;
+        transform: translateX(-42%);
+      }
+    }
+  
+    @media (max-width: 1199px) and (min-width: 992px) {
+      .underline-yellow:after,
+      .underline-red:after,
+      .underline-blue:after {
+        width: 205px;
+        bottom: 10px;
+        transform: translateX(-42%);
+      }
+    }
+  
+    @media (max-width: 991px) and (min-width: 768px) {
+      .underline-yellow:after,
+      .underline-red:after,
+      .underline-blue:after {
+        width: 185px;
+        bottom: 10px;
+        transform: translateX(-42%);
+      }
+    }
+  
+    @media (max-width: 767px) {
+      .underline-yellow:after,
+      .underline-red:after,
+      .underline-blue:after {
+        width: 170px;
+        bottom: 8px;
+        transform: translateX(-41%);
+      }
+      {% if enable_manual_mobile_header_size %}
+        .image-banner__title, .image-banner__title.image-banner__title-html {
+          font-size: {{ mobile_heading_size }}px;
+        }
+        .section-{{section.id}} h2.image-banner__title {
+          font-size: {{ mobile_heading_size }}px;
+        }
+      {% endif %}
+      {% if enable_mobile_header_separate %}
+        .image-banner__content.image-banner__content--mobile {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          height: 100%;
+        }
+      {% endif %}
+    }
+  {% endstyle %}

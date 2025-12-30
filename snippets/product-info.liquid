@@ -1,0 +1,102 @@
+{%- assign is_eko_gallery_template = false -%}
+{% if template.name == 'product' and template.suffix contains '-eko' %}
+  {%- assign is_eko_gallery_template = true -%}
+{% endif %}
+
+<product-info class='product__info-wrapper' id='ProductInfoWrapper-{{ product.id }}-{{ sectionId }}'  {%- if block_layout contains 'column' -%}data-with-scrolltrack{%- endif -%}>
+  <div class='product__info'>
+    {%- liquid
+      for block in section.blocks
+        case block.type
+          when '@app'
+            if is_eko_gallery_template and forloop.first
+              continue
+            endif
+            render 'product-app-block', product: product, section: section, block: block, sectionId: sectionId
+          when 'breadcrumbs'
+            render 'product-breadcrumbs-block', product: product, section: section, block: block, sectionId: sectionId
+          when 'vendor'
+            render 'product-vendor-block', product: product, section: section, block: block, sectionId: sectionId
+          when 'title'
+            render 'product-title-block', product: product, section: section, block: block, sectionId: sectionId
+          when 'new-title'
+            render 'product-title-block-new', product: product, section: section, block: block, sectionId: sectionId
+          when 'product-value-props'
+            render 'product-value-props-block', product: product, section: section, block: block, sectionId: sectionId
+          when 'sku'
+            render 'product-sku-block', product: product, section: section, block: block, sectionId: sectionId
+          when 'divider'
+            render 'product-divider-block', product: product, section: section, block: block, sectionId: sectionId
+          when 'inventory_status'
+            render 'product-stock-block', product: product, section: section, block: block, sectionId: sectionId
+          when 'price'
+            render 'product-price-block', product: product, section: section, block: block, sectionId: sectionId
+          when 'price-custom'
+            render 'product-price-block-custom', product: product, section: section, block: block, sectionId: sectionId
+          when 'price-new'
+            render 'product-price-block-new', product: product, section: section, block: block, sectionId: sectionId
+          when 'description'
+            render 'product-description-block', product: product, section: section, block: block, sectionId: sectionId
+          when 'description-icons'
+            render 'product-description-icons', product: product, section: section, block: block, sectionId: sectionId
+          when 'free-gift-banner'
+            render 'free-gift-banner', product: product, section: section, block: block, sectionId: sectionId
+          when 'free-gift-banner-new'
+            render 'free-gift-banner-new', product: product, section: section, block: block, sectionId: sectionId
+          when 'free-gift-banner-v3'
+            render 'free-gift-banner-v3', product: product, section: section, block: block, sectionId: sectionId
+          when 'product-promo-banner'
+            render 'product-promo-banner', product: product, section: section, block: block, sectionId: sectionId
+          when 'security-mobility-score'
+            render 'product-security-mobility-score', product: product, section: section, block: block, sectionId: sectionId
+          when 'custom_liquid'
+            render 'product-liquid-block', product: product, section: section, block: block, sectionId: sectionId
+          when 'collapsible_row'
+            render 'product-content-tab-block', product: product, section: section, block: block, sectionId: sectionId
+          when 'quantity_selector'
+            render 'product-quantity-block', product: product, section: section, block: block, sectionId: sectionId
+          when 'information_tag'
+            render 'product-information-tag-block', product: product, section: section, block: block, sectionId: sectionId
+          when 'information_tag_new'
+            render 'product-information-tag-block-new', product: product, section: section, block: block, sectionId: sectionId
+          when 'info_tag'
+            render 'product-information-tag-block-2', product: product, section: section, block: block, sectionId: sectionId
+          when 'product_drawer_with_tabs'
+            render 'product-drawer-with-tabs', product: product, section: section, block: block, sectionId: sectionId
+          when 'share'
+            render 'product-share-block', product: product, section: section, block: block, sectionId: sectionId
+          when 'variant_picker'
+            render 'product-variant-picker-block', product: product, section: section, block: block, sectionId: sectionId
+          when 'buy_buttons'
+            render 'product-form-block', product: product, section: section, block: block, sectionId: sectionId
+          when 'flexible_payments'
+            render 'product-flexible-payments-block', product: product, section: section, block: block, sectionId: sectionId
+          when 'button'
+            render 'product-button-block', product: product, section: section, block: block, sectionId: sectionId
+          when 'complementary_products'
+            render 'product-related-products-block', product: product, section: section, block: block, sectionId: sectionId, is_complementary: true
+          when 'related_products'
+            render 'product-related-products-block', product: product, section: section, block: block, sectionId: sectionId
+          when 'upsell_warranty_block'
+            render 'upsell-warranty-block', product: product, section: section, block: block, sectionId: sectionId
+          when 'new_upsell_warranty'
+            render 'upsell-warranty-block-new', product: product, section: section, block: block, sectionId: sectionId
+          when 'upsell-slider'
+            render 'product-upsell-slider-block', product: product, section: section, block: block, sectionId: sectionId
+          when 'new-upsell-slider'
+            render 'product-upsell-slider-block-2', product: product, section: section, block: block, sectionId: sectionId
+          when 'rating'
+            render 'product-rating-block', product: product, section: section, block: block, sectionId: sectionId
+          when 'badges'
+            render 'product-badges-block', product: product, section: section, block: block, sectionId: sectionId
+          when 'countdown'
+            render 'product-timer-block', product: product, section: section, block: block, sectionId: sectionId
+          when 'siblings'
+            render 'product-siblings-block', product: product, section: section, block: block, sectionId: sectionId
+          when 'video_widget'
+            render 'product-video-widget', product: product, section: section, block: block, sectionId: sectionId
+        endcase
+      endfor
+    -%}
+  </div>
+</product-info>
