@@ -27,12 +27,12 @@
       >
         <div class="drawer-menu__content dc_drawer-menu__content " data-drawer-menu-content>
           <div class="dc_promoted-products-box">
-            {% assign product_one = all_products['collapsible-dog-crate'] %}
-            {% assign product_two = all_products['high-anxiety-crate-xl'] %}
+            {% assign product_one = all_products[section.settings.promoted_product_1] %}
+            {% assign product_two = all_products[section.settings.promoted_product_2] %}
 
             <div class="dc_promoted-product-card">
               <img
-                src="{{ product_one.featured_image | image_url: width: 400}}"
+                src="{{ section.settings.image_product_1 | image_url: width: 400}}"
                 width="{{ image.width }}"
                 height="{{image.height}}"
               >
@@ -40,12 +40,12 @@
                 {% render 'okendo-reviews-product-rating-summary', product: product_one %}
               </div>
               <p class="dc_promoted-product-title">{{ product_one.title }}</p>
-              <div class="dc_promoted-product-badge">Best for Escape Artists</div>
+              <div class="dc_promoted-product-badge">{{ section.settings.text_for_tagline_1 }}</div>
             </div>
 
             <div class="dc_promoted-product-card">
               <img
-                src="{{ product_two.featured_image | image_url: width: 400}}"
+                src="{{ section.settings.image_product_2 | image_url: width: 400}}"
                 width="{{ image.width }}"
                 height="{{image.height}}"
               >
@@ -53,7 +53,7 @@
                 {% render 'okendo-reviews-product-rating-summary', product: product_two %}
               </div>
               <p class="dc_promoted-product-title">{{ product_two.title }}</p>
-              <div class="dc_promoted-product-badge">Best for TRAVEL</div>
+              <div class="dc_promoted-product-badge">{{ section.settings.text_for_tagline_2 }}</div>
             </div>
           </div>
           <hr class="dc_custom-mobile-menu-separator-line">

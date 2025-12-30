@@ -696,33 +696,33 @@
     {%- endif -%}
   </sticky-cart-button>
 {%- endif -%}
-{% render 'custom-drawer-menu', menu: menu %}
 
-{% comment %}
-  ORIGINAL DRAWER MENU
+{% if section.settings.use_custom_mobile_menu_bottomless %}
+  {% render 'custom-drawer-menu', menu: menu %}
+{% else %}
   {% render 'drawer-menu',
-      menu: menu,
-      section: section,
-      icon_style: icon_style,
-      enable_affirm_promo: enable_affirm_promo,
-      affirm_promo_text_color: affirm_promo_text_color,
-      affirm_cta_background_color: affirm_cta_background_color,
-      affirm_cta_text_color: affirm_cta_text_color,
-      affirm_promo_text_position: affirm_promo_text_position,
-      affirm_promo_text_align: affirm_promo_text_align,
-      affirm_overlay_opacity: affirm_overlay_opacity,
-      affirm_promo_separate_content: affirm_promo_separate_content,
-      affirm_promo_image: affirm_promo_image,
-      affirm_promo_title: affirm_promo_title,
-      affirm_logo: affirm_logo,
-      affirm_promo_cta_title: affirm_promo_cta_title,
-      affirm_promo_cta_link: affirm_promo_cta_link,
-      enable_crate_quiz_button: enable_crate_quiz_button,
-      crate_quiz_button_text: crate_quiz_button_text,
-      crate_quiz_link: crate_quiz_link,
-      crate_quiz_onClick: crate_quiz_onClick
+    menu: menu,
+    section: section,
+    icon_style: icon_style,
+    enable_affirm_promo: enable_affirm_promo,
+    affirm_promo_text_color: affirm_promo_text_color,
+    affirm_cta_background_color: affirm_cta_background_color,
+    affirm_cta_text_color: affirm_cta_text_color,
+    affirm_promo_text_position: affirm_promo_text_position,
+    affirm_promo_text_align: affirm_promo_text_align,
+    affirm_overlay_opacity: affirm_overlay_opacity,
+    affirm_promo_separate_content: affirm_promo_separate_content,
+    affirm_promo_image: affirm_promo_image,
+    affirm_promo_title: affirm_promo_title,
+    affirm_logo: affirm_logo,
+    affirm_promo_cta_title: affirm_promo_cta_title,
+    affirm_promo_cta_link: affirm_promo_cta_link,
+    enable_crate_quiz_button: enable_crate_quiz_button,
+    crate_quiz_button_text: crate_quiz_button_text,
+    crate_quiz_link: crate_quiz_link,
+    crate_quiz_onClick: crate_quiz_onClick
   %}
-{% endcomment %}
+{% endif %}
 
 {% if request.design_mode %}
   {% style %}
@@ -2646,6 +2646,49 @@
       "label": "Crate Quiz Button onClick",
       "info": "Optional onClick JavaScript for the crate quiz button",
       "default": "return window.handleCrateQuizClick();"
+    },
+    {
+      "type": "header",
+      "content": "Custom mobile menu made by bottomless"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_custom_mobile_menu_bottomless",
+      "label": "Use the custom mobile menu by bottomless",
+      "info": "This will override the existing mobile menu",
+      "default": true
+    },
+    {
+      "type": "product",
+      "id": "promoted_product_1",
+      "label": "Add product 1 on mobile menu"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_product_1",
+      "label": "Select an image for product 1"
+    },
+    {
+      "type": "text",
+      "id": "text_for_tagline_1",
+      "label": "Type a text for your product tagline",
+      "default": "Tagline"
+    },
+    {
+      "type": "product",
+      "id": "promoted_product_2",
+      "label": "Add product 1 on mobile menu"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_product_2",
+      "label": "Select an image for product 1"
+    },
+    {
+      "type": "text",
+      "id": "text_for_tagline_2",
+      "label": "Type a text for your product tagline",
+      "default": "Tagline"
     }
   ],
   "blocks": [
