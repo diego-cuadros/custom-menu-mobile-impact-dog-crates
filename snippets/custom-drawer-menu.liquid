@@ -1,3 +1,64 @@
+<style>
+  .dc_promoted-product-card {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    justify-content: center;
+  }
+
+  .dc_promoted-product-card img {
+    object-fit: cover;
+    height: 131px;
+    width: 175px;
+  }
+
+  /* Style the star ratings */
+  .dc_star-rating .oke-stars svg {
+    width: 48px !important;
+    height: auto !important;
+    display: block;
+  }
+
+  .dc_star-rating .oke-stars-background,
+  .dc_star-rating .oke-stars-foreground {
+    width: 48px !important;
+    max-width: 48px !important;
+  }
+
+  .dc_star-rating .oke-stars use {
+    width: 100% !important;
+  }
+
+  .dc_star-rating .oke-sr div:has(> .oke-sr-rating) {
+    align-items: center !important;
+  }
+  .dc_star-rating div {
+    line-height: 1 !important;
+  }
+
+  .oke-sr-count-number {
+    font-size: 10px;
+  }
+
+  .dc_promoted-product-title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 120%;
+    text-transform: uppercase;
+  }
+
+  .dc_promoted-product-badge {
+    background-color: #e4e7e9;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 140%;
+    text-transform: uppercase;
+    padding: 3px 8px;
+  }
+</style>
+
 {% liquid
   assign color_scheme = section.settings.color_scheme
 %}
@@ -36,7 +97,7 @@
               <div class="dc_star-rating">
                 {% render 'okendo-reviews-product-rating-summary', product: product_one %}
               </div>
-              <p>{{ product_one.title }}</p>
+              <p class="dc_promoted-product-title">{{ product_one.title }}</p>
               <div class="dc_promoted-product-badge">Best for Escape Artists</div>
             </div>
           </div>
