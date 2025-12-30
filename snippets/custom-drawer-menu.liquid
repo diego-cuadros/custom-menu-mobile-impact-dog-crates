@@ -1,4 +1,12 @@
 <style>
+  .dc_drawer-menu__content {
+    padding: 16px !important;
+  }
+  .dc_promoted-products-box {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+  }
   .dc_promoted-product-card {
     align-items: center;
     display: flex;
@@ -10,7 +18,8 @@
   .dc_promoted-product-card img {
     object-fit: cover;
     height: 131px;
-    width: 175px;
+    max-width: 175px;
+    width: 100%;
   }
 
   /* Style the star ratings */
@@ -46,6 +55,7 @@
     font-weight: 700;
     line-height: 120%;
     text-transform: uppercase;
+    text-align: center;
   }
 
   .dc_promoted-product-badge {
@@ -56,6 +66,11 @@
     line-height: 140%;
     text-transform: uppercase;
     padding: 3px 8px;
+  }
+  .dc_promoted-product-separator-line {
+    border: 0;
+    border-top: 1px solid #e3e3e3;
+    margin: 20px 0;
   }
 </style>
 
@@ -84,15 +99,16 @@
         aria-hidden="false"
         data-page-id="Menu"
       >
-        <div class="drawer-menu__content" data-drawer-menu-content>
+        <div class="drawer-menu__content dc_drawer-menu__content " data-drawer-menu-content>
           <div class="dc_promoted-products-box">
             {% assign product_one = all_products['collapsible-dog-crate'] %}
+            {% assign product_two = all_products['high-anxiety-crate-xl'] %}
 
             <div class="dc_promoted-product-card">
               <img
-                src="https://cdn.shopify.com/s/files/1/1164/4236/files/mini.png?v=1765229854"
-                width="200"
-                height="200"
+                src="{{ product_one.featured_image | image_url: width: 400}}"
+                width="{{ image.width }}"
+                height="{{image.height}}"
               >
               <div class="dc_star-rating">
                 {% render 'okendo-reviews-product-rating-summary', product: product_one %}
@@ -100,7 +116,21 @@
               <p class="dc_promoted-product-title">{{ product_one.title }}</p>
               <div class="dc_promoted-product-badge">Best for Escape Artists</div>
             </div>
+
+            <div class="dc_promoted-product-card">
+              <img
+                src="{{ product_two.featured_image | image_url: width: 400}}"
+                width="{{ image.width }}"
+                height="{{image.height}}"
+              >
+              <div class="dc_star-rating">
+                {% render 'okendo-reviews-product-rating-summary', product: product_two %}
+              </div>
+              <p class="dc_promoted-product-title">{{ product_two.title }}</p>
+              <div class="dc_promoted-product-badge">Best for TRAVEL</div>
+            </div>
           </div>
+          <hr class="dc_promoted-product-separator-line">
         </div>
       </drawer-menu-page>
     </div>
