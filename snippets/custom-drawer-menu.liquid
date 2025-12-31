@@ -27,42 +27,41 @@
       >
         <div class="drawer-menu__content dc_drawer-menu__content " data-drawer-menu-content>
           <div class="dc_promoted-products-box">
-            {% assign product_one = all_products[section.settings.promoted_product_1] %}
-            {% assign product_two = all_products[section.settings.promoted_product_2] %}
+            {% for i in (1..2) %}
+              {% assign product_key = 'promoted_product_' | append: i %}
+              {% assign product_to_add = section.settings[product_key] %}
 
-            <div class="dc_promoted-product-card">
-              <img
-                src="{{ section.settings.image_product_1 | image_url: width: 400}}"
-                width="{{ image.width }}"
-                height="{{image.height}}"
-              >
-              <div class="dc_star-rating">
-                {% render 'okendo-reviews-product-rating-summary', product: product_one %}
-              </div>
-              <p class="dc_promoted-product-title">{{ product_one.title }}</p>
-              <div class="dc_promoted-product-badge">{{ section.settings.text_for_tagline_1 }}</div>
-            </div>
+              {% assign product_image_key = 'image_product_' | append: i %}
+              {% assign product_image = section.settings[product_image_key] %}
 
-            <div class="dc_promoted-product-card">
-              <img
-                src="{{ section.settings.image_product_2 | image_url: width: 400}}"
-                width="{{ image.width }}"
-                height="{{image.height}}"
-              >
-              <div class="dc_star-rating">
-                {% render 'okendo-reviews-product-rating-summary', product: product_two %}
-              </div>
-              <p class="dc_promoted-product-title">{{ product_two.title }}</p>
-              <div class="dc_promoted-product-badge">{{ section.settings.text_for_tagline_2 }}</div>
-            </div>
+              {% assign product_tagline_key = 'text_for_tagline_' | append: i %}
+              {% assign product_tagline = section.settings[product_tagline_key] %}
+
+              <a href="{{ product_to_add.url}}" class="dc_promoted-product-card">
+                {% if product_image %}
+                  <img
+                    src="{{ product_image | image_url: width: 400}}"
+                    width="{{ image.width }}"
+                    height="{{image.height}}"
+                  >
+                {% else %}
+                  {{- 'product-1' | placeholder_svg_tag: placeholder_class -}}
+                {% endif %}
+                <div class="dc_star-rating">
+                  {% render 'okendo-reviews-product-rating-summary', product: product_to_add %}
+                </div>
+                <p class="dc_promoted-product-title">{{ product_to_add.title }}</p>
+                <div class="dc_promoted-product-badge">{{ product_tagline }}</div>
+              </a>
+            {% endfor %}
           </div>
           <hr class="dc_custom-mobile-menu-separator-line">
-          {%- assign menu = linklists['mobile-menu-bmtls-jan-2026'] -%}
+          {%- assign menu = linklists[section.settings.menu_handle] -%}
+          {% assign dropdown_info = section.settings.select_link_for_submenu %}
+          {% assign tag_icon = section.settings.add_tag_icon %}
           <ul
             class="dc-custom-link-list"
           >
-            {% assign dropdown_info = 1 %}
-            {% assign tag_icon = 4 %}
             {%- for link in menu.links -%}
               <li class="dc-custom-link-item">
                 {% if forloop.index == dropdown_info %}
@@ -82,28 +81,38 @@
                       {% render 'icon-chevron' %}
                     {% endif %}
                   </a>
-                  {% if forloop.index == dropdown_info %}
-                    <div class="dc_sub-menu-box">
-                      <div class="dc_sub-menu-grid">
-                        <a href="#" class="dc_sub-menu-item">
-                          <img src="https://cdn.shopify.com/s/files/1/1164/4236/files/Frame_48102233.jpg?v=1767125506"
-                          ><span class="dc_sub-menu-label">Cell 1</span>
-                        </a>
-                        <a href="#" class="dc_sub-menu-item">
-                          <img src="https://cdn.shopify.com/s/files/1/1164/4236/files/Frame_48102233_1.jpg?v=1767125507"
-                          ><span class="dc_sub-menu-label">Cell 1</span>
-                        </a>
-                        <a href="#" class="dc_sub-menu-item">
-                          <img src="https://cdn.shopify.com/s/files/1/1164/4236/files/Frame_48102236_1.jpg?v=1767125507"
-                          ><span class="dc_sub-menu-label">Cell 1</span>
-                        </a>
-                        <a href="#" class="dc_sub-menu-item">
-                          <img src="https://cdn.shopify.com/s/files/1/1164/4236/files/Frame_48102236_2.jpg?v=1767125507"
-                          ><span class="dc_sub-menu-label">Cell 1</span>
-                        </a>
-                      </div>
-                    </div>
-                  {% endif %}
+                  {% for block in section.blocks %}
+                    {% if forloop.index == dropdown_info %}
+                      {% case block.type %}
+                        {% when 'bmtles_submenu' %}
+                          <div class="dc_sub-menu-box">
+                            <div class="dc_sub-menu-grid">
+                              {% for i in (1..6) %}
+                                {% assign link_key = 'submenu_item_link_' | append: i %}
+                                {% assign link_to_add = block.settings[link_key] %}
+
+                                {% assign label_key = 'submenu_item_label_' | append: i %}
+                                {% assign label_to_add = block.settings[label_key] %}
+
+                                {% assign image_key = 'submenu_item_image_' | append: i %}
+                                {% assign image_to_add = block.settings[image_key] %}
+
+                                {% if link_to_add != blank or label_to_add != blank or image_to_add != blank %}
+                                  <a href="{{  link_to_add }}" class="dc_sub-menu-item">
+                                    <img
+                                      src="{{ image_to_add | image_url}}"
+                                      width="{{ image.width }}"
+                                      height="{{ image.height }}"
+                                    >
+                                    <span class="dc_sub-menu-label">{{ label_to_add }}</span>
+                                  </a>
+                                {% endif %}
+                              {% endfor %}
+                            </div>
+                          </div>
+                      {% endcase %}
+                    {% endif %}
+                  {% endfor %}
 
                 {% else %}
                   <a
@@ -125,28 +134,64 @@
           </ul>
           <hr class="dc_custom-mobile-menu-separator-line">
           <div class="dc_custom-mobile-menu__button-list">
-            <a class="dc_custom-mobile-menu__button">Compare all crates</a>
-            <a class="dc_custom-mobile-menu__button">Take the crate quiz</a>
-            <a class="dc_custom-mobile-menu__button dc_custom-mobile-menu__button--dark">Shop now</a>
+            {% for block in section.blocks %}
+              {% case block.type %}
+                {% when 'button' %}
+                  {%- assign label = block.settings.button_label -%}
+                  {%- assign bg_color = block.settings.bg_color -%}
+                  {%- assign text_color = block.settings.text_color -%}
+                  {%- assign use_solid = block.settings.use_solid_bg_color -%}
+                  {% assign btn_link = block.settings.button_link %}
+
+                  <a
+                    class="dc_custom-mobile-menu__button"
+                    href="{{ btn_link | default: '#' }}"
+                    style="
+                      {% if use_solid %}
+                        background-color: {{ bg_color }}; border-color: {{ bg_color }};
+                      {% endif %}
+                      color: {{ text_color }};
+                    "
+                    {{ block.shopify_attributes }}
+                  >
+                    {{ label }}
+                  </a>
+              {% endcase %}
+            {% endfor %}
           </div>
-          <div class="dc_review-box">
-            <div class="dc_review-box__info">
-              <div class="dc_review-box__star-rating">
-                {% for i in (1..5) %}
-                  {% render 'icon-star' %}
-                {% endfor %}
-              </div>
-              <div class="dc_review-box__review">
-                “This Crate is more than we expected, very strong & durable, made with great materials, easy assemble.
-                Absolutely love it!”
-                <span>Chanda G.</span>
-              </div>
-              <div class="dc_review-box__verified-badge">Verified Buyer</div>
-            </div>
-            <div class="dc_review-box__image">
-              <img src="https://cdn.shopify.com/s/files/1/1164/4236/files/48b97080bda7bdfe4ffb3e578944c6a9e54be97a.jpg?v=1767129509">
-            </div>
-          </div>
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'featured_review' %}
+                {% assign star_rating_max = block.settings.star_score %}
+                {% assign review_content = block.settings.review_content %}
+                {% assign review_author = block.settings.review_author %}
+                {% assign verified_badge = block.settings.use_verified_badge %}
+
+                <div class="dc_review-box">
+                  <div class="dc_review-box__info">
+                    <div class="dc_review-box__star-rating">
+                      {% for i in (1..star_rating_max) %}
+                        {% render 'icon-star' %}
+                      {% endfor %}
+                    </div>
+                    <div class="dc_review-box__review">
+                      {{ review_content }}
+                      <span>{{ review_author }}.</span>
+                    </div>
+                    {% if verified_badge %}
+                      <div class="dc_review-box__verified-badge">Verified Buyer</div>
+                    {% endif %}
+                  </div>
+                  <div class="dc_review-box__image">
+                    <img
+                      src="{{ block.settings.review_image | image_url}}"
+                      width="{{ image.width }}"
+                      height="{{ image.height }}"
+                    >
+                  </div>
+                </div>
+            {% endcase %}
+          {% endfor %}
         </div>
       </drawer-menu-page>
     </div>

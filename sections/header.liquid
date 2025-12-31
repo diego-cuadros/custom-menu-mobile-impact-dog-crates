@@ -2649,7 +2649,7 @@
     },
     {
       "type": "header",
-      "content": "Custom mobile menu made by bottomless"
+      "content": "Custom mobile menu made by BOTTOMLESS"
     },
     {
       "type": "checkbox",
@@ -2677,21 +2677,209 @@
     {
       "type": "product",
       "id": "promoted_product_2",
-      "label": "Add product 1 on mobile menu"
+      "label": "Add product 2 on mobile menu"
     },
     {
       "type": "image_picker",
       "id": "image_product_2",
-      "label": "Select an image for product 1"
+      "label": "Select an image for product 2"
     },
     {
       "type": "text",
       "id": "text_for_tagline_2",
       "label": "Type a text for your product tagline",
       "default": "Tagline"
+    },
+    {
+      "type": "text",
+      "id": "menu_handle",
+      "label": "Enter your menu handle",
+      "default": "mobile-menu-bmtls-jan-2026"
+    },
+    {
+      "type": "number",
+      "id": "select_link_for_submenu",
+      "label": "Select a link to create a submenu",
+      "info": "From top to bottom first link is 1 and so on. If you select 0, no link will be selected.",
+      "default": 1
+    },
+    {
+      "type": "number",
+      "id": "add_tag_icon",
+      "label": "Select a link to decorate with a tag icon",
+      "info": "From top to bottom first link is 1 and so on. If you select 0, no link will be selected.",
+      "default": 4
     }
   ],
   "blocks": [
+    {
+      "type": "button",
+      "name": "Button for mobile menu",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Enter a label for your button",
+          "default": "Bottmless menu"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Enter a link for your button"
+        },
+        {
+          "type": "checkbox",
+          "id": "use_solid_bg_color",
+          "label": "Use solid background color",
+          "default": false
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Select a background color",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Select a text color",
+          "default": "#000000"
+        }
+      ]
+    },
+    {
+      "type": "featured_review",
+      "name": "Review btmls menu",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "range",
+          "id": "star_score",
+          "label": "Score for your review",
+          "min": 1,
+          "max": 5,
+          "default": 5
+        },
+        {
+          "type": "richtext",
+          "id": "review_content",
+          "label": "Enter your review"
+        },
+        {
+          "type": "text",
+          "id": "review_author",
+          "label": "Review author"
+        },
+        {
+          "type": "checkbox",
+          "id": "use_verified_badge",
+          "label": "Use verified badge"
+        },
+        {
+          "type": "image_picker",
+          "id": "review_image",
+          "label": "Select an image"
+        }
+      ]
+    },
+    {
+      "type": "bmtles_submenu",
+      "name": "Bottomless Submenu",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "url",
+          "id": "submenu_item_link_1",
+          "label": "Add a link for item submenu 1"
+        },
+        {
+          "type": "text",
+          "id": "submenu_item_label_1",
+          "label": "Add a label for item submenu 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "submenu_item_image_1",
+          "label": "Add an image for item submenu 1"
+        },
+        {
+          "type": "url",
+          "id": "submenu_item_link_2",
+          "label": "Add a link for item submenu 2"
+        },
+        {
+          "type": "text",
+          "id": "submenu_item_label_2",
+          "label": "Add a label for item submenu 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "submenu_item_image_2",
+          "label": "Add an image for item submenu 2"
+        },
+        {
+          "type": "url",
+          "id": "submenu_item_link_3",
+          "label": "Add a link for item submenu 3"
+        },
+        {
+          "type": "text",
+          "id": "submenu_item_label_3",
+          "label": "Add a label for item submenu 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "submenu_item_image_3",
+          "label": "Add an image for item submenu 3"
+        },
+        {
+          "type": "url",
+          "id": "submenu_item_link_4",
+          "label": "Add a link for item submenu 4"
+        },
+        {
+          "type": "text",
+          "id": "submenu_item_label_4",
+          "label": "Add a label for item submenu 4"
+        },
+        {
+          "type": "image_picker",
+          "id": "submenu_item_image_4",
+          "label": "Add an image for item submenu 4"
+        },
+        {
+          "type": "url",
+          "id": "submenu_item_link_5",
+          "label": "Add a link for item submenu 5"
+        },
+        {
+          "type": "text",
+          "id": "submenu_item_label_5",
+          "label": "Add a label for item submenu 5"
+        },
+        {
+          "type": "image_picker",
+          "id": "submenu_item_image_5",
+          "label": "Add an image for item submenu 5"
+        },
+        {
+          "type": "url",
+          "id": "submenu_item_link_6",
+          "label": "Add a link for item submenu 6"
+        },
+        {
+          "type": "text",
+          "id": "submenu_item_label_6",
+          "label": "Add a label for item submenu 6"
+        },
+        {
+          "type": "image_picker",
+          "id": "submenu_item_image_6",
+          "label": "Add an image for item submenu 6"
+        }
+      ]
+    },
     {
       "type": "menu-1",
       "name": "t:sections.header.images_block_name",
