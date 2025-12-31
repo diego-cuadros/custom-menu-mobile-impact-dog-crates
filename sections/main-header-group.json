@@ -137,6 +137,67 @@
     "header": {
       "type": "header",
       "blocks": {
+        "button_HBU9Nd": {
+          "type": "button",
+          "settings": {
+            "button_label": "Compare all crates",
+            "button_link": "https://www.impactdogcrates.com/collections/dog-crates",
+            "use_solid_bg_color": false,
+            "bg_color": "#ffffff",
+            "text_color": "#24272a"
+          }
+        },
+        "button_L6KP4L": {
+          "type": "button",
+          "settings": {
+            "button_label": "Take the Crate Quiz",
+            "button_link": "",
+            "use_solid_bg_color": false,
+            "bg_color": "#ffffff",
+            "text_color": "#000000"
+          }
+        },
+        "button_YYUYMx": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop Now",
+            "button_link": "shopify://collections/all-products",
+            "use_solid_bg_color": true,
+            "bg_color": "#24272a",
+            "text_color": "#ffffff"
+          }
+        },
+        "bmtles_submenu_r487Fh": {
+          "type": "bmtles_submenu",
+          "settings": {
+            "submenu_item_link_1": "https://www.impactdogcrates.com/products/mini-stationary",
+            "submenu_item_label_1": "Mini Stationary",
+            "submenu_item_image_1": "shopify://shop_images/Frame_48102233_1.png",
+            "submenu_item_link_2": "https://www.impactdogcrates.com/products/the-impact-den",
+            "submenu_item_label_2": "Dog Den",
+            "submenu_item_image_2": "shopify://shop_images/Frame_48102236.png",
+            "submenu_item_link_3": "https://www.impactdogcrates.com/products/seconds-collapsible-dog-crate",
+            "submenu_item_label_3": "Second Hand",
+            "submenu_item_image_3": "shopify://shop_images/Frame_48102245.png",
+            "submenu_item_link_4": "",
+            "submenu_item_label_4": "Exclusive color ways",
+            "submenu_item_image_4": "shopify://shop_images/Frame_48102236_1.png",
+            "submenu_item_link_5": "",
+            "submenu_item_label_5": "",
+            "submenu_item_link_6": "",
+            "submenu_item_label_6": ""
+          }
+        },
+        "featured_review_rbbmhM": {
+          "type": "featured_review",
+          "settings": {
+            "star_score": 5,
+            "review_content": "<p>“This Crate is more than we expected, very strong & durable, made with great materials, easy assemble. Absolutely love it!”</p>",
+            "review_author": "Chanda G.",
+            "use_verified_badge": false,
+            "review_image": "shopify://shop_images/Screenshot_2025-12-31_at_12.09.58_PM.png"
+          }
+        },
         "menu_1_b6eCtC": {
           "type": "menu-1",
           "settings": {
@@ -367,6 +428,11 @@
         }
       },
       "block_order": [
+        "button_HBU9Nd",
+        "button_L6KP4L",
+        "button_YYUYMx",
+        "bmtles_submenu_r487Fh",
+        "featured_review_rbbmhM",
         "menu_1_b6eCtC",
         "menu_4_w6FXrr",
         "menu_6_PbLfYn"
@@ -437,7 +503,17 @@
         "enable_crate_quiz_button": true,
         "crate_quiz_button_text": "Take the Crate Quiz",
         "crate_quiz_link": "#",
-        "crate_quiz_onClick": "return window.handleCrateQuizClick();"
+        "crate_quiz_onClick": "return window.handleCrateQuizClick();",
+        "use_custom_mobile_menu_bottomless": true,
+        "promoted_product_1": "high-anxiety-crate-xl",
+        "image_product_1": "shopify://shop_images/Frame_48102233_2.jpg",
+        "text_for_tagline_1": "Best for Escape Artists",
+        "promoted_product_2": "collapsible-dog-crate",
+        "image_product_2": "shopify://shop_images/Frame_48102233_3.jpg",
+        "text_for_tagline_2": "Best for TRAVEL",
+        "menu_handle": "mobile-menu-bmtls-jan-2026",
+        "select_link_for_submenu": 1,
+        "add_tag_icon": 4
       }
     }
   },

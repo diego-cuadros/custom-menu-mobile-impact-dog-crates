@@ -1,4 +1,5 @@
 document.addEventListener('click', function (event) {
+  console.log("click bottomless!");
     const toggleLink = event.target.closest('.dc_dropdown_toggle');
     if (!toggleLink) return;
     event.preventDefault();

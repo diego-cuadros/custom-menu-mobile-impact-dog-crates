@@ -82,35 +82,32 @@
                     {% endif %}
                   </a>
                   {% for block in section.blocks %}
-                    {% if forloop.index == dropdown_info %}
-                      {% case block.type %}
-                        {% when 'bmtles_submenu' %}
-                          <div class="dc_sub-menu-box">
-                            <div class="dc_sub-menu-grid">
-                              {% for i in (1..6) %}
-                                {% assign link_key = 'submenu_item_link_' | append: i %}
-                                {% assign link_to_add = block.settings[link_key] %}
+                    {%- if block.type == 'bmtles_submenu' -%}
+                      <div class="dc_sub-menu-box">
+                        <div class="dc_sub-menu-grid">
+                          {% for i in (1..6) %}
+                            {% assign link_key = 'submenu_item_link_' | append: i %}
+                            {% assign link_to_add = block.settings[link_key] %}
 
-                                {% assign label_key = 'submenu_item_label_' | append: i %}
-                                {% assign label_to_add = block.settings[label_key] %}
+                            {% assign label_key = 'submenu_item_label_' | append: i %}
+                            {% assign label_to_add = block.settings[label_key] %}
 
-                                {% assign image_key = 'submenu_item_image_' | append: i %}
-                                {% assign image_to_add = block.settings[image_key] %}
+                            {% assign image_key = 'submenu_item_image_' | append: i %}
+                            {% assign image_to_add = block.settings[image_key] %}
 
-                                {% if link_to_add != blank or label_to_add != blank or image_to_add != blank %}
-                                  <a href="{{  link_to_add }}" class="dc_sub-menu-item">
-                                    <img
-                                      src="{{ image_to_add | image_url}}"
-                                      width="{{ image.width }}"
-                                      height="{{ image.height }}"
-                                    >
-                                    <span class="dc_sub-menu-label">{{ label_to_add }}</span>
-                                  </a>
-                                {% endif %}
-                              {% endfor %}
-                            </div>
-                          </div>
-                      {% endcase %}
+                            {% if link_to_add != blank or label_to_add != blank or image_to_add != blank %}
+                              <a href="{{  link_to_add }}" class="dc_sub-menu-item">
+                                <img
+                                  src="{{ image_to_add | image_url}}"
+                                  width="{{ image.width }}"
+                                  height="{{ image.height }}"
+                                >
+                                <span class="dc_sub-menu-label">{{ label_to_add }}</span>
+                              </a>
+                            {% endif %}
+                          {% endfor %}
+                        </div>
+                      </div>
                     {% endif %}
                   {% endfor %}
 
