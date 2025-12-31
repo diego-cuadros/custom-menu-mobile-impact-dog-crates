@@ -11,16 +11,20 @@
     display: flex;
     flex-direction: row;
     gap: 8px;
+    align-items: stretch;
   }
   .dc_promoted-product-card {
     align-items: center;
     display: flex;
+    flex: 1;
     flex-direction: column;
     gap: 6px;
     justify-content: center;
+    width: 50%;
   }
 
   .dc_promoted-product-card img {
+    border-radius: 4px;
     object-fit: cover;
     height: 131px;
     max-width: 175px;
@@ -61,6 +65,7 @@
     line-height: 120%;
     text-transform: uppercase;
     text-align: center;
+    width:95%;
   }
 
   .dc_promoted-product-badge {
@@ -195,17 +200,19 @@
 }
 
 .dc_review-box{
+    align-items: center;
     background-color: #f5f5f5;
     border-radius: 4px;
     display: flex;
     flex-direction: row;
     gap: 0px;
     margin-top: 16px;
-    padding:8px 10px;
+    padding: 8px 0px 8px 10px;
 }
 
 .dc_review-box__info{
     display: flex;
+    flex: 2;
     flex-direction: column;
     gap: 5px;
 }
@@ -244,10 +251,16 @@
 }
 
 .dc_review-box__image{
-    width: 100%;
+    flex:1;
+    flex-shrink: 0;
+    width: 150px;
+    height: 129px;
 }
 
 .dc_review-box__image img{
-    max-width:161px;
     width: 100%;
+    height: 100%;
+    object-fit: cover; /* Crops the image to fill the square without distorting */
+    border-radius: 4px;
+    display: block;
 }
